@@ -48,6 +48,7 @@ const t = useTranslations(lang);
             </div>
             <h3 class="mt-6 font-sans text-lg font-semibold leading-snug tracking-tight sm:text-xl">{displayName(m, lang)}</h3>
             <p class="mt-1.5 text-[12.5px] font-medium uppercase leading-snug tracking-[0.12em] text-accent">{t(m.role)}</p>
+            {m.quote && <p class="team-quote-inline font-display mt-3 text-[1.05rem] italic leading-snug text-slate-600">“{t(m.quote)}”</p>}
           </article>
         </li>
       ))}
@@ -88,7 +89,11 @@ const t = useTranslations(lang);
     opacity: 1;
     transform: none;
   }
-  @media (hover: none) {
-    .team-quote { opacity: 1; transform: none; }
+  /* Touch screens and narrow layouts: the motto goes under the name instead of
+     over the photo, so it never covers the face. Desktop keeps the hover reveal. */
+  .team-quote-inline { display: none; }
+  @media (hover: none), (max-width: 1023px) {
+    .team-quote { display: none; }
+    .team-quote-inline { display: block; }
   }
 </style>
