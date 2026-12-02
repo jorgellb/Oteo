@@ -1,0 +1,116 @@
+---
+/**
+ * Mobile/tablet action bar (below 1024px): call, directions and book, always
+ * at thumb's reach, plus a "back to top" button on long scrolls. It slides in once the visitor scrolls past the hero, hides
+ * while the booking form is on screen (it would be redundant) and while the
+ * cookie notice is shown. Desktop keeps the floating call button instead.
+ * Clicks are counted by the conversion tracker in Layout (tel: and maps links).
+ */
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { CLINIC_INFO } from '../data/clinic';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<nav class="m-actionbar no-print fixed inset-x-0 bottom-0 z-[45] lg:hidden" aria-label={lang === 'en' ? 'Quick actions' : 'Acciones rápidas'} data-show="false">
+  <div class="mx-auto flex max-w-xl items-stretch gap-2 border-t border-ink-900/[0.08] bg-white/95 px-3 pt-2.5 shadow-[0_-12px_32px_-18px_rgba(29,33,37,0.35)] backdrop-blur-xl [padding-bottom:max(0.625rem,env(safe-area-inset-bottom))] sm:rounded-t-2xl sm:border-x">
+    <a href={CLINIC_INFO.phoneHref} class="m-action">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" /></svg>
+      <span>{t('a11y.call')}</span>
+    </a>
+    <a href={CLINIC_INFO.mapsDirections} target="_blank" rel="noopener" class="m-action">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+      <span>{t('footer.location.how-to-get')}</span>
+    </a>
+    <a href="#appointment" class="m-action m-action-primary">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="m9 15 2 2 4-4" /></svg>
+      <span>{t('nav.appointment')}</span>
+    </a>
+  </div>
+</nav>
+<button type="button" class="m-top no-print fixed right-4 z-[44] flex h-11 w-11 items-center justify-center rounded-full border border-ink-900/10 bg-white/95 text-ink-900 shadow-[0_10px_28px_-14px_rgba(29,33,37,0.45)] backdrop-blur-xl lg:hidden" aria-label={lang === 'en' ? 'Back to top' : 'Volver arriba'} data-show="false">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+</button>
+
+<style is:global>
+  .m-actionbar {
+    transform: translateY(110%);
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .m-actionbar[data-show='true'] { transform: none; }
+  /* Never on top of the cookie notice */
+  #cookie-banner[data-show='true'] ~ .m-actionbar { transform: translateY(110%); }
+  .m-top {
+    bottom: calc(env(safe-area-inset-bottom) + 16px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.45s var(--ease-out-expo), bottom 0.45s var(--ease-out-expo), visibility 0s linear 0.3s;
+  }
+  .m-top[data-show='true'] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .m-actionbar[data-show='true'] + .m-top { bottom: calc(env(safe-area-inset-bottom) + 86px); }
+  #cookie-banner[data-show='true'] ~ .m-top { visibility: hidden; opacity: 0; }
+  .m-action {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 52px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(29, 33, 37, 0.1);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-ink-900);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .m-action:active { transform: scale(0.97); background: var(--color-sand); }
+  .m-action-primary {
+    flex-grow: 1.35;
+    border-color: transparent;
+    background: linear-gradient(135deg, #8a674d 0%, var(--color-bronze-deep) 100%);
+    color: #fff;
+  }
+  .m-action-primary:active { background: var(--color-bronze-deep); }
+  /* Keep the end of the footer readable above the bar */
+  @media (max-width: 1023px) {
+    body > footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .m-actionbar,
+    .m-top { transition: none; }
+  }
+</style>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.m-actionbar');
+  if (bar) {
+    let pastHero = false;
+    let formVisible = false;
+    const update = () => (bar.dataset.show = String(pastHero && !formVisible));
+    const top = document.querySelector<HTMLButtonElement>('.m-top');
+    const onScroll = () => {
+      const next = window.scrollY > window.innerHeight * 0.6;
+      if (next !== pastHero) {
+        pastHero = next;
+        update();
+      }
+      if (top) top.dataset.show = String(window.scrollY > window.innerHeight * 2.5);
+    };
+    top?.addEventListener('click', () => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    const form = document.getElementById('appointment');
+    if (form && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        formVisible = entry.isIntersecting;
+        update();
+      }, { rootMargin: '0px 0px -30% 0px' }).observe(form);
+    }
+  }
+</script>

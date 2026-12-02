@@ -469,7 +469,6 @@ const careTips = copy.care.tips.map((tip, i) => ({ ...tip, icon: careIcons[i] })
 const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
 
 const url = absoluteUrl(pathFor('carillas', lang));
-const teamUrl = absoluteUrl(pathFor('team', lang));
 const pageSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -632,8 +631,8 @@ const pageSchema = JSON.stringify({
         </div>
 
         <!-- Porcelain vs composite -->
-        <div class="mx-auto mt-10 max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal>
-          <table class="w-full text-left text-[13.5px] md:text-[15px]">
+        <div class="mx-auto mt-10 max-w-5xl overflow-x-auto rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal>
+          <table class="w-full text-left text-[13px] sm:text-[13.5px] md:text-[15px]">
             <caption class="border-b border-white/10 px-5 py-5 text-left md:px-8">
               <span class="font-display text-2xl text-white">{copy.types.tableTitle}</span>
             </caption>

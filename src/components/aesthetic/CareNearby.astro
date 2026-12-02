@@ -150,9 +150,9 @@ const credentials = (alvaro.credentials ?? []).slice(0, 4);
           ))}
         </ul>
 
-        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-          <a href={CLINIC_INFO.mapsDirections} target="_blank" rel="noopener" class="link-u text-accent">{ui.directions} ↗</a>
-          <a href={pathFor('areas', lang)} class="link-u text-ink-900 hover:text-accent">{ui.all} →</a>
+        <p class="mt-2 flex lg:mt-5 flex-wrap gap-x-6 lg:gap-y-2 text-sm font-semibold">
+          <a href={CLINIC_INFO.mapsDirections} target="_blank" rel="noopener" class="tap link-u text-accent">{ui.directions} ↗</a>
+          <a href={pathFor('areas', lang)} class="tap link-u text-ink-900 hover:text-accent">{ui.all} →</a>
         </p>
       </div>
     </div>

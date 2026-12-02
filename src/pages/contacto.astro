@@ -115,7 +115,7 @@ const featured: TreatmentKey[] = ['implantes', 'ortodoncia', 'estetica', 'odonto
 const towns = TOWN_KEYS.map((k) => ({ key: k, name: TOWNS[k].name }));
 
 const field =
-  'w-full rounded-2xl border border-ink-900/10 bg-sand px-5 py-3.5 text-[15px] text-ink-900 outline-none transition-all placeholder:text-slate-400 hover:border-ink-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-champagne/15';
+  'w-full rounded-2xl border border-ink-900/10 bg-sand px-5 py-3.5 text-base text-ink-900 outline-none transition-all placeholder:text-slate-400 hover:border-ink-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-champagne/15';
 const label = 'mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500';
 
 const url = absoluteUrl(pathFor('contact', lang));
@@ -326,9 +326,9 @@ const pageSchema = JSON.stringify({
                   </li>
                 ))}
               </ul>
-              <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-                <a href={pathFor('treatments', lang)} class="link-u text-accent">{t('related.all')} →</a>
-                <a href={pathFor('team', lang)} class="link-u text-accent">{t('team.cta')} →</a>
+              <div class="mt-2 flex lg:mt-5 flex-wrap gap-x-6 lg:gap-y-2 text-sm font-semibold">
+                <a href={pathFor('treatments', lang)} class="tap link-u text-accent">{t('related.all')} →</a>
+                <a href={pathFor('team', lang)} class="tap link-u text-accent">{t('team.cta')} →</a>
               </div>
             </div>
           </aside>

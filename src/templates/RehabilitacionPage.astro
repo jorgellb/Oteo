@@ -19,11 +19,9 @@ import BeforeAfter from '../components/cases/BeforeAfter.astro';
 import DoctorCard from '../components/restorative/DoctorCard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
-import { member, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const beatriz = member('beatriz');
 
 const copy = ({
   es: {

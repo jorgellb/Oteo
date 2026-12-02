@@ -322,10 +322,60 @@
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
+    background-origin: content-box;
     background-repeat: no-repeat;
     transition: background-size 0.4s var(--ease-out-expo), color 0.3s ease;
   }
   .link-u:hover { background-size: 100% 1px; }
+  /* Touch screens: text links keep their look but get a taller invisible hit
+     area (an absolutely positioned pseudo-element), so no layout changes. */
+  @media (pointer: coarse) {
+    .link-u:not(.tap) { position: relative; }
+    .link-u:not(.tap)::after { content: ''; position: absolute; inset: -12px -4px; }
+  }
+  /* Links listed close together (footer, link rows): a real 44px touch
+     height on phones and tablets instead of the overlapping pseudo-element. */
+  @media (max-width: 1023px) {
+    .tap { display: inline-block; padding-block: 12px; }
+  }
+
+  /* "On this page" index (phones and tablets), filled in at build time by layouts/page-toc.ts */
+  .m-toc details {
+    border-radius: 1.1rem;
+    border: 1px solid rgba(29, 33, 37, 0.09);
+    background: #fff;
+    box-shadow: 0 10px 30px -22px rgba(29, 33, 37, 0.35);
+  }
+  .m-toc summary {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1.15rem;
+    cursor: pointer;
+    list-style: none;
+    color: var(--color-ink-900);
+  }
+  .m-toc summary::-webkit-details-marker { display: none; }
+  .m-toc summary > svg:first-child { color: var(--color-accent); flex-shrink: 0; }
+  .m-toc-title { font-size: 15px; font-weight: 600; }
+  .m-toc-count { margin-left: auto; font-size: 13px; color: var(--color-slate-500); }
+  .m-toc-chevron { flex-shrink: 0; color: var(--color-slate-500); transition: transform 0.3s var(--ease-out-expo); }
+  .m-toc details[open] .m-toc-chevron { transform: rotate(180deg); }
+  .m-toc ol { border-top: 1px solid rgba(29, 33, 37, 0.07); padding: 0.35rem 0.5rem 0.6rem; }
+  .m-toc ol a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.85rem;
+    border-radius: 0.7rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--color-ink-900);
+  }
+  .m-toc ol a:active { background: var(--color-sand); }
+  .m-toc-num { flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--color-accent); font-variant-numeric: tabular-nums; }
 
   /* Rich-text links inside body copy (internal linking) */
   .prose-link {

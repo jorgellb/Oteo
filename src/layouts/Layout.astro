@@ -16,9 +16,11 @@ import {
 import '../styles/fonts.css';
 import '../styles/global.css';
 import CallFloat from '../components/CallFloat.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
 import { TEAM, personId, memberSlug } from '../data/team';
 import CookieBanner from '../components/CookieBanner.astro';
 import Toast from '../components/Toast.astro';
+import { withPageToc } from './page-toc';
 
 interface Props {
   title: string;
@@ -41,6 +43,9 @@ const {
   ogImage = '/og/oteo-dental-alcorcon.jpg',
   ogImageAlt = 'Oteo Dental · Clínica dental en Alcorcón (Madrid)',
 } = Astro.props;
+
+// The page is rendered first so the mobile "On this page" index can be built from its headings.
+const page = withPageToc(await Astro.slots.render('default'), lang);
 
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalURL = absoluteUrl(pathname);
@@ -213,9 +218,10 @@ const siteSchema = {
     >
       {t('a11y.skip')}
     </a>
-    <slot />
+    <Fragment set:html={page} />
     <CallFloat />
     <CookieBanner />
+    <MobileActionBar />
     <Toast />
 
     <script>

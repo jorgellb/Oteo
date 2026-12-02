@@ -21,7 +21,6 @@ import DoctorCard from '../components/restorative/DoctorCard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 import { CLINIC_INFO } from '../data/clinic';
-import { member, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -384,8 +383,6 @@ const copy = ({
 const steps = copy.steps.list.map((s) => ({ title: s.title, desc: s.desc }));
 const faqs = copy.faq.list.map((f) => ({ question: f.q, answer: f.a }));
 
-const alvaro = member('alvaro');
-const beatriz = member('beatriz');
 
 const url = absoluteUrl(pathFor('implantes', lang));
 const pageSchema = JSON.stringify({

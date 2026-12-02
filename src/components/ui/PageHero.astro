@@ -87,7 +87,7 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
 <section
   class:list={[
     'page-hero relative isolate overflow-hidden bg-ink noise-overlay text-white',
-    compact ? 'pt-36 pb-28 md:pt-40 md:pb-32' : 'pt-36 pb-28 md:pt-44 md:pb-36 lg:min-h-[78vh] lg:flex lg:items-center',
+    compact ? 'pt-28 pb-20 sm:pt-36 sm:pb-28 md:pt-40 md:pb-32' : 'pt-28 pb-20 sm:pt-36 sm:pb-28 md:pt-44 md:pb-36 lg:min-h-[78vh] lg:flex lg:items-center',
   ]}
 >
   <!-- Decorative layer -->
@@ -103,7 +103,7 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
   </div>
 
   <div class="container-k relative z-10 w-full">
-    <div class:list={['grid items-center gap-14', hasVisual && 'lg:grid-cols-12']}>
+    <div class:list={['grid items-center gap-8 lg:gap-14', hasVisual && 'lg:grid-cols-12']}>
       <div class:list={[hasVisual ? 'lg:col-span-7' : 'max-w-4xl']}>
         <div data-reveal><Breadcrumbs items={breadcrumbs} class="mb-8" /></div>
 
@@ -141,8 +141,8 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
                 </>
               ))}
             </span>
-            <span aria-hidden="true">·</span>
-            <time datetime={editorial.datetime}>{editorial.updated}</time>
+            <span aria-hidden="true" class="hidden sm:inline">·</span>
+            <time datetime={editorial.datetime} class="basis-full sm:basis-auto">{editorial.updated}</time>
           </p>
         )}
         {highlights.length > 0 && (
@@ -181,7 +181,8 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
 
       {hasVisual && (
         <div class="relative lg:col-span-5" data-reveal="scale" style="--d:.25s">
-          <div class="relative mx-auto max-w-[460px]">
+          <!-- Smaller on phones so the "In short" answer comes sooner -->
+          <div class="relative mx-auto max-w-[250px] sm:max-w-[340px] lg:max-w-[460px]">
             <div class="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.28)_0%,transparent_70%)] blur-2xl" aria-hidden="true"></div>
             {Astro.slots.has('visual') ? <slot name="visual" /> : illustration && <TreatmentIllustration name={illustration} title={illustrationTitle} class="relative" />}
           </div>
@@ -213,3 +214,5 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
     </div>
   </section>
 )}
+
+<div data-toc-slot class:list={['lg:hidden', summary ? 'pt-4' : 'pt-8']} style={`background:${waveFill}`}></div>

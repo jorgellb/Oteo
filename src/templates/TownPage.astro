@@ -245,17 +245,17 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
               <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.28)_0%,transparent_70%)] blur-2xl" aria-hidden="true"></div>
               <div class="town-emblem relative overflow-hidden rounded-[2rem] ring-1 ring-white/10 shadow-[var(--shadow-premium)]">
                 <TownMotif town={key} title={copy.motif.title} />
-                <span class="pointer-events-none absolute left-4 top-4 rounded-full border border-white/10 bg-ink-900/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-soft backdrop-blur" aria-hidden="true">{ui.motifLabel} · {copy.motif.label}</span>
+                <span class="pointer-events-none absolute left-4 top-4 rounded-full border border-white/10 bg-ink-900/70 px-3 py-1.5 text-[11px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-soft backdrop-blur" aria-hidden="true">{ui.motifLabel} · {copy.motif.label}</span>
               </div>
 
               <!-- Route ticket -->
               <div class="town-ticket relative z-10 -mt-14 ml-4 w-[min(88%,300px)] sm:ml-8 lg:absolute lg:-bottom-12 lg:-left-14 lg:m-0">
-                <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-accent">{copy.ticketFrom}</p>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent">{copy.ticketFrom}</p>
                 <p class="mt-2 flex items-end gap-2 text-ink-900">
                   <span class="font-display text-[4.6rem] leading-[0.85] tracking-tight tabular">{walking ? ctx.walk : r.min}</span>
                   <span class="pb-1.5 leading-none">
                     <span class="block font-display text-2xl italic text-bronze-deep">min</span>
-                    <span class="mt-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{walking ? ui.onFoot : ui.byCar}</span>
+                    <span class="mt-1 block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{walking ? ui.onFoot : ui.byCar}</span>
                   </span>
                   <span class="ml-auto mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-sand text-accent ring-1 ring-ink-900/5" aria-hidden="true">
                     {walking ? (
@@ -277,6 +277,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
 
       <SmileCurve fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
     </section>
+    <div data-toc-slot class="bg-sand pt-8 lg:hidden"></div>
 
     <!-- ═══ How to get here ═══ -->
     <section class="section-y relative bg-sand !pt-14 md:!pt-20">
@@ -286,7 +287,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
         <div class="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <figure class="town-card overflow-hidden lg:col-span-7 lg:self-start" data-reveal>
             <div class="flex items-center justify-between gap-4 border-b border-ink-900/[0.07] px-5 py-3.5 md:px-7">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{r.from} → {CLINIC_INFO.name}</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{r.from} → {CLINIC_INFO.name}</p>
               <p class="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 sm:block tabular">{coords}</p>
             </div>
             <TownRouteMap town={key} tone="light" />
@@ -308,7 +309,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
                 [r.roads[0].replace(/^Calle (de )?/, 'C/ '), ui.statRoads],
               ].map(([v, l], i) => (
                 <div class:list={['px-3 py-5', i > 0 && 'border-l border-ink-900/[0.07]']}>
-                  <dt class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">{l}</dt>
+                  <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{l}</dt>
                   <dd class:list={['mt-1 font-display leading-tight text-ink-900 tabular', i === 2 && v.length > 6 ? 'text-[1.25rem] sm:text-[1.45rem]' : 'text-[1.7rem]']}>{v}</dd>
                 </div>
               ))}
@@ -328,7 +329,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
 
             {!showMetroCard && (
               <div class="rounded-[1.5rem] border border-dashed border-ink-900/15 px-5 py-4" data-reveal style="--d:.2s">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{ui.metroStrip}</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{ui.metroStrip}</p>
                 <ul class="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-ink-900">
                   {stations.map((s) => (
                     <li class="flex items-center gap-2">

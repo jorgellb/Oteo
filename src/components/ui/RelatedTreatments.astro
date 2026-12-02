@@ -51,18 +51,18 @@ const focus = FOCUS.filter((f) => f.key !== here);
       ))}
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ink-900/[0.07] pt-8 text-sm font-semibold" data-reveal>
-      <a href={homeTreatments} class="link-u text-ink-900 hover:text-accent">{t('related.all')} →</a>
-      <a href={pathFor('cases', lang)} class="link-u text-ink-900 hover:text-accent">{t('cases.cta')} →</a>
-      <a href={pathFor('clinic', lang)} class="link-u text-ink-900 hover:text-accent">{t('related.clinic')} →</a>
-      <a href={pathFor('team', lang)} class="link-u text-ink-900 hover:text-accent">{t('team.cta')} →</a>
-      <a href={pathFor('pricing', lang)} class="link-u text-ink-900 hover:text-accent">{t('nav.pricing')} →</a>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 border-t border-ink-900/[0.07] pt-5 text-sm font-semibold lg:gap-y-3 lg:pt-8" data-reveal>
+      <a href={homeTreatments} class="tap link-u text-ink-900 hover:text-accent">{t('related.all')} →</a>
+      <a href={pathFor('cases', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('cases.cta')} →</a>
+      <a href={pathFor('clinic', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('related.clinic')} →</a>
+      <a href={pathFor('team', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('team.cta')} →</a>
+      <a href={pathFor('pricing', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('nav.pricing')} →</a>
     </div>
 
     <nav class="mt-8 flex flex-wrap items-center gap-2" aria-label={t('nav.focus.title')} data-reveal>
       <span class="mr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('nav.focus.title')}</span>
       {focus.map((f) => (
-        <a href={pathFor(f.key, lang)} class="inline-flex rounded-lg border border-ink-900/10 px-3.5 py-2 text-[13.5px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
+        <a href={pathFor(f.key, lang)} class="inline-flex min-h-11 items-center rounded-lg border border-ink-900/10 px-3.5 py-2 text-[13.5px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
           {t(f.label as any)}
         </a>
       ))}
@@ -75,7 +75,7 @@ const focus = FOCUS.filter((f) => f.key !== here);
       <ul class="mt-4 flex flex-wrap gap-2">
         {TOWN_KEYS.map((k) => (
           <li>
-            <a href={pathFor(k, lang)} class="inline-flex rounded-lg border border-ink-900/10 bg-white px-3.5 py-2 text-[13.5px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
+            <a href={pathFor(k, lang)} class="inline-flex min-h-11 items-center rounded-lg border border-ink-900/10 bg-white px-3.5 py-2 text-[13.5px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
               {fill(t('areas.dentist.in'), { town: TOWNS[k].name })}
             </a>
           </li>

@@ -25,7 +25,7 @@ const towns = TOWN_KEYS.map((k) => TOWNS[k]);
                 href={pathFor(town.key, lang)}
                 title={`${fill(t('areas.dentist.in'), { town: town.name })} · ${fill(t('areas.drive'), { min: town.routes[0].min, km: town.routes[0].km })}`}
                 class:list={[
-                  'inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-all hover:-translate-y-0.5',
+                  'inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2 text-sm transition-all hover:-translate-y-0.5',
                   i === 0 ? 'border-bronze bg-bronze text-white hover:bg-bronze-deep' : 'border-ink-900/10 bg-white text-ink-900 hover:border-accent hover:text-accent',
                 ]}
               >

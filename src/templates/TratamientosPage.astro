@@ -390,17 +390,17 @@ const pageSchema = JSON.stringify({
           <ul class="mt-6 flex flex-wrap gap-2">
             {TOWN_KEYS.map((k) => (
               <li>
-                <a href={pathFor(k, lang)} class="inline-flex rounded-lg border border-ink-900/10 bg-white px-4 py-2.5 text-[14px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
+                <a href={pathFor(k, lang)} class="inline-flex min-h-11 items-center rounded-lg border border-ink-900/10 bg-white px-4 py-2.5 text-[14px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
                   {fill(t('areas.dentist.in'), { town: TOWNS[k].name })}
                 </a>
               </li>
             ))}
             <li><a href={pathFor('areas', lang)} class="inline-flex px-4 py-2.5 text-[14px] font-semibold text-accent link-u">{t('areas.all')} →</a></li>
           </ul>
-          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-            <a href={pathFor('cases', lang)} class="link-u text-accent">{t('cases.cta')} →</a>
-            <a href={pathFor('team', lang)} class="link-u text-accent">{t('team.cta')} →</a>
-            <a href={pathFor('clinic', lang)} class="link-u text-accent">{t('related.clinic')} →</a>
+          <p class="mt-3 flex lg:mt-6 flex-wrap gap-x-6 lg:gap-y-2 text-sm font-semibold">
+            <a href={pathFor('cases', lang)} class="tap link-u text-accent">{t('cases.cta')} →</a>
+            <a href={pathFor('team', lang)} class="tap link-u text-accent">{t('team.cta')} →</a>
+            <a href={pathFor('clinic', lang)} class="tap link-u text-accent">{t('related.clinic')} →</a>
           </p>
         </div>
       </div>

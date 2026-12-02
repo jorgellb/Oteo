@@ -1,6 +1,6 @@
 ---
 /**
- * Floating "call the clinic" button. The clinic answers bookings by phone
+ * Floating "call the clinic" button (desktop; on mobile the action bar does this). The clinic answers bookings by phone
  * (916 11 09 14), so the floating action is a call rather than a chat.
  */
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
@@ -11,7 +11,7 @@ const t = useTranslations(lang);
 
 <a
   href="tel:+34916110914"
-  class="call-float no-print group fixed bottom-5 right-5 z-[45] flex items-center md:bottom-8 md:right-8"
+  class="call-float no-print group fixed bottom-5 right-5 z-[45] hidden items-center md:bottom-8 md:right-8 lg:flex"
   aria-label={t('a11y.call')}
 >
   <span class="pointer-events-none mr-3 hidden translate-x-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-900 opacity-0 shadow-xl transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:block">
