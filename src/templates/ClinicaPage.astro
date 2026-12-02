@@ -780,12 +780,13 @@ const pillarIcons = [
             {videos.map((v, i) => (
               <article class="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal style={`--d:${i * 0.08}s`}>
                 <div class="relative aspect-video bg-ink-950" data-video>
+                  <!-- Poster as a lazy WebP image behind the video: a `poster` attribute would be fetched on page load. -->
+                  <Picture src={v.poster} alt="" width={1280} height={720} sizes="(min-width: 768px) 600px, 100vw" class="absolute inset-0 h-full w-full object-cover" />
                   <video
-                    class="h-full w-full object-cover"
+                    class="relative h-full w-full object-cover"
                     controls
                     preload="none"
                     playsinline
-                    poster={v.poster}
                     width="1280"
                     height="720"
                     aria-label={v.title}

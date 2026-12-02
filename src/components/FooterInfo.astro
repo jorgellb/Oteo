@@ -47,7 +47,7 @@ const languageNames: Record<string, string> = { es: 'Español', en: 'English' };
     <!-- CTA row -->
     <div class="flex flex-col gap-8 border-b border-white/10 pb-14 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
-        <a href={pathFor('home', lang)} class="footer-logo inline-block text-[1.75rem] text-white" aria-label="Oteo Dental">
+        <a href={pathFor('home', lang)} class="footer-logo inline-block text-[1.75rem] text-white">
           <Logo />
         </a>
         <p class="font-display mt-8 text-4xl leading-[1.08] text-white md:text-5xl">
@@ -64,7 +64,7 @@ const languageNames: Record<string, string> = { es: 'Español', en: 'English' };
     <!-- Link columns -->
     <div class="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12">
       <nav class="lg:col-span-4" aria-label={t('nav.treatments')}>
-        <h3 class="eyebrow eyebrow-light mb-6">{t('nav.treatments')}</h3>
+        <h3 class="eyebrow eyebrow-light mb-6"><a href={pathFor('treatments', lang)} class="hover:text-white">{t('nav.treatments')}</a></h3>
         <ul class="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
           {TREATMENTS.map((tr) => (
             <li>

@@ -1,0 +1,415 @@
+---
+/**
+ * Treatments index (/tratamientos-dentales/, the URL of the old site's
+ * treatments page). The hub of the treatment silo: every speciality, deep links
+ * to the sections of each treatment page, a symptom guide and an A–Z index of
+ * the treatments the clinic published on its previous site.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import FooterInfo from '../components/FooterInfo.astro';
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, TOWN_KEYS, type TreatmentKey, type RouteKey } from '../i18n/routes';
+import { TOWNS, TRANSIT, fill } from '../data/towns';
+import { CLINIC_INFO } from '../data/clinic';
+import { member } from '../data/team';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+/** URL of a page, optionally pointing to a section anchor. */
+const to = (key: RouteKey, hash?: string) => `${pathFor(key, lang)}${hash ? `#${hash}` : ''}`;
+
+type Sub = { label: string; href: string };
+type Spec = { key: TreatmentKey; who: string; subs: Sub[] };
+
+const copy = ({
+  es: {
+    metaTitle: 'Tratamientos dentales en Alcorcón | Oteo Dental',
+    metaDesc: 'Todos los tratamientos dentales en Alcorcón: implantes, ortodoncia e Invisalign, carillas, blanqueamiento, endodoncia, periodoncia y odontopediatría.',
+    badge: 'Todas las especialidades · un mismo equipo',
+    title: 'Tratamientos dentales',
+    accent: 'en Alcorcón',
+    subtitle:
+      'De la revisión anual a un implante: en Oteo Dental, en San José de Valderas, cuidamos la boca de toda la familia con especialistas formados en las mejores universidades y un único plan para cada paciente.',
+    highlights: ['8 especialidades', 'Más de 35 años en Alcorcón', 'Presupuesto por escrito'],
+    art: 'Los ocho tratamientos de Oteo Dental',
+    specEyebrow: 'Especialidades',
+    specTitle: 'Todo lo que tu boca necesita,',
+    specAccent: 'en un mismo lugar',
+    specDesc: 'Cada especialidad tiene su página con el detalle del tratamiento, cómo trabajamos y las preguntas más habituales.',
+    who: 'Te atiende',
+    seeAll: 'Ver la especialidad',
+    guideEyebrow: '¿Por dónde empiezo?',
+    guideTitle: '¿Qué tratamiento',
+    guideAccent: 'necesito?',
+    guideDesc: 'Una guía rápida según lo que notas. En la primera visita confirmamos el diagnóstico y te explicamos las opciones.',
+    guide: [
+      { q: 'Me duele una muela', a: 'Puede ser una caries profunda o una infección del nervio.', key: 'endodoncia', hash: '', label: 'Endodoncia' },
+      { q: 'Me sangran las encías', a: 'Es la primera señal de gingivitis o periodontitis.', key: 'periodoncia', hash: 'periodontitis', label: 'Periodoncia' },
+      { q: 'Me falta un diente', a: 'Un implante lo repone sin tocar los dientes vecinos.', key: 'implantes', hash: '', label: 'Implantes dentales' },
+      { q: 'Tengo los dientes torcidos', a: 'Con brackets o alineadores invisibles, a cualquier edad.', key: 'ortodoncia', hash: 'invisalign-y-brackets', label: 'Ortodoncia e Invisalign' },
+      { q: 'Quiero los dientes más blancos', a: 'El blanqueamiento Zoom aclara el color en una sesión.', key: 'estetica', hash: 'blanqueamiento-dental', label: 'Blanqueamiento dental' },
+      { q: 'Se me ha roto un diente', a: 'Reconstrucción, incrustación o corona, según lo que falte.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas', label: 'Coronas e incrustaciones' },
+      { q: 'Me molesta la muela del juicio', a: 'Valoramos si conviene extraerla y cómo hacerlo.', key: 'cirugia', hash: 'muelas-del-juicio', label: 'Muelas del juicio' },
+      { q: 'Es la primera visita de mi hijo', a: 'Desde bebé, para empezar con buenos hábitos.', key: 'odontopediatria', hash: 'primera-visita-infantil', label: 'Odontopediatría' },
+    ] as const,
+    azEyebrow: 'De la A a la Z',
+    azTitle: 'Todos nuestros',
+    azAccent: 'tratamientos',
+    azDesc: 'Los tratamientos que realizamos en la clínica, explicados en una frase. Pulsa cualquiera para ver el detalle.',
+    az: [
+      { name: 'Blanqueamiento dental Zoom', desc: 'Gel activado con lámpara, en una sesión de alrededor de una hora en la clínica.', key: 'estetica', hash: 'blanqueamiento-dental' },
+      { name: 'Brackets metálicos y estéticos', desc: 'La técnica de siempre, la más usada en niños, para una mordida funcional.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
+      { name: 'Caries dental', desc: 'Eliminamos el tejido dañado y lo sustituimos por composite, resistente y estético.', key: 'endodoncia', hash: 'caries' },
+      { name: 'Carillas de composite', desc: 'Sin tallar el diente: corrigen bordes, tamaños y pequeñas imperfecciones.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Carillas de porcelana', desc: 'Láminas finas, hechas en laboratorio, para una sonrisa natural y duradera.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Cirugía oral', desc: 'Extracciones, quistes y cirugía regenerativa con más de 10 años de experiencia.', key: 'cirugia', hash: 'procedimientos' },
+      { name: 'Coronas de disilicato y zirconio', desc: 'Fundas sin metal que devuelven la resistencia y el aspecto natural.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
+      { name: 'Digital Smile Design', desc: 'Diseñamos tu nueva sonrisa en el ordenador y la ves antes de empezar.', key: 'estetica', hash: 'digital-smile-design' },
+      { name: 'Endodoncia', desc: 'Limpiamos y sellamos el interior del diente para conservarlo muchos años.', key: 'endodoncia', hash: 'tratamiento-de-conductos' },
+      { name: 'Escáner de última generación', desc: 'Un estudio completo de tu boca en menos de un minuto, sin moldes.', key: 'clinic', hash: 'tecnologia' },
+      { name: 'Estética de las encías', desc: 'Gingivectomía y alargamiento coronario para equilibrar la sonrisa.', key: 'estetica', hash: 'estetica-de-encias' },
+      { name: 'Implantes dentales', desc: 'Raíces de titanio que reponen los dientes perdidos de forma estable.', key: 'implantes', hash: '' },
+      { name: 'Incrustaciones', desc: 'Restauran una muela muy dañada conservando todo el diente sano posible.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
+      { name: 'Injertos de encía y de hueso', desc: 'Cubren raíces expuestas o devuelven el hueso necesario para un implante.', key: 'cirugia', hash: 'injertos' },
+      { name: 'Invisalign', desc: 'Alineadores transparentes y removibles, con el plan completo desde el inicio.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
+      { name: 'Limpieza dental', desc: 'Ultrasonidos y pulido para eliminar el sarro; indolora y sin anestesia.', key: 'periodoncia', hash: 'limpieza-dental' },
+      { name: 'Muelas del juicio', desc: 'Valoramos su posición y las extraemos cuando causan problemas.', key: 'cirugia', hash: 'muelas-del-juicio' },
+      { name: 'Odontopediatría', desc: 'Prevención, educación e higiene para que los peques crezcan con sonrisas sanas.', key: 'odontopediatria', hash: '' },
+      { name: 'Ortodoncia infantil', desc: 'Vigilamos el crecimiento para corregir a tiempo los problemas de mordida.', key: 'odontopediatria', hash: 'ortodoncia-infantil' },
+      { name: 'Periodontitis y curetaje', desc: 'Limpieza bajo la encía, estudio de las bolsas y reevaluación a los 30 días.', key: 'periodoncia', hash: 'periodontitis' },
+      { name: 'Prótesis fija y removible', desc: 'Puentes y prótesis para devolver la función cuando faltan varias piezas.', key: 'rehabilitacion', hash: 'protesis-dental' },
+    ] as const,
+    whoFamily: 'Equipo Oteo',
+    localTitle: 'Pacientes de todo el suroeste de Madrid',
+    localDesc: `Estamos en ${CLINIC_INFO.street}, en San José de Valderas, a unos ${TRANSIT[0].m} m del metro ${TRANSIT[0].name}.`,
+    faqEyebrow: 'Preguntas frecuentes',
+    faqTitle: 'Dudas sobre',
+    faqAccent: 'los tratamientos',
+    faqs: [
+      { question: '¿Qué tratamientos dentales hacéis en Oteo Dental?', answer: 'Todas las especialidades de la odontología: implantes, ortodoncia (brackets e Invisalign), estética dental (carillas, blanqueamiento Zoom y Digital Smile Design), endodoncia, periodoncia, rehabilitación oral, cirugía oral y odontopediatría.' },
+      { question: '¿Cómo sé qué tratamiento necesito?', answer: 'En la primera visita revisamos tu boca a fondo, con radiografías, fotografías y escáner si hace falta, y te explicamos las opciones con calma. Después te entregamos un presupuesto detallado por escrito.' },
+      { question: '¿Atendéis urgencias dentales?', answer: `Si tienes dolor, llámanos al ${CLINIC_INFO.phone} o indícalo en el formulario de cita y te atendemos cuanto antes, de lunes a viernes.` },
+      { question: '¿Tratáis también a niños?', answer: 'Sí. Hacemos primeras visitas desde bebé, prevención de la caries infantil y seguimiento del crecimiento para detectar a tiempo los problemas de mordida.' },
+      { question: '¿Puedo combinar varios tratamientos?', answer: 'Sí, y es lo habitual en casos completos. Los especialistas planifican juntos y todo queda recogido en un único plan y un único presupuesto.' },
+      { question: '¿Dónde está la clínica?', answer: `En ${CLINIC_INFO.address}, en el barrio de San José de Valderas, a unos ${TRANSIT[0].m} m del metro ${TRANSIT[0].name} (L10).` },
+    ],
+  },
+  en: {
+    metaTitle: 'Dental treatments in Alcorcón, Madrid | Oteo Dental',
+    metaDesc: 'Every dental treatment in Alcorcón, Madrid: implants, orthodontics and Invisalign, veneers, whitening, root canals, gum care and children’s dentistry.',
+    badge: 'Every speciality · one team',
+    title: 'Dental treatments',
+    accent: 'in Alcorcón',
+    subtitle:
+      'From your annual check-up to an implant: at Oteo Dental, in San José de Valderas, we look after the whole family with specialists trained at Spain’s leading universities and a single plan for each patient.',
+    highlights: ['8 specialities', 'Over 35 years in Alcorcón', 'Written quote'],
+    art: 'The eight treatments at Oteo Dental',
+    specEyebrow: 'Specialities',
+    specTitle: 'Everything your mouth needs,',
+    specAccent: 'in one place',
+    specDesc: 'Each speciality has its own page with the treatment in detail, how we work and the most common questions.',
+    who: 'Your dentist',
+    seeAll: 'See the speciality',
+    guideEyebrow: 'Where do I start?',
+    guideTitle: 'Which treatment',
+    guideAccent: 'do I need?',
+    guideDesc: 'A quick guide based on what you notice. At your first visit we confirm the diagnosis and explain your options.',
+    guide: [
+      { q: 'I have toothache', a: 'It may be deep decay or an infected nerve.', key: 'endodoncia', hash: '', label: 'Root canal treatment' },
+      { q: 'My gums bleed', a: 'It is the first sign of gingivitis or gum disease.', key: 'periodoncia', hash: 'periodontitis', label: 'Periodontics' },
+      { q: 'I have a missing tooth', a: 'An implant replaces it without touching the teeth next to it.', key: 'implantes', hash: '', label: 'Dental implants' },
+      { q: 'My teeth are crooked', a: 'With braces or clear aligners, at any age.', key: 'ortodoncia', hash: 'invisalign-y-brackets', label: 'Orthodontics and Invisalign' },
+      { q: 'I want whiter teeth', a: 'Zoom whitening lightens the shade in one session.', key: 'estetica', hash: 'blanqueamiento-dental', label: 'Teeth whitening' },
+      { q: 'I have broken a tooth', a: 'A bonded repair, an inlay or a crown, depending on what is missing.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas', label: 'Crowns and inlays' },
+      { q: 'My wisdom tooth hurts', a: 'We assess whether it should come out and how.', key: 'cirugia', hash: 'muelas-del-juicio', label: 'Wisdom teeth' },
+      { q: 'It’s my child’s first visit', a: 'From babyhood, to start with good habits.', key: 'odontopediatria', hash: 'primera-visita-infantil', label: 'Children’s dentistry' },
+    ] as const,
+    azEyebrow: 'A to Z',
+    azTitle: 'All our',
+    azAccent: 'treatments',
+    azDesc: 'The treatments we carry out at the clinic, each in one sentence. Tap any of them to see the details.',
+    az: [
+      { name: 'Bone and gum grafts', desc: 'They cover exposed roots or rebuild the bone an implant needs.', key: 'cirugia', hash: 'injertos' },
+      { name: 'Children’s dentistry', desc: 'Prevention, education and hygiene so children grow up with healthy smiles.', key: 'odontopediatria', hash: '' },
+      { name: 'Children’s orthodontics', desc: 'We monitor growth to correct bite problems in good time.', key: 'odontopediatria', hash: 'ortodoncia-infantil' },
+      { name: 'Composite veneers', desc: 'No drilling: they correct edges, sizes and small imperfections.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Crowns in lithium disilicate and zirconia', desc: 'Metal-free crowns that restore strength and a natural look.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
+      { name: 'Dental implants', desc: 'Titanium roots that replace missing teeth in a stable way.', key: 'implantes', hash: '' },
+      { name: 'Dentures and bridges', desc: 'Fixed and removable options when several teeth are missing.', key: 'rehabilitacion', hash: 'protesis-dental' },
+      { name: 'Digital Smile Design', desc: 'We design your new smile on screen so you see it before we start.', key: 'estetica', hash: 'digital-smile-design' },
+      { name: 'Gum contouring', desc: 'Gingivectomy and crown lengthening to balance the smile.', key: 'estetica', hash: 'estetica-de-encias' },
+      { name: 'Gum disease and deep cleaning', desc: 'Cleaning below the gum line, pocket charting and a review after 30 days.', key: 'periodoncia', hash: 'periodontitis' },
+      { name: 'Inlays', desc: 'They restore a badly damaged back tooth while keeping as much healthy tooth as possible.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
+      { name: 'Invisalign', desc: 'Clear, removable aligners, with the whole plan visible from day one.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
+      { name: 'Latest-generation scanner', desc: 'A full study of your mouth in under a minute, without moulds.', key: 'clinic', hash: 'tecnologia' },
+      { name: 'Metal and ceramic braces', desc: 'The classic technique, most used in children, for a functional bite.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
+      { name: 'Oral surgery', desc: 'Extractions, cysts and regenerative surgery, with over 10 years of experience.', key: 'cirugia', hash: 'procedimientos' },
+      { name: 'Porcelain veneers', desc: 'Thin, lab-made shells for a natural, long-lasting smile.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Professional cleaning', desc: 'Ultrasound and polishing to remove tartar; painless, no anaesthetic needed.', key: 'periodoncia', hash: 'limpieza-dental' },
+      { name: 'Root canal treatment', desc: 'We clean and seal the inside of the tooth so it lasts for years.', key: 'endodoncia', hash: 'tratamiento-de-conductos' },
+      { name: 'Tooth decay', desc: 'We remove the damaged tissue and replace it with strong, natural-looking composite.', key: 'endodoncia', hash: 'caries' },
+      { name: 'Wisdom teeth', desc: 'We assess their position and remove them when they cause problems.', key: 'cirugia', hash: 'muelas-del-juicio' },
+      { name: 'Zoom teeth whitening', desc: 'A light-activated gel, in a session of about an hour at the clinic.', key: 'estetica', hash: 'blanqueamiento-dental' },
+    ] as const,
+    whoFamily: 'The Oteo team',
+    localTitle: 'Patients from all over south-west Madrid',
+    localDesc: `We are at ${CLINIC_INFO.street}, in San José de Valderas, about ${TRANSIT[0].m} m from ${TRANSIT[0].name} metro station.`,
+    faqEyebrow: 'FAQ',
+    faqTitle: 'Questions about',
+    faqAccent: 'our treatments',
+    faqs: [
+      { question: 'Which dental treatments do you offer at Oteo Dental?', answer: 'Every area of dentistry: implants, orthodontics (braces and Invisalign), cosmetic dentistry (veneers, Zoom whitening and Digital Smile Design), root canal treatment, periodontics, oral rehabilitation, oral surgery and children’s dentistry.' },
+      { question: 'How do I know which treatment I need?', answer: 'At your first visit we examine your mouth thoroughly, with X-rays, photographs and a scan if needed, and calmly explain your options. Then we give you a detailed written quote.' },
+      { question: 'Do you see dental emergencies?', answer: `If you are in pain, call us on ${CLINIC_INFO.phone} or say so in the booking form and we will see you as soon as we can, Monday to Friday.` },
+      { question: 'Do you treat children too?', answer: 'Yes. We see children from babyhood, prevent tooth decay and follow their growth to spot bite problems in good time.' },
+      { question: 'Can I combine several treatments?', answer: 'Yes, and it is usual for complete cases. Our specialists plan together and everything goes into a single plan and a single quote.' },
+      { question: 'Where is the clinic?', answer: `At ${CLINIC_INFO.address}, in the San José de Valderas neighbourhood, about ${TRANSIT[0].m} m from ${TRANSIT[0].name} metro station (L10).` },
+    ],
+  },
+} as const)[lang];
+
+const name = (id: 'alvaro' | 'marta' | 'beatriz') => (lang === 'en' ? member(id).name.replace(/^Dra?\. /, 'Dr ') : member(id).name);
+
+const specs: Spec[] = [
+  { key: 'implantes', who: `${name('alvaro')} · ${name('beatriz')}`, subs: [
+    { label: lang === 'es' ? '¿Puente o implante?' : 'Bridge or implant?', href: to('implantes', 'puente-o-implante') },
+    { label: lang === 'es' ? 'Injerto de hueso' : 'Bone graft', href: to('implantes', 'injerto-de-hueso') },
+    { label: lang === 'es' ? 'El proceso paso a paso' : 'Step by step', href: to('implantes', 'proceso') },
+  ] },
+  { key: 'ortodoncia', who: name('marta'), subs: [
+    { label: lang === 'es' ? 'Invisalign y brackets' : 'Invisalign and braces', href: to('ortodoncia', 'invisalign-y-brackets') },
+    { label: lang === 'es' ? 'Estudio de ortodoncia' : 'Orthodontic assessment', href: to('ortodoncia', 'estudio-de-ortodoncia') },
+    { label: lang === 'es' ? 'Ortodoncia a cada edad' : 'Orthodontics at every age', href: to('ortodoncia', 'ortodoncia-por-edades') },
+  ] },
+  { key: 'estetica', who: name('alvaro'), subs: [
+    { label: lang === 'es' ? 'Blanqueamiento dental' : 'Teeth whitening', href: to('estetica', 'blanqueamiento-dental') },
+    { label: lang === 'es' ? 'Carillas dentales' : 'Veneers', href: to('estetica', 'carillas-dentales') },
+    { label: 'Digital Smile Design', href: to('estetica', 'digital-smile-design') },
+  ] },
+  { key: 'endodoncia', who: name('beatriz'), subs: [
+    { label: lang === 'es' ? 'Caries dental' : 'Tooth decay', href: to('endodoncia', 'caries') },
+    { label: lang === 'es' ? 'Tratamiento de conductos' : 'Root canal, step by step', href: to('endodoncia', 'tratamiento-de-conductos') },
+  ] },
+  { key: 'odontopediatria', who: copy.whoFamily, subs: [
+    { label: lang === 'es' ? 'Primera visita infantil' : 'A child’s first visit', href: to('odontopediatria', 'primera-visita-infantil') },
+    { label: lang === 'es' ? 'Caries infantil' : 'Tooth decay in children', href: to('odontopediatria', 'caries-infantil') },
+    { label: lang === 'es' ? 'Ortodoncia infantil' : 'Children’s orthodontics', href: to('odontopediatria', 'ortodoncia-infantil') },
+  ] },
+  { key: 'periodoncia', who: name('alvaro'), subs: [
+    { label: lang === 'es' ? 'Limpieza dental' : 'Professional cleaning', href: to('periodoncia', 'limpieza-dental') },
+    { label: lang === 'es' ? 'Periodontitis' : 'Gum disease', href: to('periodoncia', 'periodontitis') },
+    { label: lang === 'es' ? 'Mantenimiento' : 'Maintenance', href: to('periodoncia', 'mantenimiento-periodontal') },
+  ] },
+  { key: 'rehabilitacion', who: name('beatriz'), subs: [
+    { label: lang === 'es' ? 'Coronas e incrustaciones' : 'Crowns and inlays', href: to('rehabilitacion', 'incrustaciones-y-coronas') },
+    { label: lang === 'es' ? 'Prótesis dental' : 'Dentures and bridges', href: to('rehabilitacion', 'protesis-dental') },
+  ] },
+  { key: 'cirugia', who: name('alvaro'), subs: [
+    { label: lang === 'es' ? 'Muelas del juicio' : 'Wisdom teeth', href: to('cirugia', 'muelas-del-juicio') },
+    { label: lang === 'es' ? 'Injertos de encía y hueso' : 'Gum and bone grafts', href: to('cirugia', 'injertos') },
+  ] },
+];
+
+const desc = (key: TreatmentKey) => t(TREATMENTS.find((tr) => tr.key === key)!.desc as any);
+
+const url = absoluteUrl(pathFor('treatments', lang));
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${url}#webpage`,
+  url,
+  name: copy.metaTitle,
+  description: copy.metaDesc,
+  inLanguage: HTML_LANG[lang],
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  about: { '@id': `${SITE_URL}/#dentist` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: TREATMENTS.map((tr, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: t(tr.label as any),
+      url: absoluteUrl(pathFor(tr.key, lang)),
+    })),
+  },
+});
+---
+
+<Layout title={copy.metaTitle} description={copy.metaDesc} lang={lang} schema={pageSchema}>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.badge}
+      title={copy.title}
+      accent={copy.accent}
+      subtitle={copy.subtitle}
+      breadcrumbs={[{ label: t('nav.treatments') }]}
+      highlights={[...copy.highlights]}
+    >
+      <div slot="visual" class="relative mx-auto grid w-full max-w-[420px] grid-cols-3 gap-3 p-2" role="img" aria-label={copy.art}>
+        {TREATMENTS.map((tr, i) => (
+          <span
+            class="hub-tile group flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] text-champagne backdrop-blur-sm "
+            style={`--i:${i}`}
+            aria-hidden="true"
+          >
+            <TreatmentIcon name={tr.key} size={42} strokeWidth={1.5} />
+            <span class="px-1 text-center text-[10.5px] font-semibold uppercase leading-tight tracking-[0.08em] text-white/70">{t(tr.label as any)}</span>
+          </span>
+        ))}
+        <span class="hub-tile flex aspect-square items-center justify-center rounded-xl bg-bronze-deep text-white" style="--i:8" aria-hidden="true">
+          <svg viewBox="0 0 96 40" class="w-14" aria-hidden="true"><g fill="#E2C9AD"><rect width="12" height="40" /><rect width="55" height="8" /><rect x="43" width="12" height="32" /><rect y="32" width="32" height="8" /></g><g fill="#fff"><rect x="32" y="8" width="11" height="32" /><rect x="32" y="32" width="64" height="8" /><rect x="84" width="12" height="40" /><rect x="55" y="8" width="29" height="7.5" /></g></svg>
+        </span>
+      </div>
+    </PageHero>
+
+    <!-- Specialities -->
+    <section class="section-y relative overflow-hidden bg-white" id="especialidades">
+      <GeoFrames seed={73} color="duo" depth={3} class="pointer-events-none absolute -right-12 top-16 h-[240px] w-auto opacity-[0.1]" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.specEyebrow} title={copy.specTitle} accent={copy.specAccent} description={copy.specDesc} split />
+
+        <ul class="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {specs.map((sp, i) => (
+            <li data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+              <article class="group flex h-full flex-col rounded-[1.4rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)]">
+                <div class="flex items-start justify-between">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white" style="--icon-accent:#88664E">
+                    <TreatmentIcon name={sp.key} size={32} />
+                  </span>
+                  <span class="font-display text-lg italic text-bronze/70">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 class="mt-6 text-[1.7rem] leading-tight">
+                  <a href={pathFor(sp.key, lang)} class="hover:text-accent">{t(`nav.treatments.${sp.key}`)}</a>
+                </h3>
+                <p class="mt-3 text-[14.5px] leading-relaxed text-slate-600">{desc(sp.key)}</p>
+                <ul class="mt-5 space-y-1.5 border-t border-ink-900/[0.07] pt-4">
+                  {sp.subs.map((sub) => (
+                    <li>
+                      <a href={sub.href} class="flex items-center gap-2 text-[14px] font-medium text-ink-900 hover:text-accent">
+                        <span class="h-1.5 w-1.5 shrink-0 bg-bronze" aria-hidden="true"></span>
+                        {sub.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-auto pt-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-slate-500">{copy.who}: <span class="normal-case tracking-normal text-ink-900">{sp.who}</span></p>
+                <a href={pathFor(sp.key, lang)} class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent">
+                  {copy.seeAll}: {t(`nav.treatments.${sp.key}`)}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Symptom guide -->
+    <section class="relative isolate overflow-hidden bg-ink text-white" id="que-tratamiento-necesito">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true"><Particles count={10} seed={33} /></div>
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <SectionHeading eyebrow={copy.guideEyebrow} title={copy.guideTitle} accent={copy.guideAccent} description={copy.guideDesc} tone="dark" split />
+        <ul class="mt-14 grid gap-3 md:grid-cols-2">
+          {copy.guide.map((g, i) => (
+            <li data-reveal style={`--d:${(i % 2) * 0.06}s`}>
+              <a href={to(g.key as RouteKey, g.hash || undefined)} class="group flex h-full items-center gap-5 rounded-xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-champagne/50 hover:bg-white/[0.08]">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-champagne ring-1 ring-white/10">
+                  <TreatmentIcon name={g.key as TreatmentKey} size={28} strokeWidth={1.6} />
+                </span>
+                <span class="min-w-0 flex-1">
+                  <span class="font-display block text-[1.45rem] leading-tight text-white">“{g.q}”</span>
+                  <span class="mt-1 block text-[14px] leading-snug text-white/60">{g.a}</span>
+                </span>
+                <span class="hidden shrink-0 items-center gap-2 text-sm font-semibold text-champagne-soft sm:inline-flex">
+                  {g.label}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- A to Z -->
+    <section class="section-y relative overflow-hidden bg-sand" id="todos-los-tratamientos">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.azEyebrow} title={copy.azTitle} accent={copy.azAccent} description={copy.azDesc} split />
+        <ul class="mt-14 grid gap-x-10 border-t border-ink-900/10 md:grid-cols-2 xl:grid-cols-3">
+          {copy.az.map((item) => (
+            <li class="border-b border-ink-900/10">
+              <a href={to(item.key as RouteKey, item.hash || undefined)} class="group flex gap-4 py-5">
+                <span class="mt-2 h-2 w-2 shrink-0 bg-bronze transition-transform duration-500 group-hover:rotate-45" aria-hidden="true"></span>
+                <span>
+                  <span class="block font-sans text-[16px] font-semibold text-ink-900 group-hover:text-accent">{item.name}</span>
+                  <span class="mt-1 block text-[14px] leading-relaxed text-slate-600">{item.desc}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div class="container-k pt-4">
+      <CtaBand />
+    </div>
+
+    <FaqSection eyebrow={copy.faqEyebrow} title={copy.faqTitle} accent={copy.faqAccent} faqs={[...copy.faqs]} />
+
+    <!-- Local links -->
+    <section class="relative overflow-hidden bg-white pb-20" aria-labelledby="hub-local">
+      <div class="container-k">
+        <div class="rounded-[1.4rem] bg-sand p-7 md:p-10">
+          <h2 id="hub-local" class="text-3xl md:text-4xl">{copy.localTitle}</h2>
+          <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">{copy.localDesc}</p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {TOWN_KEYS.map((k) => (
+              <li>
+                <a href={pathFor(k, lang)} class="inline-flex rounded-lg border border-ink-900/10 bg-white px-4 py-2.5 text-[14px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
+                  {fill(t('areas.dentist.in'), { town: TOWNS[k].name })}
+                </a>
+              </li>
+            ))}
+            <li><a href={pathFor('areas', lang)} class="inline-flex px-4 py-2.5 text-[14px] font-semibold text-accent link-u">{t('areas.all')} →</a></li>
+          </ul>
+          <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+            <a href={pathFor('cases', lang)} class="link-u text-accent">{t('cases.cta')} →</a>
+            <a href={pathFor('team', lang)} class="link-u text-accent">{t('team.cta')} →</a>
+            <a href={pathFor('clinic', lang)} class="link-u text-accent">{t('related.clinic')} →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>
+
+<style>
+  .hub-tile { animation: hub-in 0.9s var(--ease-out-expo) both calc(var(--i) * 0.06s + 0.2s); }
+  @keyframes hub-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hub-tile { animation: none; }
+  }
+</style>

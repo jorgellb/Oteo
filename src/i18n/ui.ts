@@ -241,6 +241,8 @@ const es = {
   'related.title': 'Tratamientos relacionados',
   'related.desc': 'Muchos pacientes combinan varios tratamientos para conseguir el mejor resultado. Estos son los que suelen ir de la mano.',
   'related.all': 'Ver todos los tratamientos',
+  'related.clinic': 'Conoce la clínica',
+  'related.local': '{treatment} para pacientes de toda la zona',
 
   // Sliders
   'slider.prev': 'Anterior',
@@ -507,6 +509,8 @@ const en: Dict = {
   'related.title': 'Related treatments',
   'related.desc': 'Many patients combine several treatments for the best result. These are the ones that often go together.',
   'related.all': 'See all treatments',
+  'related.clinic': 'Visit the clinic',
+  'related.local': '{treatment} for patients from across the area',
 
   'slider.prev': 'Previous',
   'slider.next': 'Next',

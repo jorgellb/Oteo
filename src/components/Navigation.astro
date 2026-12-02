@@ -10,11 +10,11 @@ const t = useTranslations(lang);
 
 const currentKey = routeKeyFromPath(Astro.url.pathname);
 const treatmentKeys = TREATMENTS.map((tr) => tr.key as RouteKey);
-const inTreatments = currentKey ? treatmentKeys.includes(currentKey) : false;
+const inTreatments = currentKey ? [...treatmentKeys, 'treatments'].includes(currentKey) : false;
 
 const links: { key: RouteKey | 'treatments'; label: string; href: string }[] = [
   { key: 'home', label: t('nav.home'), href: pathFor('home', lang) },
-  { key: 'treatments', label: t('nav.treatments'), href: `${pathFor('home', lang)}#tratamientos` },
+  { key: 'treatments', label: t('nav.treatments'), href: pathFor('treatments', lang) },
   { key: 'clinic', label: t('nav.clinic'), href: pathFor('clinic', lang) },
   { key: 'team', label: t('nav.team'), href: pathFor('team', lang) },
   { key: 'cases', label: t('nav.cases'), href: pathFor('cases', lang) },
@@ -86,7 +86,7 @@ const mailIcon = 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0
   <!-- Main bar -->
   <div class="container-k">
     <nav class="flex h-[76px] items-center justify-between gap-6 lg:h-20" aria-label="Main">
-      <a href={pathFor('home', lang)} class="logo-link relative z-[60] shrink-0 text-[1.05rem] min-[400px]:text-[1.2rem] lg:text-[1.42rem]" aria-label="Oteo Dental">
+      <a href={pathFor('home', lang)} class="logo-link relative z-[60] shrink-0 text-[1.05rem] min-[400px]:text-[1.2rem] lg:text-[1.42rem]">
         <Logo class="logo-img" animated />
       </a>
 
@@ -131,6 +131,10 @@ const mailIcon = 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0
                           );
                         })}
                       </ul>
+                      <a href={pathFor('treatments', lang)} class="mt-4 inline-flex items-center gap-2 px-3.5 text-sm font-semibold text-accent link-u">
+                        {t('related.all')}
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </a>
                     </div>
                     <div class="relative col-span-4 isolate flex flex-col justify-between overflow-hidden rounded-[1.4rem] bg-ink p-7 text-white">
                       <GeoFrames seed={17} color="duo" class="pointer-events-none absolute -bottom-4 -right-6 -z-10 h-[230px] w-auto opacity-50" />
@@ -188,7 +192,7 @@ const mailIcon = 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0
         ))}
       </ul>
 
-      <p class="eyebrow eyebrow-light m-item mt-10" style="--i:5">{t('nav.treatments')}</p>
+      <a href={pathFor('treatments', lang)} class="eyebrow eyebrow-light m-item mt-10" style="--i:5">{t('nav.treatments')} →</a>
       <ul class="m-item mt-4 grid grid-cols-2 gap-2" style="--i:6">
         {TREATMENTS.map((tr) => (
           <li>

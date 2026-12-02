@@ -13,6 +13,7 @@ export const SITE_URL = 'https://www.oteodental.com';
  */
 export const ROUTES = {
   home: { es: '/', en: '/en/' },
+  treatments: { es: '/tratamientos-dentales/', en: '/en/dental-treatments/' },
   team: { es: '/nuestro-equipo/', en: '/en/our-team/' },
   clinic: { es: '/nuestra-clinica/', en: '/en/our-clinic/' },
   cases: { es: '/casos-de-exito/', en: '/en/before-and-after/' },

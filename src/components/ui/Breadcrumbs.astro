@@ -4,7 +4,7 @@
  * The first item (home) is added automatically.
  */
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { pathFor, absoluteUrl } from '../../i18n/routes';
+import { pathFor, absoluteUrl, routeKeyFromPath, TREATMENTS, TOWN_KEYS, type RouteKey } from '../../i18n/routes';
 
 interface Props {
   items: { label: string; href?: string }[];
@@ -16,8 +16,19 @@ const { items, tone = 'dark', class: className = '' } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const trail = [{ label: t('nav.home'), href: pathFor('home', lang) }, ...items];
 const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+
+// Section parents are added automatically, so every treatment page sits under the
+// treatments index and every town page under the areas hub (crawl hierarchy + BreadcrumbList).
+const key = routeKeyFromPath(current);
+const parent: { label: string; href: string } | undefined =
+  key && TREATMENTS.some((tr) => tr.key === key)
+    ? { label: t('nav.treatments'), href: pathFor('treatments', lang) }
+    : key && (TOWN_KEYS as RouteKey[]).includes(key)
+      ? { label: t('areas.nav'), href: pathFor('areas', lang) }
+      : undefined;
+const withParent = parent && !items.some((i) => i.href === parent.href) ? [parent, ...items] : items;
+const trail = [{ label: t('nav.home'), href: pathFor('home', lang) }, ...withParent];
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',

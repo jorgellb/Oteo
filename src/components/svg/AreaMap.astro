@@ -223,7 +223,7 @@ const title = `${t.title} ${towns.map((tw) => `${tw.name} (${tw.routes[0].min} m
         </>
       );
       return linkTowns ? (
-        <a href={pathFor(it.key, lang)} class:list={['am-town', it.on && 'am-town-on']} aria-label={`${it.name}: ${it.min} min · ${it.km} km`}>{node}</a>
+        <a href={pathFor(it.key, lang)} class:list={['am-town', it.on && 'am-town-on']} aria-label={`${L.lines.join(' ')} ${it.min} min · ${it.km} km`}>{node}</a>
       ) : (
         <g class:list={['am-town', it.on && 'am-town-on']}>{node}</g>
       );

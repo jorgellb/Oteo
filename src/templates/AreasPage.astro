@@ -299,12 +299,14 @@ const schema = JSON.stringify({
             <p class="font-display text-xl text-white">{copy.hoursTitle}</p>
             <p class="mt-1 text-white/70">{copy.hoursDesc}</p>
           </div>
-          <dl class="shrink-0 text-[13px] tabular text-white/80">
-            {hours.map((h) => (
-              <div class="flex justify-between gap-4"><dt class="font-semibold text-champagne-soft">{h.days}</dt><dd>{h.time}</dd></div>
-            ))}
-            <div class="mt-0.5 text-white/45">{copy.closed}</div>
-          </dl>
+          <div class="shrink-0 text-[13px] tabular text-white/80">
+            <dl>
+              {hours.map((h) => (
+                <div class="flex justify-between gap-4"><dt class="font-semibold text-champagne-soft">{h.days}</dt><dd>{h.time}</dd></div>
+              ))}
+            </dl>
+            <p class="mt-0.5 text-white/45">{copy.closed}</p>
+          </div>
         </div>
       </div>
     </section>

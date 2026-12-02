@@ -21,6 +21,9 @@ const localizedNotFound = () => ({
 // Cloudflare Pages Function in /functions/api/send-email.js.
 export default defineConfig({
   site: 'https://www.oteodental.com',
+  // Every URL ends in a slash (canonicals, sitemap, internal links); Cloudflare
+  // Pages redirects the slashless form with a single 308.
+  trailingSlash: 'always',
   integrations: [
     sitemap({
       // Legal pages are noindex (see src/i18n/routes.ts), so keep them out of the sitemap.

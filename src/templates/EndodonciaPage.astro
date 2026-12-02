@@ -528,7 +528,7 @@ const pageSchema = JSON.stringify({
     </section>
 
     <!-- Tooth decay: from enamel to nerve -->
-    <section class="section-y relative overflow-hidden bg-sand">
+    <section id="caries" class="scroll-mt-24 section-y relative overflow-hidden bg-sand">
       <GeoFrames seed={92} color="bronze" class="pointer-events-none absolute -left-16 -bottom-4 h-[190px] w-auto opacity-[0.09]" />
       <div class="container-k relative">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
@@ -560,7 +560,7 @@ const pageSchema = JSON.stringify({
     </section>
 
     <!-- Step by step -->
-    <section class="section-y relative overflow-hidden bg-white">
+    <section id="tratamiento-de-conductos" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
       <GeoFrames seed={74} color="bronze" class="pointer-events-none absolute -right-10 top-10 h-[260px] w-auto opacity-[0.08]" />
       <div class="container-k relative">
         <SectionHeading eyebrow={copy.steps.eyebrow} title={copy.steps.title} accent={copy.steps.accent} align="center" />

@@ -1,10 +1,13 @@
 ---
 /**
  * Internal-linking block shown near the end of every treatment page:
- * three related treatments + links to pricing, team and the full list.
+ * three related treatments, links to the treatments index, cases, clinic,
+ * pricing and team, and the town pages ("Dentista para Móstoles"…) so every
+ * treatment passes authority to the local landing pages.
  */
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { RELATED, TREATMENTS, pathFor, type TreatmentKey } from '../../i18n/routes';
+import { RELATED, TREATMENTS, TOWN_KEYS, pathFor, type TreatmentKey } from '../../i18n/routes';
+import { TOWNS, fill } from '../../data/towns';
 import SectionHeading from './SectionHeading.astro';
 import TreatmentIcon from '../svg/TreatmentIcon.astro';
 
@@ -17,7 +20,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const related = RELATED[current].map((key) => TREATMENTS.find((tr) => tr.key === key)!);
-const homeTreatments = `${pathFor('home', lang)}#tratamientos`;
+const homeTreatments = pathFor('treatments', lang);
 ---
 
 <section class="section-y relative overflow-hidden bg-white">
@@ -48,8 +51,28 @@ const homeTreatments = `${pathFor('home', lang)}#tratamientos`;
 
     <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-ink-900/[0.07] pt-8 text-sm font-semibold" data-reveal>
       <a href={homeTreatments} class="link-u text-ink-900 hover:text-accent">{t('related.all')} →</a>
-      <a href={pathFor('pricing', lang)} class="link-u text-ink-900 hover:text-accent">{t('nav.pricing')} →</a>
+      <a href={pathFor('cases', lang)} class="link-u text-ink-900 hover:text-accent">{t('cases.cta')} →</a>
+      <a href={pathFor('clinic', lang)} class="link-u text-ink-900 hover:text-accent">{t('related.clinic')} →</a>
       <a href={pathFor('team', lang)} class="link-u text-ink-900 hover:text-accent">{t('team.cta')} →</a>
+      <a href={pathFor('pricing', lang)} class="link-u text-ink-900 hover:text-accent">{t('nav.pricing')} →</a>
     </div>
+
+    <nav class="mt-8 rounded-[1.25rem] bg-sand p-6 md:p-7" aria-label={t('areas.nav')} data-reveal>
+      <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+        {fill(t('related.local'), { treatment: t(`nav.treatments.${current}`) })}
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {TOWN_KEYS.map((k) => (
+          <li>
+            <a href={pathFor(k, lang)} class="inline-flex rounded-lg border border-ink-900/10 bg-white px-3.5 py-2 text-[13.5px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
+              {fill(t('areas.dentist.in'), { town: TOWNS[k].name })}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={pathFor('areas', lang)} class="inline-flex rounded-lg px-3.5 py-2 text-[13.5px] font-semibold text-accent link-u">{t('areas.all')} →</a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </section>

@@ -88,7 +88,7 @@ const siteSchema = {
         ...['Alcorcón', 'Móstoles', 'Leganés', 'Fuenlabrada', 'Villaviciosa de Odón', 'Boadilla del Monte'].map((name) => ({ '@type': 'City', name })),
         { '@type': 'Place', name: 'Aluche (Madrid)' },
       ],
-      medicalSpecialty: ['Dentistry', 'Orthodontic', 'Periodontic', 'Pediatric', 'Surgical'],
+      medicalSpecialty: ['Dentistry', 'Pediatric', 'Surgical'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Tratamientos dentales',
@@ -154,7 +154,6 @@ const siteSchema = {
 
     <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-normal-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-normal-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic-latin.woff2" crossorigin />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
@@ -244,6 +243,23 @@ const siteSchema = {
         );
         revealTargets.forEach((el) => observer.observe(el));
       }
+
+      // Start decorative motion once the page has loaded and the browser is idle,
+      // then pause it again for sections that are off screen (see global.css).
+      const startMotion = () => {
+        document.documentElement.classList.add('is-loaded');
+        if (!('IntersectionObserver' in window)) return;
+        const sections = document.querySelectorAll<HTMLElement>('main > *, body > footer, .home-hero');
+        const motion = new IntersectionObserver(
+          (entries) => entries.forEach((e) => (e.target as HTMLElement).classList.toggle('anim-off', !e.isIntersecting)),
+          { rootMargin: '200px 0px' },
+        );
+        sections.forEach((s) => motion.observe(s));
+      };
+      const whenIdle = (fn: () => void) =>
+        'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200);
+      if (document.readyState === 'complete') whenIdle(startMotion);
+      else window.addEventListener('load', () => whenIdle(startMotion), { once: true });
     </script>
   </body>
 </html>
