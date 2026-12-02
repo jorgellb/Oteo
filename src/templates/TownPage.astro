@@ -31,7 +31,7 @@ import { TOWNS, CLINIC, TRANSIT, walkMinutes } from '../data/towns';
 import { TOWN_CONTENT, type TownCtx } from '../data/townContent';
 import { townSchema } from '../data/townSchema';
 import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
-import { TEAM, member } from '../data/team';
+import { TEAM, member, displayName } from '../data/team';
 
 interface Props {
   town: TownKey;
@@ -176,7 +176,7 @@ const linkify = (s: string, cls = 'prose-link') =>
   s.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k: string, txt: string) => `<a href="${pathFor(k as RouteKey, lang)}" class="${cls}">${txt}</a>`);
 
 const doctors = TEAM.filter((m) => m.doctor);
-const short = (id: 'alvaro' | 'marta' | 'beatriz') => member(id).name.replace(' Zaccagnini', '');
+const short = (id: 'alvaro' | 'marta' | 'beatriz') => displayName(member(id), lang).replace(' Zaccagnini', '');
 const SPECIALIST: Record<TreatmentKey, string> = {
   implantes: `${short('alvaro')} · ${short('beatriz')}`,
   cirugia: short('alvaro'),
@@ -413,10 +413,10 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
               {doctors.map((m) => (
                 <li class="flex items-center gap-3.5">
                   <span class="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-champagne/40">
-                    <Picture src={m.image} alt={`${m.name}, ${t(m.role)} ${ui.photoAlt}`} width={112} height={112} class="h-full w-full object-cover" webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="56px" />
+                    <Picture src={m.image} alt={`${displayName(m, lang)}, ${t(m.role)} ${ui.photoAlt}`} width={112} height={112} class="h-full w-full object-cover" webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="56px" />
                   </span>
                   <span>
-                    <span class="block text-[15px] font-semibold text-white">{m.name}</span>
+                    <span class="block text-[15px] font-semibold text-white">{displayName(m, lang)}</span>
                     <span class="block max-w-[15rem] text-[12px] leading-snug text-white/55">{t(m.role)}</span>
                   </span>
                 </li>

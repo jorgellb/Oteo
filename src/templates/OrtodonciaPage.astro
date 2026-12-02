@@ -14,7 +14,7 @@ import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
-import { member } from '../data/team';
+import { member, displayName } from '../data/team';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
@@ -23,13 +23,13 @@ const t = useTranslations(lang);
 
 const marta = member('marta');
 /** "Dra." is Spanish; British English uses "Dr" without a full stop. */
-const martaName = lang === 'en' ? marta.name.replace(/^Dra?\.\s*/, 'Dr ') : marta.name;
+const martaName = lang === 'en' ? displayName(marta, lang).replace(/^Dra?\.\s*/, 'Dr ') : displayName(marta, lang);
 
 // Everything this page says, in both languages. Facts come from oteodental.com.
 const copy = ({
   es: {
     meta: {
-      title: 'Ortodoncia e Invisalign en Alcorcón | Oteo Dental',
+      title: 'Ortodoncia en Alcorcón: brackets y alineadores | Oteo Dental',
       description:
         'Ortodoncia en Alcorcón con brackets metálicos, brackets estéticos o Invisalign, para niños y adultos. Dra. Marta Oteo, Máster en Ortodoncia (UCM).',
       ogAlt: 'Férula transparente de Invisalign · Ortodoncia en Oteo Dental, Alcorcón',
@@ -113,6 +113,7 @@ const copy = ({
       desc: 'No hay un sistema único para todo el mundo. Te explicamos los pros y los contras de cada técnica en tu caso concreto y elegimos juntos.',
       advantage: 'Ventaja principal',
       duration: 'La duración depende de cada paciente: tras el estudio te damos una estimación para tu caso.',
+      more: { title: 'Todo sobre Invisalign', desc: 'Cómo funciona, para quién es, qué corrige y cómo cuidar tus férulas.' },
       aligner: {
         tag: 'Removible',
         title: 'Invisalign',
@@ -201,7 +202,7 @@ const copy = ({
   },
   en: {
     meta: {
-      title: 'Orthodontics & Invisalign in Alcorcón | Oteo Dental',
+      title: 'Orthodontics in Alcorcón: braces and aligners | Oteo Dental',
       description:
         'Orthodontics in Alcorcón: metal or tooth-coloured braces and Invisalign clear aligners for children and adults, led by Dr Marta Oteo (MSc Orthodontics, UCM).',
       ogAlt: 'Invisalign clear aligner · Orthodontics at Oteo Dental, Alcorcón',
@@ -285,6 +286,7 @@ const copy = ({
       desc: 'There’s no one system for everybody. We explain the pros and cons of each technique for your particular case and choose together.',
       advantage: 'Main advantage',
       duration: 'How long it takes depends on each patient: after your assessment we’ll give you an estimate for your case.',
+      more: { title: 'All about Invisalign', desc: 'How it works, who it’s for, what it corrects and how to look after your aligners.' },
       aligner: {
         tag: 'Removable',
         title: 'Invisalign',
@@ -951,6 +953,20 @@ const pageSchema = JSON.stringify({
           <svg class="mt-0.5 shrink-0 text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7v5.2l3.2 2" stroke="#88664E" /></svg>
           {copy.options.duration}
         </p>
+
+        <!-- Featured link to the dedicated Invisalign page -->
+        <a href={pathFor('invisalign', lang)} class="group mt-10 flex items-center gap-5 rounded-[1.75rem] border border-accent/15 bg-champagne-pale/40 p-5 transition-all duration-500 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-white hover:shadow-[var(--shadow-soft)] md:p-6" data-reveal>
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink text-champagne-soft">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30c3-12 10-19 19-19s16 7 19 19" /><path d="M11 30c2.4-8 7.4-12.6 13-12.6S34.6 22 37 30" stroke-dasharray="2.5 3" /><path d="M5 30h6M37 30h6" /><path d="M24 4l1.4 3.6L29 9l-3.6 1.4L24 14l-1.4-3.6L19 9l3.6-1.4Z" fill="currentColor" stroke="none" /></svg>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-display text-2xl leading-tight text-ink-900 md:text-[1.75rem]">{copy.options.more.title} <span class="text-bronze" aria-hidden="true">→</span></span>
+            <span class="mt-1 block text-[15px] leading-snug text-slate-600">{copy.options.more.desc}</span>
+          </span>
+          <span class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-900/10 bg-white text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white sm:flex" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </a>
 
         <!-- Contextual internal links -->
         <div class="mt-14" data-reveal>

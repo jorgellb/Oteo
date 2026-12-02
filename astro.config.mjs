@@ -58,5 +58,9 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Small per-page CSS chunks (< 10 KB) are inlined (`inlineStylesheets: 'auto'`
+    // uses this limit), so each page has a single render-blocking stylesheet: the
+    // shared, long-cached one.
+    build: { assetsInlineLimit: 10240 },
   },
 });

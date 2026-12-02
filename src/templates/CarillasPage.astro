@@ -1,0 +1,850 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import FooterInfo from '../components/FooterInfo.astro';
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ProcessSteps from '../components/ui/ProcessSteps.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
+import VeneerHero from '../components/aesthetic/VeneerHero.astro';
+import VeneerProfiles from '../components/aesthetic/VeneerProfiles.astro';
+import CareNearby from '../components/aesthetic/CareNearby.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import { caseById } from '../data/cases';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const link = (key: Parameters<typeof pathFor>[0], text: string) => `<a href="${pathFor(key, lang)}" class="prose-link">${text}</a>`;
+
+// Everything this page says, in both languages. Facts come from oteodental.com.
+const copy = ({
+  es: {
+    meta: {
+      title: 'Carillas dentales en Alcorcón | Oteo Dental',
+      description:
+        'Carillas dentales de porcelana y composite en Alcorcón. Diseñamos tu sonrisa con Digital Smile Design y ves el resultado antes de empezar. Dr. Álvaro Oteo.',
+      ogAlt: 'Sonrisa natural y armoniosa después de unas carillas de porcelana en Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Porcelana y composite · Dr. Álvaro Oteo',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Láminas muy finas, de porcelana o de composite, que cambian el color, la forma y la armonía de tu sonrisa sin que nadie note que las llevas. Antes de empezar, diseñamos tu nueva sonrisa en digital para que veas el resultado.',
+      highlights: ['Ves tu sonrisa antes de empezar', 'Porcelana: preparación mínima', 'Composite: sin tallar el diente'],
+      chipTop: 'Lámina fina de porcelana',
+      chipBottom: 'Solo sobre la cara visible',
+    },
+    intro: {
+      eyebrow: 'Qué son las carillas',
+      title: 'Una lámina finísima',
+      accent: 'que transforma tu sonrisa',
+      p1: 'Las carillas dentales son láminas muy finas que se adhieren a la cara visible de los dientes. Como cubren justo lo que se ve al sonreír, permiten cambiar el color, la forma, el tamaño o la proporción de los dientes delanteros respetando al máximo el diente natural.',
+      p2: `Son la solución más versátil de nuestra ${link('estetica', 'estética dental')}: en un mismo tratamiento corrigen problemas que de otra forma exigirían combinar varias técnicas. Las hacemos de <strong>porcelana</strong> o de <strong>composite</strong>, y te ayudamos a elegir según tu caso y lo que esperas de tu sonrisa.`,
+      photoAlt: 'Sonrisa natural con carillas de porcelana en Oteo Dental, Alcorcón',
+      quote: '«Nuestro objetivo es que nadie reconozca que llevas carillas.»',
+      photoTag: 'Carillas de porcelana · paciente de la clínica',
+      fixesTitle: 'Qué pueden corregir las carillas',
+      fixes: [
+        'Manchas profundas que no se van con un blanqueamiento',
+        'Dientes oscuros o de color desigual',
+        'Espacios entre los dientes',
+        'Dientes deteriorados por empastes antiguos',
+        'Bordes rotos o desgastados',
+        'Dientes pequeños o ligeramente descolocados',
+      ],
+    },
+    types: {
+      eyebrow: 'Porcelana o composite',
+      title: 'Dos materiales,',
+      accent: 'un mismo objetivo',
+      desc: 'Que tu sonrisa sea bonita, natural y tuya. Cada material tiene sus ventajas; en la valoración te recomendamos el que mejor encaja contigo.',
+      porcelain: {
+        badge: 'Para toda la vida',
+        title: 'Carillas de porcelana',
+        desc: 'Se fabrican una a una en el laboratorio a partir del diseño de tu sonrisa y se adhieren a la cara visible del diente, que solo hay que preparar mínimamente. La porcelana reproduce la translucidez del esmalte y mantiene su color con los años: es la opción para cambios de color y de forma pensados para durar toda la vida.',
+        pros: ['Preparación mínima, solo en la cara visible', 'Mantienen el color con los años', 'Elaboradas por uno de los mejores laboratorios de España', 'Corrigen manchas, espacios y forma de una vez'],
+        ideal: 'Ideales para dientes oscuros, manchas profundas, espacios o dientes deteriorados por empastes.',
+        alt: 'Carillas de porcelana de aspecto natural en una sonrisa, Oteo Dental Alcorcón',
+      },
+      composite: {
+        badge: 'Sin tallar',
+        title: 'Carillas de composite',
+        desc: 'Se modelan directamente sobre tu diente, capa a capa, con una resina muy estética. No hay que tallar el diente en absoluto, así que el tratamiento es reversible: se pueden retirar con facilidad. A cambio, el composite necesita un mantenimiento cada cierto tiempo para conservar su brillo.',
+        pros: ['Sin desgastar el diente', 'Reversibles: se pueden retirar', 'Se hacen en la clínica, sobre el diente', 'Perfectas para retoques: bordes rotos o dientes pequeños'],
+        ideal: 'Ideales para bordes rotos o desgastados, dientes pequeños y retoques puntuales.',
+        alt: 'Sonrisa con carillas de composite modeladas en Oteo Dental, Alcorcón',
+      },
+      profilesTitle: 'El diente, de perfil',
+      profilesDesc: 'Así cambia un diente delantero con cada tipo de carilla.',
+      profiles: [
+        { title: 'Diente de partida', desc: 'El color o la forma que quieres mejorar.' },
+        { title: 'Porcelana', desc: 'Preparación mínima (línea discontinua) y una lámina de laboratorio.' },
+        { title: 'Composite', desc: 'Se añade sobre el diente, capa a capa, sin tallarlo.' },
+      ],
+      tableTitle: 'Porcelana y composite, cara a cara',
+      table: [
+        ['Preparación del diente', 'Mínima, solo en la cara visible', 'Ninguna: no se talla'],
+        ['¿Es reversible?', 'No, es un tratamiento definitivo', 'Sí, se pueden retirar'],
+        ['Dónde se elaboran', 'En el laboratorio, una a una', 'En la clínica, directamente sobre el diente'],
+        ['El color con los años', 'Muy estable', 'Puede perder brillo; se vuelve a pulir'],
+        ['Mantenimiento', 'Higiene y revisiones periódicas', 'Pulido y retoques cada cierto tiempo'],
+        ['Duración', 'Pensadas para toda la vida', 'Duraderas, con mantenimiento'],
+        ['Ideales para', 'Cambios de color, forma y espacios', 'Bordes rotos, dientes pequeños y retoques'],
+      ],
+    },
+    dsd: {
+      eyebrow: 'Digital Smile Design',
+      title: 'Tu nueva sonrisa,',
+      accent: 'antes de tocar un solo diente',
+      p1: 'Las carillas cambian lo que más se ve de tu cara, así que no dejamos nada al azar. Con un software de planificación diseñamos tu nueva sonrisa a partir de fotografías y del escáner intraoral, y la revisamos contigo antes de empezar.',
+      p2: 'Analizamos la línea media, el arco de la sonrisa, la proporción entre los dientes y cómo se relacionan con tus labios y tu cara. Cuando el diseño te convence, lo trasladamos a tu boca: el laboratorio fabrica las carillas de porcelana a partir de él, o lo usamos como guía para modelar el composite.',
+      points: [
+        { title: 'Escáner en menos de un minuto', desc: 'Un escáner de última generación registra tu boca en 3D, sin demoras.' },
+        { title: 'Un diseño a tu medida', desc: 'Forma, tamaño y color pensados para tu cara y tu manera de sonreír.' },
+        { title: 'Decides tú', desc: 'Solo empezamos cuando el diseño te convence.' },
+      ],
+      photoAlt: 'Diseño digital de la sonrisa (Digital Smile Design) para un tratamiento de carillas en Oteo Dental, Alcorcón',
+      photoCaption: 'Planificación digital real de un caso',
+      chipTop: 'Primero, el diseño',
+      chipBottom: 'después, las carillas',
+    },
+    process: {
+      eyebrow: 'El proceso',
+      title: 'Paso a paso,',
+      accent: 'sin sorpresas',
+      desc: 'Así es un tratamiento con carillas de porcelana. Te explicamos cada fase antes de empezar y te entregamos un presupuesto detallado por escrito.',
+      steps: [
+        { title: 'Valoración y estudio', desc: 'Revisamos dientes y encías, tomamos fotografías y hacemos el escáner. Si hay caries o problemas de encía, los tratamos antes.' },
+        { title: 'Diseño digital', desc: 'Planificamos tu sonrisa con Digital Smile Design y la revisamos juntos hasta que te convence.' },
+        { title: 'Preparación mínima', desc: 'Preparamos solo la cara visible del diente, lo justo para que la carilla quede integrada y natural.' },
+        { title: 'Laboratorio y colocación', desc: 'Uno de los mejores laboratorios de España elabora tus carillas; comprobamos cómo encajan y las fijamos de forma definitiva.' },
+      ],
+      compositeTitle: 'Con composite, todo en la clínica',
+      compositeSteps: ['Diseñamos tu sonrisa', 'Modelamos el composite capa a capa, sin tallar el diente', 'Pulimos y ajustamos hasta lograr un acabado natural'],
+      whitenTitle: '¿Quieres aclarar el resto de dientes?',
+      whitenDesc: 'Lo ideal es hacer antes el blanqueamiento, para elaborar las carillas ya en el nuevo tono.',
+      whitenLink: 'Todo sobre el blanqueamiento dental',
+      orthoTitle: '¿Dientes apiñados?',
+      orthoDesc: 'Si el problema principal es la posición de los dientes, alinearlos con Invisalign puede ser la opción más conservadora.',
+    },
+    cases: {
+      eyebrow: 'Casos reales',
+      title: 'Carillas hechas',
+      accent: 'en nuestra clínica',
+      desc: 'Dos pacientes, dos materiales. Fotografías tomadas en Oteo Dental antes y después del tratamiento.',
+      porcelainLabel: 'Caso 1 · Porcelana',
+      compositeLabel: 'Caso 2 · Composite',
+      extrasTitle: 'El resultado, de frente y de perfil',
+      seeCase: 'Ver el caso completo',
+      allCases: 'Ver todos los casos de éxito',
+    },
+    care: {
+      eyebrow: 'Cuidados',
+      title: 'Cómo cuidar',
+      accent: 'tus carillas',
+      desc: 'Las carillas no necesitan cuidados complicados: los mismos que tus dientes, con algunas precauciones que las ayudan a durar.',
+      tips: [
+        { title: 'La higiene de siempre', desc: 'Cepíllate después de las comidas y limpia entre los dientes con hilo o cepillos interdentales. Una encía sana es la mejor aliada de una carilla bonita.' },
+        { title: 'Nada de morder objetos duros', desc: 'Evita morderte las uñas, mordisquear bolígrafos o abrir envases con los dientes: es la forma más habitual de dañar una carilla, igual que un diente.' },
+        { title: 'Si aprietas los dientes, cuéntanoslo', desc: 'Apretar o rechinar los dientes los somete a mucha fuerza. Valoraremos si te conviene una férula para proteger tus carillas mientras duermes.' },
+        { title: 'Revisiones periódicas', desc: 'En cada revisión comprobamos el estado de las carillas y de la encía, y hacemos una limpieza profesional.' },
+        { title: 'Composite: pulido de mantenimiento', desc: 'Las carillas de composite necesitan un pulido y algún retoque cada cierto tiempo para conservar su brillo y su color.' },
+        { title: 'Café, té y tabaco, con moderación', desc: 'La porcelana apenas se tiñe, pero el composite y tus dientes naturales sí. Moderarlos ayuda a que todo siga en armonía.' },
+      ],
+    },
+    nearby: {
+      eyebrow: 'Quién te atiende y dónde',
+      title: 'Tus carillas,',
+      accent: 'en San José de Valderas',
+      doctor: 'Máster en Odontología Estética por la Universidad Complutense de Madrid y profesor de ese mismo máster, el <strong>Dr. Álvaro Oteo</strong> diseña contigo tu nueva sonrisa, te recomienda el material más adecuado para tu caso y cuida cada carilla hasta el último detalle.',
+      local: 'Estamos en la calle Betanzos, en San José de Valderas (Alcorcón), a un paseo del metro. Vienen a ponerse carillas pacientes de Alcorcón, del suroeste de Madrid y de los municipios cercanos:',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre las',
+      accent: 'carillas dentales',
+      items: [
+        {
+          q: '¿Qué son las carillas dentales?',
+          a: 'Láminas muy finas, de porcelana o de composite, que se adhieren a la cara visible de los dientes para cambiar su color, su forma, su tamaño o su posición aparente. Transforman la sonrisa respetando al máximo el diente natural.',
+        },
+        {
+          q: '¿Qué es mejor, carillas de porcelana o de composite?',
+          a: 'Ninguna es mejor en todos los casos. La porcelana es la opción para cambios de color y forma duraderos: se elabora en laboratorio, mantiene el color y apenas exige preparar el diente. El composite no obliga a tallar nada, es reversible y se hace en la clínica, pero necesita mantenimiento cada cierto tiempo. En la valoración te explicamos cuál encaja mejor contigo.',
+        },
+        {
+          q: '¿Hay que limar los dientes para poner carillas?',
+          a: 'Con las de composite, no: se modelan sobre el diente sin tocarlo. Con las de porcelana, la preparación es mínima y solo afecta a la cara visible del diente, lo justo para que la carilla quede integrada y natural.',
+        },
+        {
+          q: '¿Cuánto duran las carillas dentales?',
+          a: 'Las de porcelana están pensadas para toda la vida, siempre que mantengas una buena higiene, acudas a tus revisiones y evites morder objetos duros. Las de composite también son duraderas, pero necesitan un pulido y algún retoque cada cierto tiempo.',
+        },
+        {
+          q: '¿Se nota que llevas carillas?',
+          a: 'No debería. Nuestro objetivo es que nadie reconozca que las llevas: diseñamos su forma y su color con Digital Smile Design y trabajamos con uno de los mejores laboratorios de España para que el resultado sea completamente natural.',
+        },
+        {
+          q: '¿Puedo ver cómo quedarán antes de empezar?',
+          a: 'Sí. Con Digital Smile Design planificamos tu nueva sonrisa a partir de tus fotografías y del escáner intraoral, la revisamos contigo y solo empezamos cuando el diseño te convence.',
+        },
+        {
+          q: '¿Sirven las carillas para dientes torcidos o separados?',
+          a: `Sirven para cerrar espacios entre los dientes y para disimular dientes ligeramente descolocados. Si el apiñamiento es mayor, la ortodoncia suele ser la opción más conservadora: con ${link('invisalign', 'Invisalign')} alineamos los dientes y, si hace falta, después se completan con carillas.`,
+        },
+        {
+          q: '¿Me puedo blanquear los dientes si llevo carillas?',
+          a: `El blanqueamiento no cambia el color de las carillas, solo el de los dientes naturales. Por eso, si quieres aclarar tu sonrisa, lo ideal es hacer el ${link('blanqueamiento', 'blanqueamiento dental')} antes y elaborar las carillas ya en el nuevo tono.`,
+        },
+        {
+          q: '¿Cuánto cuestan las carillas dentales en Alcorcón?',
+          a: `Depende del material, del número de carillas y de cada caso. Tras la valoración y el diseño de tu sonrisa te entregamos un presupuesto detallado por escrito y sin compromiso; consulta también cómo funciona el ${link('pricing', 'presupuesto y el pago a plazos')}.`,
+        },
+      ],
+    },
+    schema: {
+      procedure: 'Carillas dentales de porcelana y de composite',
+      alt: ['Carillas dentales', 'Carillas de porcelana', 'Carillas de composite', 'Carillas dentales en Alcorcón'],
+      body: 'Cara visible de los dientes anteriores',
+      how: 'Láminas finas de porcelana, elaboradas en laboratorio y adheridas a la cara visible del diente tras una preparación mínima, o de composite, modeladas directamente sobre el diente sin tallarlo. La sonrisa se diseña antes con Digital Smile Design.',
+      prep: 'Valoración, fotografías, escáner intraoral y diseño digital de la sonrisa (Digital Smile Design).',
+      follow: 'Higiene diaria, revisiones periódicas y, en las carillas de composite, pulido y retoques cada cierto tiempo.',
+    },
+  },
+  en: {
+    meta: {
+      title: 'Dental Veneers in Alcorcón | Oteo Dental',
+      description:
+        'Porcelain and composite veneers in Alcorcón, Madrid. We design your smile with Digital Smile Design so you see the result before we start. With Dr Álvaro Oteo.',
+      ogAlt: 'A natural, balanced smile after porcelain veneers at Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Porcelain and composite · Dr Álvaro Oteo',
+      accent: 'in Alcorcón',
+      subtitle:
+        'Ultra-thin porcelain or composite shells that change the colour, shape and balance of your smile without anyone noticing you are wearing them. Before we start, we design your new smile digitally so you can see the result.',
+      highlights: ['See your smile before we start', 'Porcelain: minimal preparation', 'Composite: no drilling'],
+      chipTop: 'A thin porcelain shell',
+      chipBottom: 'Front surface only',
+    },
+    intro: {
+      eyebrow: 'What veneers are',
+      title: 'An ultra-thin shell',
+      accent: 'that transforms your smile',
+      p1: 'Dental veneers are very thin shells bonded to the visible surface of the teeth. Because they cover exactly what shows when you smile, they can change the colour, shape, size or proportions of your front teeth while preserving as much natural tooth as possible.',
+      p2: `They are the most versatile treatment in our ${link('estetica', 'cosmetic dentistry')}: one treatment corrects issues that would otherwise need several techniques combined. We make them in <strong>porcelain</strong> or <strong>composite</strong>, and help you choose according to your case and what you want from your smile.`,
+      photoAlt: 'A natural-looking smile with porcelain veneers at Oteo Dental, Alcorcón',
+      quote: '“Our aim is that nobody can tell you are wearing veneers.”',
+      photoTag: 'Porcelain veneers · one of our patients',
+      fixesTitle: 'What veneers can correct',
+      fixes: [
+        'Deep stains that whitening cannot shift',
+        'Dark or unevenly coloured teeth',
+        'Gaps between the teeth',
+        'Teeth worn down by old fillings',
+        'Chipped or worn edges',
+        'Small or slightly misaligned teeth',
+      ],
+    },
+    types: {
+      eyebrow: 'Porcelain or composite',
+      title: 'Two materials,',
+      accent: 'one goal',
+      desc: 'A smile that is beautiful, natural and yours. Each material has its strengths; at your assessment we recommend the one that suits you best.',
+      porcelain: {
+        badge: 'Made to last',
+        title: 'Porcelain veneers',
+        desc: 'Made one by one in the laboratory from your smile design and bonded to the front of the tooth, which needs only minimal preparation. Porcelain mimics the translucency of enamel and keeps its colour over the years: the choice for changes of shade and shape designed to last a lifetime.',
+        pros: ['Minimal preparation, front surface only', 'Keeps its colour over the years', 'Crafted by one of the finest laboratories in Spain', 'Corrects stains, gaps and shape in one go'],
+        ideal: 'Best for dark teeth, deep stains, gaps or teeth worn down by old fillings.',
+        alt: 'Natural-looking porcelain veneers in a smile, Oteo Dental Alcorcón',
+      },
+      composite: {
+        badge: 'No drilling',
+        title: 'Composite veneers',
+        desc: 'Sculpted directly onto your tooth, layer by layer, in a highly aesthetic resin. The tooth is not drilled at all, so the treatment is reversible: they can easily be removed. In return, composite needs some upkeep every so often to keep its shine.',
+        pros: ['No reduction of the tooth', 'Reversible: they can be removed', 'Made at the clinic, on the tooth', 'Ideal for touch-ups: chipped edges or small teeth'],
+        ideal: 'Best for chipped or worn edges, small teeth and small touch-ups.',
+        alt: 'Smile with composite veneers sculpted at Oteo Dental, Alcorcón',
+      },
+      profilesTitle: 'The tooth, side on',
+      profilesDesc: 'How a front tooth changes with each type of veneer.',
+      profiles: [
+        { title: 'Starting tooth', desc: 'The shade or shape you want to improve.' },
+        { title: 'Porcelain', desc: 'Minimal preparation (dashed line) and a laboratory-made shell.' },
+        { title: 'Composite', desc: 'Added on top of the tooth, layer by layer, with no drilling.' },
+      ],
+      tableTitle: 'Porcelain and composite, side by side',
+      table: [
+        ['Tooth preparation', 'Minimal, front surface only', 'None: no drilling'],
+        ['Reversible?', 'No, it is a permanent treatment', 'Yes, they can be removed'],
+        ['Where they are made', 'In the laboratory, one by one', 'At the clinic, directly on the tooth'],
+        ['Colour over the years', 'Very stable', 'May lose its shine; re-polished'],
+        ['Upkeep', 'Hygiene and regular check-ups', 'Polishing and touch-ups from time to time'],
+        ['Lifespan', 'Designed to last a lifetime', 'Long-lasting, with upkeep'],
+        ['Best for', 'Changes of shade, shape and gaps', 'Chipped edges, small teeth and touch-ups'],
+      ],
+    },
+    dsd: {
+      eyebrow: 'Digital Smile Design',
+      title: 'Your new smile,',
+      accent: 'before a single tooth is touched',
+      p1: 'Veneers change the most visible part of your face, so we leave nothing to chance. Using planning software, we design your new smile from photographs and an intraoral scan, and go through it with you before we begin.',
+      p2: 'We look at the midline, the smile arc, the proportions between the teeth and how they relate to your lips and face. Once you are happy with the design, we transfer it to your mouth: the laboratory makes the porcelain veneers from it, or we use it as a guide to sculpt the composite.',
+      points: [
+        { title: 'A scan in under a minute', desc: 'A latest-generation scanner records your mouth in 3D, with no delays.' },
+        { title: 'A design made for you', desc: 'Shape, size and shade chosen to suit your face and the way you smile.' },
+        { title: 'You decide', desc: 'We only start once you are happy with the design.' },
+      ],
+      photoAlt: 'Digital Smile Design plan for a veneers treatment at Oteo Dental, Alcorcón',
+      photoCaption: 'A real digital plan from one of our cases',
+      chipTop: 'Design first,',
+      chipBottom: 'veneers second',
+    },
+    process: {
+      eyebrow: 'The process',
+      title: 'Step by step,',
+      accent: 'no surprises',
+      desc: 'This is what a porcelain veneers treatment looks like. We explain every stage before we start and give you a detailed written quote.',
+      steps: [
+        { title: 'Assessment and records', desc: 'We check your teeth and gums, take photographs and scan your mouth. Any decay or gum problems are treated first.' },
+        { title: 'Digital design', desc: 'We plan your smile with Digital Smile Design and go through it together until you are happy.' },
+        { title: 'Minimal preparation', desc: 'We prepare only the front surface of the tooth, just enough for the veneer to blend in naturally.' },
+        { title: 'Laboratory and fitting', desc: 'One of the finest laboratories in Spain crafts your veneers; we check how they fit and bond them permanently.' },
+      ],
+      compositeTitle: 'With composite, it all happens at the clinic',
+      compositeSteps: ['We design your smile', 'We sculpt the composite layer by layer, with no drilling', 'We polish and refine it to a natural finish'],
+      whitenTitle: 'Want to lighten your other teeth too?',
+      whitenDesc: 'Ideally, whiten first, so the veneers are made to match your new shade.',
+      whitenLink: 'All about teeth whitening',
+      orthoTitle: 'Crowded teeth?',
+      orthoDesc: 'If the main issue is the position of your teeth, straightening them with Invisalign may be the more conservative option.',
+    },
+    cases: {
+      eyebrow: 'Real cases',
+      title: 'Veneers made',
+      accent: 'at our clinic',
+      desc: 'Two patients, two materials. Photographs taken at Oteo Dental before and after treatment.',
+      porcelainLabel: 'Case 1 · Porcelain',
+      compositeLabel: 'Case 2 · Composite',
+      extrasTitle: 'The result, from the front and the side',
+      seeCase: 'See the full case',
+      allCases: 'See all our before-and-after cases',
+    },
+    care: {
+      eyebrow: 'Aftercare',
+      title: 'How to look after',
+      accent: 'your veneers',
+      desc: 'Veneers do not need complicated care: the same as your own teeth, plus a few precautions that help them last.',
+      tips: [
+        { title: 'Your usual hygiene', desc: 'Brush after meals and clean between your teeth with floss or interdental brushes. Healthy gums are a beautiful veneer’s best ally.' },
+        { title: 'Don’t bite hard objects', desc: 'Avoid biting your nails, chewing pens or opening packets with your teeth: the most common way to damage a veneer, just like a tooth.' },
+        { title: 'If you clench, tell us', desc: 'Clenching or grinding puts your teeth under a lot of force. We will consider whether you need a night guard to protect your veneers while you sleep.' },
+        { title: 'Regular check-ups', desc: 'At each check-up we look at your veneers and gums and give you a professional clean.' },
+        { title: 'Composite: maintenance polish', desc: 'Composite veneers need polishing and the odd touch-up every so often to keep their shine and colour.' },
+        { title: 'Coffee, tea and tobacco in moderation', desc: 'Porcelain hardly stains, but composite and your natural teeth do. Moderation keeps everything in harmony.' },
+      ],
+    },
+    nearby: {
+      eyebrow: 'Who treats you, and where',
+      title: 'Your veneers,',
+      accent: 'in San José de Valderas',
+      doctor: 'With a Master’s in Aesthetic Dentistry from the Complutense University of Madrid, where he now teaches on the same programme, <strong>Dr Álvaro Oteo</strong> designs your new smile with you, recommends the right material for your case and takes care of every veneer down to the last detail.',
+      local: 'We are on Calle Betanzos in San José de Valderas (Alcorcón), a short walk from the metro. Patients come to us for veneers from Alcorcón, south-west Madrid and the nearby towns:',
+    },
+    faq: {
+      eyebrow: 'FAQs',
+      title: 'Your questions about',
+      accent: 'dental veneers',
+      items: [
+        {
+          q: 'What are dental veneers?',
+          a: 'Very thin porcelain or composite shells bonded to the visible surface of the teeth to change their colour, shape, size or apparent position. They transform a smile while preserving as much natural tooth as possible.',
+        },
+        {
+          q: 'Which is better, porcelain or composite veneers?',
+          a: 'Neither is better in every case. Porcelain is the choice for lasting changes of shade and shape: it is made in the laboratory, keeps its colour and needs very little preparation of the tooth. Composite involves no drilling, is reversible and is done at the clinic, but needs upkeep every so often. At your assessment we explain which suits you best.',
+        },
+        {
+          q: 'Do my teeth need to be filed down for veneers?',
+          a: 'Not for composite veneers: they are sculpted onto the tooth without touching it. For porcelain, preparation is minimal and only affects the front surface of the tooth, just enough for the veneer to blend in naturally.',
+        },
+        {
+          q: 'How long do dental veneers last?',
+          a: 'Porcelain veneers are designed to last a lifetime, provided you keep up good hygiene, attend your check-ups and avoid biting hard objects. Composite veneers are also long-lasting, but need polishing and the odd touch-up from time to time.',
+        },
+        {
+          q: 'Can people tell you have veneers?',
+          a: 'They shouldn’t. Our aim is that nobody can tell you are wearing them: we plan their shape and shade with Digital Smile Design and work with one of the finest laboratories in Spain for a completely natural result.',
+        },
+        {
+          q: 'Can I see how they will look before we start?',
+          a: 'Yes. With Digital Smile Design we plan your new smile from your photographs and intraoral scan, go through it with you, and only start once you are happy with the design.',
+        },
+        {
+          q: 'Do veneers work for crooked or gappy teeth?',
+          a: `They can close gaps between teeth and disguise slightly misaligned ones. If the crowding is more marked, orthodontics is usually the more conservative option: we straighten the teeth with ${link('invisalign', 'Invisalign')} and, if needed, finish with veneers afterwards.`,
+        },
+        {
+          q: 'Can I whiten my teeth if I have veneers?',
+          a: `Whitening does not change the colour of veneers, only that of natural teeth. So if you want a lighter smile, ideally have ${link('blanqueamiento', 'teeth whitening')} first and have the veneers made in your new shade.`,
+        },
+        {
+          q: 'How much do dental veneers cost in Alcorcón?',
+          a: `It depends on the material, how many veneers you need and your case. After your assessment and smile design we give you a detailed written quote with no obligation; see also how ${link('pricing', 'quotes and instalment payments')} work.`,
+        },
+      ],
+    },
+    schema: {
+      procedure: 'Porcelain and composite dental veneers',
+      alt: ['Dental veneers', 'Porcelain veneers', 'Composite veneers', 'Dental veneers in Alcorcón'],
+      body: 'Visible surface of the front teeth',
+      how: 'Thin porcelain shells, made in a laboratory and bonded to the front of the tooth after minimal preparation, or composite sculpted directly onto the tooth without drilling. The smile is designed beforehand with Digital Smile Design.',
+      prep: 'Assessment, photographs, intraoral scan and digital smile design (Digital Smile Design).',
+      follow: 'Daily hygiene, regular check-ups and, for composite veneers, polishing and touch-ups from time to time.',
+    },
+  },
+} as const)[lang];
+
+/** Responsive sources for a treatment photo (JPG + WebP 640 and full width). */
+const treatmentPhoto = (name: string, full = 1400) => ({
+  src: `/img/tratamientos/${name}.jpg`,
+  webp: [
+    { src: `/img/tratamientos/${name}-640.webp`, w: 640 },
+    { src: `/img/tratamientos/${name}.webp`, w: full },
+  ],
+});
+const photos = {
+  porcelain: treatmentPhoto('carillas-porcelana'),
+  composite: treatmentPhoto('carillas-composite'),
+  dsd: treatmentPhoto('digital-smile-design', 1024),
+};
+
+const porcelainCase = caseById('carillas-de-porcelana')!;
+const compositeCase = caseById('carillas-de-composite')!;
+const casesUrl = pathFor('cases', lang);
+const ogImage = porcelainCase.comparisons[1].after.src;
+const introPhoto = porcelainCase.comparisons[1].after;
+
+// Bespoke 48×48 icons for what veneers can correct (current colour, bronze detail).
+const CROWN = 'M15 10Q24 7 33 10C36 18 37 28 35 37Q34 42 29 42.5H19Q14 42 13 37C11 28 12 18 15 10Z';
+const fixIcons = [
+  `<path d="${CROWN}"/><circle cx="20" cy="19" r="2.3" fill="#88664E" stroke="none"/><circle cx="28.5" cy="26" r="3" fill="#88664E" fill-opacity=".8" stroke="none"/><circle cx="20.5" cy="33" r="1.7" fill="#88664E" fill-opacity=".6" stroke="none"/>`,
+  `<path d="${CROWN}"/><path d="M12.6 25C12 30 12.4 34 13 37Q14 42 19 42.5H29Q34 42 35 37C35.6 34 36 29.5 35.7 25Z" fill="#88664E" fill-opacity=".35" stroke="none"/><path d="M13 25h22.6" stroke="#88664E" stroke-opacity=".6" stroke-dasharray="2 2.5"/>`,
+  '<path d="M6 10Q12.5 7.5 19 10C21 18 22 28 20.5 37Q19.5 42 15.5 42.5H10Q6 42 5 37C3.5 28 4 18 6 10Z"/><path d="M29 10Q35.5 7.5 42 10C44 18 44.5 28 43 37Q42 42 38 42.5H32.5Q28.5 42 27.5 37C26 28 27 18 29 10Z"/><path d="M21.5 25h5M23.5 23l-2 2 2 2M24.5 23l2 2-2 2" stroke="#88664E"/>',
+  `<path d="${CROWN}" stroke="#88664E" stroke-dasharray="2.5 3"/><path d="M15 10Q24 7 33 10C35.5 17 36.5 24 36 31L32.5 35 29.5 32.5 26 40.5H19.5Q14.5 40 13.5 35.5C11.5 27 12.5 18 15 10Z"/>`,
+  `<path d="M15 10Q24 7 33 10C36 18 37 25 36.2 30L30.5 33.5 32.5 37.5 28.5 42.5H19Q14 42 13 37C11 28 12 18 15 10Z"/><path d="M39 33.5l4 3.5-2.5 5-4.5-2.5Z" stroke="#88664E" fill="#F3E8DD"/><path d="M30.5 33.5 26 31.5" stroke="#88664E"/>`,
+  `<path d="${CROWN}" stroke="#88664E" stroke-dasharray="2.5 3"/><path d="M19 16Q24 14.5 29 16C30.8 21 31.3 26.5 30.4 31.5Q29.8 34.5 27 35H21Q18.2 34.5 17.6 31.5C16.7 26.5 17.2 21 19 16Z"/><path d="M40 20l3-3M40 14l3 3" stroke="#88664E" stroke-opacity=".6"/>`,
+];
+const fixes = copy.intro.fixes.map((text, i) => ({ text, icon: fixIcons[i] }));
+
+const veneers = [
+  { key: 'porcelain', ...copy.types.porcelain, photo: photos.porcelain },
+  { key: 'composite', ...copy.types.composite, photo: photos.composite },
+] as const;
+const profileVariants = ['natural', 'porcelain', 'composite'] as const;
+
+const careIcons = [
+  '<path d="M7 21V9.5a2.5 2.5 0 0 1 5 0V21"/><path d="M7 13h5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5M15 10l2-2" stroke="#88664E"/>',
+  '<path d="M8 4.5Q12 3 16 4.5c1.5 4 1.6 8 .6 12.5Q16 20 13.5 20h-3Q8 20 7.4 17C6.4 12.5 6.5 8.5 8 4.5Z"/><path d="m3 3 18 18" stroke="#88664E"/>',
+  '<path d="M4 9c2.5-2.5 13.5-2.5 16 0v3c-2.5 2.5-13.5 2.5-16 0Z"/><path d="M4 12c2.5 2.5 13.5 2.5 16 0" stroke="#88664E"/><path d="M8 17.5c2.5 1.2 5.5 1.2 8 0" stroke-dasharray="1.5 2.5"/>',
+  '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/><path d="m9 15 2 2 4-4" stroke="#88664E"/>',
+  '<path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5L4.5 11 10 9Z" stroke="#88664E"/><path d="M19 17.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/>',
+  '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3" stroke="#88664E"/>',
+];
+const careTips = copy.care.tips.map((tip, i) => ({ ...tip, icon: careIcons[i] }));
+
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
+
+const url = absoluteUrl(pathFor('carillas', lang));
+const teamUrl = absoluteUrl(pathFor('team', lang));
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: copy.meta.title,
+      description: copy.meta.description,
+      inLanguage: HTML_LANG[lang],
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      primaryImageOfPage: absoluteUrl(ogImage),
+      about: { '@id': `${url}#procedure` },
+      mainEntity: { '@id': `${url}#procedure` },
+      specialty: 'https://schema.org/Dentistry',
+      reviewedBy: { '@type': 'Person', '@id': `${teamUrl}#alvaro-oteo-zaccagnini`, name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro') },
+      lastReviewed: '2026-12-02',
+      provider: { '@id': `${SITE_URL}/#dentist` },
+    },
+    {
+      '@type': 'MedicalProcedure',
+      '@id': `${url}#procedure`,
+      name: copy.schema.procedure,
+      alternateName: [...copy.schema.alt],
+      bodyLocation: copy.schema.body,
+      howPerformed: copy.schema.how,
+      preparation: copy.schema.prep,
+      followup: copy.schema.follow,
+      image: absoluteUrl(ogImage),
+      url,
+      provider: { '@id': `${SITE_URL}/#dentist` },
+    },
+  ],
+});
+---
+
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={lang}
+  schema={pageSchema}
+  ogImage={ogImage}
+  ogImageAlt={copy.meta.ogAlt}
+>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.hero.badge}
+      title={t('nav.focus.carillas')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
+      breadcrumbs={[{ label: t('nav.focus.carillas') }]}
+      highlights={[...copy.hero.highlights]}
+    >
+      <div slot="visual" class="relative">
+        <VeneerHero />
+        <p class="absolute left-0 top-[12%] -rotate-3 rounded-2xl border border-white/10 bg-ink-900/80 px-4 py-2.5 text-[12px] font-semibold text-white shadow-[var(--shadow-elevated)] backdrop-blur-md sm:left-[-4%]">
+          <span class="mr-2 inline-block h-2 w-2 rounded-full bg-champagne align-middle"></span>{copy.hero.chipTop}
+        </p>
+        <p class="font-display absolute bottom-[10%] right-0 rotate-2 rounded-2xl bg-white px-5 py-2.5 text-lg italic text-accent shadow-[var(--shadow-elevated)] sm:right-[-4%]">{copy.hero.chipBottom}</p>
+      </div>
+    </PageHero>
+
+    <!-- What veneers are -->
+    <section id="que-son" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.intro.eyebrow} title={copy.intro.title} accent={copy.intro.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.08s">
+              <p>{copy.intro.p1}</p>
+              <p set:html={copy.intro.p2} />
+            </div>
+          </div>
+          <div class="relative lg:col-span-6" data-reveal="right">
+            <figure class="relative overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-premium)]">
+              <Picture src={introPhoto.src} webp={introPhoto.webp} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" alt={introPhoto.alt[lang]} width={introPhoto.width} height={introPhoto.height} class="block aspect-[3/2] h-auto w-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent px-6 pb-5 pt-16">
+                <span class="font-display block text-2xl leading-snug text-white md:text-[1.7rem]">{copy.intro.quote}</span>
+                <span class="mt-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne-soft">{copy.intro.photoTag}</span>
+              </figcaption>
+            </figure>
+            <GeoFrames seed={77} depth={4} color="bronze" class="pointer-events-none absolute -right-6 -top-8 h-[120px] w-auto opacity-40" />
+          </div>
+        </div>
+
+        <div class="mt-20 md:mt-24">
+          <p class="eyebrow" data-reveal>{copy.intro.fixesTitle}</p>
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {fixes.map((f, i) => (
+              <li class="surface-card group flex items-center gap-5 p-5 md:p-6" data-reveal style={`--d:${(i % 3) * 0.07}s`}>
+                <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={f.icon} />
+                </span>
+                <p class="font-medium leading-snug text-ink-900">{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Porcelain or composite (dark) -->
+    <section id="porcelana-o-composite" class="scroll-mt-24 relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={12} seed={71} />
+        <GeoFrames seed={152} color="duo" class="absolute -right-10 top-28 h-[240px] w-auto opacity-20" />
+        <GeoFrames seed={17} depth={4} color="white" class="absolute -left-8 bottom-24 h-[200px] w-auto opacity-[0.07]" />
+      </div>
+
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <SectionHeading eyebrow={copy.types.eyebrow} title={copy.types.title} accent={copy.types.accent} description={copy.types.desc} align="center" tone="dark" />
+
+        <div class="mt-16 grid gap-6 md:grid-cols-2">
+          {veneers.map((v, i) => (
+            <article class="group flex flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.05] backdrop-blur-xl transition-colors duration-500 hover:border-champagne/30" data-reveal style={`--d:${i * 0.1}s`}>
+              <div class="relative h-56 overflow-hidden md:h-64">
+                <Picture src={v.photo.src} webp={v.photo.webp} sizes="(min-width: 768px) 560px, 100vw" alt={v.alt} width={1400} height={928} class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-900/85 via-ink-900/10 to-transparent" aria-hidden="true"></div>
+                <span class="absolute bottom-5 left-6 rounded-full border border-white/20 bg-ink-900/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne-soft backdrop-blur-md md:left-8">{v.badge}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-7 md:p-10">
+                <h3 class="text-3xl text-white">{v.title}</h3>
+                <p class="mt-4 leading-relaxed text-white/70">{v.desc}</p>
+                <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
+                  {v.pros.map((p) => (
+                    <li class="flex gap-2.5 text-[14.5px] leading-snug text-white/90">
+                      <svg class="mt-0.5 shrink-0 text-champagne" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".18" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <p class="mt-auto border-t border-white/10 pt-6 text-sm leading-relaxed text-champagne-soft">{v.ideal}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Profiles of the tooth -->
+        <div class="mt-10 rounded-[2rem] bg-sand p-6 text-ink-900 shadow-[var(--shadow-premium)] md:p-10" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow">{copy.types.profilesTitle}</p>
+              <p class="mt-3 text-[15px] text-slate-600">{copy.types.profilesDesc}</p>
+            </div>
+          </div>
+          <ul class="mt-8 grid grid-cols-3 gap-3 sm:gap-8">
+            {profileVariants.map((variant, i) => (
+              <li class="text-center">
+                <div class="mx-auto max-w-[190px] rounded-[1.5rem] bg-white p-2 ring-1 ring-ink-900/5 sm:p-4">
+                  <VeneerProfiles variant={variant} />
+                </div>
+                <p class="mt-4 text-sm font-semibold text-ink-900 sm:text-base">{copy.types.profiles[i].title}</p>
+                <p class="mx-auto mt-1 max-w-[230px] text-[12.5px] leading-snug text-slate-600 sm:text-sm">{copy.types.profiles[i].desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Porcelain vs composite -->
+        <div class="mx-auto mt-10 max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal>
+          <table class="w-full text-left text-[13.5px] md:text-[15px]">
+            <caption class="border-b border-white/10 px-5 py-5 text-left md:px-8">
+              <span class="font-display text-2xl text-white">{copy.types.tableTitle}</span>
+            </caption>
+            <thead>
+              <tr class="text-[10.5px] uppercase tracking-[0.16em] text-champagne-soft md:text-[11px]">
+                <td class="px-5 py-3 md:px-8"></td>
+                <th scope="col" class="px-3 py-3 font-semibold md:px-6">{copy.types.porcelain.title}</th>
+                <th scope="col" class="px-3 py-3 font-semibold md:px-6">{copy.types.composite.title}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {copy.types.table.map(([label, porcelain, composite]) => (
+                <tr class="border-t border-white/[0.07]">
+                  <th scope="row" class="px-5 py-4 align-top font-medium text-white/55 md:px-8">{label}</th>
+                  <td class="px-3 py-4 align-top text-white/90 md:px-6">{porcelain}</td>
+                  <td class="px-3 py-4 align-top text-white/90 md:px-6">{composite}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Smile Design -->
+    <section id="digital-smile-design" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="relative lg:col-span-6" data-reveal="left">
+            <figure class="relative overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-premium)]">
+              <Picture src={photos.dsd.src} webp={photos.dsd.webp} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" alt={copy.dsd.photoAlt} width={1024} height={768} class="block aspect-[4/3] h-auto w-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent px-6 pb-5 pt-12 text-[13px] font-medium text-white/90">{copy.dsd.photoCaption}</figcaption>
+            </figure>
+            <p class="absolute -right-2 -top-5 -rotate-3 rounded-2xl bg-ink-900 px-5 py-3 text-white shadow-[var(--shadow-elevated)] sm:-right-5">
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">{copy.dsd.chipTop}</span>
+              <span class="font-display block text-xl italic leading-tight text-bronze-soft">{copy.dsd.chipBottom}</span>
+            </p>
+            <GeoFrames seed={64} depth={4} color="bronze" class="pointer-events-none absolute -bottom-8 -left-6 h-[110px] w-auto opacity-40" />
+          </div>
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.dsd.eyebrow} title={copy.dsd.title} accent={copy.dsd.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600" data-reveal style="--d:.08s">
+              <p>{copy.dsd.p1}</p>
+              <p>{copy.dsd.p2}</p>
+            </div>
+            <ol class="mt-10 grid gap-4 sm:grid-cols-3">
+              {copy.dsd.points.map((point, i) => (
+                <li class="rounded-[1.5rem] bg-sand p-5 ring-1 ring-ink-900/5" data-reveal style={`--d:${0.1 + i * 0.07}s`}>
+                  <span class="font-display flex h-9 w-9 items-center justify-center rounded-full bg-white text-[15px] italic text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20">{i + 1}</span>
+                  <span class="mt-4 block font-semibold leading-snug text-ink-900">{point.title}</span>
+                  <span class="mt-1.5 block text-[14px] leading-snug text-slate-600">{point.desc}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="proceso" class="scroll-mt-24 section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={61} color="bronze" class="pointer-events-none absolute -right-12 top-12 h-[260px] w-auto opacity-[0.1]" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.process.eyebrow} title={copy.process.title} accent={copy.process.accent} description={copy.process.desc} split />
+        <ProcessSteps steps={[...copy.process.steps]} class="mt-16" />
+
+        <div class="mt-16 grid gap-5 lg:grid-cols-12">
+          <article class="relative overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)] md:p-9 lg:col-span-6" data-reveal>
+            <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 h-[110px] w-auto opacity-30" />
+            <h3 class="font-display text-2xl text-white md:text-[1.75rem]">{copy.process.compositeTitle}</h3>
+            <ol class="relative mt-6 space-y-4">
+              {copy.process.compositeSteps.map((step, i) => (
+                <li class="flex items-center gap-4">
+                  <span class="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[15px] italic text-champagne-soft ring-1 ring-white/15">{i + 1}</span>
+                  <span class="text-[15px] text-white/85">{step}</span>
+                </li>
+              ))}
+            </ol>
+          </article>
+
+          <a href={pathFor('blanqueamiento', lang)} class="group flex flex-col rounded-[2rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card)] lg:col-span-3" data-reveal style="--d:.08s">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 7l1.6 1M18.2 16l1.6 1M3 12h2M19 12h2M4.2 17l1.6-1M18.2 8l1.6-1" /><circle cx="12" cy="12" r="4" stroke="#88664E" /></svg>
+            </span>
+            <span class="mt-5 block font-semibold text-ink-900">{copy.process.whitenTitle}</span>
+            <span class="mt-2 block flex-1 text-[15px] leading-relaxed text-slate-600">{copy.process.whitenDesc}</span>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">{copy.process.whitenLink}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </a>
+
+          <a href={pathFor('invisalign', lang)} class="group flex flex-col rounded-[2rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card)] lg:col-span-3" data-reveal style="--d:.14s">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent" style="--icon-accent:#88664E">
+              <TreatmentIcon name="ortodoncia" size={28} strokeWidth={1.8} />
+            </span>
+            <span class="mt-5 block font-semibold text-ink-900">{copy.process.orthoTitle}</span>
+            <span class="mt-2 block flex-1 text-[15px] leading-relaxed text-slate-600">{copy.process.orthoDesc}</span>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">{t('nav.focus.invisalign')}<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real cases -->
+    <section id="casos" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.cases.eyebrow} title={copy.cases.title} accent={copy.cases.accent} description={copy.cases.desc} align="center" />
+
+        <!-- Porcelain -->
+        <article class="mt-14 rounded-[2.25rem] bg-sand p-5 ring-1 ring-ink-900/5 md:p-10" data-reveal>
+          <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-7">
+              <p class="eyebrow">{copy.cases.porcelainLabel}</p>
+              <h3 class="mt-4 text-3xl text-ink-900 md:text-4xl">{porcelainCase.title[lang]}</h3>
+              <p class="mt-3 max-w-2xl leading-relaxed text-slate-600">{porcelainCase.summary[lang]}</p>
+            </div>
+            <ul class="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end">
+              {porcelainCase.keys[lang].map((k) => (
+                <li class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink-900 ring-1 ring-ink-900/[0.07]">{k}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            {porcelainCase.comparisons.map((cmp) => (
+              <figure>
+                <BeforeAfter before={cmp.before} after={cmp.after} sizes="(min-width: 1280px) 540px, (min-width: 768px) 46vw, 100vw" />
+                <figcaption class="mt-3 text-sm font-semibold text-slate-600">{cmp.label[lang]}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <a href={`${casesUrl}#${porcelainCase.id}`} class="link-u mt-6 inline-block text-sm font-semibold text-accent">{copy.cases.seeCase} →</a>
+        </article>
+
+        <!-- Composite -->
+        <article class="mt-8 rounded-[2.25rem] bg-sand p-5 ring-1 ring-ink-900/5 md:p-10" data-reveal>
+          <div class="grid gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+              <BeforeAfter before={compositeCase.comparisons[0].before} after={compositeCase.comparisons[0].after} mode="split" />
+            </div>
+            <div class="flex flex-col lg:col-span-4">
+              <p class="eyebrow">{copy.cases.compositeLabel}</p>
+              <h3 class="mt-4 text-3xl text-ink-900 md:text-4xl">{compositeCase.title[lang]}</h3>
+              <p class="mt-3 leading-relaxed text-slate-600">{compositeCase.summary[lang]}</p>
+              <ul class="mt-5 space-y-2">
+                {compositeCase.keys[lang].map((k) => (
+                  <li class="flex items-center gap-2.5 text-[14.5px] text-slate-700"><span class="h-1.5 w-1.5 shrink-0 rotate-45 bg-bronze" aria-hidden="true"></span>{k}</li>
+                ))}
+              </ul>
+              <a href={`${casesUrl}#${compositeCase.id}`} class="link-u mt-6 inline-block w-fit text-sm font-semibold text-accent">{copy.cases.seeCase} →</a>
+            </div>
+          </div>
+          {compositeCase.extras && (
+            <div class="mt-8">
+              <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{copy.cases.extrasTitle}</p>
+              <div class="mt-4 grid grid-cols-2 gap-3 md:gap-6">
+                {compositeCase.extras.map((x) => (
+                  <figure class="relative overflow-hidden rounded-[1.5rem] bg-ink-900">
+                    <Picture src={x.image.src} webp={x.image.webp} sizes="(min-width: 1280px) 540px, 50vw" alt={x.image.alt[lang]} width={x.image.width} height={x.image.height} class="block aspect-[3/2] h-auto w-full object-cover" />
+                    <figcaption class="ba-tag ba-tag--after right-3 md:right-4">{x.label[lang]}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+        </article>
+
+        <p class="mt-10 text-center" data-reveal>
+          <a href={casesUrl} class="btn btn-outline">{copy.cases.allCases}<svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Aftercare -->
+    <section id="cuidados" class="scroll-mt-24 section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={29} color="bronze" class="pointer-events-none absolute -left-14 top-16 h-[240px] w-auto opacity-[0.09]" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.care.eyebrow} title={copy.care.title} accent={copy.care.accent} description={copy.care.desc} split />
+        <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {careTips.map((tip, i) => (
+            <li class="surface-card group flex gap-5 p-6 md:p-7" data-reveal style={`--d:${(i % 3) * 0.07}s`}>
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={tip.icon} />
+              </span>
+              <span>
+                <span class="block font-semibold leading-snug text-ink-900">{tip.title}</span>
+                <span class="mt-2 block text-[15px] leading-relaxed text-slate-600">{tip.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <CareNearby
+      eyebrow={copy.nearby.eyebrow}
+      title={copy.nearby.title}
+      accent={copy.nearby.accent}
+      doctorText={copy.nearby.doctor}
+      localText={copy.nearby.local}
+      towns={['alcorcon', 'aluche', 'villaviciosa', 'boadilla']}
+      treatment={t('nav.focus.carillas')}
+    />
+
+    <div class="bg-white pb-10 md:pb-14">
+      <CtaBand />
+    </div>
+
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
+
+    <RelatedTreatments current="estetica" />
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>

@@ -7,6 +7,8 @@
  * a glint of light keeps travelling up from the root.
  * Decorative (aria-hidden): the section tells the same story in text.
  */
+import { getLangFromUrl } from '../../i18n/utils';
+import { displayName } from '../../data/team';
 import type { TeamMember } from '../../data/team';
 
 interface Props {
@@ -18,9 +20,10 @@ interface Props {
   class?: string;
 }
 
+const lang = getLangFromUrl(Astro.url);
 const { doctors, founder, founderNote, more, class: className = '' } = Astro.props;
 
-const firstName = (m: TeamMember) => m.name.replace(/^Dra?\.\s*/, '').split(' ')[0];
+const firstName = (m: TeamMember) => displayName(m, lang).replace(/^Dra?\.\s*/, '').split(' ')[0];
 const webp = (src: string) => src.replace(/\.jpe?g$/i, '-480.webp');
 
 // Álvaro in the middle (higher), Marta left, Beatriz right.

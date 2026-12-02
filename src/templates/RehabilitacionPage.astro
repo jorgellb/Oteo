@@ -18,7 +18,7 @@ import BeforeAfter from '../components/cases/BeforeAfter.astro';
 import DoctorCard from '../components/restorative/DoctorCard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
-import { member } from '../data/team';
+import { member, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -411,7 +411,7 @@ const pageSchema = JSON.stringify({
     bodyLocation: lang === 'es' ? 'Dientes' : 'Teeth',
     howPerformed: copy.inlay.desc.replace(/<[^>]+>/g, ''),
   },
-  reviewedBy: { '@type': 'Person', name: beatriz.name.replace(/^Dra\.?\s*/, ''), jobTitle: t(beatriz.role) },
+  reviewedBy: { '@type': 'Person', name: displayName(beatriz, lang).replace(/^Dra\.?\s*/, ''), jobTitle: t(beatriz.role) },
   provider: { '@id': `${SITE_URL}/#dentist` },
   lastReviewed: '2026-12-02',
 });

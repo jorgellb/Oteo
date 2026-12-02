@@ -18,10 +18,10 @@ import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
-import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, TOWN_KEYS, type TreatmentKey, type RouteKey } from '../i18n/routes';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, TOWN_KEYS, FOCUS, type TreatmentKey, type RouteKey } from '../i18n/routes';
 import { TOWNS, TRANSIT, fill } from '../data/towns';
 import { CLINIC_INFO } from '../data/clinic';
-import { member } from '../data/team';
+import { member, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -54,13 +54,13 @@ const copy = ({
     guideAccent: 'necesito?',
     guideDesc: 'Una guía rápida según lo que notas. En la primera visita confirmamos el diagnóstico y te explicamos las opciones.',
     guide: [
-      { q: 'Me duele una muela', a: 'Puede ser una caries profunda o una infección del nervio.', key: 'endodoncia', hash: '', label: 'Endodoncia' },
+      { q: 'Me duele una muela', a: 'Puede ser una caries profunda o una infección del nervio. Si es urgente, te atendemos cuanto antes.', key: 'urgencias', hash: '', label: 'Urgencias dentales' },
       { q: 'Me sangran las encías', a: 'Es la primera señal de gingivitis o periodontitis.', key: 'periodoncia', hash: 'periodontitis', label: 'Periodoncia' },
       { q: 'Me falta un diente', a: 'Un implante lo repone sin tocar los dientes vecinos.', key: 'implantes', hash: '', label: 'Implantes dentales' },
       { q: 'Tengo los dientes torcidos', a: 'Con brackets o alineadores invisibles, a cualquier edad.', key: 'ortodoncia', hash: 'invisalign-y-brackets', label: 'Ortodoncia e Invisalign' },
-      { q: 'Quiero los dientes más blancos', a: 'El blanqueamiento Zoom aclara el color en una sesión.', key: 'estetica', hash: 'blanqueamiento-dental', label: 'Blanqueamiento dental' },
+      { q: 'Quiero los dientes más blancos', a: 'El blanqueamiento Zoom aclara el color en una sesión.', key: 'blanqueamiento', hash: '', label: 'Blanqueamiento dental' },
       { q: 'Se me ha roto un diente', a: 'Reconstrucción, incrustación o corona, según lo que falte.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas', label: 'Coronas e incrustaciones' },
-      { q: 'Me molesta la muela del juicio', a: 'Valoramos si conviene extraerla y cómo hacerlo.', key: 'cirugia', hash: 'muelas-del-juicio', label: 'Muelas del juicio' },
+      { q: 'Me molesta la muela del juicio', a: 'Valoramos si conviene extraerla y cómo hacerlo.', key: 'muelas', hash: '', label: 'Muelas del juicio' },
       { q: 'Es la primera visita de mi hijo', a: 'Desde bebé, para empezar con buenos hábitos.', key: 'odontopediatria', hash: 'primera-visita-infantil', label: 'Odontopediatría' },
     ] as const,
     azEyebrow: 'De la A a la Z',
@@ -68,11 +68,11 @@ const copy = ({
     azAccent: 'tratamientos',
     azDesc: 'Los tratamientos que realizamos en la clínica, explicados en una frase. Pulsa cualquiera para ver el detalle.',
     az: [
-      { name: 'Blanqueamiento dental Zoom', desc: 'Gel activado con lámpara, en una sesión de alrededor de una hora en la clínica.', key: 'estetica', hash: 'blanqueamiento-dental' },
+      { name: 'Blanqueamiento dental Zoom', desc: 'Gel activado con lámpara, en una sesión de alrededor de una hora en la clínica.', key: 'blanqueamiento', hash: '' },
       { name: 'Brackets metálicos y estéticos', desc: 'La técnica de siempre, la más usada en niños, para una mordida funcional.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
       { name: 'Caries dental', desc: 'Eliminamos el tejido dañado y lo sustituimos por composite, resistente y estético.', key: 'endodoncia', hash: 'caries' },
-      { name: 'Carillas de composite', desc: 'Sin tallar el diente: corrigen bordes, tamaños y pequeñas imperfecciones.', key: 'estetica', hash: 'carillas-dentales' },
-      { name: 'Carillas de porcelana', desc: 'Láminas finas, hechas en laboratorio, para una sonrisa natural y duradera.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Carillas de composite', desc: 'Sin tallar el diente: corrigen bordes, tamaños y pequeñas imperfecciones.', key: 'carillas', hash: '' },
+      { name: 'Carillas de porcelana', desc: 'Láminas finas, hechas en laboratorio, para una sonrisa natural y duradera.', key: 'carillas', hash: '' },
       { name: 'Cirugía oral', desc: 'Extracciones, quistes y cirugía regenerativa con más de 10 años de experiencia.', key: 'cirugia', hash: 'procedimientos' },
       { name: 'Coronas de disilicato y zirconio', desc: 'Fundas sin metal que devuelven la resistencia y el aspecto natural.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
       { name: 'Digital Smile Design', desc: 'Diseñamos tu nueva sonrisa en el ordenador y la ves antes de empezar.', key: 'estetica', hash: 'digital-smile-design' },
@@ -82,10 +82,11 @@ const copy = ({
       { name: 'Implantes dentales', desc: 'Raíces de titanio que reponen los dientes perdidos de forma estable.', key: 'implantes', hash: '' },
       { name: 'Incrustaciones', desc: 'Restauran una muela muy dañada conservando todo el diente sano posible.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
       { name: 'Injertos de encía y de hueso', desc: 'Cubren raíces expuestas o devuelven el hueso necesario para un implante.', key: 'cirugia', hash: 'injertos' },
-      { name: 'Invisalign', desc: 'Alineadores transparentes y removibles, con el plan completo desde el inicio.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
+      { name: 'Invisalign', desc: 'Alineadores transparentes y removibles, con el plan completo desde el inicio.', key: 'invisalign', hash: '' },
       { name: 'Limpieza dental', desc: 'Ultrasonidos y pulido para eliminar el sarro; indolora y sin anestesia.', key: 'periodoncia', hash: 'limpieza-dental' },
-      { name: 'Muelas del juicio', desc: 'Valoramos su posición y las extraemos cuando causan problemas.', key: 'cirugia', hash: 'muelas-del-juicio' },
+      { name: 'Muelas del juicio', desc: 'Valoramos su posición y las extraemos cuando causan problemas.', key: 'muelas', hash: '' },
       { name: 'Odontopediatría', desc: 'Prevención, educación e higiene para que los peques crezcan con sonrisas sanas.', key: 'odontopediatria', hash: '' },
+      { name: 'Urgencias dentales', desc: 'Dolor, un diente roto o un flemón: te atendemos cuanto antes en horario de clínica.', key: 'urgencias', hash: '' },
       { name: 'Ortodoncia infantil', desc: 'Vigilamos el crecimiento para corregir a tiempo los problemas de mordida.', key: 'odontopediatria', hash: 'ortodoncia-infantil' },
       { name: 'Periodontitis y curetaje', desc: 'Limpieza bajo la encía, estudio de las bolsas y reevaluación a los 30 días.', key: 'periodoncia', hash: 'periodontitis' },
       { name: 'Prótesis fija y removible', desc: 'Puentes y prótesis para devolver la función cuando faltan varias piezas.', key: 'rehabilitacion', hash: 'protesis-dental' },
@@ -126,13 +127,13 @@ const copy = ({
     guideAccent: 'do I need?',
     guideDesc: 'A quick guide based on what you notice. At your first visit we confirm the diagnosis and explain your options.',
     guide: [
-      { q: 'I have toothache', a: 'It may be deep decay or an infected nerve.', key: 'endodoncia', hash: '', label: 'Root canal treatment' },
+      { q: 'I have toothache', a: 'It may be deep decay or an infected nerve. If it is urgent, we see you as soon as we can.', key: 'urgencias', hash: '', label: 'Dental emergencies' },
       { q: 'My gums bleed', a: 'It is the first sign of gingivitis or gum disease.', key: 'periodoncia', hash: 'periodontitis', label: 'Periodontics' },
       { q: 'I have a missing tooth', a: 'An implant replaces it without touching the teeth next to it.', key: 'implantes', hash: '', label: 'Dental implants' },
       { q: 'My teeth are crooked', a: 'With braces or clear aligners, at any age.', key: 'ortodoncia', hash: 'invisalign-y-brackets', label: 'Orthodontics and Invisalign' },
-      { q: 'I want whiter teeth', a: 'Zoom whitening lightens the shade in one session.', key: 'estetica', hash: 'blanqueamiento-dental', label: 'Teeth whitening' },
+      { q: 'I want whiter teeth', a: 'Zoom whitening lightens the shade in one session.', key: 'blanqueamiento', hash: '', label: 'Teeth whitening' },
       { q: 'I have broken a tooth', a: 'A bonded repair, an inlay or a crown, depending on what is missing.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas', label: 'Crowns and inlays' },
-      { q: 'My wisdom tooth hurts', a: 'We assess whether it should come out and how.', key: 'cirugia', hash: 'muelas-del-juicio', label: 'Wisdom teeth' },
+      { q: 'My wisdom tooth hurts', a: 'We assess whether it should come out and how.', key: 'muelas', hash: '', label: 'Wisdom teeth' },
       { q: 'It’s my child’s first visit', a: 'From babyhood, to start with good habits.', key: 'odontopediatria', hash: 'primera-visita-infantil', label: 'Children’s dentistry' },
     ] as const,
     azEyebrow: 'A to Z',
@@ -143,24 +144,25 @@ const copy = ({
       { name: 'Bone and gum grafts', desc: 'They cover exposed roots or rebuild the bone an implant needs.', key: 'cirugia', hash: 'injertos' },
       { name: 'Children’s dentistry', desc: 'Prevention, education and hygiene so children grow up with healthy smiles.', key: 'odontopediatria', hash: '' },
       { name: 'Children’s orthodontics', desc: 'We monitor growth to correct bite problems in good time.', key: 'odontopediatria', hash: 'ortodoncia-infantil' },
-      { name: 'Composite veneers', desc: 'No drilling: they correct edges, sizes and small imperfections.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Composite veneers', desc: 'No drilling: they correct edges, sizes and small imperfections.', key: 'carillas', hash: '' },
       { name: 'Crowns in lithium disilicate and zirconia', desc: 'Metal-free crowns that restore strength and a natural look.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
       { name: 'Dental implants', desc: 'Titanium roots that replace missing teeth in a stable way.', key: 'implantes', hash: '' },
       { name: 'Dentures and bridges', desc: 'Fixed and removable options when several teeth are missing.', key: 'rehabilitacion', hash: 'protesis-dental' },
       { name: 'Digital Smile Design', desc: 'We design your new smile on screen so you see it before we start.', key: 'estetica', hash: 'digital-smile-design' },
+      { name: 'Dental emergencies', desc: 'Pain, a broken tooth or an abscess: we see you as soon as we can during opening hours.', key: 'urgencias', hash: '' },
       { name: 'Gum contouring', desc: 'Gingivectomy and crown lengthening to balance the smile.', key: 'estetica', hash: 'estetica-de-encias' },
       { name: 'Gum disease and deep cleaning', desc: 'Cleaning below the gum line, pocket charting and a review after 30 days.', key: 'periodoncia', hash: 'periodontitis' },
       { name: 'Inlays', desc: 'They restore a badly damaged back tooth while keeping as much healthy tooth as possible.', key: 'rehabilitacion', hash: 'incrustaciones-y-coronas' },
-      { name: 'Invisalign', desc: 'Clear, removable aligners, with the whole plan visible from day one.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
+      { name: 'Invisalign', desc: 'Clear, removable aligners, with the whole plan visible from day one.', key: 'invisalign', hash: '' },
       { name: 'Latest-generation scanner', desc: 'A full study of your mouth in under a minute, without moulds.', key: 'clinic', hash: 'tecnologia' },
       { name: 'Metal and ceramic braces', desc: 'The classic technique, most used in children, for a functional bite.', key: 'ortodoncia', hash: 'invisalign-y-brackets' },
       { name: 'Oral surgery', desc: 'Extractions, cysts and regenerative surgery, with over 10 years of experience.', key: 'cirugia', hash: 'procedimientos' },
-      { name: 'Porcelain veneers', desc: 'Thin, lab-made shells for a natural, long-lasting smile.', key: 'estetica', hash: 'carillas-dentales' },
+      { name: 'Porcelain veneers', desc: 'Thin, lab-made shells for a natural, long-lasting smile.', key: 'carillas', hash: '' },
       { name: 'Professional cleaning', desc: 'Ultrasound and polishing to remove tartar; painless, no anaesthetic needed.', key: 'periodoncia', hash: 'limpieza-dental' },
       { name: 'Root canal treatment', desc: 'We clean and seal the inside of the tooth so it lasts for years.', key: 'endodoncia', hash: 'tratamiento-de-conductos' },
       { name: 'Tooth decay', desc: 'We remove the damaged tissue and replace it with strong, natural-looking composite.', key: 'endodoncia', hash: 'caries' },
-      { name: 'Wisdom teeth', desc: 'We assess their position and remove them when they cause problems.', key: 'cirugia', hash: 'muelas-del-juicio' },
-      { name: 'Zoom teeth whitening', desc: 'A light-activated gel, in a session of about an hour at the clinic.', key: 'estetica', hash: 'blanqueamiento-dental' },
+      { name: 'Wisdom teeth', desc: 'We assess their position and remove them when they cause problems.', key: 'muelas', hash: '' },
+      { name: 'Zoom teeth whitening', desc: 'A light-activated gel, in a session of about an hour at the clinic.', key: 'blanqueamiento', hash: '' },
     ] as const,
     whoFamily: 'The Oteo team',
     localTitle: 'Patients from all over south-west Madrid',
@@ -179,7 +181,7 @@ const copy = ({
   },
 } as const)[lang];
 
-const name = (id: 'alvaro' | 'marta' | 'beatriz') => (lang === 'en' ? member(id).name.replace(/^Dra?\. /, 'Dr ') : member(id).name);
+const name = (id: 'alvaro' | 'marta' | 'beatriz') => (lang === 'en' ? displayName(member(id), lang).replace(/^Dra?\. /, 'Dr ') : displayName(member(id), lang));
 
 const specs: Spec[] = [
   { key: 'implantes', who: `${name('alvaro')} · ${name('beatriz')}`, subs: [
@@ -188,13 +190,14 @@ const specs: Spec[] = [
     { label: lang === 'es' ? 'El proceso paso a paso' : 'Step by step', href: to('implantes', 'proceso') },
   ] },
   { key: 'ortodoncia', who: name('marta'), subs: [
-    { label: lang === 'es' ? 'Invisalign y brackets' : 'Invisalign and braces', href: to('ortodoncia', 'invisalign-y-brackets') },
+    { label: 'Invisalign', href: to('invisalign') },
+    { label: lang === 'es' ? 'Brackets e Invisalign' : 'Braces and Invisalign', href: to('ortodoncia', 'invisalign-y-brackets') },
     { label: lang === 'es' ? 'Estudio de ortodoncia' : 'Orthodontic assessment', href: to('ortodoncia', 'estudio-de-ortodoncia') },
     { label: lang === 'es' ? 'Ortodoncia a cada edad' : 'Orthodontics at every age', href: to('ortodoncia', 'ortodoncia-por-edades') },
   ] },
   { key: 'estetica', who: name('alvaro'), subs: [
-    { label: lang === 'es' ? 'Blanqueamiento dental' : 'Teeth whitening', href: to('estetica', 'blanqueamiento-dental') },
-    { label: lang === 'es' ? 'Carillas dentales' : 'Veneers', href: to('estetica', 'carillas-dentales') },
+    { label: lang === 'es' ? 'Blanqueamiento dental' : 'Teeth whitening', href: to('blanqueamiento') },
+    { label: lang === 'es' ? 'Carillas dentales' : 'Veneers', href: to('carillas') },
     { label: 'Digital Smile Design', href: to('estetica', 'digital-smile-design') },
   ] },
   { key: 'endodoncia', who: name('beatriz'), subs: [
@@ -216,10 +219,16 @@ const specs: Spec[] = [
     { label: lang === 'es' ? 'Prótesis dental' : 'Dentures and bridges', href: to('rehabilitacion', 'protesis-dental') },
   ] },
   { key: 'cirugia', who: name('alvaro'), subs: [
-    { label: lang === 'es' ? 'Muelas del juicio' : 'Wisdom teeth', href: to('cirugia', 'muelas-del-juicio') },
+    { label: lang === 'es' ? 'Muelas del juicio' : 'Wisdom teeth', href: to('muelas') },
     { label: lang === 'es' ? 'Injertos de encía y hueso' : 'Gum and bone grafts', href: to('cirugia', 'injertos') },
   ] },
 ];
+
+/** Icon for a route: focus pages use their speciality's icon (emergencies: root canal). */
+const iconFor = (key: string): TreatmentKey => {
+  const focus = FOCUS.find((f) => f.key === key);
+  return (focus ? focus.parent ?? 'endodoncia' : key) as TreatmentKey;
+};
 
 const desc = (key: TreatmentKey) => t(TREATMENTS.find((tr) => tr.key === key)!.desc as any);
 
@@ -329,7 +338,7 @@ const pageSchema = JSON.stringify({
             <li data-reveal style={`--d:${(i % 2) * 0.06}s`}>
               <a href={to(g.key as RouteKey, g.hash || undefined)} class="group flex h-full items-center gap-5 rounded-xl border border-white/10 bg-white/[0.04] p-5 transition-colors hover:border-champagne/50 hover:bg-white/[0.08]">
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-champagne ring-1 ring-white/10">
-                  <TreatmentIcon name={g.key as TreatmentKey} size={28} strokeWidth={1.6} />
+                  <TreatmentIcon name={iconFor(g.key)} size={28} strokeWidth={1.6} />
                 </span>
                 <span class="min-w-0 flex-1">
                   <span class="font-display block text-[1.45rem] leading-tight text-white">“{g.q}”</span>

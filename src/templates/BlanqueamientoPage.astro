@@ -1,0 +1,758 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import FooterInfo from '../components/FooterInfo.astro';
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ProcessSteps from '../components/ui/ProcessSteps.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
+import ZoomWhitening from '../components/clinical/ZoomWhitening.astro';
+import ShadeFan from '../components/aesthetic/ShadeFan.astro';
+import WhiteningMechanism from '../components/aesthetic/WhiteningMechanism.astro';
+import CareNearby from '../components/aesthetic/CareNearby.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import { caseById } from '../data/cases';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const link = (key: Parameters<typeof pathFor>[0], text: string) => `<a href="${pathFor(key, lang)}" class="prose-link">${text}</a>`;
+
+// Everything this page says, in both languages. Facts come from oteodental.com.
+const copy = ({
+  es: {
+    meta: {
+      title: 'Blanqueamiento dental en Alcorcón con Zoom | Oteo Dental',
+      description:
+        'Blanqueamiento dental Zoom en Alcorcón: una sola sesión de alrededor de una hora, sin dañar el esmalte y con fotos previas para comparar. Dr. Álvaro Oteo.',
+      ogAlt: 'Sonrisa más blanca y luminosa tras un blanqueamiento dental Zoom en Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Sistema Zoom · Dr. Álvaro Oteo',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Blanqueamos tus dientes con el sistema Zoom: un gel que libera oxígeno, activado con luz LED, en una sola sesión de alrededor de una hora. Sin dañar el esmalte, con un blanco natural y con fotografías previas para que compares el cambio.',
+      highlights: ['Una sesión de alrededor de 1 hora', 'Indoloro y sin dañar el esmalte', 'Fotos previas para comparar'],
+      chipTop: 'Luz LED · 45 min de gel',
+      chipBottom: 'Un blanco natural',
+    },
+    intro: {
+      eyebrow: 'Blanqueamiento Zoom',
+      title: 'Más luz en tu sonrisa,',
+      accent: 'sin perder naturalidad',
+      p1: 'El blanqueamiento dental aclara el color de los dientes eliminando las manchas y los pigmentos que se acumulan en su interior con los años: café, té, vino tinto, tabaco o, sencillamente, el paso del tiempo. No se trata de pintar el diente ni de lijarlo, sino de devolverle la luminosidad desde dentro.',
+      p2: `En Oteo Dental lo hacemos con el sistema <strong>Zoom</strong>, el que consideramos más eficaz para blanquear en la clínica: en una sola visita de alrededor de una hora tu sonrisa luce un blanco natural, sin ese aspecto artificial que delata un blanqueamiento exagerado. Es uno de los tratamientos de nuestra ${link('estetica', 'estética dental')} y lo valora el Dr. Álvaro Oteo, Máster en Odontología Estética.`,
+      photoAlt: 'Sonrisa blanca y natural después de un blanqueamiento dental Zoom en Oteo Dental, Alcorcón',
+      photoCaption: 'Blanco, pero natural',
+      facts: [
+        { value: '1', prefix: '~', suffix: ' h', label: 'de sesión en la clínica' },
+        { value: '45', prefix: '', suffix: ' min', label: 'de gel activado con luz LED' },
+        { value: '2–3', prefix: '', suffix: '', label: 'noches con férulas en casa, solo si hace falta' },
+        { value: '0', prefix: '', suffix: '', label: 'sustancias erosivas: el esmalte queda intacto' },
+      ],
+    },
+    how: {
+      eyebrow: 'Cómo funciona',
+      title: 'El color está dentro del diente,',
+      accent: 'y ahí actúa el gel',
+      lead: 'Con los años, el esmalte y la dentina acumulan pigmentos que oscurecen el diente. Por eso el cepillado o una limpieza dejan la superficie impecable, pero no cambian su color de fondo: para eso hay que llegar al interior.',
+      legend: [
+        { title: 'Gel blanqueador Zoom', desc: 'Un gel a base de peróxido que libera oxígeno. La lámpara LED de diodos lo activa y potencia su efecto.' },
+        { title: 'Esmalte', desc: 'El oxígeno lo atraviesa sin desgastarlo: el gel no contiene sustancias erosivas.' },
+        { title: 'Dentina', desc: 'La capa que hay bajo el esmalte, responsable de buena parte del tono del diente.' },
+        { title: 'Pigmentos', desc: 'El oxígeno los descompone y el diente gana claridad y luminosidad.' },
+      ],
+      caption: 'Corte ampliado de un diente durante el blanqueamiento',
+    },
+    session: {
+      eyebrow: 'Paso a paso',
+      title: 'Así es tu sesión',
+      accent: 'de blanqueamiento Zoom',
+      desc: 'Alrededor de una hora en la clínica, sin prisas y con el resultado comparado en fotografías.',
+      steps: [
+        { title: 'Valoración previa', desc: 'Revisamos dientes y encías y comprobamos si tienes empastes, coronas o carillas a la vista, que no cambian de color. Si hay algo que tratar antes, te lo decimos.' },
+        { title: 'Fotografías del tono inicial', desc: 'Fotografiamos tu sonrisa antes de empezar: es la mejor forma de saber de dónde partimos y hasta dónde podemos llegar.' },
+        { title: '45 minutos de gel y luz LED', desc: 'Aplicamos el gel blanqueador sobre los dientes y la lámpara Zoom de diodos lo activa mientras tú descansas en el sillón.' },
+        { title: 'Comparamos el resultado', desc: 'Al terminar, ponemos tu nuevo tono junto a las fotografías iniciales para que veas el cambio con tus propios ojos.' },
+      ],
+      diagram: { before: 'Tono inicial', after: 'Tono final', light: 'LUZ LED · 45 MIN' },
+      homeEyebrow: 'Opcional',
+      homeTitle: 'Si hace falta, seguimos en casa',
+      homeDesc: 'Te preparamos unas férulas a medida y un gel liberador de oxígeno para usar 2 o 3 noches, solo mientras duermes. Así afinamos el resultado hasta el blanco que buscas.',
+      homePoints: ['Férulas hechas a tu medida', 'Solo por la noche', 'Lo decidimos juntos tras la sesión'],
+      photoAlt: 'Gabinete de Oteo Dental en San José de Valderas (Alcorcón), donde se hace el blanqueamiento dental Zoom',
+      photoCaption: 'Tu sesión, en nuestra clínica de San José de Valderas',
+    },
+    fit: {
+      eyebrow: 'Antes de empezar',
+      title: '¿Es el blanqueamiento',
+      accent: 'lo que necesitas?',
+      desc: 'Un buen blanqueamiento empieza por un buen diagnóstico. En la valoración te decimos con sinceridad qué puedes esperar y si hay una opción mejor para tu caso.',
+      yesTitle: 'Suele ser buena idea si…',
+      yes: [
+        'Tus dientes han amarilleado o se han oscurecido con los años',
+        'Notas las manchas del café, el té, el vino o el tabaco',
+        'Tienes los dientes y las encías sanos y quieres una sonrisa más luminosa',
+        'Vas a ponerte carillas o coronas y quieres aclarar antes el resto de dientes',
+      ],
+      noTitle: 'Conviene saber que…',
+      no: [
+        'Los empastes, coronas y carillas no blanquean: si están a la vista, quizá haya que renovarlos después para igualar el color',
+        'Si hay caries o encías inflamadas, primero las tratamos',
+        'Algunas manchas muy profundas o dientes muy oscuros responden peor; ahí las carillas pueden ser mejor solución',
+        'Puedes notar algo de sensibilidad pasajera; si tus dientes ya son sensibles, coméntanoslo',
+      ],
+      moreTitle: 'Otras opciones para tu sonrisa',
+      veneers: 'Si además del color quieres cambiar la forma, cerrar espacios o tapar manchas que no se van, las carillas lo corrigen todo a la vez.',
+      veneersLink: 'Todo sobre las carillas dentales',
+      aesthetic: 'El blanqueamiento es solo una parte: diseño de sonrisa, carillas y retoques de encía para un resultado completo.',
+      budget: 'Tras la valoración te entregamos un presupuesto detallado por escrito. Pregúntanos también por el pago a plazos.',
+    },
+    cases: {
+      eyebrow: 'Casos reales',
+      title: 'Dos pacientes,',
+      accent: 'el mismo método',
+      desc: 'Fotografías hechas en nuestra clínica antes y después del blanqueamiento Zoom, con el mismo encuadre para que la comparación sea honesta. Desliza para ver el cambio.',
+      captions: ['De un tono amarillento a una sonrisa más blanca y luminosa.', 'Dientes más claros y de color más uniforme tras el blanqueamiento Zoom.'],
+      seeCase: 'Ver el caso completo',
+      allCases: 'Ver todos los casos de éxito',
+    },
+    care: {
+      eyebrow: 'Después del blanqueamiento',
+      title: 'Cuánto dura el blanco',
+      accent: 'y cómo mantenerlo',
+      desc: 'El blanqueamiento no es permanente, pero sí duradero. Cuánto se mantiene depende sobre todo de ti: de lo que comes y bebes, de si fumas y de tu higiene diaria. Estos hábitos marcan la diferencia.',
+      tips: [
+        { title: 'Las primeras horas, con cuidado', desc: 'Justo después del tratamiento conviene evitar café, té, vino tinto, refrescos de cola y alimentos muy coloreados. Te daremos las indicaciones concretas para tu caso.' },
+        { title: 'Café, té y vino, con moderación', desc: 'No hace falta renunciar a ellos: tomarlos con moderación y enjuagarte con agua después ayuda a que el color se mantenga.' },
+        { title: 'Mejor sin tabaco', desc: 'El tabaco es una de las causas de manchas que antes vuelven. Dejarlo es lo mejor para tu sonrisa y para tus encías.' },
+        { title: 'Higiene diaria impecable', desc: 'Cepillado después de las comidas y limpieza entre los dientes con hilo o cepillos interdentales. Menos placa, menos manchas.' },
+        { title: 'Limpieza y revisión periódicas', desc: 'Una limpieza profesional retira el sarro y las tinciones superficiales a las que el cepillo no llega.' },
+        { title: 'Si pierde luz, consúltanos', desc: 'Si con el tiempo notas que tu sonrisa se apaga, ven a vernos y valoraremos contigo cómo devolverle la luminosidad.' },
+      ],
+      sensTitle: 'Sensibilidad: normal y pasajera',
+      sensDesc: 'Algunas personas notan los dientes algo más sensibles al frío durante el tratamiento o justo después. Es pasajero; si te molesta, dínoslo y te indicaremos qué hacer.',
+    },
+    nearby: {
+      eyebrow: 'Quién te atiende y dónde',
+      title: 'Tu blanqueamiento,',
+      accent: 'en San José de Valderas',
+      doctor: 'Máster en Odontología Estética por la Universidad Complutense de Madrid y profesor de ese mismo máster, el <strong>Dr. Álvaro Oteo</strong> es el responsable de la estética dental de la clínica. Valora tu caso, te explica con sinceridad qué resultado es realista y te acompaña hasta que lo consigues.',
+      local: 'Estamos en la calle Betanzos, en San José de Valderas (Alcorcón), a un paseo del metro. Vienen a blanquearse los dientes pacientes de todo Alcorcón y de los municipios de alrededor:',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre el',
+      accent: 'blanqueamiento dental',
+      items: [
+        {
+          q: '¿Cuánto dura una sesión de blanqueamiento dental Zoom?',
+          a: 'Alrededor de una hora en la clínica. De ese tiempo, unos 45 minutos son de gel blanqueador activado por la lámpara de diodos; el resto es la preparación y la comparación del resultado con las fotografías iniciales.',
+        },
+        {
+          q: '¿Cuándo se nota el resultado?',
+          a: 'Al terminar la sesión. Antes de empezar fotografiamos tus dientes, así que al acabar comparamos el nuevo tono con las imágenes iniciales y ves el cambio en el momento. Si hace falta afinarlo, lo completamos en casa con férulas a medida.',
+        },
+        {
+          q: '¿El blanqueamiento dental duele?',
+          a: 'Suele ser indoloro. Algunas personas notan algo de sensibilidad pasajera durante el tratamiento o justo después, sobre todo con el frío. Si tus dientes ya son sensibles, coméntanoslo en la valoración.',
+        },
+        {
+          q: '¿Blanquearse los dientes daña el esmalte?',
+          a: 'No. El gel del sistema Zoom libera oxígeno, que actúa sobre los pigmentos del interior del diente sin desgastar el esmalte, porque no contiene sustancias erosivas.',
+        },
+        {
+          q: '¿Cuánto dura el blanqueamiento?',
+          a: 'No es permanente, pero sí duradero, y depende sobre todo de tus hábitos: el café, el té, el vino tinto y el tabaco hacen que el color vuelva antes. Con buena higiene, limpiezas periódicas y algo de moderación, el resultado se mantiene mucho mejor.',
+        },
+        {
+          q: '¿Se blanquean los empastes, las coronas o las carillas?',
+          a: `No. El blanqueamiento solo aclara el diente natural. Si tienes empastes, coronas o carillas a la vista, te lo diremos en la valoración: a veces conviene renovarlos después para igualarlos con el nuevo tono. Si buscas cambiar también la forma, mira nuestras ${link('carillas', 'carillas dentales')}.`,
+        },
+        {
+          q: '¿Tendré que usar férulas en casa?',
+          a: 'No siempre. Solo si hace falta para afinar el resultado: en ese caso te hacemos unas férulas a medida y te damos un gel liberador de oxígeno para usar 2 o 3 noches, solo mientras duermes.',
+        },
+        {
+          q: '¿En qué se diferencia de las pastas blanqueadoras?',
+          a: 'Las pastas «blanqueadoras» actúan sobre todo sobre las manchas de la superficie. El blanqueamiento profesional actúa sobre los pigmentos del interior del diente, con un gel aplicado y controlado en la clínica después de revisar tu boca.',
+        },
+        {
+          q: '¿Cuánto cuesta el blanqueamiento dental en Alcorcón?',
+          a: `Depende de cada caso, por ejemplo de si hace falta completarlo en casa. Tras la valoración te entregamos un presupuesto detallado por escrito y sin compromiso; consulta también cómo funciona el ${link('pricing', 'presupuesto y el pago a plazos')}.`,
+        },
+      ],
+    },
+    schema: {
+      procedure: 'Blanqueamiento dental Zoom',
+      alt: ['Blanqueamiento dental', 'Blanqueamiento Zoom', 'Blanqueamiento dental en Alcorcón'],
+      body: 'Dientes',
+      how: 'Gel blanqueador que libera oxígeno, aplicado durante unos 45 minutos y activado con una lámpara LED de diodos, en una sesión de alrededor de una hora en la clínica. Si es necesario, se completa en casa con férulas a medida durante 2 o 3 noches.',
+      prep: 'Valoración previa de dientes, encías y restauraciones, y fotografías del tono inicial.',
+      follow: 'Evitar alimentos y bebidas con mucho color en las horas siguientes, buena higiene diaria y revisiones periódicas.',
+    },
+  },
+  en: {
+    meta: {
+      title: 'Teeth Whitening in Alcorcón with Zoom | Oteo Dental',
+      description:
+        'Zoom teeth whitening in Alcorcón, Madrid: one visit of about an hour, kind to your enamel, with photos beforehand so you can compare. With Dr Álvaro Oteo.',
+      ogAlt: 'A whiter, brighter smile after Zoom teeth whitening at Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Zoom system · Dr Álvaro Oteo',
+      accent: 'in Alcorcón',
+      subtitle:
+        'We whiten your teeth with the Zoom system: an oxygen-releasing gel activated by LED light, in a single visit of about an hour. Kind to your enamel, naturally white, and photographed beforehand so you can see the difference for yourself.',
+      highlights: ['One visit of about an hour', 'Painless and kind to enamel', 'Before photos to compare'],
+      chipTop: 'LED light · 45 min of gel',
+      chipBottom: 'Naturally white',
+    },
+    intro: {
+      eyebrow: 'Zoom whitening',
+      title: 'A brighter smile',
+      accent: 'that still looks like you',
+      p1: 'Teeth whitening lightens the colour of your teeth by removing the stains and pigments that build up inside them over the years: coffee, tea, red wine, tobacco or simply the passing of time. It does not paint or sand the tooth; it restores its brightness from within.',
+      p2: `At Oteo Dental we use the <strong>Zoom</strong> system, which we consider the most effective way to whiten teeth in the clinic: in a single visit of about an hour your smile takes on a natural white, without the artificial look that gives away an overdone whitening. It is part of our ${link('estetica', 'cosmetic dentistry')} and is assessed by Dr Álvaro Oteo, who holds a Master’s in Aesthetic Dentistry.`,
+      photoAlt: 'A white, natural-looking smile after Zoom whitening at Oteo Dental, Alcorcón',
+      photoCaption: 'White, but natural',
+      facts: [
+        { value: '1', prefix: '~', suffix: ' hr', label: 'visit at the clinic' },
+        { value: '45', prefix: '', suffix: ' min', label: 'of gel activated by LED light' },
+        { value: '2–3', prefix: '', suffix: '', label: 'nights with trays at home, only if needed' },
+        { value: '0', prefix: '', suffix: '', label: 'erosive agents: your enamel stays intact' },
+      ],
+    },
+    how: {
+      eyebrow: 'How it works',
+      title: 'Colour lives inside the tooth,',
+      accent: 'and that is where the gel works',
+      lead: 'Over the years, enamel and dentine collect pigments that darken the tooth. That is why brushing or a hygiene visit leaves the surface spotless but does not change its underlying shade: for that, you have to reach the inside.',
+      legend: [
+        { title: 'Zoom whitening gel', desc: 'A peroxide-based gel that releases oxygen. The diode LED lamp activates it and boosts its effect.' },
+        { title: 'Enamel', desc: 'The oxygen passes through it without wearing it away: the gel contains no erosive agents.' },
+        { title: 'Dentine', desc: 'The layer beneath the enamel, which gives the tooth much of its shade.' },
+        { title: 'Pigments', desc: 'The oxygen breaks them down, and the tooth becomes lighter and brighter.' },
+      ],
+      caption: 'Magnified section of a tooth during whitening',
+    },
+    session: {
+      eyebrow: 'Step by step',
+      title: 'Your Zoom whitening',
+      accent: 'visit, from start to finish',
+      desc: 'About an hour at the clinic, unhurried, with the result compared against photographs.',
+      steps: [
+        { title: 'Assessment first', desc: 'We check your teeth and gums and look for visible fillings, crowns or veneers, which do not change colour. If anything needs treating first, we will tell you.' },
+        { title: 'Photos of your starting shade', desc: 'We photograph your smile before we begin: the best way to know where we are starting from and how far we can go.' },
+        { title: '45 minutes of gel and LED light', desc: 'We apply the whitening gel to your teeth and the Zoom diode lamp activates it while you relax in the chair.' },
+        { title: 'We compare the result', desc: 'At the end, we put your new shade next to the initial photographs so you can see the change with your own eyes.' },
+      ],
+      diagram: { before: 'Starting shade', after: 'Final shade', light: 'LED LIGHT · 45 MIN' },
+      homeEyebrow: 'Optional',
+      homeTitle: 'If needed, we carry on at home',
+      homeDesc: 'We make you custom-fitted trays and give you an oxygen-releasing gel to wear for 2 or 3 nights, only while you sleep. That way we fine-tune the result until you reach the shade you are after.',
+      homePoints: ['Trays made to fit you', 'Worn only at night', 'We decide together after the visit'],
+      photoAlt: 'Treatment room at Oteo Dental in San José de Valderas (Alcorcón), where Zoom whitening takes place',
+      photoCaption: 'Your visit, at our clinic in San José de Valderas',
+    },
+    fit: {
+      eyebrow: 'Before you start',
+      title: 'Is whitening',
+      accent: 'what you need?',
+      desc: 'Good whitening starts with a good diagnosis. At your assessment we tell you honestly what to expect, and whether there is a better option for you.',
+      yesTitle: 'It is usually a good idea if…',
+      yes: [
+        'Your teeth have yellowed or darkened over the years',
+        'You can see stains from coffee, tea, wine or tobacco',
+        'Your teeth and gums are healthy and you want a brighter smile',
+        'You are about to have veneers or crowns and want to lighten your other teeth first',
+      ],
+      noTitle: 'Worth knowing…',
+      no: [
+        'Fillings, crowns and veneers do not whiten: if they are visible, they may need replacing afterwards to match the new shade',
+        'If there is decay or inflamed gum, we treat that first',
+        'Some very deep stains or very dark teeth respond less well; veneers may be the better answer there',
+        'You may feel some short-lived sensitivity; if your teeth are already sensitive, let us know',
+      ],
+      moreTitle: 'Other options for your smile',
+      veneers: 'If, as well as the colour, you want to change the shape, close gaps or hide stains that will not shift, veneers correct everything at once.',
+      veneersLink: 'All about dental veneers',
+      aesthetic: 'Whitening is only one part: smile design, veneers and gum refinements for a complete result.',
+      budget: 'After your assessment we give you a detailed written quote. Ask us about paying in instalments, too.',
+    },
+    cases: {
+      eyebrow: 'Real cases',
+      title: 'Two patients,',
+      accent: 'one method',
+      desc: 'Photographs taken at our clinic before and after Zoom whitening, with the same framing so the comparison is honest. Drag to see the change.',
+      captions: ['From a yellowish shade to a whiter, brighter smile.', 'Lighter teeth with a more even colour after Zoom whitening.'],
+      seeCase: 'See the full case',
+      allCases: 'See all our before-and-after cases',
+    },
+    care: {
+      eyebrow: 'After whitening',
+      title: 'How long it lasts',
+      accent: 'and how to keep it',
+      desc: 'Whitening is not permanent, but it is long-lasting. How long it holds depends mostly on you: what you eat and drink, whether you smoke and your daily hygiene. These habits make the difference.',
+      tips: [
+        { title: 'Take care in the first hours', desc: 'Straight after treatment it is best to avoid coffee, tea, red wine, cola and strongly coloured food. We will give you specific advice for your case.' },
+        { title: 'Coffee, tea and wine in moderation', desc: 'No need to give them up: having them in moderation and rinsing with water afterwards helps the colour last.' },
+        { title: 'Better without tobacco', desc: 'Tobacco is one of the causes of stains that come back soonest. Stopping is the best thing for your smile and your gums.' },
+        { title: 'Spotless daily hygiene', desc: 'Brush after meals and clean between your teeth with floss or interdental brushes. Less plaque means fewer stains.' },
+        { title: 'Regular hygiene visits', desc: 'A professional clean removes tartar and surface stains that your toothbrush cannot reach.' },
+        { title: 'If it loses its glow, come and see us', desc: 'If over time your smile looks duller, pop in and we will look at how to bring back its brightness.' },
+      ],
+      sensTitle: 'Sensitivity: normal and short-lived',
+      sensDesc: 'Some people find their teeth a little more sensitive to cold during treatment or just after. It passes; if it bothers you, tell us and we will advise you on what to do.',
+    },
+    nearby: {
+      eyebrow: 'Who treats you, and where',
+      title: 'Your whitening,',
+      accent: 'in San José de Valderas',
+      doctor: 'With a Master’s in Aesthetic Dentistry from the Complutense University of Madrid, where he now teaches on the same programme, <strong>Dr Álvaro Oteo</strong> leads cosmetic dentistry at the clinic. He assesses your case, tells you honestly what result is realistic and stays with you until you get there.',
+      local: 'We are on Calle Betanzos in San José de Valderas (Alcorcón), a short walk from the metro. Patients come to us for whitening from all over Alcorcón and the surrounding towns:',
+    },
+    faq: {
+      eyebrow: 'FAQs',
+      title: 'Your questions about',
+      accent: 'teeth whitening',
+      items: [
+        {
+          q: 'How long does a Zoom whitening session take?',
+          a: 'About an hour at the clinic. Around 45 minutes of that is whitening gel activated by the diode lamp; the rest is preparation and comparing the result with the initial photographs.',
+        },
+        {
+          q: 'When will I see the result?',
+          a: 'As soon as the session ends. We photograph your teeth before starting, so at the end we compare your new shade with those images and you see the change there and then. If it needs fine-tuning, you finish it at home with custom-made trays.',
+        },
+        {
+          q: 'Does teeth whitening hurt?',
+          a: 'It is usually painless. Some people notice short-lived sensitivity during treatment or just after, especially to cold. If your teeth are already sensitive, mention it at your assessment.',
+        },
+        {
+          q: 'Does whitening damage tooth enamel?',
+          a: 'No. The Zoom gel releases oxygen, which works on the pigments inside the tooth without wearing away the enamel, as it contains no erosive agents.',
+        },
+        {
+          q: 'How long does teeth whitening last?',
+          a: 'It is not permanent, but it is long-lasting, and it depends mainly on your habits: coffee, tea, red wine and tobacco bring the colour back sooner. With good hygiene, regular hygiene visits and a little moderation, the result holds much better.',
+        },
+        {
+          q: 'Do fillings, crowns or veneers whiten too?',
+          a: `No. Whitening only lightens natural tooth. If you have visible fillings, crowns or veneers, we will tell you at your assessment: sometimes it is worth replacing them afterwards to match the new shade. If you would also like to change the shape, have a look at our ${link('carillas', 'dental veneers')}.`,
+        },
+        {
+          q: 'Will I need to wear trays at home?',
+          a: 'Not always. Only if it is needed to fine-tune the result: in that case we make you custom-fitted trays and give you an oxygen-releasing gel to wear for 2 or 3 nights, only while you sleep.',
+        },
+        {
+          q: 'How is it different from whitening toothpaste?',
+          a: '“Whitening” toothpastes mainly work on surface stains. Professional whitening works on the pigments inside the tooth, with a gel applied and controlled at the clinic after your mouth has been checked.',
+        },
+        {
+          q: 'How much does teeth whitening cost in Alcorcón?',
+          a: `It depends on each case, for example whether it needs finishing at home. After your assessment we give you a detailed written quote with no obligation; see also how ${link('pricing', 'quotes and instalment payments')} work.`,
+        },
+      ],
+    },
+    schema: {
+      procedure: 'Zoom teeth whitening',
+      alt: ['Teeth whitening', 'Zoom whitening', 'Teeth whitening in Alcorcón'],
+      body: 'Teeth',
+      how: 'An oxygen-releasing whitening gel applied for about 45 minutes and activated by a diode LED lamp, in a visit of about an hour at the clinic. If needed, it is completed at home with custom-made trays for 2 or 3 nights.',
+      prep: 'Prior assessment of teeth, gums and restorations, and photographs of the starting shade.',
+      follow: 'Avoid strongly coloured food and drink in the following hours, keep up good daily hygiene and attend regular check-ups.',
+    },
+  },
+} as const)[lang];
+
+/** Responsive sources for a photo with a 640 px WebP and a full-width WebP. */
+const photo = (dir: string, name: string) => ({
+  src: `/img/${dir}/${name}.jpg`,
+  webp: [
+    { src: `/img/${dir}/${name}-640.webp`, w: 640 },
+    { src: `/img/${dir}/${name}.webp`, w: 1400 },
+  ],
+});
+const photos = {
+  zoom: photo('tratamientos', 'blanqueamiento-zoom'),
+};
+const chair = {
+  src: '/img/clinica/gabinete-oteo-dental.jpg',
+  webp: [
+    { src: '/img/clinica/gabinete-oteo-dental-640.webp', w: 640 },
+    { src: '/img/clinica/gabinete-oteo-dental-960.webp', w: 960 },
+  ],
+};
+
+const whiteningCase = caseById('blanqueamiento-dental')!;
+const casesUrl = pathFor('cases', lang);
+const ogImage = whiteningCase.comparisons[0].after.src;
+
+const legendIcons = ['#E2C9AD', '#FFFFFF', '#E7CFA3', '#6E5039'];
+
+// Bespoke 24×24 icons for the aftercare tips (current colour, bronze detail).
+const careIcons = [
+  '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2" stroke="#88664E"/><path d="M10 3h4"/>',
+  '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3" stroke="#88664E"/>',
+  '<path d="M3 15h14v3H3Z"/><path d="M17 15h1.5M20 15h1M18.5 12c0-2 2-2 2-4" stroke="#88664E"/><path d="m4 4 16 16"/>',
+  '<path d="M7 21V9.5a2.5 2.5 0 0 1 5 0V21"/><path d="M7 13h5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5M15 10l2-2" stroke="#88664E"/>',
+  '<path d="M7.5 4.5Q12 3 16.5 4.5c1.6 4 1.8 8.5.6 13.5Q16.5 21 14 21h-.8l-.7-4h-1l-.7 4H10q-2.5 0-3.1-3C5.7 13 5.9 8.5 7.5 4.5Z"/><path d="M18.5 2.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z" stroke="#88664E"/>',
+  '<path d="M12 3v2M12 19v2M4.2 7l1.6 1M18.2 16l1.6 1M3 12h2M19 12h2M4.2 17l1.6-1M18.2 8l1.6-1"/><circle cx="12" cy="12" r="4" stroke="#88664E"/>',
+];
+const careTips = copy.care.tips.map((tip, i) => ({ ...tip, icon: careIcons[i] }));
+
+const moreLinks = [
+  { href: pathFor('carillas', lang), label: copy.fit.veneersLink, text: copy.fit.veneers, icon: 'estetica' as const },
+  { href: pathFor('estetica', lang), label: t('nav.treatments.estetica'), text: copy.fit.aesthetic, icon: 'tooth' as const },
+  { href: pathFor('pricing', lang), label: t('nav.pricing'), text: copy.fit.budget, icon: null },
+];
+
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
+
+const url = absoluteUrl(pathFor('blanqueamiento', lang));
+const teamUrl = absoluteUrl(pathFor('team', lang));
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: copy.meta.title,
+      description: copy.meta.description,
+      inLanguage: HTML_LANG[lang],
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      primaryImageOfPage: absoluteUrl(ogImage),
+      about: { '@id': `${url}#procedure` },
+      mainEntity: { '@id': `${url}#procedure` },
+      specialty: 'https://schema.org/Dentistry',
+      reviewedBy: { '@type': 'Person', '@id': `${teamUrl}#alvaro-oteo-zaccagnini`, name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro') },
+      lastReviewed: '2026-12-02',
+      provider: { '@id': `${SITE_URL}/#dentist` },
+    },
+    {
+      '@type': 'MedicalProcedure',
+      '@id': `${url}#procedure`,
+      name: copy.schema.procedure,
+      alternateName: [...copy.schema.alt],
+      procedureType: 'https://schema.org/NoninvasiveProcedure',
+      bodyLocation: copy.schema.body,
+      howPerformed: copy.schema.how,
+      preparation: copy.schema.prep,
+      followup: copy.schema.follow,
+      image: absoluteUrl(ogImage),
+      url,
+      provider: { '@id': `${SITE_URL}/#dentist` },
+    },
+  ],
+});
+---
+
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={lang}
+  schema={pageSchema}
+  ogImage={ogImage}
+  ogImageAlt={copy.meta.ogAlt}
+>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.hero.badge}
+      title={t('nav.focus.blanqueamiento')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
+      breadcrumbs={[{ label: t('nav.focus.blanqueamiento') }]}
+      highlights={[...copy.hero.highlights]}
+    >
+      <div slot="visual" class="relative">
+        <ShadeFan />
+        <p class="absolute left-0 top-[9%] -rotate-3 rounded-2xl border border-white/10 bg-ink-900/80 px-4 py-2.5 text-[12px] font-semibold text-white shadow-[var(--shadow-elevated)] backdrop-blur-md sm:left-[-4%]">
+          <span class="mr-2 inline-block h-2 w-2 rounded-full bg-champagne align-middle"></span>{copy.hero.chipTop}
+        </p>
+        <p class="font-display absolute bottom-[12%] right-0 rotate-2 rounded-2xl bg-white px-5 py-2.5 text-lg italic text-accent shadow-[var(--shadow-elevated)] sm:right-[-4%]">{copy.hero.chipBottom}</p>
+      </div>
+    </PageHero>
+
+    <!-- What it is + key figures -->
+    <section id="blanqueamiento-zoom" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.intro.eyebrow} title={copy.intro.title} accent={copy.intro.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.08s">
+              <p>{copy.intro.p1}</p>
+              <p set:html={copy.intro.p2} />
+            </div>
+          </div>
+
+          <div class="relative lg:col-span-6" data-reveal="right">
+            <figure class="relative overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-premium)]">
+              <Picture src={photos.zoom.src} webp={photos.zoom.webp} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" alt={copy.intro.photoAlt} width={1400} height={928} class="block aspect-[3/2] h-auto w-full object-cover" />
+              <figcaption class="font-display absolute left-5 top-5 rounded-full border border-white/20 bg-ink-900/55 px-4 py-1.5 text-lg italic text-white backdrop-blur-md">{copy.intro.photoCaption}</figcaption>
+            </figure>
+            <GeoFrames seed={77} depth={4} color="bronze" class="pointer-events-none absolute -right-6 -top-8 h-[120px] w-auto opacity-40" />
+            <dl class="relative -mt-10 grid grid-cols-2 gap-3 px-3 sm:-mt-14 sm:px-6">
+              {copy.intro.facts.map((f, i) => (
+                <div class="rounded-[1.5rem] border border-ink-900/[0.06] bg-white p-5 shadow-[var(--shadow-card)]" data-reveal style={`--d:${0.1 + i * 0.07}s`}>
+                  <dt class="sr-only">{f.label}</dt>
+                  <dd class="font-display text-4xl leading-none text-ink-900 md:text-[2.75rem]">
+                    {Number(f.value) >= 10 ? (
+                      <span class="tabular" data-count={f.value} data-prefix={f.prefix} data-suffix={f.suffix}>{f.prefix}{f.value}{f.suffix}</span>
+                    ) : (
+                      <span class="tabular">{f.prefix}{f.value}{f.suffix}</span>
+                    )}
+                  </dd>
+                  <dd class="mt-2 text-[13.5px] leading-snug text-slate-600" aria-hidden="true">{f.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How whitening works -->
+    <section id="como-funciona" class="scroll-mt-24 section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={61} color="bronze" class="pointer-events-none absolute -right-12 top-12 h-[260px] w-auto opacity-[0.1]" />
+      <div class="container-k relative">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <SectionHeading eyebrow={copy.how.eyebrow} title={copy.how.title} accent={copy.how.accent} description={copy.how.lead} />
+            <ol class="mt-10 space-y-5">
+              {copy.how.legend.map((item, i) => (
+                <li class="flex gap-4" data-reveal style={`--d:${i * 0.07}s`}>
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink-900 text-sm font-bold text-champagne-soft">{i + 1}</span>
+                  <span>
+                    <span class="flex items-center gap-2 font-semibold text-ink-900">
+                      <span class="h-2.5 w-2.5 rounded-sm ring-1 ring-ink-900/15" style={`background:${legendIcons[i]}`} aria-hidden="true"></span>
+                      {item.title}
+                    </span>
+                    <span class="mt-1 block text-[15px] leading-relaxed text-slate-600">{item.desc}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="lg:col-span-7" data-reveal="right">
+            <div class="rounded-[2rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 md:p-8">
+              <WhiteningMechanism />
+              <p class="mt-4 text-center text-[13px] text-slate-500">{copy.how.caption}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The session (dark) -->
+    <section id="sesion" class="scroll-mt-24 relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={12} seed={44} />
+        <GeoFrames seed={152} color="duo" class="absolute -right-10 top-28 h-[240px] w-auto opacity-20" />
+        <GeoFrames seed={17} depth={4} color="white" class="absolute -left-8 bottom-24 h-[200px] w-auto opacity-[0.07]" />
+      </div>
+
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <SectionHeading eyebrow={copy.session.eyebrow} title={copy.session.title} accent={copy.session.accent} description={copy.session.desc} align="center" tone="dark" />
+
+        <ProcessSteps steps={[...copy.session.steps]} tone="dark" class="mt-16" />
+
+        <div class="mt-20 grid gap-6 lg:grid-cols-12">
+          <div class="rounded-[2rem] bg-white p-5 text-ink-900 shadow-[var(--shadow-premium)] md:p-8 lg:col-span-5" data-reveal="left">
+            <ZoomWhitening before={copy.session.diagram.before} after={copy.session.diagram.after} light={copy.session.diagram.light} class="mx-auto max-w-[420px]" />
+          </div>
+
+          <div class="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+            <article class="relative flex flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-xl md:p-8" data-reveal style="--d:.08s">
+              <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-champagne-soft">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-9a8 8 0 0 1 16 0v9" /><path d="M8.5 21v-9a3.5 3.5 0 0 1 7 0v9" /><path d="M19 3.5a2.6 2.6 0 0 0 2 3.6 3.6 3.6 0 1 1-4.4-4.4 2.6 2.6 0 0 0 2.4.8Z" stroke="#D4B08F" /></svg>
+              </span>
+              <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{copy.session.homeEyebrow}</p>
+              <h3 class="mt-2 text-2xl text-white md:text-[1.75rem]">{copy.session.homeTitle}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-white/70">{copy.session.homeDesc}</p>
+              <ul class="mt-auto space-y-2 pt-6 text-sm text-white/85">
+                {copy.session.homePoints.map((p) => (
+                  <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rotate-45 bg-champagne" aria-hidden="true"></span>{p}</li>
+                ))}
+              </ul>
+            </article>
+
+            <figure class="relative min-h-[300px] overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-card)]" data-reveal style="--d:.14s">
+              <Picture src={chair.src} webp={chair.webp} sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" alt={copy.session.photoAlt} width={1920} height={1275} class="absolute inset-0 h-full w-full object-cover object-[30%_50%]" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/90 to-transparent px-6 pb-5 pt-16 font-display text-xl italic leading-snug text-white">{copy.session.photoCaption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Is it right for you? -->
+    <section id="para-quien" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.fit.eyebrow} title={copy.fit.title} accent={copy.fit.accent} description={copy.fit.desc} split />
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          <div class="rounded-[2rem] bg-sand p-7 ring-1 ring-ink-900/5 md:p-9" data-reveal>
+            <h3 class="flex items-center gap-3 font-sans text-xl font-semibold tracking-tight text-ink-900">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-white">
+                <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.4" /></svg>
+              </span>
+              {copy.fit.yesTitle}
+            </h3>
+            <ul class="mt-7 space-y-4">
+              {copy.fit.yes.map((item) => (
+                <li class="flex gap-3.5 leading-relaxed text-slate-700">
+                  <svg class="mt-1 shrink-0 text-accent" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".14" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="rounded-[2rem] border border-ink-900/[0.08] bg-white p-7 shadow-[var(--shadow-soft)] md:p-9" data-reveal style="--d:.08s">
+            <h3 class="flex items-center gap-3 font-sans text-xl font-semibold tracking-tight text-ink-900">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-bronze-pale font-display text-xl italic text-bronze-deep">i</span>
+              {copy.fit.noTitle}
+            </h3>
+            <ul class="mt-7 space-y-4">
+              {copy.fit.no.map((item) => (
+                <li class="flex gap-3.5 leading-relaxed text-slate-700">
+                  <span class="mt-2 h-2 w-2 shrink-0 rotate-45 bg-bronze" aria-hidden="true"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-14" data-reveal>
+          <p class="eyebrow">{copy.fit.moreTitle}</p>
+          <div class="mt-6 grid gap-4 md:grid-cols-3">
+            {moreLinks.map((item, i) => (
+              <a href={item.href} class:list={['group flex items-start gap-4 rounded-[1.5rem] p-6 transition-all duration-500 hover:-translate-y-1', i === 0 ? 'bg-ink text-white shadow-[var(--shadow-elevated)]' : 'border border-ink-900/[0.07] bg-sand/70 hover:border-accent/25 hover:bg-white hover:shadow-[var(--shadow-soft)]']} data-reveal style={`--d:${i * 0.08}s`}>
+                <span class:list={['flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1', i === 0 ? 'bg-white/10 text-champagne-soft ring-white/10' : 'bg-white text-accent ring-accent/10']} style="--icon-accent:#88664E">
+                  {item.icon ? (
+                    <TreatmentIcon name={item.icon} size={28} strokeWidth={1.8} />
+                  ) : (
+                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h17l9 9v27a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" /><path d="M29 5v9h9" /><path d="M16 24h16M16 30h16M16 36h9" stroke="#88664E" /></svg>
+                  )}
+                </span>
+                <span>
+                  <span class:list={['block text-[15px] leading-relaxed', i === 0 ? 'text-white/75' : 'text-slate-600']}>{item.text}</span>
+                  <span class:list={['mt-2 inline-flex items-center gap-1.5 text-sm font-semibold', i === 0 ? 'text-champagne-soft' : 'text-accent']}>
+                    {item.label}
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real cases -->
+    <section id="casos" class="scroll-mt-24 section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={29} color="bronze" class="pointer-events-none absolute -left-14 top-16 h-[240px] w-auto opacity-[0.09]" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.cases.eyebrow} title={copy.cases.title} accent={copy.cases.accent} description={copy.cases.desc} align="center" />
+        <div class="mt-12 grid gap-8 md:grid-cols-2">
+          {whiteningCase.comparisons.map((cmp, i) => (
+            <figure data-reveal style={`--d:${i * 0.1}s`}>
+              <BeforeAfter before={cmp.before} after={cmp.after} sizes="(min-width: 1280px) 590px, (min-width: 768px) 48vw, 100vw" />
+              <figcaption class="mt-5 flex gap-4">
+                <span class="font-display text-3xl italic leading-none text-bronze">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span class="block font-semibold text-ink-900">{whiteningCase.title[lang]} · {cmp.label[lang]}</span>
+                  <span class="mt-1 block text-[15px] leading-relaxed text-slate-600">{copy.cases.captions[i]}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="mt-12 flex flex-col items-start justify-between gap-6 rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-6 shadow-[var(--shadow-soft)] md:flex-row md:items-center md:p-7" data-reveal>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] text-slate-700">
+            {whiteningCase.keys[lang].map((k) => (
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rotate-45 bg-bronze" aria-hidden="true"></span>{k}</li>
+            ))}
+          </ul>
+          <div class="flex shrink-0 flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+            <a href={`${casesUrl}#${whiteningCase.id}`} class="link-u text-accent">{copy.cases.seeCase} →</a>
+            <a href={casesUrl} class="link-u text-ink-900 hover:text-accent">{copy.cases.allCases} →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How long it lasts and how to keep it -->
+    <section id="mantenimiento" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.care.eyebrow} title={copy.care.title} accent={copy.care.accent} description={copy.care.desc} split />
+
+        <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {careTips.map((tip, i) => (
+            <li class="surface-card group flex gap-5 p-6 md:p-7" data-reveal style={`--d:${(i % 3) * 0.07}s`}>
+              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={tip.icon} />
+              </span>
+              <span>
+                <span class="block font-semibold leading-snug text-ink-900">{tip.title}</span>
+                <span class="mt-2 block text-[15px] leading-relaxed text-slate-600">{tip.desc}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="relative mt-8 flex flex-col gap-5 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)] sm:flex-row sm:items-center md:p-8" data-reveal>
+          <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 h-[110px] w-auto opacity-30" />
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-champagne-soft">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4 6.5l16 11M20 6.5l-16 11" /><path d="M10 4l2 2 2-2M10 20l2-2 2 2" stroke="#D4B08F" /></svg>
+          </span>
+          <div class="relative">
+            <p class="font-display text-2xl text-white">{copy.care.sensTitle}</p>
+            <p class="mt-1.5 max-w-3xl text-[15px] leading-relaxed text-white/70">{copy.care.sensDesc}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CareNearby
+      eyebrow={copy.nearby.eyebrow}
+      title={copy.nearby.title}
+      accent={copy.nearby.accent}
+      doctorText={copy.nearby.doctor}
+      localText={copy.nearby.local}
+      towns={['alcorcon', 'mostoles', 'leganes', 'fuenlabrada']}
+      treatment={t('nav.focus.blanqueamiento')}
+      tone="sand"
+    />
+
+    <div class="bg-white pb-10 pt-20 md:pb-14 md:pt-24">
+      <CtaBand />
+    </div>
+
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
+
+    <RelatedTreatments current="estetica" />
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>

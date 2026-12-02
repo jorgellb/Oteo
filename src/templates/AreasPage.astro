@@ -22,7 +22,7 @@ import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TOWN_KEYS, TREATMENTS, type 
 import { TOWNS, TRANSIT, fill, walkMinutes } from '../data/towns';
 import { TOWN_CONTENT, type TownCtx } from '../data/townContent';
 import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
-import { TEAM } from '../data/team';
+import { TEAM, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -76,7 +76,7 @@ const copy = {
     whyAccent: 'el trayecto',
     why: [
       ['Más de 35 años de historia', 'El Dr. Jesús Oteo Calatayud abrió la clínica en San José de Valderas con una idea: una odontología de calidad para la gente de aquí.'],
-      ['Una familia de dentistas', `${doctors.map((d) => d.name.replace(/^Dra?\. /, '').split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' y $1')} Oteo, de una de las familias con más dentistas de España.`],
+      ['Una familia de dentistas', `${doctors.map((d) => displayName(d, lang).replace(/^Dra?\. /, '').split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' y $1')} Oteo, de una de las familias con más dentistas de España.`],
       ['Todas las especialidades', `${TREATMENTS.length} especialidades bajo el mismo techo: de la primera visita del bebé a los implantes.`],
       ['Tecnología que se nota', 'Escáner intraoral en menos de un minuto, radiografía panorámica, Digital Smile Design y blanqueamiento Zoom.'],
     ],
@@ -117,7 +117,7 @@ const copy = {
     whyAccent: 'the journey',
     why: [
       ['Over 35 years of history', 'Dr Jesús Oteo Calatayud opened the clinic in San José de Valderas with one idea: quality dentistry for the people who live here.'],
-      ['A family of dentists', `${doctors.map((d) => d.name.replace(/^Dra?\. /, '').split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' and $1')} Oteo, from one of the families with the most dentists in Spain.`],
+      ['A family of dentists', `${doctors.map((d) => displayName(d, lang).replace(/^Dra?\. /, '').split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' and $1')} Oteo, from one of the families with the most dentists in Spain.`],
       ['Every speciality', `${TREATMENTS.length} specialities under one roof: from a baby’s first visit to implants.`],
       ['Technology you notice', 'An intraoral scanner that takes under a minute, panoramic X-rays, Digital Smile Design and Zoom whitening.'],
     ],

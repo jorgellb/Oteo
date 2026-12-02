@@ -23,7 +23,7 @@ import ScannerArt from '../components/clinic/ScannerArt.astro';
 import { LINE_COLORS, walkMinutes } from '../components/clinic/metro';
 import type { PanoramaItem } from '../components/clinic/types';
 import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
-import { TEAM } from '../data/team';
+import { TEAM, displayName } from '../data/team';
 import { CLINIC, TRANSIT } from '../data/towns';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS } from '../i18n/routes';
@@ -534,7 +534,7 @@ const pageSchema = JSON.stringify({
       })),
       image: absoluteUrl(facade.src),
       photo: { '@id': `${url}#gallery` },
-      employee: doctors.map((m) => ({ '@type': 'Person', name: m.name.replace(/^Dra?\.\s*/, ''), jobTitle: t(m.role) })),
+      employee: doctors.map((m) => ({ '@type': 'Person', name: displayName(m, lang).replace(/^Dra?\.\s*/, ''), jobTitle: t(m.role) })),
     },
     {
       '@type': 'ImageGallery',
@@ -662,7 +662,7 @@ const pillarIcons = [
                 </ul>
                 <div class="min-w-[11rem] flex-1">
                   <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{t('team.factor')}</p>
-                  <p class="mt-1 text-[15px] font-semibold text-ink-900">{list(TEAM.map((m) => m.name.replace(/^Dra?\.\s*/, '').split(' ')[0]))}</p>
+                  <p class="mt-1 text-[15px] font-semibold text-ink-900">{list(TEAM.map((m) => displayName(m, lang).replace(/^Dra?\.\s*/, '').split(' ')[0]))}</p>
                 </div>
                 <a href={pathFor('team', lang)} class="btn btn-dark !px-5 !py-3 text-sm">
                   {copy.meetTeam}

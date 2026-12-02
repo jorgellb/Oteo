@@ -17,7 +17,7 @@ import GumGraft from '../components/svg/GumGraft.astro';
 import BeforeAfter from '../components/cases/BeforeAfter.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
-import { member } from '../data/team';
+import { member, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -71,6 +71,10 @@ const copy = ({
       xrayParts: ['Muela del juicio retenida', 'Segundo molar', 'Nervio dentario inferior'],
       reasonsTitle: 'Cuándo recomendamos extraerlas',
       reasons: ['Falta de espacio en la arcada', 'Infecciones o inflamación repetidas', 'Riesgo para la muela vecina o quistes', 'Antes de un tratamiento de ortodoncia'],
+      more: {
+        title: 'Todo sobre la extracción de muelas del juicio',
+        desc: 'Señales de alerta, diagnóstico con radiografía panorámica, cómo es la intervención y cuidados para la recuperación.',
+      },
     },
     grafts: {
       eyebrow: 'Cirugía regenerativa',
@@ -197,6 +201,10 @@ const copy = ({
       xrayParts: ['Impacted wisdom tooth', 'Second molar', 'Inferior alveolar nerve'],
       reasonsTitle: 'When we recommend removing them',
       reasons: ['Not enough room in the jaw', 'Repeated infection or swelling', 'Risk to the next molar, or cysts', 'Before orthodontic treatment'],
+      more: {
+        title: 'All about wisdom tooth removal',
+        desc: 'Warning signs, diagnosis with a panoramic X-ray, what the procedure involves and how to look after yourself while you heal.',
+      },
     },
     grafts: {
       eyebrow: 'Regenerative surgery',
@@ -406,7 +414,7 @@ const pageSchema = JSON.stringify({
     howPerformed: copy.day.phases[1].desc,
     followup: copy.day.phases[2].desc,
   },
-  reviewedBy: { '@type': 'Person', name: alvaro.name.replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
+  reviewedBy: { '@type': 'Person', name: displayName(alvaro, lang).replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
   provider: { '@id': `${SITE_URL}/#dentist` },
   lastReviewed: '2026-12-02',
 });
@@ -457,7 +465,7 @@ const caseImg = (src: string, alt: string, webp?: { src: string; w: number }[]) 
                   class="aspect-[4/5] w-full object-cover object-top"
                 />
                 <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 px-5 py-4 backdrop-blur-md">
-                  <p class="font-display text-xl text-ink-900">{alvaro.name}</p>
+                  <p class="font-display text-xl text-ink-900">{displayName(alvaro, lang)}</p>
                   <p class="mt-0.5 text-sm font-semibold text-accent">{t(alvaro.role)}</p>
                 </div>
               </div>
@@ -478,7 +486,7 @@ const caseImg = (src: string, alt: string, webp?: { src: string; w: number }[]) 
               <figure class="relative mt-10 rounded-[1.75rem] bg-sand p-7 pl-16 md:p-8 md:pl-20" data-reveal style="--d:.15s">
                 <svg class="absolute left-6 top-8 h-7 w-8 text-bronze md:left-8" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
                 <blockquote class="font-display text-2xl italic leading-relaxed text-ink-900 md:text-[1.7rem]">{t(alvaro.quote)}</blockquote>
-                <figcaption class="mt-3 text-sm text-slate-500">— {alvaro.name}</figcaption>
+                <figcaption class="mt-3 text-sm text-slate-500">— {displayName(alvaro, lang)}</figcaption>
               </figure>
             )}
             <p class="mt-8 leading-relaxed text-slate-600" data-reveal style="--d:.2s">
@@ -624,6 +632,22 @@ const caseImg = (src: string, alt: string, webp?: { src: string; w: number }[]) 
             ))}
           </ul>
         </div>
+
+        <!-- Featured link to the dedicated wisdom teeth page -->
+        <a href={pathFor('muelas', lang)} class="group mt-6 flex items-center gap-5 rounded-[1.75rem] border border-accent/15 bg-champagne-pale/40 p-5 transition-all duration-500 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-white hover:shadow-[var(--shadow-soft)] md:p-6" data-reveal>
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink text-champagne-soft">
+            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              {procedureIcons[0].map((g) => <path d={g.d} {...glyph({ ...g, bronze: false })} />)}
+            </svg>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block font-display text-2xl leading-tight text-ink-900 md:text-[1.75rem]">{copy.wisdom.more.title} <span class="text-bronze" aria-hidden="true">→</span></span>
+            <span class="mt-1 block text-[15px] leading-snug text-slate-600">{copy.wisdom.more.desc}</span>
+          </span>
+          <span class="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink-900/10 bg-white text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white sm:flex" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </a>
       </div>
     </section>
 

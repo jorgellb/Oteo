@@ -16,7 +16,7 @@ import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
-import { member } from '../data/team';
+import { member, displayName } from '../data/team';
 import { caseById } from '../data/cases';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
@@ -26,13 +26,13 @@ const t = useTranslations(lang);
 
 const alvaro = member('alvaro');
 /** "Dr." is Spanish; British English uses "Dr" without a full stop. */
-const alvaroName = lang === 'en' ? alvaro.name.replace(/^Dra?\.\s*/, 'Dr ') : alvaro.name;
+const alvaroName = lang === 'en' ? displayName(alvaro, lang).replace(/^Dra?\.\s*/, 'Dr ') : displayName(alvaro, lang);
 
 // Everything this page says, in both languages. Facts come from oteodental.com.
 const copy = ({
   es: {
     meta: {
-      title: 'Estética dental y carillas en Alcorcón | Oteo Dental',
+      title: 'Estética dental en Alcorcón: diseño de sonrisa | Oteo Dental',
       description:
         'Carillas de porcelana y composite, blanqueamiento Zoom en una sesión y Digital Smile Design en Alcorcón, con el Dr. Álvaro Oteo, Máster en Estética (UCM).',
       ogAlt: 'Sonrisa natural tras un tratamiento de estética dental en Oteo Dental, Alcorcón',
@@ -94,6 +94,8 @@ const copy = ({
       casesEyebrow: 'Casos reales',
       casesTitle: 'Lo más importante es saber de dónde partimos',
       casesAccent: 'y hasta dónde podemos llegar',
+      more: 'Todo sobre el blanqueamiento dental',
+      moreHint: 'La sesión paso a paso, para quién es, cuánto dura y cómo mantenerlo',
     },
     veneers: {
       eyebrow: 'Carillas dentales',
@@ -126,6 +128,8 @@ const copy = ({
       porcelainCase: 'Manchas, tinciones y dientes separados, corregidos de una vez.',
       compositeCase: 'Dos bordes reconstruidos y una carilla en un lateral más pequeño, sin desgastar el diente.',
       seeCase: 'Ver el caso completo',
+      more: 'Todo sobre las carillas dentales',
+      moreHint: 'Porcelana o composite, el proceso, los cuidados y las preguntas más frecuentes',
     },
     pink: {
       eyebrow: 'Estética rosa',
@@ -194,7 +198,7 @@ const copy = ({
   },
   en: {
     meta: {
-      title: 'Cosmetic Dentistry & Veneers in Alcorcón | Oteo Dental',
+      title: 'Cosmetic Dentistry in Alcorcón, Madrid | Oteo Dental',
       description:
         'Porcelain and composite veneers, one-visit Zoom whitening and Digital Smile Design in Alcorcón, Madrid, with Dr Álvaro Oteo (MSc Aesthetic Dentistry).',
       ogAlt: 'A natural smile after cosmetic dental treatment at Oteo Dental, Alcorcón',
@@ -256,6 +260,8 @@ const copy = ({
       casesEyebrow: 'Real cases',
       casesTitle: 'It all starts with knowing where we begin',
       casesAccent: 'and how far we can go',
+      more: 'All about teeth whitening',
+      moreHint: 'The visit step by step, who it suits, how long it lasts and how to keep it',
     },
     veneers: {
       eyebrow: 'Dental veneers',
@@ -288,6 +294,8 @@ const copy = ({
       porcelainCase: 'Stains, discolouration and gaps, all corrected in one go.',
       compositeCase: 'Two edges rebuilt and a veneer on an undersized lateral incisor, with no drilling.',
       seeCase: 'See the full case',
+      more: 'All about dental veneers',
+      moreHint: 'Porcelain or composite, the process, aftercare and the most common questions',
     },
     pink: {
       eyebrow: 'Gum aesthetics',
@@ -651,6 +659,16 @@ const pageSchema = JSON.stringify({
                 ))}
               </ol>
             </div>
+
+            <a href={pathFor('blanqueamiento', lang)} class="group mt-6 flex items-center justify-between gap-5 rounded-[1.75rem] bg-ink px-7 py-6 text-white shadow-[var(--shadow-elevated)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-premium)]" data-reveal style="--d:.16s">
+              <span>
+                <span class="font-display block text-2xl leading-tight text-white">{copy.whitening.more}</span>
+                <span class="mt-1.5 block text-[14px] leading-snug text-white/65">{copy.whitening.moreHint}</span>
+              </span>
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-champagne-soft ring-1 ring-white/15 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-bronze group-hover:text-white" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </a>
           </div>
 
           <div class="grid content-start gap-5 sm:grid-cols-2 lg:col-span-6">
@@ -757,6 +775,16 @@ const pageSchema = JSON.stringify({
             </tbody>
           </table>
         </div>
+
+        <a href={pathFor('carillas', lang)} class="group mx-auto mt-6 flex max-w-4xl items-center justify-between gap-5 rounded-[1.75rem] border border-champagne/25 bg-white/[0.07] px-7 py-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-champagne/50 hover:bg-white/[0.1]" data-reveal>
+          <span>
+            <span class="font-display block text-2xl leading-tight text-white">{copy.veneers.more}</span>
+            <span class="mt-1.5 block text-[14px] leading-snug text-white/65">{copy.veneers.moreHint}</span>
+          </span>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-bronze text-white shadow-[var(--shadow-bronze)] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        </a>
 
         <!-- Veneer cases -->
         <div class="mt-20">

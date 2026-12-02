@@ -6,7 +6,7 @@
  * treatment passes authority to the local landing pages.
  */
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { RELATED, TREATMENTS, TOWN_KEYS, pathFor, type TreatmentKey } from '../../i18n/routes';
+import { RELATED, TREATMENTS, TOWN_KEYS, FOCUS, pathFor, routeKeyFromPath, type TreatmentKey } from '../../i18n/routes';
 import { TOWNS, fill } from '../../data/towns';
 import SectionHeading from './SectionHeading.astro';
 import TreatmentIcon from '../svg/TreatmentIcon.astro';
@@ -21,6 +21,8 @@ const t = useTranslations(lang);
 
 const related = RELATED[current].map((key) => TREATMENTS.find((tr) => tr.key === key)!);
 const homeTreatments = pathFor('treatments', lang);
+const here = routeKeyFromPath(Astro.url.pathname);
+const focus = FOCUS.filter((f) => f.key !== here);
 ---
 
 <section class="section-y relative overflow-hidden bg-white">
@@ -56,6 +58,15 @@ const homeTreatments = pathFor('treatments', lang);
       <a href={pathFor('team', lang)} class="link-u text-ink-900 hover:text-accent">{t('team.cta')} →</a>
       <a href={pathFor('pricing', lang)} class="link-u text-ink-900 hover:text-accent">{t('nav.pricing')} →</a>
     </div>
+
+    <nav class="mt-8 flex flex-wrap items-center gap-2" aria-label={t('nav.focus.title')} data-reveal>
+      <span class="mr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('nav.focus.title')}</span>
+      {focus.map((f) => (
+        <a href={pathFor(f.key, lang)} class="inline-flex rounded-lg border border-ink-900/10 px-3.5 py-2 text-[13.5px] font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">
+          {t(f.label as any)}
+        </a>
+      ))}
+    </nav>
 
     <nav class="mt-8 rounded-[1.25rem] bg-sand p-6 md:p-7" aria-label={t('areas.nav')} data-reveal>
       <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">

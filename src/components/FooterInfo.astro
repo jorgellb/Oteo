@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-import { pathFor, routeKeyFromPath, ROUTES, LANGS, TREATMENTS, TOWN_KEYS } from '../i18n/routes';
+import { pathFor, routeKeyFromPath, ROUTES, LANGS, TREATMENTS, TOWN_KEYS, FOCUS } from '../i18n/routes';
 import { TOWNS } from '../data/towns';
 import GeoFrames from './svg/GeoFrames.astro';
 import SmileCurve from './svg/SmileCurve.astro';
@@ -75,6 +75,11 @@ const languageNames: Record<string, string> = { es: 'Español', en: 'English' };
             </li>
           ))}
         </ul>
+        <p class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px]">
+          {FOCUS.map((f) => (
+            <a href={pathFor(f.key, lang)} class="link-u text-white/60 hover:text-white" aria-current={currentKey === f.key ? 'page' : undefined}>{t(f.label as any)}</a>
+          ))}
+        </p>
       </nav>
 
       <nav class="lg:col-span-2" aria-label={t('footer.col.clinic')}>

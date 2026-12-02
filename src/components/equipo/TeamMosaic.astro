@@ -7,6 +7,8 @@
  * A slowly turning seal recalls the clinic's 35+ years in San José de Valderas.
  * Decorative: the page describes every person in text.
  */
+import { getLangFromUrl } from '../../i18n/utils';
+import { displayName } from '../../data/team';
 import Picture from '../ui/Picture.astro';
 import type { TeamMember } from '../../data/team';
 
@@ -17,6 +19,7 @@ interface Props {
   sealValue: string;
 }
 
+const lang = getLangFromUrl(Astro.url);
 const { members, seal, sealValue } = Astro.props;
 
 // Quadrants (percent of the square): photos leave an 8% gutter in the middle.
@@ -26,7 +29,7 @@ const cells = [
   { x: 6, y: 54 },
   { x: 54, y: 54 },
 ];
-const firstName = (m: TeamMember) => m.name.replace(/^Dra?\.\s*/, '').split(' ')[0];
+const firstName = (m: TeamMember) => displayName(m, lang).replace(/^Dra?\.\s*/, '').split(' ')[0];
 const webp = (src: string) => {
   const base = src.replace(/\.jpe?g$/i, '');
   return [{ src: `${base}-480.webp`, w: 480 }, { src: `${base}.webp`, w: 1000 }];

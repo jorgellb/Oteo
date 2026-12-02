@@ -215,13 +215,13 @@ const DOCTOR_INFO: Record<DoctorId, { treatments: TreatmentKey[]; alumni: string
 };
 
 const slug = (m: TeamMember) =>
-  m.name
+  displayName(m)
     .replace(/^Dra?\.\s*/, '')
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/\s+/g, '-');
-const plainName = (m: TeamMember) => m.name.replace(/^Dra?\.\s*/, '');
+const plainName = (m: TeamMember) => displayName(m).replace(/^Dra?\.\s*/, '');
 // British English writes "Dr" for both doctors, without a full stop.
 const displayName = (m: TeamMember) => (lang === 'en' ? m.name.replace(/^Dra?\.\s*/, 'Dr ') : m.name);
 const founder = lang === 'en' ? 'Dr Jesús Oteo Calatayud' : 'Dr. Jesús Oteo Calatayud';
@@ -254,7 +254,7 @@ const pageSchema = JSON.stringify({
       name: plainName(d),
       givenName: plainName(d).split(' ')[0],
       familyName: 'Oteo Zaccagnini',
-      honorificPrefix: lang === 'en' ? 'Dr' : d.name.startsWith('Dra.') ? 'Dra.' : 'Dr.',
+      honorificPrefix: lang === 'en' ? 'Dr' : displayName(d).startsWith('Dra.') ? 'Dra.' : 'Dr.',
       jobTitle: t(d.role),
       image: absoluteUrl(d.image),
       url: `${url}#${d.anchor}`,
@@ -495,7 +495,7 @@ const pageSchema = JSON.stringify({
             <MonogramPortrait src={monica.image} alt={alt(monica)} sizes="(min-width: 1024px) 380px, 84vw" />
           </div>
           <div class="lg:col-span-3" data-reveal style="--d:.1s">
-            <h3 class="text-4xl leading-tight text-ink-900">{monica.name}</h3>
+            <h3 class="text-4xl leading-tight text-ink-900">{displayName(monica)}</h3>
             <p class="mt-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-accent">{t(monica.role)}</p>
             <p class="mt-5 text-[16px] leading-relaxed text-slate-600">{copy.staffBio}</p>
             <div class="mt-7 flex flex-col items-start gap-3">

@@ -1,0 +1,103 @@
+---
+/**
+ * The crown of an upper front tooth in profile (lip side on the left), in
+ * three states, to compare veneer materials:
+ * - `natural`: the starting tooth, with a stained, uneven surface.
+ * - `porcelain`: minimal preparation of the visible face (dashed line = the
+ *   original contour) and a thin laboratory-made shell bonded on top.
+ * - `composite`: the tooth untouched, with composite added layer by layer.
+ * The shell glides in when the figure scrolls into view (reduced motion: in
+ * place). Ids are prefixed with the variant, so all three can share a page.
+ */
+interface Props {
+  variant: 'natural' | 'porcelain' | 'composite';
+  class?: string;
+}
+
+const { variant, class: className = '' } = Astro.props;
+const id = (s: string) => `vp-${variant}-${s}`;
+
+// Labial surface of the crown (top = gum margin, bottom = biting edge), shifted by dx.
+const labial = (dx: number) =>
+  `${72 + dx} 40C${64 + dx} 72 ${60 + dx} 102 ${62 + dx} 140C${64 + dx} 180 ${74 + dx} 208 ${86 + dx} 222`;
+const labialUp = (dx: number) =>
+  `${86 + dx} 224C${74 + dx} 208 ${64 + dx} 180 ${62 + dx} 140C${60 + dx} 102 ${64 + dx} 72 ${72 + dx} 40`;
+
+const CROWN = `M${labial(0)}Q92 230 98 222C104 196 112 168 126 140C136 120 140 96 134 74C132 56 130 46 128 36C126 24 122 10 120 0H80C76 14 73 28 72 40Z`;
+const DENTIN = 'M84 0C80 30 75 70 75 108C75 150 82 188 92 208C98 188 105 166 114 146C123 126 126 100 123 74C121 50 118 24 116 0Z';
+const PULP = 'M94 0C92 22 92 44 95 66C97 74 101 74 103 66C106 44 106 22 104 0Z';
+const GUM_LABIAL = 'M0 0H80C77 16 74 30 72 40Q70 50 61 51Q32 46 0 36Z';
+const GUM_LINGUAL = 'M200 0H120C123 14 126 26 128 36Q132 51 141 53Q170 50 200 40Z';
+
+/** Shell between two offsets of the labial surface, wrapping the biting edge. */
+const shell = (inner: number, outer: number) =>
+  `M${labial(inner)}Q95 233 99 224L102 226Q97 238 ${82 + outer} 230L${labialUp(outer)}Z`;
+
+const prepared = variant === 'porcelain';
+const added = variant !== 'natural';
+const SHELL = variant === 'porcelain' ? shell(3, -6) : shell(0, -7);
+---
+
+<svg viewBox="22 0 156 246" class:list={['veneer-profile block h-auto w-full', className]} fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <linearGradient id={id('enamel')} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color={variant === 'natural' ? '#E9D9BC' : '#FBF8F2'} />
+      <stop offset="1" stop-color="#EFE6D8" />
+    </linearGradient>
+    <linearGradient id={id('shell')} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color={variant === 'porcelain' ? '#EDE1D2' : '#F3EADF'} />
+    </linearGradient>
+    <linearGradient id={id('gum')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4877A" />
+      <stop offset="1" stop-color="#DFAC9D" />
+    </linearGradient>
+    <linearGradient id={id('fade')} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id={id('clip')}><path d={SHELL} /></clipPath>
+  </defs>
+
+  <!-- tooth -->
+  <path d={CROWN} fill={`url(#${id('enamel')})`} stroke="#1D2125" stroke-opacity=".28" stroke-width="1.2" />
+  <path d={DENTIN} fill="#EEDDBF" fill-opacity=".8" />
+  <path d={PULP} fill="#D59A8A" fill-opacity=".8" />
+
+  {variant === 'natural' && (
+    <g>
+      <path d={`M${labial(1.5)}`} stroke="#A9835A" stroke-opacity=".55" stroke-width="3.2" />
+      <path d="M66 96q4 6 1 13M64 152q5 5 2 12" stroke="#8D6B47" stroke-opacity=".5" stroke-width="2.4" />
+    </g>
+  )}
+
+  {added && (
+    <g class="vp-shell">
+      <path d={SHELL} fill={`url(#${id('shell')})`} stroke={variant === 'porcelain' ? '#B08B69' : '#C9A27E'} stroke-width="1.3" />
+      {variant === 'composite' ? (
+        <g clip-path={`url(#${id('clip')})`} stroke="#C9A27E" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 3">
+          <path d={`M${labial(-2.4)}`} />
+          <path d={`M${labial(-4.8)}`} />
+        </g>
+      ) : (
+        <path d="M60 88C57 112 58 140 62 160" stroke="#FFFFFF" stroke-width="2.4" />
+      )}
+    </g>
+  )}
+
+  {prepared && <path d={`M${labial(0)}`} stroke="#7A5B43" stroke-width="1.3" stroke-dasharray="3 3.5" />}
+
+  <!-- gum, and a soft fade where the drawing is cut -->
+  <path d={GUM_LABIAL} fill={`url(#${id('gum')})`} />
+  <path d={GUM_LINGUAL} fill={`url(#${id('gum')})`} />
+  <rect x="0" y="0" width="200" height="26" fill={`url(#${id('fade')})`} />
+</svg>
+
+<style>
+  .veneer-profile .vp-shell { opacity: 1; }
+  :global(.visible) .veneer-profile .vp-shell { animation: vp-in 1.6s var(--ease-out-expo) 0.3s both; }
+  @keyframes vp-in { from { opacity: 0; transform: translateX(-26px); } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.visible) .veneer-profile .vp-shell { animation: none; }
+  }
+</style>

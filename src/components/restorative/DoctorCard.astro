@@ -4,7 +4,7 @@
  * they do in this treatment, a short text and their published credentials.
  */
 import Picture from '../ui/Picture.astro';
-import { member, type TeamMember } from '../../data/team';
+import { member, displayName, type TeamMember } from '../../data/team';
 import { getLangFromUrl, useTranslations, type TranslationKey } from '../../i18n/utils';
 
 interface Props {
@@ -45,7 +45,7 @@ const creds = (credentials ?? doc.credentials?.map((_, i) => i) ?? [])
     </div>
     <div class="pb-6">
       <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{label}</p>
-      <h3 class="mt-2 text-2xl leading-tight text-ink-900 md:text-[1.7rem]">{doc.name}</h3>
+      <h3 class="mt-2 text-2xl leading-tight text-ink-900 md:text-[1.7rem]">{displayName(doc, lang)}</h3>
       <p class="mt-1 text-sm text-slate-500">{t(doc.role)}</p>
     </div>
   </div>

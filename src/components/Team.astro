@@ -6,7 +6,7 @@
  */
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor } from '../i18n/routes';
-import { TEAM } from '../data/team';
+import { TEAM, displayName } from '../data/team';
 import SectionHeading from './ui/SectionHeading.astro';
 import Picture from './ui/Picture.astro';
 
@@ -31,7 +31,7 @@ const t = useTranslations(lang);
                   src={m.image}
                   webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }, { src: m.image.replace('.jpg', '.webp'), w: 1000 }]}
                   sizes="(min-width: 1024px) 290px, 45vw"
-                  alt={`${m.name}, ${t(m.role)} – Oteo Dental, Alcorcón`}
+                  alt={`${displayName(m, lang)}, ${t(m.role)} – Oteo Dental, Alcorcón`}
                   width={1000}
                   height={1000}
                   class="aspect-[4/5] w-full object-cover object-[50%_25%] saturate-[0.85] transition-all duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:saturate-100 group-focus-visible:scale-[1.04]"
@@ -46,7 +46,7 @@ const t = useTranslations(lang);
               <span class="team-o pointer-events-none absolute -left-2.5 -top-2.5 h-[62%] w-[70%] border-[5px] border-bronze" aria-hidden="true"></span>
               <span class="team-d pointer-events-none absolute -bottom-2.5 -right-2.5 h-[55%] w-[62%] border-[5px] border-slate-logo" aria-hidden="true"></span>
             </div>
-            <h3 class="mt-6 font-sans text-lg font-semibold leading-snug tracking-tight sm:text-xl">{m.name}</h3>
+            <h3 class="mt-6 font-sans text-lg font-semibold leading-snug tracking-tight sm:text-xl">{displayName(m, lang)}</h3>
             <p class="mt-1.5 text-[12.5px] font-medium uppercase leading-snug tracking-[0.12em] text-accent">{t(m.role)}</p>
           </article>
         </li>

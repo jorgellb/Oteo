@@ -1,0 +1,150 @@
+---
+/**
+ * Hero artwork for the veneers page: an upper front tooth seen in profile
+ * (lip side on the left) inside its gum and bone, with a thin porcelain veneer
+ * that glides onto the visible surface. A dashed line marks the original
+ * contour (minimal preparation). Plays once on load; reduced motion shows the
+ * veneer in place. Ids use `vh-`.
+ */
+interface Props {
+  class?: string;
+  /** Accessible name; when absent the artwork is decorative. */
+  title?: string;
+}
+
+const { class: className = '', title } = Astro.props;
+
+// Tooth in profile: crown down, root up, labial surface on the left.
+const TOOTH =
+  'M226 388C214 382 205 356 203 326C202 300 206 278 214 262C222 210 236 140 247 108Q251 98 255 108C266 140 278 210 282 266C292 280 294 296 286 308C270 330 246 356 234 384Q231 392 226 388Z';
+const ENAMEL =
+  'M214 262C206 278 202 300 203 326C205 356 214 382 226 388Q231 392 234 384C246 356 270 330 286 308C294 296 292 280 282 266C281 282 279 294 272 304C258 324 244 348 234 366C222 350 215 330 214 306C213 288 213 274 214 262Z';
+const PULP = 'M250 120C246 160 242 220 242 280C242 300 245 314 249 322C254 314 258 300 258 280C258 220 254 160 250 120Z';
+const VENEER =
+  'M209 272C204 290 202 306 203 326C205 356 214 382 226 388Q231 391 234 385L238 389Q231 401 219 397C203 389 194 358 194 326C194 304 197 288 203 270Z';
+const ORIGINAL = 'M206 278C201 296 199 310 200 326C202 352 209 374 219 386';
+const GUM_LABIAL = 'M140 96H246V200L213 273Q205 278 195 274C168 264 146 244 142 208Z';
+const GUM_LINGUAL = 'M254 96H342C344 180 338 232 320 262C309 280 298 288 289 286L280 200Z';
+const BONE_LABIAL = 'M156 96H246V196L222 244C200 236 176 216 164 186C158 160 156 128 156 96Z';
+const BONE_LINGUAL = 'M254 96H326C328 168 322 210 304 236L285 250L276 196Z';
+---
+
+<svg
+  viewBox="0 0 480 480"
+  class:list={['veneer-hero block h-auto w-full', className]}
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+>
+  <defs>
+    <linearGradient id="vh-plinth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B3136" />
+      <stop offset="1" stop-color="#1A1E22" />
+    </linearGradient>
+    <linearGradient id="vh-enamel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#EFE8DC" />
+    </linearGradient>
+    <linearGradient id="vh-porcelain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" />
+      <stop offset=".55" stop-color="#FBF7F1" />
+      <stop offset="1" stop-color="#EBDCCB" />
+    </linearGradient>
+    <linearGradient id="vh-gum" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9C6558" />
+      <stop offset="1" stop-color="#D59F90" />
+    </linearGradient>
+    <linearGradient id="vh-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A3035" />
+      <stop offset=".25" stop-color="#2A3035" stop-opacity=".9" />
+      <stop offset="1" stop-color="#2A3035" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="vh-bone" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.8" fill="#9C8466" fill-opacity=".45" />
+      <circle cx="11" cy="10" r="1.2" fill="#9C8466" fill-opacity=".35" />
+    </pattern>
+    <radialGradient id="vh-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E2C9AD" stop-opacity=".3" />
+      <stop offset="1" stop-color="#E2C9AD" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- backdrop -->
+  <rect x="52" y="48" width="376" height="384" rx="56" stroke="#E2C9AD" stroke-opacity=".22" stroke-dasharray="2 9" />
+  <rect x="84" y="78" width="312" height="330" rx="44" fill="url(#vh-plinth)" stroke="#FFFFFF" stroke-opacity=".08" />
+  <circle cx="236" cy="300" r="130" fill="url(#vh-glow)" />
+
+  <!-- gum and bone around the root (cutaway) -->
+  <path d={GUM_LABIAL} fill="url(#vh-gum)" />
+  <path d={GUM_LINGUAL} fill="url(#vh-gum)" />
+  <path d={BONE_LABIAL} fill="#CDB89B" />
+  <path d={BONE_LINGUAL} fill="#CDB89B" />
+  <path d={BONE_LABIAL} fill="url(#vh-bone)" />
+  <path d={BONE_LINGUAL} fill="url(#vh-bone)" />
+
+  <!-- tooth: dentin, enamel cap, pulp -->
+  <path d={TOOTH} fill="#EFE2CB" stroke="#1D2125" stroke-opacity=".25" stroke-width="1.2" />
+  <path d={ENAMEL} fill="url(#vh-enamel)" />
+  <path d={PULP} fill="#D59A8A" fill-opacity=".85" />
+  <path d="M214 262Q248 270 282 266" stroke="#B7976B" stroke-opacity=".55" stroke-dasharray="2 3" />
+  <rect x="120" y="90" width="240" height="70" fill="url(#vh-fade)" />
+
+  <!-- veneer gliding into place -->
+  <g class="vh-veneer">
+    <path d={VENEER} fill="url(#vh-porcelain)" stroke="#C9A27E" stroke-width="1.4" />
+    <path d="M198 312C196 330 198 352 204 370" stroke="#FFFFFF" stroke-width="2.4" />
+    <path class="vh-glint" d="M199 296C195 318 195 348 202 370" stroke="#FFFFFF" stroke-width="4" stroke-opacity=".9" pathLength="1" />
+  </g>
+
+  <!-- original contour (minimal preparation) -->
+  <path d={ORIGINAL} stroke="#88664E" stroke-width="1.4" stroke-dasharray="3 3.5" />
+
+  <!-- guides -->
+  <path d="M118 336H182" stroke="#E2C9AD" stroke-opacity=".5" stroke-dasharray="2 4" />
+  <circle cx="194" cy="336" r="4.5" fill="#1D2125" stroke="#E2C9AD" stroke-width="1.6" />
+  <path d="M300 300H362" stroke="#E2C9AD" stroke-opacity=".35" stroke-dasharray="2 4" />
+  <circle cx="288" cy="300" r="4" fill="#1D2125" stroke="#E2C9AD" stroke-opacity=".7" stroke-width="1.4" />
+
+  <!-- sparkles -->
+  <g class="vh-spark">
+    <path d="M168 392l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6Z" fill="#E2C9AD" class="animate-twinkle" />
+    <path d="M330 168l1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2-5.2-1.8 5.2-1.8Z" fill="#C9A27E" class="animate-twinkle" style="animation-delay:-1.4s" />
+  </g>
+  <rect x="404" y="122" width="9" height="9" rx="1.5" stroke="#C9A27E" stroke-opacity=".6" transform="rotate(12 408 126)" />
+  <rect x="64" y="318" width="7" height="7" rx="1" fill="#88664E" fill-opacity=".7" transform="rotate(-10 68 322)" />
+</svg>
+
+<style>
+  .veneer-hero .vh-veneer {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: vh-in 1.8s var(--ease-out-expo) 0.6s both;
+  }
+  .veneer-hero .vh-glint {
+    stroke-dasharray: 0.18 1;
+    stroke-dashoffset: 0.2;
+    opacity: 0;
+    animation: vh-glint 1.4s ease-in-out 2.3s both;
+  }
+  .veneer-hero .vh-spark { opacity: 0; animation: vh-fade 1s ease-out 2.6s forwards; }
+
+  @keyframes vh-in {
+    from { opacity: 0; transform: translate(-64px, 14px) rotate(-9deg); }
+    40% { opacity: 1; }
+  }
+  @keyframes vh-glint {
+    0% { opacity: 0; stroke-dashoffset: 0.2; }
+    20% { opacity: 1; }
+    100% { opacity: 0; stroke-dashoffset: -1; }
+  }
+  @keyframes vh-fade { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .veneer-hero .vh-veneer,
+    .veneer-hero .vh-glint { animation: none; }
+    .veneer-hero .vh-spark { opacity: 1; animation: none; }
+  }
+</style>

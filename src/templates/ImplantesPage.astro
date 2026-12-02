@@ -20,7 +20,7 @@ import DoctorCard from '../components/restorative/DoctorCard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 import { CLINIC_INFO } from '../data/clinic';
-import { member } from '../data/team';
+import { member, displayName } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -406,8 +406,8 @@ const pageSchema = JSON.stringify({
     followup: copy.steps.final.desc,
   },
   reviewedBy: [
-    { '@type': 'Person', name: alvaro.name.replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
-    { '@type': 'Person', name: beatriz.name.replace(/^Dra\.?\s*/, ''), jobTitle: t(beatriz.role) },
+    { '@type': 'Person', name: displayName(alvaro, lang).replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
+    { '@type': 'Person', name: displayName(beatriz, lang).replace(/^Dra\.?\s*/, ''), jobTitle: t(beatriz.role) },
   ],
   provider: { '@id': `${SITE_URL}/#dentist` },
   lastReviewed: '2026-12-02',

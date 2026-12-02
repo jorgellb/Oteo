@@ -1,0 +1,160 @@
+---
+/**
+ * "Who treats you and where": the dentist in charge of the treatment (photo,
+ * credentials, motto, link to his profile) next to the clinic's location
+ * (nearest metro, real driving times from nearby towns) with descriptive
+ * links to the town landing pages. Used by the whitening and veneers pages.
+ */
+import Picture from '../ui/Picture.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import GeoFrames from '../svg/GeoFrames.astro';
+import { member, displayName } from '../../data/team';
+import { CLINIC_INFO } from '../../data/clinic';
+import { TOWNS, TRANSIT, walkMinutes } from '../../data/towns';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { pathFor, type TownKey } from '../../i18n/routes';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  /** What the dentist does in this treatment (trusted HTML). */
+  doctorText: string;
+  /** Short paragraph about coming to the clinic for this treatment. */
+  localText: string;
+  /** Town pages to link to (two to four). */
+  towns: TownKey[];
+  /** Treatment name used in the town links ("Blanqueamiento dental"…). */
+  treatment: string;
+  tone?: 'white' | 'sand';
+}
+
+const { eyebrow, title, accent, doctorText, localText, towns, treatment, tone = 'white' } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const alvaro = member('alvaro');
+const name = lang === 'en' ? displayName(alvaro, lang).replace(/^Dra?\.\s*/, 'Dr ') : displayName(alvaro, lang);
+const profileUrl = `${pathFor('team', lang)}#alvaro-oteo-zaccagnini`;
+
+const ui = {
+  es: {
+    lead: 'Responsable de estética dental',
+    profile: 'Ver su perfil completo',
+    place: 'Cerca de ti',
+    metro: (m: number) => `${m} min a pie del metro`,
+    drive: (min: number, roads: string) => `${min} min en coche · ${roads}`,
+    link: (town: string) => `${treatment} cerca de ${town}`,
+    directions: 'Cómo llegar',
+    all: 'Ver todas las zonas',
+  },
+  en: {
+    lead: 'Head of cosmetic dentistry',
+    profile: 'See his full profile',
+    place: 'Close to you',
+    metro: (m: number) => `${m}-min walk from the metro`,
+    drive: (min: number, roads: string) => `${min} min by car · ${roads}`,
+    link: (town: string) => `${treatment} near ${town}`,
+    directions: 'Get directions',
+    all: 'See all areas',
+  },
+}[lang];
+
+const metro = TRANSIT[0];
+const townCards = towns.map((key) => {
+  const town = TOWNS[key];
+  const route = town.routes[0];
+  return {
+    href: pathFor(key, lang),
+    label: ui.link(town.name),
+    route: ui.drive(route.min, route.roads.join(', ')),
+  };
+});
+const credentials = (alvaro.credentials ?? []).slice(0, 4);
+---
+
+<section class:list={['section-y relative overflow-hidden', tone === 'sand' ? 'bg-sand' : 'bg-white']}>
+  <GeoFrames seed={93} color="bronze" class="pointer-events-none absolute -left-16 bottom-10 hidden h-[280px] w-auto opacity-[0.08] lg:block" />
+  <div class="container-k relative">
+    <SectionHeading eyebrow={eyebrow} title={title} accent={accent} />
+
+    <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Dentist in charge -->
+      <article class="relative overflow-hidden rounded-[2rem] bg-ink text-white shadow-[var(--shadow-premium)] lg:col-span-6" data-reveal>
+        <GeoFrames seed={57} depth={4} color="duo" class="pointer-events-none absolute -right-6 -top-6 h-[170px] w-auto opacity-25" />
+        <div class="relative grid gap-7 p-7 sm:grid-cols-[auto_1fr] sm:items-end md:p-9">
+          <div class="relative w-fit">
+            <span class="absolute -left-2.5 -top-2.5 h-7 w-7 border-l-[3px] border-t-[3px] border-champagne" aria-hidden="true"></span>
+            <span class="absolute -bottom-2.5 -right-2.5 h-7 w-7 border-b-[3px] border-r-[3px] border-champagne/50" aria-hidden="true"></span>
+            <Picture
+              src={alvaro.image}
+              webp={[{ src: '/img/equipo/alvaro-oteo-zaccagnini-480.webp', w: 480 }]}
+              sizes="176px"
+              alt={lang === 'es' ? 'Dr. Álvaro Oteo Zaccagnini, responsable de estética dental de Oteo Dental en Alcorcón' : 'Dr Álvaro Oteo Zaccagnini, head of cosmetic dentistry at Oteo Dental in Alcorcón'}
+              width={480}
+              height={480}
+              class="h-40 w-40 rounded-[1.25rem] object-cover object-top md:h-44 md:w-44"
+            />
+          </div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{ui.lead}</p>
+            <h3 class="mt-2 text-3xl leading-tight text-white md:text-[2.1rem]">{name}</h3>
+            <p class="mt-1 text-sm text-white/60">{t(alvaro.role)}</p>
+          </div>
+        </div>
+        <div class="relative border-t border-white/10 px-7 pb-9 pt-7 md:px-9">
+          <p class="leading-relaxed text-white/75 [&_strong]:font-semibold [&_strong]:text-white" set:html={doctorText} />
+          <ul class="mt-6 space-y-2.5">
+            {credentials.map((key) => (
+              <li class="flex gap-3 text-sm leading-snug text-white/80">
+                <svg class="mt-0.5 shrink-0 text-champagne" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".18" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {t(key)}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
+            <p class="font-display text-xl italic text-bronze-soft">“{t('quote.alvaro')}”</p>
+            <a href={profileUrl} class="link-u text-sm font-semibold text-champagne-soft">{ui.profile} →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Where: metro and nearby towns -->
+      <div class="flex flex-col lg:col-span-6" data-reveal style="--d:.1s">
+        <div class="rounded-[2rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] md:p-9">
+          <p class="eyebrow">{ui.place}</p>
+          <p class="mt-5 leading-relaxed text-slate-600">{localText}</p>
+          <ul class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            <li class="flex items-start gap-3 rounded-2xl bg-sand p-4">
+              <svg class="mt-0.5 shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" stroke="#88664E" /></svg>
+              <span><span class="block font-semibold text-ink-900">{CLINIC_INFO.street}</span><span class="text-slate-600">{CLINIC_INFO.neighbourhood}, {CLINIC_INFO.city}</span></span>
+            </li>
+            <li class="flex items-start gap-3 rounded-2xl bg-sand p-4">
+              <svg class="mt-0.5 shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" /><path d="M5 11h14" stroke="#88664E" /><path d="m8 21 1.5-4M16 21l-1.5-4" /><circle cx="9" cy="14" r=".6" fill="currentColor" /><circle cx="15" cy="14" r=".6" fill="currentColor" /></svg>
+              <span><span class="block font-semibold text-ink-900">{metro.name} ({metro.lines.join(', ')})</span><span class="text-slate-600">{ui.metro(walkMinutes(metro.m))}</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <ul class="mt-5 grid flex-1 gap-3 sm:grid-cols-2">
+          {townCards.map((c, i) => (
+            <li data-reveal style={`--d:${0.12 + i * 0.06}s`}>
+              <a href={c.href} class="group flex h-full items-center justify-between gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-5 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:border-accent/25 hover:shadow-[var(--shadow-card)]">
+                <span>
+                  <span class="block text-[15px] font-semibold leading-snug text-ink-900 group-hover:text-accent">{c.label}</span>
+                  <span class="mt-1 block text-[13px] text-slate-500">{c.route}</span>
+                </span>
+                <svg class="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+          <a href={CLINIC_INFO.mapsDirections} target="_blank" rel="noopener" class="link-u text-accent">{ui.directions} ↗</a>
+          <a href={pathFor('areas', lang)} class="link-u text-ink-900 hover:text-accent">{ui.all} →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

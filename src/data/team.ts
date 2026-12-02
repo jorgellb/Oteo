@@ -51,3 +51,6 @@ export const TEAM: TeamMember[] = [
 ];
 
 export const member = (id: TeamMember['id']) => TEAM.find((m) => m.id === id)!;
+
+/** Name with the title in the page language: "Dra. Marta…" in Spanish, "Dr Marta…" in British English. */
+export const displayName = (m: TeamMember, lang: string) => (lang === 'en' ? m.name.replace(/^Dra?\. /, 'Dr ') : m.name);

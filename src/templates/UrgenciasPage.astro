@@ -1,0 +1,1197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import FooterInfo from '../components/FooterInfo.astro';
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
+import Picture from '../components/ui/Picture.astro';
+import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
+import { member, displayName } from '../data/team';
+import { caseById } from '../data/cases';
+import { TOWNS, TRANSIT, walkMinutes, fill } from '../data/towns';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, type TownKey } from '../i18n/routes';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+/* ---------- Opening hours, always read from clinic.ts ---------- */
+const DAY_NAMES = {
+  es: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
+  en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+} as const;
+const DAY_SHORT = { es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] } as const;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "20:30" in Spanish; "8.30pm" in British English. */
+const clock = (hhmm: string) => {
+  if (lang === 'es') return hhmm;
+  const [h, m] = hhmm.split(':').map(Number);
+  const h12 = h % 12 || 12;
+  return `${h12}${m ? `.${String(m).padStart(2, '0')}` : ''}${h < 12 ? 'am' : 'pm'}`;
+};
+const daySpan = (days: number[], names: readonly string[], sep: string) =>
+  days.length > 1 ? `${names[days[0] - 1]}${sep}${names[days[days.length - 1] - 1]}` : names[days[0] - 1];
+const hoursLong = OPENING_HOURS.map((h) => `${daySpan(h.days, DAY_NAMES[lang], lang === 'es' ? ' a ' : ' to ')}, ${clock(h.opens)}–${clock(h.closes)}`).join('; ');
+const firstSlot = OPENING_HOURS[0];
+const toHours = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h + m / 60;
+};
+
+const marta = member('marta');
+const enName = (name: string) => (lang === 'en' ? name.replace(/^Dra?\.\s*/, 'Dr ') : name);
+
+const metro = TRANSIT[0];
+const metroWalk = walkMinutes(metro.m);
+const nearby: TownKey[] = ['valderas', 'alcorcon', 'leganes', 'aluche'];
+
+const repairCase = caseById('reconstruccion-dental')!;
+const repair = repairCase.comparisons[0];
+
+// Everything this page says, in both languages. Facts come from oteodental.com and clinic.ts.
+const copy = ({
+  es: {
+    meta: {
+      title: 'Dentista de urgencia en Alcorcón | Oteo Dental',
+      description: `Urgencias dentales en Alcorcón: dolor de muela, diente roto, flemón o un golpe. Te atendemos cuanto antes en nuestro horario. Llámanos al ${CLINIC_INFO.phone}.`,
+      ogAlt: 'Fachada de Oteo Dental en Calle Betanzos 6, San José de Valderas (Alcorcón): urgencias dentales',
+    },
+    breadcrumb: 'Urgencias dentales',
+    schema: `Atención de urgencias dentales en horario de clínica (${hoursLong}): dolor de muela, dientes rotos o que se salen por un golpe, flemones, empastes o coronas caídas y brackets sueltos.`,
+    hero: {
+      badge: 'Urgencias dentales en horario de clínica',
+      title: 'Dentista de urgencia',
+      accent: 'en Alcorcón',
+      subtitle:
+        '¿Dolor de muela, un diente roto, un flemón o un golpe? Llámanos: dentro de nuestro horario te atendemos cuanto antes. Y si estamos cerrados, aquí tienes qué hacer mientras tanto y cuándo ir a urgencias hospitalarias.',
+      highlights: ['Dolor, golpes e infecciones', 'Endodoncia y cirugía oral', `${cap(daySpan(firstSlot.days, DAY_NAMES.es, ' a '))} hasta las ${clock(firstSlot.closes)}`],
+      call: `Llamar al ${CLINIC_INFO.phone}`,
+      write: 'Pedir cita urgente',
+    },
+    open: {
+      eyebrow: '¿Abierto ahora?',
+      zone: 'Hora de Madrid',
+      fallbackTitle: 'Nuestro horario',
+      fallbackDetail: cap(hoursLong),
+      labels: {
+        open: 'Abierto ahora',
+        closed: 'Cerrado ahora',
+        until: 'Hasta las {time}. Llámanos y te atendemos cuanto antes.',
+        soon: 'Cerramos a las {time}: llama cuanto antes.',
+        next: 'Abrimos {day} a las {time}. Escríbenos y te llamamos en cuanto abramos.',
+        today: 'hoy',
+        tomorrow: 'mañana',
+        days: DAY_NAMES.es.map((d) => `el ${d}`).join('|'),
+        now: 'Son las {time}',
+      },
+      to: ' a ',
+      closedDays: 'Sáb. y dom.',
+      closedValue: 'Cerrado',
+      today: 'Hoy',
+      call: `Llamar al ${CLINIC_INFO.phone}`,
+      note: 'Fuera de horario, si hay hinchazón que dificulta tragar o respirar, fiebre alta o un traumatismo grave: urgencias hospitalarias o 112.',
+    },
+    how: {
+      eyebrow: 'Cómo te atendemos',
+      title: 'Una urgencia,',
+      accent: 'sin rodeos',
+      desc: 'Atendemos urgencias dentro de nuestro horario. Así funciona.',
+      steps: [
+        {
+          title: 'Llámanos',
+          desc: `Llama al ${CLINIC_INFO.phone} y cuéntanos qué te pasa. Con eso valoramos la prioridad y te damos hueco cuanto antes.`,
+        },
+        {
+          title: 'O escríbenos',
+          desc: 'En el formulario de cita elige «Necesito que me atiendan de urgencia» y descríbenos el problema. Si escribes fuera de horario, te llamamos en cuanto abramos.',
+        },
+        {
+          title: 'Te vemos',
+          desc: 'En la consulta aliviamos el dolor y tratamos la causa o, si hace falta más de una cita, dejamos el diente estable y planificamos el tratamiento definitivo.',
+        },
+      ],
+      honest: {
+        title: 'Lo que no hacemos',
+        text: 'No tenemos servicio de urgencias 24 horas ni abrimos los fines de semana. Fuera de nuestro horario, en estos casos no esperes: acude a urgencias hospitalarias o llama al 112.',
+        flags: [
+          'Hinchazón que dificulta tragar o respirar',
+          'Fiebre alta con la cara o el cuello hinchados',
+          'Un traumatismo grave: golpe fuerte en la cara o la cabeza, posible fractura de mandíbula o pérdida de conocimiento',
+        ],
+      },
+    },
+    guide: {
+      eyebrow: 'Qué hacer mientras tanto',
+      title: '¿Qué hago si…',
+      accent: 'me pasa esto?',
+      desc: 'Lo que puedes hacer en casa hasta que te veamos. Son pautas generales: si tienes dudas, llámanos.',
+      doTitle: 'Qué hacer ahora',
+      avoidTitle: 'Evita',
+      who: 'Te atiende',
+      levels: { now: 'Acude ya', today: 'Llámanos hoy', soon: 'Pide cita pronto' },
+      items: [
+        {
+          id: 'dolor-de-muela',
+          title: 'Dolor de muela',
+          intro: 'Suele avisar de una caries profunda que ha llegado al nervio, de una infección o de una muela del juicio inflamada. Si es intenso o te despierta por la noche, no esperes.',
+          do: ['Enjuágate con agua templada y pasa el hilo dental por si hay restos de comida atrapados', 'Si hay hinchazón, aplica frío por fuera de la cara, a ratos', 'Si necesitas un analgésico, consulta con tu farmacéutico o tu médico'],
+          avoid: ['Aplicar calor en la cara', 'Poner pastillas, alcohol u otros remedios sobre la encía o el diente'],
+        },
+        {
+          id: 'diente-roto',
+          title: 'Diente roto',
+          intro: 'Un golpe, un hueso de aceituna o un diente debilitado por una caries o un empaste grande. A veces es solo un trocito de esmalte; otras, la fractura llega al nervio.',
+          do: ['Si encuentras el fragmento, guárdalo en un recipiente con leche o con agua y tráelo', 'Enjuágate con agua templada y, si se hincha, aplica frío por fuera', 'Ven cuanto antes, sobre todo si duele, sangra o ves un punto rosado en el centro del diente'],
+          avoid: ['Morder por ese lado', 'Intentar pegar el fragmento por tu cuenta'],
+        },
+        {
+          id: 'diente-que-se-sale',
+          title: 'Se ha salido un diente',
+          intro: 'Si un diente definitivo se ha salido entero por un golpe, el tiempo es clave: cuanto antes lo veamos, más posibilidades hay de conservarlo.',
+          do: ['Cógelo por la corona, la parte blanca, nunca por la raíz', 'Si está sucio, enjuágalo unos segundos con leche, sin frotar', 'Guárdalo en un vaso con leche y ven de inmediato; si estamos cerrados, acude a urgencias hospitalarias'],
+          avoid: ['Dejarlo secar o envolverlo en papel', 'Frotar o limpiar la raíz', 'Volver a colocar un diente de leche: si es de un niño pequeño, llámanos'],
+        },
+        {
+          id: 'flemon',
+          title: 'Flemón o absceso',
+          intro: 'Una hinchazón en la encía o en la cara por una infección del diente o de la encía. Hay que tratar la causa: un flemón no se cura solo.',
+          do: ['Aplica frío por fuera, a ratos', 'Enjuágate con agua templada con un poco de sal', 'Llámanos para que te veamos cuanto antes'],
+          avoid: ['Aplicar calor en la cara', 'Pinchar o apretar el bulto', 'Tomar medicación que tengas por casa sin que te la indique un profesional'],
+          flag: 'Si la hinchazón te dificulta tragar o respirar, se extiende hacia el ojo o el cuello, o tienes fiebre alta: urgencias hospitalarias o 112.',
+        },
+        {
+          id: 'empaste-o-corona',
+          title: 'Se cae un empaste o una corona',
+          intro: 'No suele doler, pero el diente queda expuesto y conviene protegerlo pronto para que no se rompa ni se carie.',
+          do: ['Guarda la corona en un recipiente limpio y tráela a la cita', 'Mantén la zona limpia y mastica por el otro lado', 'Pide cita en los próximos días; si duele, llámanos antes'],
+          avoid: ['Pegar la corona con pegamento de casa', 'Morder alimentos duros o pegajosos con ese diente'],
+        },
+        {
+          id: 'bracket-suelto',
+          title: 'Bracket suelto o alambre que pincha',
+          intro: 'Pasa a menudo durante la ortodoncia y casi nunca es grave, pero un alambre que roza puede hacer una llaga.',
+          do: ['Si el bracket sigue unido al arco, déjalo en su sitio', 'Cubre el bracket o el alambre que roza con cera de ortodoncia', 'Llámanos para recolocarlo. Si llevas Invisalign y se rompe una férula, llámanos antes de cambiar a la siguiente'],
+          avoid: ['Cortar o doblar el alambre por tu cuenta', 'Tirar del bracket'],
+        },
+      ],
+      caseLink: 'Ver un caso real de diente roto',
+    },
+    triage: {
+      eyebrow: '¿Es urgente de verdad?',
+      title: 'Adónde ir',
+      accent: 'según lo que te pase',
+      columns: [
+        {
+          title: 'Urgencias hospitalarias o 112',
+          when: 'A cualquier hora',
+          items: [
+            'Hinchazón que dificulta tragar o respirar',
+            'Hinchazón que llega al ojo o al cuello, con fiebre alta',
+            'Golpe fuerte en la cara o la cabeza, sobre todo con pérdida de conocimiento',
+            'No puedes cerrar bien la boca tras un golpe (posible fractura de mandíbula)',
+            'Sangrado abundante que no para al presionar',
+          ],
+        },
+        {
+          title: 'Llámanos hoy',
+          when: 'En nuestro horario',
+          items: [
+            'Dolor intenso o que no te deja dormir',
+            'Flemón sin signos de gravedad',
+            'Diente roto con dolor o con un punto rosado',
+            'Un diente que se ha movido o se ha salido tras un golpe',
+            'Dolor tras una extracción que va a más',
+          ],
+        },
+        {
+          title: 'Pide cita pronto',
+          when: 'En los próximos días',
+          items: [
+            'Empaste o corona caídos, sin dolor',
+            'Pequeña fractura de esmalte sin dolor',
+            'Bracket suelto o alambre que roza',
+            'Sensibilidad leve al frío o al calor',
+          ],
+        },
+      ],
+    },
+    doctors: {
+      eyebrow: 'Quién te atiende',
+      title: 'Dolor, infecciones',
+      accent: 'y golpes',
+      desc: 'Las urgencias las atienden los especialistas de la clínica según lo que necesites.',
+      beatriz: {
+        label: 'Dolor de muela e infecciones',
+        text: 'Cuando el dolor viene del nervio del diente —una caries profunda, una infección, un flemón—, la <strong>endodoncia</strong> elimina la infección y permite conservar el diente. La Dra. Beatriz Oteo es Máster en Endodoncia por la Universidad Complutense.',
+        alt: 'Dra. Beatriz Oteo Zaccagnini, endodoncista de Oteo Dental en Alcorcón',
+      },
+      alvaro: {
+        label: 'Extracciones, golpes y fracturas',
+        text: 'Extracciones urgentes, muelas del juicio inflamadas, golpes y dientes rotos. El Dr. Álvaro Oteo lleva <strong>más de diez años en cirugía oral</strong> en la clínica y es Máster en Cirugía, Periodoncia e Implantología por la Universidad de León.',
+        alt: 'Dr. Álvaro Oteo Zaccagnini, cirujano oral de Oteo Dental en Alcorcón',
+      },
+      marta: ['¿Llevas ortodoncia? Si se suelta un bracket o se rompe una férula, se encarga la ', ', nuestra ortodoncista.'],
+    },
+    case: {
+      eyebrow: 'Caso real',
+      title: 'Un diente roto por un golpe,',
+      accent: 'como si nada',
+      text: 'El paciente llegó tras un traumatismo con un incisivo fracturado. Primero comprobamos que el diente seguía vivo; después lo reconstruimos capa a capa, imitando los colores internos del diente, hasta que la fractura dejó de notarse.',
+      more: 'Ver el caso completo',
+    },
+    location: {
+      eyebrow: 'Cómo llegar',
+      title: 'En San José de Valderas,',
+      accent: 'cerca de ti',
+      address: 'Dirección',
+      metro: `Metro ${metro.name} (${metro.lines.join('/')}): unos ${metroWalk} minutos a pie`,
+      directions: 'Cómo llegar',
+      townsTitle: 'Pacientes de toda la zona',
+      townsDesc: 'Tiempo aproximado en coche hasta la clínica, sin tráfico.',
+      min: 'min',
+    },
+    cta: {
+      title: '¿Te duele ahora?',
+      desc: 'Llámanos o escríbenos indicando que es urgente. Dentro de nuestro horario te atendemos cuanto antes.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'urgencias dentales',
+      items: [
+        {
+          q: '¿Atendéis urgencias dentales 24 horas?',
+          a: `No. Atendemos urgencias dentro de nuestro horario (${hoursLong}) y no abrimos sábados ni domingos. Fuera de ese horario, si hay hinchazón que dificulta tragar o respirar, fiebre alta o un traumatismo grave, acude a urgencias hospitalarias o llama al 112.`,
+        },
+        {
+          q: '¿Cómo pido una cita de urgencia?',
+          a: `Llámanos al <a href="${CLINIC_INFO.phoneHref}">${CLINIC_INFO.phone}</a> o rellena el formulario de cita y, en el horario, elige «Necesito que me atiendan de urgencia». Cuéntanos qué te pasa para que podamos valorar la prioridad.`,
+        },
+        {
+          q: '¿Tengo que ser paciente de la clínica?',
+          a: 'No hace falta. Si es tu primera visita, tráenos la información que tengas de tratamientos anteriores y de la medicación que tomas: nos ayuda a atenderte mejor.',
+        },
+        {
+          q: '¿Qué hago si me duele una muela de noche o en fin de semana?',
+          a: 'Enjuágate con agua templada, aplica frío por fuera si hay hinchazón y no pongas nada sobre la encía. Si necesitas un analgésico, consulta con un farmacéutico o un médico. Si aparece hinchazón que dificulta tragar o respirar, o fiebre alta, acude a urgencias hospitalarias o llama al 112. Y escríbenos: te llamamos en cuanto abramos.',
+        },
+        {
+          q: '¿Qué hago si se me sale un diente por un golpe?',
+          a: 'Si es un diente definitivo, cógelo por la corona (nunca por la raíz), guárdalo en un vaso con leche y acude cuanto antes: el tiempo es clave para conservarlo. Si estamos abiertos, llámanos de camino; si no, ve a urgencias hospitalarias. Si es un diente de leche, no intentes volver a colocarlo.',
+        },
+        {
+          q: '¿Un flemón es una urgencia?',
+          a: 'Sí: es una infección y hay que tratar su causa, que puede ser el nervio del diente o la encía. Aplica frío por fuera y llámanos. Si la hinchazón te dificulta tragar o respirar, llega al ojo o al cuello, o tienes fiebre alta, ve a urgencias hospitalarias o llama al 112.',
+        },
+        {
+          q: 'Se me ha roto un diente, ¿se puede arreglar?',
+          a: 'Depende de cuánto diente se haya perdido y de si la fractura llega al nervio: desde una reconstrucción con composite hasta una endodoncia y una corona. Si encuentras el fragmento, tráelo en leche o agua. En esta página tienes un caso real de reconstrucción tras un golpe.',
+        },
+        {
+          q: '¿Qué hago si se me cae un empaste o una corona?',
+          a: 'Guarda la corona, mantén la zona limpia y mastica por el otro lado. No la pegues con pegamento de casa. Si no duele, pide cita en los próximos días; si duele o hay sensibilidad fuerte, llámanos antes.',
+        },
+        {
+          q: '¿Cuánto cuesta una urgencia dental?',
+          a: `Depende de lo que haya que hacer. Antes de cualquier tratamiento te explicamos las opciones y su presupuesto. Más información en <a href="${pathFor('pricing', 'es')}">presupuesto y pago</a>.`,
+        },
+      ],
+    },
+  },
+  en: {
+    meta: {
+      title: 'Emergency dentist in Alcorcón | Oteo Dental',
+      description: `Emergency dentist in Alcorcón: toothache, a broken tooth, an abscess or a knock. We see you as soon as we can during opening hours. Call ${CLINIC_INFO.phone}.`,
+      ogAlt: 'Oteo Dental’s front at Calle Betanzos 6, San José de Valderas (Alcorcón): dental emergencies',
+    },
+    breadcrumb: 'Dental emergencies',
+    schema: `Emergency dental care during opening hours (${hoursLong}): toothache, broken or knocked-out teeth, abscesses, lost fillings or crowns and loose brackets.`,
+    hero: {
+      badge: 'Emergencies during opening hours',
+      title: 'Emergency dentist',
+      accent: 'in Alcorcón',
+      subtitle:
+        'Toothache, a broken tooth, an abscess or a knock to the mouth? Call us: during opening hours we’ll see you as soon as we can. And if we’re closed, here’s what to do in the meantime and when to go to hospital A&E.',
+      highlights: ['Pain, knocks and infections', 'Root canal and oral surgery', `${daySpan(firstSlot.days, DAY_NAMES.en, ' to ')} until ${clock(firstSlot.closes)}`],
+      call: `Call ${CLINIC_INFO.phone}`,
+      write: 'Request an urgent visit',
+    },
+    open: {
+      eyebrow: 'Open now?',
+      zone: 'Madrid time',
+      fallbackTitle: 'Opening hours',
+      fallbackDetail: cap(hoursLong),
+      labels: {
+        open: 'Open now',
+        closed: 'Closed now',
+        until: 'Until {time}. Call us and we’ll see you as soon as we can.',
+        soon: 'We close at {time}: call now.',
+        next: 'We open {day} at {time}. Write to us and we’ll call you as soon as we open.',
+        today: 'today',
+        tomorrow: 'tomorrow',
+        days: DAY_NAMES.en.map((d) => `on ${d}`).join('|'),
+        now: 'It’s {time}',
+      },
+      to: ' to ',
+      closedDays: 'Sat & Sun',
+      closedValue: 'Closed',
+      today: 'Today',
+      call: `Call ${CLINIC_INFO.phone}`,
+      note: 'Out of hours, with swelling that makes it hard to swallow or breathe, a high temperature or a serious injury: go to hospital A&E or call 112.',
+    },
+    how: {
+      eyebrow: 'How we see you',
+      title: 'An emergency,',
+      accent: 'no runaround',
+      desc: 'We see emergencies during our opening hours. This is how it works.',
+      steps: [
+        {
+          title: 'Call us',
+          desc: `Call ${CLINIC_INFO.phone} and tell us what’s happened. That lets us judge how urgent it is and fit you in as soon as we can.`,
+        },
+        {
+          title: 'Or write to us',
+          desc: 'In the appointment form choose “I need to be seen urgently” and describe the problem. If you write outside opening hours, we’ll call you as soon as we open.',
+        },
+        {
+          title: 'We see you',
+          desc: 'At the clinic we relieve the pain and treat the cause or, if it takes more than one visit, we stabilise the tooth and plan the definitive treatment.',
+        },
+      ],
+      honest: {
+        title: 'What we don’t offer',
+        text: 'We don’t run a 24-hour emergency service and we’re closed at weekends. Outside our opening hours, in these cases don’t wait: go to hospital A&E or call 112.',
+        flags: [
+          'Swelling that makes it hard to swallow or breathe',
+          'A high temperature with a swollen face or neck',
+          'A serious injury: a hard blow to the face or head, a possible broken jaw or loss of consciousness',
+        ],
+      },
+    },
+    guide: {
+      eyebrow: 'What to do in the meantime',
+      title: 'What do I do if…',
+      accent: 'this happens?',
+      desc: 'What you can do at home until we see you. These are general tips: if in doubt, call us.',
+      doTitle: 'What to do now',
+      avoidTitle: 'Avoid',
+      who: 'Seen by',
+      levels: { now: 'Go now', today: 'Call us today', soon: 'Book soon' },
+      items: [
+        {
+          id: 'dolor-de-muela',
+          title: 'Toothache',
+          intro: 'It often signals deep decay that has reached the nerve, an infection or an inflamed wisdom tooth. If it’s severe or keeps you awake at night, don’t wait.',
+          do: ['Rinse with lukewarm water and floss in case food is trapped', 'If there’s swelling, hold something cold against your face, on and off', 'If you need a painkiller, ask your pharmacist or doctor'],
+          avoid: ['Putting heat on your face', 'Putting tablets, alcohol or other remedies on the gum or tooth'],
+        },
+        {
+          id: 'diente-roto',
+          title: 'Broken tooth',
+          intro: 'A knock, an olive stone or a tooth weakened by decay or a large filling. Sometimes it’s just a chip of enamel; sometimes the fracture reaches the nerve.',
+          do: ['If you find the fragment, keep it in a container of milk or water and bring it', 'Rinse with lukewarm water and, if it swells, hold something cold against your face', 'Come in as soon as you can, especially if it hurts, bleeds or you can see a pink dot in the middle of the tooth'],
+          avoid: ['Biting on that side', 'Trying to glue the fragment back yourself'],
+        },
+        {
+          id: 'diente-que-se-sale',
+          title: 'Knocked-out tooth',
+          intro: 'If an adult tooth has been knocked out whole, time is critical: the sooner we see it, the better the chance of saving it.',
+          do: ['Pick it up by the crown, the white part, never by the root', 'If it’s dirty, rinse it for a few seconds in milk, without rubbing', 'Keep it in a glass of milk and come straight away; if we’re closed, go to hospital A&E'],
+          avoid: ['Letting it dry out or wrapping it in tissue', 'Rubbing or cleaning the root', 'Putting a baby tooth back in: if it’s a young child’s, call us'],
+        },
+        {
+          id: 'flemon',
+          title: 'Dental abscess',
+          intro: 'Swelling in the gum or face caused by an infection of the tooth or gum. The cause needs treating: an abscess won’t clear up on its own.',
+          do: ['Hold something cold against your face, on and off', 'Rinse with lukewarm salty water', 'Call us so we can see you as soon as possible'],
+          avoid: ['Putting heat on your face', 'Pricking or squeezing the swelling', 'Taking medication you have at home unless a professional tells you to'],
+          flag: 'If the swelling makes it hard to swallow or breathe, spreads towards the eye or neck, or you have a high temperature: hospital A&E or 112.',
+        },
+        {
+          id: 'empaste-o-corona',
+          title: 'Lost filling or crown',
+          intro: 'It doesn’t usually hurt, but the tooth is left exposed and should be protected soon so it doesn’t break or decay.',
+          do: ['Keep the crown in a clean container and bring it along', 'Keep the area clean and chew on the other side', 'Book a visit within the next few days; if it hurts, call us sooner'],
+          avoid: ['Gluing the crown back with household glue', 'Biting hard or sticky food with that tooth'],
+        },
+        {
+          id: 'bracket-suelto',
+          title: 'Loose bracket or poking wire',
+          intro: 'It happens quite often during orthodontic treatment and is rarely serious, but a wire that rubs can cause an ulcer.',
+          do: ['If the bracket is still attached to the wire, leave it where it is', 'Cover the bracket or rubbing wire with orthodontic wax', 'Call us to have it refitted. If you wear Invisalign and an aligner breaks, call us before moving on to the next one'],
+          avoid: ['Cutting or bending the wire yourself', 'Pulling at the bracket'],
+        },
+      ],
+      caseLink: 'See a real broken-tooth case',
+    },
+    triage: {
+      eyebrow: 'Is it really urgent?',
+      title: 'Where to go',
+      accent: 'depending on what’s wrong',
+      columns: [
+        {
+          title: 'Hospital A&E or 112',
+          when: 'At any time',
+          items: [
+            'Swelling that makes it hard to swallow or breathe',
+            'Swelling reaching the eye or neck, with a high temperature',
+            'A hard blow to the face or head, especially with loss of consciousness',
+            'You can’t close your mouth properly after a blow (possible broken jaw)',
+            'Heavy bleeding that won’t stop with pressure',
+          ],
+        },
+        {
+          title: 'Call us today',
+          when: 'During opening hours',
+          items: [
+            'Severe pain, or pain that keeps you awake',
+            'An abscess without warning signs',
+            'A broken tooth that hurts or shows a pink dot',
+            'A tooth loosened or knocked out by a blow',
+            'Pain after an extraction that keeps getting worse',
+          ],
+        },
+        {
+          title: 'Book soon',
+          when: 'Within the next few days',
+          items: [
+            'A lost filling or crown, without pain',
+            'A small chip of enamel, without pain',
+            'A loose bracket or rubbing wire',
+            'Mild sensitivity to cold or heat',
+          ],
+        },
+      ],
+    },
+    doctors: {
+      eyebrow: 'Who sees you',
+      title: 'Pain, infections',
+      accent: 'and knocks',
+      desc: 'Emergencies are seen by the clinic’s specialists, depending on what you need.',
+      beatriz: {
+        label: 'Toothache and infections',
+        text: 'When the pain comes from the nerve of the tooth — deep decay, an infection, an abscess — <strong>root canal treatment</strong> clears the infection and lets you keep the tooth. Dr Beatriz Oteo holds a Master’s in Endodontics from the Complutense University.',
+        alt: 'Dr Beatriz Oteo Zaccagnini, endodontist at Oteo Dental in Alcorcón',
+      },
+      alvaro: {
+        label: 'Extractions, knocks and fractures',
+        text: 'Urgent extractions, inflamed wisdom teeth, knocks and broken teeth. Dr Álvaro Oteo has <strong>more than ten years in oral surgery</strong> at the clinic and holds a Master’s in Surgery, Periodontics and Implantology from the University of León.',
+        alt: 'Dr Álvaro Oteo Zaccagnini, oral surgeon at Oteo Dental in Alcorcón',
+      },
+      marta: ['Wearing braces or aligners? If a bracket comes loose or an aligner breaks, ', ', our orthodontist, will sort it out.'],
+    },
+    case: {
+      eyebrow: 'Real case',
+      title: 'A tooth broken in an accident,',
+      accent: 'as good as new',
+      text: 'Our patient came in after an accident with a fractured front tooth. First we checked that the tooth was still alive; then we rebuilt it layer by layer, recreating its internal shades, until the fracture could no longer be seen.',
+      more: 'See the full case',
+    },
+    location: {
+      eyebrow: 'Getting here',
+      title: 'In San José de Valderas,',
+      accent: 'close to you',
+      address: 'Address',
+      metro: `${metro.name} metro (${metro.lines.join('/')}): about a ${metroWalk}-minute walk`,
+      directions: 'Get directions',
+      townsTitle: 'Patients from all around',
+      townsDesc: 'Approximate driving time to the clinic, without traffic.',
+      min: 'min',
+    },
+    cta: {
+      title: 'In pain right now?',
+      desc: 'Call us or write to us saying it’s urgent. During opening hours we’ll see you as soon as we can.',
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Your questions about',
+      accent: 'dental emergencies',
+      items: [
+        {
+          q: 'Do you see dental emergencies 24 hours a day?',
+          a: `No. We see emergencies during our opening hours (${hoursLong}) and we’re closed on Saturdays and Sundays. Outside those hours, if there is swelling that makes it hard to swallow or breathe, a high temperature or a serious injury, go to hospital A&E or call 112.`,
+        },
+        {
+          q: 'How do I book an emergency appointment?',
+          a: `Call us on <a href="${CLINIC_INFO.phoneHref}">${CLINIC_INFO.phone}</a>, or fill in the appointment form and, under preferred time, choose “I need to be seen urgently”. Tell us what’s happened so we can judge how urgent it is.`,
+        },
+        {
+          q: 'Do I need to be a patient of the clinic?',
+          a: 'No. If it’s your first visit, bring whatever information you have about previous treatment and any medication you take: it helps us look after you.',
+        },
+        {
+          q: 'What do I do if I have toothache at night or at the weekend?',
+          a: 'Rinse with lukewarm water, hold something cold against your face if there’s swelling and don’t put anything on the gum. If you need a painkiller, ask a pharmacist or doctor. If swelling makes it hard to swallow or breathe, or you have a high temperature, go to hospital A&E or call 112. And write to us: we’ll call you as soon as we open.',
+        },
+        {
+          q: 'What do I do if a tooth is knocked out?',
+          a: 'If it’s an adult tooth, pick it up by the crown (never by the root), keep it in a glass of milk and get help as soon as possible: time is critical to save it. If we’re open, call us on the way; if not, go to hospital A&E. If it’s a baby tooth, don’t try to put it back.',
+        },
+        {
+          q: 'Is a dental abscess an emergency?',
+          a: 'Yes: it’s an infection and its cause, the nerve of the tooth or the gum, needs treating. Hold something cold against your face and call us. If the swelling makes it hard to swallow or breathe, reaches the eye or neck, or you have a high temperature, go to hospital A&E or call 112.',
+        },
+        {
+          q: 'I’ve broken a tooth. Can it be fixed?',
+          a: 'It depends on how much tooth has been lost and whether the fracture reaches the nerve: anything from a composite repair to root canal treatment and a crown. If you find the fragment, bring it in milk or water. There’s a real case of a tooth rebuilt after an accident on this page.',
+        },
+        {
+          q: 'What should I do if a filling or crown falls out?',
+          a: 'Keep the crown, keep the area clean and chew on the other side. Don’t glue it back with household glue. If it doesn’t hurt, book a visit within the next few days; if it hurts or is very sensitive, call us sooner.',
+        },
+        {
+          q: 'How much does an emergency dental visit cost?',
+          a: `It depends on what needs doing. Before any treatment we explain the options and what they cost. More on our <a href="${pathFor('pricing', 'en')}">pricing and payment</a> page.`,
+        },
+      ],
+    },
+  },
+} as const)[lang];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const BRONZE = '#88664E';
+
+/* ---------- Opening-hours timeline (9:00–21:00) for the "open now" card ---------- */
+const AXIS_FROM = 9;
+const AXIS_TO = 21;
+const AXIS = AXIS_TO - AXIS_FROM;
+const pct = (h: number) => `${(((h - AXIS_FROM) / AXIS) * 100).toFixed(2)}%`;
+const scheduleRows = [
+  ...OPENING_HOURS.map((h) => ({
+    days: h.days.join(' '),
+    label: lang === 'en' ? daySpan(h.days, DAY_SHORT.en, '–') : cap(daySpan(h.days, DAY_NAMES.es, copy.open.to)),
+    from: toHours(h.opens),
+    to: toHours(h.closes),
+    text: `${h.opens}–${h.closes}`,
+  })),
+  { days: [1, 2, 3, 4, 5, 6, 7].filter((d) => !OPENING_HOURS.some((h) => h.days.includes(d))).join(' '), label: copy.open.closedDays, from: 0, to: 0, text: copy.open.closedValue },
+];
+
+/* ---------- Situation icons (48 grid) ---------- */
+const TOOTH =
+  'M16 7c-4.4 0-8 3.4-8 8.6 0 5 2.6 7.9 3.6 13.4.9 5 1.5 11 5 11 3.2 0 3.3-5.6 4.6-9.6.6-1.9 1.6-2.9 2.8-2.9s2.2 1 2.8 2.9c1.3 4 1.4 9.6 4.6 9.6 3.5 0 4.1-6 5-11 1-5.5 3.6-8.4 3.6-13.4C40 10.4 36.4 7 32 7c-3.4 0-5 1.8-8 1.8S19.4 7 16 7Z';
+const toothAt = (cx: number, cy: number, s: number, extra = '') =>
+  `<path d="${TOOTH}" transform="translate(${cx - 24 * s} ${cy - 23.5 * s}) scale(${s})" vector-effect="non-scaling-stroke" ${extra}/>`;
+const situationIcons = [
+  // toothache: radiating pain
+  `${toothAt(21, 27, 0.78)}<path d="M37 8l-3 6h5l-3 6" stroke="${BRONZE}"/><path d="M42 24l-4-1M40 31l-3-2" stroke="${BRONZE}" stroke-opacity=".6"/>`,
+  // broken tooth: crack and a chip
+  `${toothAt(22, 26, 0.82)}<path d="M24 12l-3 6 4 4-3 7" stroke="${BRONZE}"/><path d="M38 9l5 2-2 5-4-2Z" stroke="${BRONZE}" fill="${BRONZE}" fill-opacity=".15"/>`,
+  // knocked-out tooth, and a glass of milk
+  `<g transform="rotate(-14 17 20)">${toothAt(17, 20, 0.62)}</g><path d="M14 38v4M20 36v6M8 36v4" stroke-opacity=".4"/><path d="M29 22h14l-2 22H31Z"/><path d="M30 29h12" stroke="${BRONZE}"/><path d="M30.6 30h10.8l-1.3 13.5h-8.2Z" fill="${BRONZE}" fill-opacity=".14" stroke="none"/>`,
+  // abscess at the root
+  `${toothAt(21, 22, 0.74)}<circle cx="31" cy="37" r="6.5" stroke="${BRONZE}" fill="${BRONZE}" fill-opacity=".16"/><path d="M39 30l4-3M40 38h4" stroke="${BRONZE}" stroke-opacity=".6"/>`,
+  // crown coming off
+  `${toothAt(24, 31, 0.72)}<path d="M13 15c0-5 4-8 11-8s11 3 11 8l-1.5 4h-19Z" stroke="${BRONZE}" fill="${BRONZE}" fill-opacity=".14" transform="translate(0 -3)"/><path d="M24 2v-3" stroke="${BRONZE}" stroke-opacity=".5"/>`,
+  // bracket and wire
+  `${toothAt(24, 25, 0.86)}<path d="M2 23q22 6 44 0" stroke="${BRONZE}"/><rect x="18" y="19" width="12" height="10" rx="2.4" stroke="${BRONZE}" fill="#fff"/><path d="M18 24h12" stroke="${BRONZE}"/><path d="M41 15l3-3M43 20h4" stroke-opacity=".5"/>`,
+];
+type Level = 'now' | 'today' | 'soon';
+const situationMeta: { who: 'beatriz' | 'alvaro' | 'marta'; level: Level; caseLink?: boolean }[] = [
+  { who: 'beatriz', level: 'today' },
+  { who: 'alvaro', level: 'today', caseLink: true },
+  { who: 'alvaro', level: 'now' },
+  { who: 'beatriz', level: 'today' },
+  { who: 'beatriz', level: 'soon' },
+  { who: 'marta', level: 'soon' },
+];
+const situations = copy.guide.items.map((s, i) => {
+  const doc = member(situationMeta[i].who);
+  return {
+    ...s,
+    flag: 'flag' in s ? s.flag : undefined,
+    icon: situationIcons[i],
+    level: situationMeta[i].level,
+    caseLink: situationMeta[i].caseLink ?? false,
+    doctor: { name: enName(doc.name), role: t(doc.role), image: doc.image.replace(/\.jpg$/, '-480.webp') },
+  };
+});
+const levelStyle: Record<Level, string> = {
+  now: 'bg-ink text-white',
+  today: 'bg-bronze-deep text-white',
+  soon: 'bg-champagne-pale text-accent-dark ring-1 ring-accent/15',
+};
+
+const triageStyle = [
+  { card: 'bg-ink text-white shadow-[var(--shadow-premium)]', when: 'text-champagne-soft', li: 'text-white/85', dot: 'bg-champagne' },
+  { card: 'bg-white shadow-[var(--shadow-card)] ring-1 ring-ink-900/5', when: 'text-accent', li: 'text-slate-700', dot: 'bg-bronze' },
+  { card: 'bg-sand ring-1 ring-ink-900/5', when: 'text-slate-500', li: 'text-slate-700', dot: 'bg-bronze/50' },
+];
+
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
+
+const url = absoluteUrl(pathFor('urgencias', lang));
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  '@id': `${url}#webpage`,
+  url,
+  name: copy.meta.title,
+  description: copy.meta.description,
+  inLanguage: HTML_LANG[lang],
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl('/img/clinica/fachada-clinica-dental-alcorcon.jpg'), width: 1920, height: 1162 },
+  specialty: 'https://schema.org/Dentistry',
+  about: {
+    '@type': 'MedicalTherapy',
+    name: lang === 'es' ? 'Atención de urgencias dentales' : 'Emergency dental care',
+    relevantSpecialty: 'https://schema.org/Dentistry',
+    description: copy.schema,
+  },
+  mentions: copy.guide.items.map((s) => ({ '@type': 'MedicalCondition', name: s.title })),
+  reviewedBy: [
+    { '@type': 'Person', name: 'Beatriz Oteo Zaccagnini', jobTitle: t('role.beatriz'), worksFor: { '@id': `${SITE_URL}/#dentist` } },
+    { '@type': 'Person', name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro'), worksFor: { '@id': `${SITE_URL}/#dentist` } },
+  ],
+  provider: { '@id': `${SITE_URL}/#dentist` },
+  lastReviewed: '2026-12-02',
+});
+
+// Doctors who see emergencies (names in British style on the English page).
+const doctorCards = (['beatriz', 'alvaro'] as const).map((id) => {
+  const doc = member(id);
+  return { id, ...copy.doctors[id], name: enName(doc.name), role: t(doc.role), image: doc.image, cred: t(id === 'beatriz' ? 'cred.beatriz.3' : 'cred.alvaro.3'), quote: t(id === 'beatriz' ? 'quote.beatriz' : 'quote.alvaro') };
+});
+
+const phoneIcon = '<path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" />';
+---
+
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={lang}
+  schema={pageSchema}
+  ogImage="/img/clinica/fachada-clinica-dental-alcorcon.jpg"
+  ogImageAlt={copy.meta.ogAlt}
+>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.hero.badge}
+      title={copy.hero.title}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
+      breadcrumbs={[{ label: copy.breadcrumb }]}
+      highlights={[...copy.hero.highlights]}
+      primaryCta={false}
+      secondaryCta={false}
+    >
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:.35s">
+        <a href={CLINIC_INFO.phoneHref} class="btn btn-bronze shine-effect tabular">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+          {copy.hero.call}
+        </a>
+        <a href="#appointment" class="btn btn-ghost-light" data-reason={t('form.reason.pain')} data-time="urgent">
+          {copy.hero.write}
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <!-- "Open now?" card, computed in the browser with Madrid time -->
+      <div slot="visual" id="abierto-ahora" class="relative scroll-mt-28">
+        <div
+          class="relative overflow-hidden rounded-[2rem] border border-white/12 bg-white/[0.06] p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:p-7"
+          data-open-card
+          data-hours={JSON.stringify(OPENING_HOURS)}
+          data-lang={lang}
+          data-l={JSON.stringify(copy.open.labels)}
+        >
+          <div class="flex items-center justify-between gap-4">
+            <p class="eyebrow eyebrow-light">{copy.open.eyebrow}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45" data-open-clock>{copy.open.zone}</p>
+          </div>
+
+          <p class="mt-5 flex items-center gap-3">
+            <span class="relative flex h-3.5 w-3.5 shrink-0" aria-hidden="true">
+              <span class="open-ping absolute inset-0 hidden rounded-full bg-emerald-400/60"></span>
+              <span class="open-dot relative h-3.5 w-3.5 rounded-full bg-white/30"></span>
+            </span>
+            <span class="font-display text-[2.1rem] leading-none text-white sm:text-[2.5rem]" data-open-title aria-live="polite">{copy.open.fallbackTitle}</span>
+          </p>
+          <p class="mt-3 min-h-[3rem] text-[15px] leading-relaxed text-white/70" data-open-detail>{copy.open.fallbackDetail}</p>
+
+          <div class="relative mt-6">
+            <div class="relative ml-[8.125rem] mr-1 h-4 text-[10px] font-semibold tracking-[0.08em] text-white/40" aria-hidden="true">
+              {[9, 12, 15, 18, 21].map((h, i, all) => (
+                <span class:list={['tabular absolute top-0', i === 0 ? '' : i === all.length - 1 ? '-translate-x-full' : '-translate-x-1/2', h % 6 === 0 && 'hidden sm:block']} style={`left:${pct(h)}`}>{pad(h)}:00</span>
+              ))}
+            </div>
+            <dl class="mt-1.5 space-y-2" data-open-rows>
+              {scheduleRows.map((row) => (
+                <div class="open-row relative grid grid-cols-[7.5rem_1fr] items-center gap-1.5 rounded-xl px-1 py-1 transition-colors" data-days={row.days}>
+                  <dt class="relative pl-3.5 text-[13.5px] text-white/75">
+                    <span class="open-today absolute left-0 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-champagne"><span class="sr-only">{copy.open.today}: </span></span>
+                    {row.label}
+                  </dt>
+                  <dd class="relative h-7 rounded-full bg-white/[0.05] ring-1 ring-white/10">
+                    <span class="open-now absolute -translate-x-1/2 -inset-y-1 hidden w-0.5 rounded-full bg-white shadow-[0_0_0_3px_rgba(255,255,255,0.15)]" aria-hidden="true"></span>
+                    {row.to > 0 ? (
+                      <span class="absolute inset-y-1 flex items-center justify-center rounded-full bg-gradient-to-r from-champagne to-accent text-[11px] font-semibold text-white" style={`left:${pct(row.from)};right:calc(100% - ${pct(row.to)})`}>
+                        <span class="tabular">{row.text}</span>
+                      </span>
+                    ) : (
+                      <span class="absolute inset-0 flex items-center justify-center rounded-full border border-dashed border-white/15 text-[11.5px] font-semibold text-bronze-soft">{row.text}</span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <a href={CLINIC_INFO.phoneHref} class="btn btn-bronze shine-effect mt-7 w-full justify-center tabular">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+            {copy.open.call}
+          </a>
+          <p class="mt-5 flex gap-3 border-t border-white/10 pt-5 text-[13px] leading-relaxed text-white/60">
+            <span class="font-display shrink-0 text-lg leading-none text-champagne">112</span>
+            {copy.open.note}
+          </p>
+        </div>
+      </div>
+    </PageHero>
+
+    <!-- How we see emergencies + what we don't do -->
+    <section id="como-te-atendemos" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-7">
+            <SectionHeading eyebrow={copy.how.eyebrow} title={copy.how.title} accent={copy.how.accent} description={copy.how.desc} />
+            <ol class="relative mt-10 space-y-4">
+              <span class="absolute bottom-10 left-[31px] top-10 w-px bg-gradient-to-b from-bronze/40 via-bronze/25 to-transparent" aria-hidden="true"></span>
+              {copy.how.steps.map((step, i) => (
+                <li class="relative flex gap-5 rounded-[1.5rem] bg-white p-5 pr-6 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" data-reveal style={`--d:${i * 0.08}s`}>
+                  <span class="font-display relative z-10 flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-champagne-pale text-lg italic text-accent">{pad(i + 1)}</span>
+                  <div>
+                    <h3 class="font-sans text-lg font-semibold tracking-tight text-ink-900">{step.title}</h3>
+                    <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{step.desc}</p>
+                    {i === 0 && (
+                      <a href={CLINIC_INFO.phoneHref} class="link-u mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent tabular">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+                        {CLINIC_INFO.phone}
+                      </a>
+                    )}
+                    {i === 1 && (
+                      <a href="#appointment" class="link-u mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent" data-reason={t('form.reason.pain')} data-time="urgent">
+                        {t('form.time.urgent')}
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <aside class="relative isolate self-start overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-premium)] md:p-9 lg:sticky lg:top-28 lg:col-span-5 lg:mt-28" data-reveal="right">
+            <GeoFrames seed={17} color="duo" class="pointer-events-none absolute -bottom-6 -right-8 -z-10 h-[150px] w-auto opacity-20" />
+            <div class="flex items-end justify-between gap-4">
+              <h3 class="text-3xl text-white">{copy.how.honest.title}</h3>
+              <p class="font-display text-6xl leading-none text-champagne" aria-hidden="true">112</p>
+            </div>
+            <p class="mt-4 text-[15px] leading-relaxed text-white/70">{copy.how.honest.text}</p>
+            <ul class="mt-6 space-y-3">
+              {copy.how.honest.flags.map((flag) => (
+                <li class="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-[15px] leading-snug text-white/85">
+                  <svg class="mt-0.5 shrink-0 text-champagne" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19Z" /><path d="M12 10v4.5" /><circle cx="12" cy="17.2" r=".8" fill="currentColor" stroke="none" /></svg>
+                  {flag}
+                </li>
+              ))}
+            </ul>
+            <a href="tel:112" class="btn btn-ghost-light mt-7 !px-5 !py-3 text-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+              112
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- What to do if… (situations) -->
+    <section id="que-hacer" class="scroll-mt-24 section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={46} color="bronze" class="pointer-events-none absolute -left-12 top-16 hidden h-[250px] w-auto opacity-[0.09] md:block" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.guide.eyebrow} title={copy.guide.title} accent={copy.guide.accent} description={copy.guide.desc} split />
+
+        <nav class="mt-12 flex flex-wrap gap-2" aria-label={copy.guide.eyebrow} data-reveal>
+          {situations.map((s) => (
+            <a href={`#${s.id}`} class="group inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink-900 transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-champagne-pale text-ink-800">
+                <svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+              </span>
+              {s.title}
+            </a>
+          ))}
+        </nav>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          {situations.map((s, i) => (
+            <article id={s.id} class="scroll-mt-28 flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-card)] ring-1 ring-ink-900/5" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+              <header class="flex items-start gap-5 p-6 pb-0 md:p-8 md:pb-0">
+                <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-ink-800">
+                  <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
+                </span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <span class="font-display text-sm italic text-bronze">{pad(i + 1)}</span>
+                    <span class:list={['rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.14em]', levelStyle[s.level]]}>{copy.guide.levels[s.level]}</span>
+                  </div>
+                  <h3 class="mt-2 text-[1.9rem] leading-tight text-ink-900">{s.title}</h3>
+                </div>
+              </header>
+              <div class="flex flex-1 flex-col p-6 md:p-8">
+                <p class="text-[15.5px] leading-relaxed text-slate-600">{s.intro}</p>
+                <div class="mt-6 grid gap-5 sm:grid-cols-5">
+                  <div class="sm:col-span-3">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{copy.guide.doTitle}</p>
+                    <ol class="mt-3 space-y-2.5">
+                      {s.do.map((step, j) => (
+                        <li class="flex gap-3 text-[15px] leading-snug text-ink-900">
+                          <span class="font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sand text-[13px] italic text-accent ring-1 ring-accent/15">{j + 1}</span>
+                          {step}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div class="rounded-2xl bg-sand p-4 sm:col-span-2">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{copy.guide.avoidTitle}</p>
+                    <ul class="mt-3 space-y-2">
+                      {s.avoid.map((item) => (
+                        <li class="flex gap-2.5 text-[14px] leading-snug text-slate-600">
+                          <svg class="mt-0.5 shrink-0" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#88664E" stroke-width="1.4" /><path d="m5.6 5.6 4.8 4.8" stroke="#88664E" stroke-width="1.4" stroke-linecap="round" /></svg>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                {s.flag && (
+                  <p class="mt-5 flex gap-3 rounded-2xl bg-ink p-4 text-[14px] leading-snug text-white/85">
+                    <span class="font-display shrink-0 text-base leading-none text-champagne">112</span>
+                    {s.flag}
+                  </p>
+                )}
+                <div class="mt-auto pt-6">
+                <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-ink-900/[0.07] pt-5">
+                  <span class="flex items-center gap-3">
+                    <img src={s.doctor.image} alt="" width="40" height="40" loading="lazy" decoding="async" class="h-10 w-10 rounded-full object-cover object-top ring-2 ring-white" />
+                    <span class="text-[13px] leading-tight">
+                      <span class="block text-slate-500">{copy.guide.who}</span>
+                      <span class="block font-semibold text-ink-900">{s.doctor.name}</span>
+                    </span>
+                  </span>
+                  {s.caseLink ? (
+                    <a href="#caso-real" class="link-u inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                      {copy.guide.caseLink}
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                  ) : (
+                    <a href={s.level === 'soon' ? '#appointment' : CLINIC_INFO.phoneHref} class="link-u inline-flex items-center gap-1.5 text-sm font-semibold text-accent tabular" data-reason={s.level === 'soon' ? t('form.reason.checkup') : undefined}>
+                      {s.level === 'soon' ? t('nav.appointment') : CLINIC_INFO.phone}
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                  )}
+                </footer>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Triage: where to go -->
+    <section id="adonde-ir" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.triage.eyebrow} title={copy.triage.title} accent={copy.triage.accent} align="center" />
+        <div class="mt-14 grid gap-5 lg:grid-cols-3">
+          {copy.triage.columns.map((col, i) => (
+            <article class:list={['relative isolate flex flex-col overflow-hidden rounded-[2rem] p-7 md:p-8', triageStyle[i].card]} data-reveal style={`--d:${i * 0.08}s`}>
+              {i === 0 && <GeoFrames seed={71} color="duo" class="pointer-events-none absolute -bottom-6 -right-8 -z-10 h-[130px] w-auto opacity-20" />}
+              <p class:list={['text-[11px] font-semibold uppercase tracking-[0.2em]', triageStyle[i].when]}>{col.when}</p>
+              <h3 class:list={['mt-3 text-[1.9rem] leading-tight', i === 0 ? 'text-white' : 'text-ink-900']}>{col.title}</h3>
+              <ul class="mt-6 space-y-3">
+                {col.items.map((item) => (
+                  <li class:list={['flex gap-3 text-[15px] leading-snug', triageStyle[i].li]}>
+                    <span class:list={['mt-1.5 h-2 w-2 shrink-0 rotate-45 rounded-[2px]', triageStyle[i].dot]} aria-hidden="true"></span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div class="mt-auto pt-7">
+                {i === 0 ? (
+                  <a href="tel:112" class="btn btn-ghost-light !px-5 !py-3 text-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+                    112
+                  </a>
+                ) : i === 1 ? (
+                  <a href={CLINIC_INFO.phoneHref} class="btn btn-bronze !px-5 !py-3 text-sm tabular">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phoneIcon} />
+                    {CLINIC_INFO.phone}
+                  </a>
+                ) : (
+                  <a href="#appointment" class="btn btn-outline !px-5 !py-3 text-sm" data-reason={t('form.reason.checkup')}>
+                    {t('nav.appointment')}
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Who sees you (dark) -->
+    <section id="quien-te-atiende" class="scroll-mt-24 relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={10} seed={37} />
+        <svg class="absolute inset-0 h-full w-full opacity-[0.07]"><defs><pattern id="urg-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#urg-grid)" /></svg>
+        <GeoFrames seed={152} color="duo" class="absolute -right-12 top-24 hidden h-[210px] w-auto opacity-20 lg:block" />
+      </div>
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <SectionHeading eyebrow={copy.doctors.eyebrow} title={copy.doctors.title} accent={copy.doctors.accent} description={copy.doctors.desc} tone="dark" split />
+        <div class="mt-14 grid gap-6 md:grid-cols-2">
+          {doctorCards.map((doc, i) => (
+            <article class="surface-card flex h-full flex-col overflow-hidden !rounded-[2rem]" data-reveal style={`--d:${i * 0.08}s`}>
+              <div class="relative flex items-end gap-5 bg-sand px-6 pt-6 md:px-8 md:pt-8">
+                <div class="relative -mb-px shrink-0">
+                  <span class="absolute -left-2 -top-2 h-6 w-6 border-l-[3px] border-t-[3px] border-bronze" aria-hidden="true"></span>
+                  <Picture
+                    src={doc.image}
+                    alt={doc.alt}
+                    width={480}
+                    height={480}
+                    webp={[{ src: doc.image.replace(/\.jpg$/, '-480.webp'), w: 480 }]}
+                    sizes="144px"
+                    class="h-28 w-28 rounded-t-[1.25rem] object-cover object-top sm:h-36 sm:w-36"
+                  />
+                </div>
+                <div class="min-w-0 pb-5">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{doc.label}</p>
+                  <h3 class="mt-2 text-2xl leading-tight text-ink-900 md:text-[1.7rem]">{doc.name}</h3>
+                  <p class="mt-1 text-sm text-slate-500">{doc.role}</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col border-t border-ink-900/[0.06] px-6 pb-8 pt-6 md:px-8">
+                <p class="text-[15px] leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" set:html={doc.text} />
+                <p class="mt-5 flex gap-3 text-sm leading-snug text-slate-700">
+                  <svg class="mt-0.5 shrink-0 text-bronze" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".14" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  {doc.cred}
+                </p>
+                <blockquote class="mt-auto pt-7 font-display text-xl italic leading-snug text-ink-900">
+                  <span class="text-bronze">“</span>{doc.quote.replace(/[.]$/, '')}<span class="text-bronze">”</span>
+                </blockquote>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="mt-8 text-center text-[15px] leading-relaxed text-white/70" data-reveal>
+          {copy.doctors.marta[0]}<a href={pathFor('team', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{enName(displayName(marta, lang))}</a>{copy.doctors.marta[1]}
+        </p>
+      </div>
+    </section>
+
+    <!-- Real case: a broken tooth -->
+    <section id="caso-real" class="scroll-mt-24 section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid items-center gap-10 rounded-[2.25rem] bg-sand p-5 ring-1 ring-ink-900/5 sm:p-8 lg:grid-cols-12 lg:gap-14 lg:p-10">
+          <div class="lg:col-span-7" data-reveal>
+            <BeforeAfter before={repair.before} after={repair.after} sizes="(min-width: 1024px) 640px, 100vw" />
+          </div>
+          <div class="lg:col-span-5" data-reveal style="--d:.1s">
+            <p class="eyebrow">{copy.case.eyebrow}</p>
+            <h2 class="mt-5 text-[2.2rem] leading-[1.08] text-ink-900 md:text-[2.7rem]">
+              {copy.case.title} <span class="accent-italic">{copy.case.accent}</span>
+            </h2>
+            <p class="mt-5 text-[16px] leading-relaxed text-slate-600">{copy.case.text}</p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {repairCase.keys[lang].map((k) => (
+                <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 ring-1 ring-accent/10">
+                  <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.2 3 3 6-6.4" fill="none" stroke="#88664E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  {k}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6 text-xs text-slate-500">{t('cases.drag')} · <a href={`${pathFor('cases', lang)}#${repairCase.id}`} class="link-u font-semibold text-accent">{copy.case.more} →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Getting here -->
+    <section id="como-llegar" class="scroll-mt-24 relative overflow-hidden bg-white pb-20 md:pb-28">
+      <div class="container-k">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="rounded-[2rem] bg-white p-7 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 md:p-9 lg:col-span-5" data-reveal>
+            <SectionHeading eyebrow={copy.location.eyebrow} title={copy.location.title} accent={copy.location.accent} class="[&_h2]:!text-[2.2rem] lg:[&_h2]:!text-[2.5rem]" />
+            <dl class="mt-8 space-y-5 text-[15px]">
+              <div class="flex gap-4">
+                <dt class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-accent">
+                  <span class="sr-only">{copy.location.address}</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.6" stroke="#88664E" /></svg>
+                </dt>
+                <dd class="pt-2.5 font-semibold text-ink-900">{CLINIC_INFO.address}</dd>
+              </div>
+              <div class="flex gap-4">
+                <dt class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-accent">
+                  <span class="sr-only">Metro</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3.5" /><path d="M5 11h14" /><path d="m8 21 2-4M16 21l-2-4" /><circle cx="9" cy="14" r=".9" fill="currentColor" /><circle cx="15" cy="14" r=".9" fill="currentColor" /></svg>
+                </dt>
+                <dd class="pt-2.5 text-slate-600">{copy.location.metro}</dd>
+              </div>
+            </dl>
+            <a href={CLINIC_INFO.mapsDirections} target="_blank" rel="noopener" class="btn btn-dark mt-8 !px-5 !py-3 text-sm">
+              {copy.location.directions}
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+            </a>
+          </div>
+          <nav class="rounded-[2rem] bg-sand p-7 ring-1 ring-ink-900/5 md:p-9 lg:col-span-7" aria-label={copy.location.townsTitle} data-reveal style="--d:.08s">
+            <p class="text-2xl text-ink-900 md:text-3xl font-display">{copy.location.townsTitle}</p>
+            <p class="mt-2 text-[15px] text-slate-600">{copy.location.townsDesc}</p>
+            <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+              {nearby.map((k) => {
+                const r = TOWNS[k].routes[0];
+                return (
+                  <li>
+                    <a href={pathFor(k, lang)} class="group flex items-center gap-4 rounded-2xl border border-ink-900/[0.07] bg-white p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[var(--shadow-soft)]">
+                      <span class="font-display tabular flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-ink text-lg leading-none text-champagne-soft">
+                        {r.min}<span class="mt-0.5 font-sans text-[9px] font-bold uppercase tracking-[0.12em] text-white/60">{copy.location.min}</span>
+                      </span>
+                      <span class="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink-900 group-hover:text-accent">{fill(t('areas.dentist.in'), { town: TOWNS[k].name })}</span>
+                      <svg class="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <a href={pathFor('areas', lang)} class="link-u mt-6 inline-block text-sm font-semibold text-accent">{t('areas.all')} →</a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-white pb-14 md:pb-20">
+      <CtaBand title={copy.cta.title} description={copy.cta.desc} />
+    </div>
+
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
+
+    <RelatedTreatments current="endodoncia" />
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>
+
+<script>
+  // Links to the appointment form pre-select the reason and, for emergencies, the "urgent" time slot.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-reason], a[data-time]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const pick = (id: string, match: (o: HTMLOptionElement) => boolean) => {
+        const select = document.getElementById(id) as HTMLSelectElement | null;
+        const option = select && Array.from(select.options).find(match);
+        if (!select || !option) return;
+        select.value = option.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+      const reason = link.dataset.reason?.trim().toLowerCase();
+      if (reason) pick('apt-reason', (o) => o.text.trim().toLowerCase() === reason);
+      const time = link.dataset.time;
+      if (time) pick('apt-time', (o) => o.value === time);
+    });
+  });
+
+  // "Open now?": works out, with Madrid time, whether the clinic is open, when it closes or next opens.
+  const card = document.querySelector<HTMLElement>('[data-open-card]');
+  if (card) {
+    type Slot = { days: number[]; opens: string; closes: string };
+    const hours = JSON.parse(card.dataset.hours ?? '[]') as Slot[];
+    const L = JSON.parse(card.dataset.l ?? '{}') as Record<string, string>;
+    const en = card.dataset.lang === 'en';
+    const toMin = (s: string) => {
+      const [h, m] = s.split(':').map(Number);
+      return h * 60 + m;
+    };
+    const clock = (s: string) => {
+      if (!en) return s;
+      const [h, m] = s.split(':').map(Number);
+      return `${h % 12 || 12}${m ? `.${String(m).padStart(2, '0')}` : ''}${h < 12 ? 'am' : 'pm'}`;
+    };
+    const fillIn = (text: string, vars: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
+
+    const update = () => {
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date())
+        .reduce<Record<string, string>>((acc, p) => ({ ...acc, [p.type]: p.value }), {});
+      const iso = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(parts.weekday) + 1;
+      const now = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
+      const hhmm = `${String(Math.floor(now / 60)).padStart(2, '0')}:${String(now % 60).padStart(2, '0')}`;
+      const today = hours.find((h) => h.days.includes(iso));
+      const open = Boolean(today && now >= toMin(today.opens) && now < toMin(today.closes));
+
+      let detail = '';
+      if (open && today) {
+        const left = toMin(today.closes) - now;
+        detail = fillIn(left <= 45 ? L.soon : L.until, { time: clock(today.closes) });
+      } else {
+        const names = (L.days ?? '').split('|');
+        for (let k = 0; k < 8; k++) {
+          const day = ((iso - 1 + k) % 7) + 1;
+          const slot = hours.find((h) => h.days.includes(day));
+          if (!slot || (k === 0 && now >= toMin(slot.opens))) continue;
+          const word = k === 0 ? L.today : k === 1 ? L.tomorrow : names[day - 1];
+          detail = fillIn(L.next, { day: word, time: clock(slot.opens) });
+          break;
+        }
+      }
+
+      const title = card.querySelector<HTMLElement>('[data-open-title]');
+      const det = card.querySelector<HTMLElement>('[data-open-detail]');
+      const clockEl = card.querySelector<HTMLElement>('[data-open-clock]');
+      if (title) title.textContent = open ? L.open : L.closed;
+      if (det) det.textContent = detail;
+      if (clockEl) clockEl.textContent = fillIn(L.now, { time: clock(hhmm) });
+      card.querySelector('.open-dot')?.classList.remove('bg-white/30', 'bg-emerald-400', 'bg-bronze-soft');
+      card.querySelector('.open-dot')?.classList.add(open ? 'bg-emerald-400' : 'bg-bronze-soft');
+      card.querySelector('.open-ping')?.classList.toggle('hidden', !open);
+
+      card.querySelectorAll<HTMLElement>('.open-row').forEach((row) => {
+        const isToday = (row.dataset.days ?? '').split(' ').includes(String(iso));
+        row.classList.toggle('bg-white/[0.07]', isToday);
+        row.querySelector('.open-today')?.classList.toggle('hidden', !isToday);
+        const marker = row.querySelector<HTMLElement>('.open-now');
+        const pos = ((now / 60 - 9) / 12) * 100;
+        if (marker) {
+          marker.classList.toggle('hidden', !isToday || pos < 0 || pos > 100);
+          marker.style.left = `${pos.toFixed(2)}%`;
+        }
+      });
+    };
+    update();
+    window.setInterval(update, 30_000);
+  }
+</script>
+
+<style>
+  .open-ping {
+    animation: open-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes open-ping {
+    75%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .open-ping { animation: none; }
+  }
+</style>
