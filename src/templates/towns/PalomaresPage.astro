@@ -467,20 +467,20 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
         <p class="eyebrow eyebrow-center mt-9" data-reveal>{copy.hero.eyebrow}</p>
         <h1 class="mx-auto mt-5 max-w-4xl text-[2.45rem] leading-[1.04] sm:text-[3.4rem] lg:text-[4.3rem]" data-reveal style="--d:.06s">
           {copy.hero.h1}
-          <span class="accent-italic block text-coral-deep">{copy.hero.accent}</span>
+          <span class="accent-italic block text-bronze-deep">{copy.hero.accent}</span>
         </h1>
         <p class="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-slate-700 md:text-lg" data-reveal style="--d:.12s">{copy.hero.lead}</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3" data-reveal style="--d:.18s">
-          <a href="#appointment" class="btn btn-coral">
+          <a href="#appointment" class="btn btn-bronze">
             {t('nav.appointment')}
             <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </a>
           <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp · +34 634 68 36 39</a>
         </div>
-        <ul class="mt-7 flex flex-wrap justify-center gap-2 text-[13px] font-medium text-ocean-900/80" data-reveal style="--d:.24s">
-          <li class="rounded-full bg-white/70 px-3.5 py-1.5 ring-1 ring-ocean-900/[0.08] tabular">{fill(t('areas.drive'), { min, km })}</li>
-          <li class="rounded-full bg-white/70 px-3.5 py-1.5 ring-1 ring-ocean-900/[0.08]">{roads.join(' → ')}</li>
-          <li class="rounded-full bg-white/70 px-3.5 py-1.5 ring-1 ring-ocean-900/[0.08]">{t('trust.7')}</li>
+        <ul class="mt-7 flex flex-wrap justify-center gap-2 text-[13px] font-medium text-ink-900/80" data-reveal style="--d:.24s">
+          <li class="rounded-full bg-white/70 px-3.5 py-1.5 ring-1 ring-ink-900/[0.08] tabular">{fill(t('areas.drive'), { min, km })}</li>
+          <li class="rounded-full bg-white/70 px-3.5 py-1.5 ring-1 ring-ink-900/[0.08]">{roads.join(' → ')}</li>
+          <li class="rounded-full bg-white/70 px-3.5 py-1.5 ring-1 ring-ink-900/[0.08]">{t('trust.7')}</li>
         </ul>
         <p class="mt-4 text-[13px] text-slate-500" data-reveal style="--d:.28s">{copy.hero.note}</p>
       </div>
@@ -490,21 +490,21 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
           <title id="pal-hero-t">{copy.hero.svgTitle}</title>
           <defs>
             <radialGradient id="pal-sun-glow">
-              <stop offset="0" stop-color="#FF9AAA" stop-opacity=".55" />
+              <stop offset="0" stop-color="#D4B08F" stop-opacity=".55" />
               <stop offset=".45" stop-color="#FFC9B8" stop-opacity=".25" />
-              <stop offset="1" stop-color="#FFE4E8" stop-opacity="0" />
+              <stop offset="1" stop-color="#F3E8DD" stop-opacity="0" />
             </radialGradient>
             <linearGradient id="pal-sun" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#FFB59F" />
-              <stop offset="1" stop-color="#F2617A" />
+              <stop offset="1" stop-color="#88664E" />
             </linearGradient>
             <linearGradient id="pal-sea" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#9FE4EA" />
-              <stop offset="1" stop-color="#D5F6F8" />
+              <stop offset="1" stop-color="#F3E9DE" />
             </linearGradient>
             <linearGradient id="pal-field" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#EFE2CF" />
-              <stop offset="1" stop-color="#FBF8F4" />
+              <stop offset="1" stop-color="#FAF8F5" />
             </linearGradient>
             <clipPath id="pal-field-clip"><rect x="0" y={FIELD_TOP} width="1440" height="200" /></clipPath>
           </defs>
@@ -523,25 +523,25 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
           <!-- Sierra Almagrera -->
           <path d="M0 302V168C80 150 140 116 214 120C286 124 322 90 392 94C462 98 504 126 574 140C644 154 706 190 784 214C826 226 866 236 912 242V302Z" fill="#CFE8E9" />
           <path d="M0 302V220C92 200 152 174 232 182C312 190 362 158 442 170C522 182 602 212 682 230C724 240 764 244 826 246V302Z" fill="#A9D3D6" />
-          <path d="M0 220C92 200 152 174 232 182C312 190 362 158 442 170C522 182 602 212 682 230C724 240 764 244 826 246" fill="none" stroke="#0B7C86" stroke-opacity=".45" stroke-width="1.6" class="draw-me" pathLength="1" style="--dd:.3s" />
-          <text x="560" y="132" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="16" fill="#0B7C86" fill-opacity=".85">{copy.hero.sierra}</text>
+          <path d="M0 220C92 200 152 174 232 182C312 190 362 158 442 170C522 182 602 212 682 230C724 240 764 244 826 246" fill="none" stroke="#7A5B43" stroke-opacity=".45" stroke-width="1.6" class="draw-me" pathLength="1" style="--dd:.3s" />
+          <text x="560" y="132" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="16" fill="#7A5B43" fill-opacity=".85">{copy.hero.sierra}</text>
 
           <!-- Sea -->
           <rect x="760" y="242" width="680" height="64" fill="url(#pal-sea)" />
-          <path d="M760 242H1440" stroke="#0B7C86" stroke-opacity=".35" />
+          <path d="M760 242H1440" stroke="#7A5B43" stroke-opacity=".35" />
           <g class="pal-waves" stroke="#FFFFFF" stroke-linecap="round">
             {waves.map((y, i) => <path d={`M${780 + i * 30} ${y}H1440`} stroke-width={2.2 - i * 0.3} stroke-dasharray={`${26 + i * 8} ${44 + i * 10}`} stroke-opacity=".85" />)}
           </g>
-          <text x="1400" y="282" text-anchor="end" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#0B7C86" fill-opacity=".8">{t('areas.sea')}</text>
+          <text x="1400" y="282" text-anchor="end" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#7A5B43" fill-opacity=".8">{t('areas.sea')}</text>
 
           <!-- Fields with furrows in perspective -->
           <path d={`M0 ${FIELD_TOP}C320 296 620 306 900 300S1300 298 1440 304V460H0Z`} fill="url(#pal-field)" />
           <g clip-path="url(#pal-field-clip)">
-            <g class="pal-crops" stroke="#0B7C86" stroke-opacity=".32" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 13">
+            <g class="pal-crops" stroke="#7A5B43" stroke-opacity=".32" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 13">
               {crops.map((d) => <path d={d} />)}
             </g>
             <g class="draw">
-              {furrows.map((d, i) => <path d={d} fill="none" stroke={i % 3 === 0 ? '#D9A66B' : '#E6D8C6'} stroke-width={i % 3 === 0 ? 1.6 : 1.2} pathLength="1" style={`--dd:${0.2 + Math.abs(i - 14) * 0.06}s`} />)}
+              {furrows.map((d, i) => <path d={d} fill="none" stroke={i % 3 === 0 ? '#D9A66B' : '#E3D8CB'} stroke-width={i % 3 === 0 ? 1.6 : 1.2} pathLength="1" style={`--dd:${0.2 + Math.abs(i - 14) * 0.06}s`} />)}
             </g>
           </g>
         </svg>
@@ -560,7 +560,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
         </div>
 
         <figure
-          class="pal-chart mt-12 rounded-[2rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ocean-900/[0.05] sm:p-8 md:p-10"
+          class="pal-chart mt-12 rounded-[2rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ink-900/[0.05] sm:p-8 md:p-10"
           data-reveal
           data-pal-chart
           data-fit={copy.week.fit}
@@ -572,7 +572,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
             <p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.week.filter}</p>
             <div class="flex flex-wrap gap-2" role="group" aria-label={copy.week.filter}>
               {copy.week.windows.map(([label, a, b]) => (
-                <button type="button" class="pal-win-btn rounded-full border border-ocean-900/10 px-4 py-2 text-[13px] font-semibold text-ocean-900 transition-colors" data-from={a} data-to={b} aria-pressed="false">
+                <button type="button" class="pal-win-btn rounded-full border border-ink-900/10 px-4 py-2 text-[13px] font-semibold text-ink-900 transition-colors" data-from={a} data-to={b} aria-pressed="false">
                   {label} <span class="tabular font-normal text-slate-500">{fmtH(a)}–{fmtH(b)}</span>
                 </button>
               ))}
@@ -585,9 +585,9 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
               <span></span>
               <div class="relative h-14">
                 <svg class="absolute inset-x-0 top-0 h-10 w-full overflow-visible" viewBox="0 0 100 40" preserveAspectRatio="none">
-                  <path d="M0 40Q50 -26 100 40" fill="none" stroke="#F2617A" stroke-opacity=".45" stroke-dasharray="1.2 2.4" vector-effect="non-scaling-stroke" stroke-width="1.5" />
+                  <path d="M0 40Q50 -26 100 40" fill="none" stroke="#88664E" stroke-opacity=".45" stroke-dasharray="1.2 2.4" vector-effect="non-scaling-stroke" stroke-width="1.5" />
                 </svg>
-                <span class="pal-noon absolute left-1/2 top-[2px] h-4 w-4 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#FFB59F] to-coral shadow-[0_0_0_6px_rgba(242,97,122,0.12)]"></span>
+                <span class="pal-noon absolute left-1/2 top-[2px] h-4 w-4 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#FFB59F] to-bronze shadow-[0_0_0_6px_rgba(136,102,78,0.12)]"></span>
                 {ticks.map((h) => (
                   <span class:list={['absolute bottom-0 -translate-x-1/2 text-[11px] font-semibold text-slate-400 tabular', h % 4 !== 0 && 'max-sm:hidden']} style={`left:${pct(h)}%`}>{fmtH(h)}</span>
                 ))}
@@ -595,7 +595,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
             </div>
             {HOURS.map(([o, c], i) => (
               <div class="pal-row" data-day={i + 1} data-open={o} data-close={c} data-name={copy.week.days[i]}>
-                <span class="pal-day text-[14px] font-semibold text-ocean-900">
+                <span class="pal-day text-[14px] font-semibold text-ink-900">
                   <span class="hidden sm:inline">{copy.week.days[i]}</span><span class="sm:hidden">{copy.week.short[i]}</span>
                 </span>
                 <div class="pal-track">
@@ -615,8 +615,8 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
 
         <ul class="mt-10 grid gap-5 md:grid-cols-3">
           {copy.week.notes.map(([h, p], i) => (
-            <li class="rounded-[1.5rem] border border-ocean-900/[0.07] bg-white/70 p-6" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="mb-4 block h-1.5 w-12 rounded-full" style={`background:${['#2CC5D2', '#F2617A', '#D9A66B'][i]}`} aria-hidden="true"></span>
+            <li class="rounded-[1.5rem] border border-ink-900/[0.07] bg-white/70 p-6" data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="mb-4 block h-1.5 w-12 rounded-full" style={`background:${['#C9A27E', '#88664E', '#D9A66B'][i]}`} aria-hidden="true"></span>
               <h3 class="font-sans text-lg font-semibold tracking-tight">{h}</h3>
               <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{p}</p>
             </li>
@@ -652,7 +652,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
             </li>
           ))}
         </ol>
-        <p class="mx-auto mt-14 max-w-2xl rounded-full bg-coral-pale/60 px-6 py-4 text-center text-[15px] font-medium text-ocean-900" data-reveal>{copy.day.alt}</p>
+        <p class="mx-auto mt-14 max-w-2xl rounded-full bg-bronze-pale/60 px-6 py-4 text-center text-[15px] font-medium text-ink-900" data-reveal>{copy.day.alt}</p>
       </div>
     </section>
 
@@ -674,7 +674,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
                 <path class="draw-me" pathLength="1" d="M0 10C200 7 400 13 600 10S1000 7 1200 10" style="--dd:.35s" />
               </svg>
               <p class="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-                <span class="font-display text-[1.4rem] normal-case italic tracking-normal text-coral">{String(i + 1).padStart(2, '0')}</span>{it.tag}
+                <span class="font-display text-[1.4rem] normal-case italic tracking-normal text-bronze">{String(i + 1).padStart(2, '0')}</span>{it.tag}
               </p>
               <div>
                 <h3 class="text-[1.6rem] leading-snug md:text-[1.85rem]">{it.title}</h3>
@@ -686,7 +686,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
             </li>
           ))}
         </ul>
-        <p class="mt-6 border-t border-ocean-900/[0.07] pt-8 text-[15px] leading-relaxed text-slate-600" data-reveal set:html={copy.care.team} />
+        <p class="mt-6 border-t border-ink-900/[0.07] pt-8 text-[15px] leading-relaxed text-slate-600" data-reveal set:html={copy.care.team} />
       </div>
     </section>
 
@@ -716,7 +716,7 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
             </div>
           </div>
           <div class="lg:col-span-6" data-reveal="right">
-            <div class="overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)] ring-1 ring-ocean-900/[0.06]">
+            <div class="overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)] ring-1 ring-ink-900/[0.06]">
               <TownRouteMap town="palomares" tone="light" seaLabel={t('areas.sea')} />
             </div>
             <p class="mt-4 text-[14px] text-slate-500" set:html={copy.route.all} />
@@ -804,13 +804,13 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
 
 <style is:global>
   /* The hero is light: keep the transparent header readable on it. */
-  html:has(.pal-page) .site-header:not([data-solid='true']):not([data-menu='true']) { color: var(--color-ocean-900); }
+  html:has(.pal-page) .site-header:not([data-solid='true']):not([data-menu='true']) { color: var(--color-ink-900); }
   html:has(.pal-page) .site-header:not([data-solid='true']):not([data-menu='true']) .logo-img { filter: none; }
 
   .pal-hero {
     background:
       radial-gradient(60% 45% at 68% 62%, rgba(255, 196, 170, 0.45) 0%, transparent 70%),
-      linear-gradient(180deg, #d5f6f8 0%, #e9f7f4 34%, #fff0ea 66%, #fbf8f4 100%);
+      linear-gradient(180deg, #f3e9de 0%, #e9f7f4 34%, #fff0ea 66%, #faf8f5 100%);
   }
   .pal-horizon { pointer-events: none; }
   .pal-sun { transform: translateY(46px); transition: transform 2.6s var(--ease-out-expo) 0.3s; }
@@ -832,9 +832,9 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
     height: 3rem;
     border-radius: 999px;
     background-color: #f6f1ea;
-    background-image: repeating-linear-gradient(90deg, rgba(10, 31, 51, 0.07) 0 1px, transparent 1px calc(100% / 6));
+    background-image: repeating-linear-gradient(90deg, rgba(29, 33, 37, 0.07) 0 1px, transparent 1px calc(100% / 6));
   }
-  .pal-closed { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #f6f1ea 0 8px, #fbf8f4 8px 16px); }
+  .pal-closed { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #f6f1ea 0 8px, #faf8f5 8px 16px); }
   .pal-bar {
     position: absolute;
     inset-block: 0.35rem;
@@ -843,43 +843,43 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
     justify-content: center;
     overflow: hidden;
     border-radius: 999px;
-    background: linear-gradient(90deg, #2cc5d2, #0b7c86);
+    background: linear-gradient(90deg, #c9a27e, #7a5b43);
     color: #fff;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow: 0 10px 24px -14px rgba(11, 124, 134, 0.8);
+    box-shadow: 0 10px 24px -14px rgba(122, 91, 67, 0.8);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1.3s var(--ease-out-expo) calc(0.2s + var(--i) * 0.1s), filter 0.4s ease;
   }
-  .pal-row[data-open='8'] .pal-bar { background: linear-gradient(90deg, #f2617a 0%, #2cc5d2 22%, #0b7c86 100%); }
-  .pal-row[data-close='20'] .pal-bar { background: linear-gradient(90deg, #2cc5d2 0%, #0b7c86 70%, #c9304a 100%); }
+  .pal-row[data-open='8'] .pal-bar { background: linear-gradient(90deg, #88664e 0%, #c9a27e 22%, #7a5b43 100%); }
+  .pal-row[data-close='20'] .pal-bar { background: linear-gradient(90deg, #c9a27e 0%, #7a5b43 70%, #6e5039 100%); }
   .pal-chart.visible .pal-bar { transform: none; }
-  .pal-win { position: absolute; inset-block: -0.3rem; left: var(--ws); width: calc(var(--we) - var(--ws)); border-radius: 0.8rem; background: rgba(242, 97, 122, 0.12); outline: 1.5px dashed rgba(201, 48, 74, 0.45); opacity: 0; transition: opacity 0.35s ease, left 0.45s var(--ease-out-expo), width 0.45s var(--ease-out-expo); }
+  .pal-win { position: absolute; inset-block: -0.3rem; left: var(--ws); width: calc(var(--we) - var(--ws)); border-radius: 0.8rem; background: rgba(136, 102, 78, 0.12); outline: 1.5px dashed rgba(110, 80, 57, 0.45); opacity: 0; transition: opacity 0.35s ease, left 0.45s var(--ease-out-expo), width 0.45s var(--ease-out-expo); }
   .pal-chart[data-window] .pal-win { opacity: 1; }
   .pal-chart[data-window] .pal-row[data-match='false'] { opacity: 0.38; }
   .pal-chart[data-window] .pal-row[data-match='false'] .pal-bar { filter: grayscale(1); }
-  .pal-win-btn[aria-pressed='true'] { background: var(--color-ocean-900); border-color: var(--color-ocean-900); color: #fff; }
+  .pal-win-btn[aria-pressed='true'] { background: var(--color-ink-900); border-color: var(--color-ink-900); color: #fff; }
   .pal-win-btn[aria-pressed='true'] span { color: rgba(255, 255, 255, 0.7); }
   .pal-win-btn:hover { border-color: var(--color-accent); }
-  .pal-today { align-self: flex-start; border-radius: 999px; background: var(--color-coral-pale); padding: 0.1rem 0.5rem; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-coral-deep); }
-  .pal-row[data-today] .pal-track { box-shadow: inset 0 0 0 1.5px rgba(242, 97, 122, 0.45); }
-  .pal-now { position: absolute; inset-block: -0.35rem; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--color-coral-deep); z-index: 2; }
-  .pal-now::before { content: ''; position: absolute; top: -4px; left: -3px; width: 8px; height: 8px; border-radius: 999px; background: var(--color-coral-deep); }
+  .pal-today { align-self: flex-start; border-radius: 999px; background: var(--color-bronze-pale); padding: 0.1rem 0.5rem; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-bronze-deep); }
+  .pal-row[data-today] .pal-track { box-shadow: inset 0 0 0 1.5px rgba(136, 102, 78, 0.45); }
+  .pal-now { position: absolute; inset-block: -0.35rem; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--color-bronze-deep); z-index: 2; }
+  .pal-now::before { content: ''; position: absolute; top: -4px; left: -3px; width: 8px; height: 8px; border-radius: 999px; background: var(--color-bronze-deep); }
 
   /* Sample morning */
-  .pal-steps-line { position: absolute; left: 1.15rem; top: 0.5rem; bottom: 0.5rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #2cc5d2, #0b7c86 60%, #f2617a); transform: scaleY(0); transform-origin: top; transition: transform 1.6s var(--ease-out-expo) 0.2s; }
+  .pal-steps-line { position: absolute; left: 1.15rem; top: 0.5rem; bottom: 0.5rem; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #c9a27e, #7a5b43 60%, #88664e); transform: scaleY(0); transform-origin: top; transition: transform 1.6s var(--ease-out-expo) 0.2s; }
   .pal-steps.visible .pal-steps-line { transform: none; }
   @media (min-width: 768px) {
-    .pal-steps-line { left: 12.5%; right: 12.5%; top: 1.15rem; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, #2cc5d2, #0b7c86 60%, #f2617a); transform: scaleX(0); transform-origin: left; }
+    .pal-steps-line { left: 12.5%; right: 12.5%; top: 1.15rem; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, #c9a27e, #7a5b43 60%, #88664e); transform: scaleX(0); transform-origin: left; }
   }
-  .pal-node { position: absolute; left: 0; top: -0.2rem; width: 2.3rem; height: 2.3rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px #0b7c86, 0 0 0 8px rgba(44, 197, 210, 0.12); transform: scale(0.4); opacity: 0; transition: transform 0.7s var(--ease-spring) calc(0.4s + var(--n) * 0.25s), opacity 0.4s ease calc(0.4s + var(--n) * 0.25s); }
-  .pal-node::after { content: ''; position: absolute; inset: 0.65rem; border-radius: 999px; background: #0b7c86; }
-  .pal-node.is-sun { box-shadow: 0 0 0 2px #f2617a, 0 0 0 8px rgba(242, 97, 122, 0.14); }
-  .pal-node.is-sun::after { background: linear-gradient(180deg, #ffb59f, #f2617a); inset: 0.5rem; }
-  .pal-node.is-home { box-shadow: 0 0 0 2px #c9304a, 0 0 0 8px rgba(242, 97, 122, 0.12); }
-  .pal-node.is-home::after { background: #c9304a; }
+  .pal-node { position: absolute; left: 0; top: -0.2rem; width: 2.3rem; height: 2.3rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px #7a5b43, 0 0 0 8px rgba(201, 162, 126, 0.12); transform: scale(0.4); opacity: 0; transition: transform 0.7s var(--ease-spring) calc(0.4s + var(--n) * 0.25s), opacity 0.4s ease calc(0.4s + var(--n) * 0.25s); }
+  .pal-node::after { content: ''; position: absolute; inset: 0.65rem; border-radius: 999px; background: #7a5b43; }
+  .pal-node.is-sun { box-shadow: 0 0 0 2px #88664e, 0 0 0 8px rgba(136, 102, 78, 0.14); }
+  .pal-node.is-sun::after { background: linear-gradient(180deg, #ffb59f, #88664e); inset: 0.5rem; }
+  .pal-node.is-home { box-shadow: 0 0 0 2px #6e5039, 0 0 0 8px rgba(136, 102, 78, 0.12); }
+  .pal-node.is-home::after { background: #6e5039; }
   .pal-steps.visible .pal-node { transform: none; opacity: 1; }
   @media (min-width: 768px) { .pal-node { left: 50%; top: 0; margin-left: -1.15rem; } }
 
@@ -887,18 +887,18 @@ const careIcons = ['periodoncia', 'implantes', 'rehabilitacion', 'tooth'] as con
   .pal-furrow { position: relative; }
   .pal-furrow-line { position: absolute; inset-inline: 0; top: -7px; width: 100%; height: 14px; overflow: visible; }
   .pal-furrow-line path { fill: none; stroke: #d9a66b; stroke-opacity: 0.55; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-  .pal-furrow:hover .pal-furrow-line path { stroke: #0b7c86; stroke-opacity: 0.6; }
+  .pal-furrow:hover .pal-furrow-line path { stroke: #7a5b43; stroke-opacity: 0.6; }
 
   /* Route strip */
   .pal-strip { position: relative; isolation: isolate; }
   .pal-stop { position: relative; display: flex; width: 4.5rem; flex-shrink: 0; flex-direction: column; align-items: center; text-align: center; }
-  .pal-dot { width: 1rem; height: 1rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 3px #2cc5d2; margin-top: 0.4rem; }
-  .pal-stop.is-end .pal-dot { box-shadow: 0 0 0 3px #f2617a; background: #f2617a; }
-  .pal-stop-label { margin-top: 0.75rem; font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--color-ocean-900); }
+  .pal-dot { width: 1rem; height: 1rem; border-radius: 999px; background: #fff; box-shadow: 0 0 0 3px #c9a27e; margin-top: 0.4rem; }
+  .pal-stop.is-end .pal-dot { box-shadow: 0 0 0 3px #88664e; background: #88664e; }
+  .pal-stop-label { margin-top: 0.75rem; font-size: 12px; font-weight: 600; line-height: 1.25; color: var(--color-ink-900); }
   .pal-seg { position: relative; flex: 1; display: flex; justify-content: center; padding-top: 0; }
-  .pal-seg::before { content: ''; position: absolute; left: -2.25rem; right: -2.25rem; top: 0.9rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #2cc5d2, #0b7c86); z-index: -1; }
-  .pal-seg:last-of-type::before { background: linear-gradient(90deg, #0b7c86, #f2617a); }
-  .pal-road { position: relative; border-radius: 0.5rem; background: #0b7c86; padding: 0.3rem 0.5rem; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: #fff; white-space: nowrap; }
+  .pal-seg::before { content: ''; position: absolute; left: -2.25rem; right: -2.25rem; top: 0.9rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #c9a27e, #7a5b43); z-index: -1; }
+  .pal-seg:last-of-type::before { background: linear-gradient(90deg, #7a5b43, #88664e); }
+  .pal-road { position: relative; border-radius: 0.5rem; background: #7a5b43; padding: 0.3rem 0.5rem; font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; color: #fff; white-space: nowrap; }
 
   @media (prefers-reduced-motion: reduce) {
     .pal-sun, .pal-bar, .pal-node, .pal-steps-line { transform: none !important; opacity: 1 !important; transition: none !important; }

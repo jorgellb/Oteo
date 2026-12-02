@@ -1,7 +1,7 @@
 ---
 /**
  * Local landing page for Mojácar — "Pueblo blanco".
- * A light, sunlit page (unlike the dark ocean heroes elsewhere): whitewashed
+ * A light, sunlit page (unlike the dark ink heroes elsewhere): whitewashed
  * village + Indalo illustration, a language greeting band, the two real routes
  * (pueblo vs playa), cosmetic dentistry and implants for residents.
  * The clinic is in Vera: copy never claims a practice in Mojácar.
@@ -525,29 +525,29 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
     <section class="moj-hero relative isolate overflow-hidden pt-32 md:pt-40">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <div class="absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(255,206,140,0.45)_0%,transparent_62%)]"></div>
-        <div class="absolute -bottom-24 -left-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(44,197,210,0.14)_0%,transparent_65%)]"></div>
+        <div class="absolute -bottom-24 -left-32 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.14)_0%,transparent_65%)]"></div>
       </div>
 
       <div class="container-k relative">
         <div class="grid items-end gap-6 lg:grid-cols-12 lg:gap-10">
           <div class="pb-4 lg:col-span-6 lg:pb-28">
             <div data-reveal><Breadcrumbs items={[{ label: t('areas.nav'), href: pathFor('areas', lang) }, { label: town.name }]} tone="light" class="mb-8" /></div>
-            <p class="eyebrow mb-6 !text-[#1D4E89]" data-reveal style="--d:.05s">{copy.eyebrow}</p>
-            <h1 class="text-[2.5rem] leading-[1.03] text-ocean-900 sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]" data-reveal style="--d:.1s">
+            <p class="eyebrow mb-6 !text-[#5A6670]" data-reveal style="--d:.05s">{copy.eyebrow}</p>
+            <h1 class="text-[2.5rem] leading-[1.03] text-ink-900 sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]" data-reveal style="--d:.1s">
               {copy.h1}
-              <span class="mt-1 block font-display text-[0.62em] font-normal italic leading-[1.1] text-[#1D4E89]">{copy.h1Accent}</span>
+              <span class="mt-1 block font-display text-[0.62em] font-normal italic leading-[1.1] text-[#5A6670]">{copy.h1Accent}</span>
             </h1>
             <p class="mt-7 max-w-xl text-lg leading-relaxed text-slate-600 md:text-[1.2rem]" data-reveal style="--d:.2s">{copy.lead}</p>
             <ul class="mt-7 flex flex-wrap gap-2.5" data-reveal style="--d:.26s">
               {[...copy.chips, t('trust.7')].map((c) => (
-                <li class="inline-flex items-center gap-2 rounded-full border border-[#1D4E89]/15 bg-white/70 px-4 py-2 text-sm font-medium text-ocean-900 backdrop-blur">
+                <li class="inline-flex items-center gap-2 rounded-full border border-[#5A6670]/15 bg-white/70 px-4 py-2 text-sm font-medium text-ink-900 backdrop-blur">
                   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="#F5A46B" /><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="#F5A46B" stroke-width="1.3" stroke-linecap="round" /></svg>
                   {c}
                 </li>
               ))}
             </ul>
             <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:.32s">
-              <a href="#appointment" class="btn btn-coral shine-effect">
+              <a href="#appointment" class="btn btn-bronze shine-effect">
                 {t('nav.appointment')}
                 <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
@@ -562,7 +562,7 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
     </section>
 
     <!-- Greeting band -->
-    <div class="moj-band relative overflow-hidden bg-[#1D4E89] py-5 text-white" role="region" aria-label={copy.greetLabel}>
+    <div class="moj-band relative overflow-hidden bg-[#5A6670] py-5 text-white" role="region" aria-label={copy.greetLabel}>
       <svg width="0" height="0" class="absolute" aria-hidden="true">
         <symbol id="moj-indalo" viewBox="0 0 20 24"><path d={indaloGlyph} fill="none" stroke="#FFC27A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx={indaloHead.cx} cy={indaloHead.cy} r={indaloHead.r} fill="#FFC27A" /></symbol>
       </svg>
@@ -596,20 +596,20 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
             {greetings.map((g, i) => (
               <li
                 lang={g.code}
-                class:list={['moj-tile flex items-center gap-5 rounded-[1.4rem] border bg-white px-5 py-4', g.code === lang ? 'border-[#1D4E89]/40 shadow-[var(--shadow-card)]' : 'border-ocean-900/[0.07]']}
+                class:list={['moj-tile flex items-center gap-5 rounded-[1.4rem] border bg-white px-5 py-4', g.code === lang ? 'border-[#5A6670]/40 shadow-[var(--shadow-card)]' : 'border-ink-900/[0.07]']}
                 data-reveal="right"
                 style={`--d:${i * 0.07}s`}
               >
                 <svg width="34" height="44" viewBox="0 0 34 44" aria-hidden="true" class="shrink-0">
-                  <path d="M3 43V17a14 14 0 0 1 28 0v26Z" fill={g.code === lang ? '#1D4E89' : '#E8EFF6'} />
-                  <path d="M17 6v37M3 26h28" stroke={g.code === lang ? '#FFFFFF' : '#1D4E89'} stroke-opacity=".35" />
+                  <path d="M3 43V17a14 14 0 0 1 28 0v26Z" fill={g.code === lang ? '#5A6670' : '#E8EFF6'} />
+                  <path d="M17 6v37M3 26h28" stroke={g.code === lang ? '#FFFFFF' : '#5A6670'} stroke-opacity=".35" />
                 </svg>
                 <span class="min-w-0 flex-1">
-                  <span class="block font-display text-2xl leading-none text-ocean-900">{g.hello}</span>
+                  <span class="block font-display text-2xl leading-none text-ink-900">{g.hello}</span>
                   <span class="mt-1.5 block text-[15px] text-slate-600">{g.line}</span>
                 </span>
                 {g.code === lang ? (
-                  <span class="rounded-full bg-coral-pale px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-coral-deep" lang={lang}>{copy.intro.yours}</span>
+                  <span class="rounded-full bg-bronze-pale px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze-deep" lang={lang}>{copy.intro.yours}</span>
                 ) : (
                   <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-400">{g.code}</span>
                 )}
@@ -630,27 +630,27 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
         </div>
 
         <div class="mt-14 grid gap-6 lg:grid-cols-12 lg:items-start">
-          <div class="overflow-hidden rounded-[2rem] bg-white p-2 shadow-[var(--shadow-card)] ring-1 ring-ocean-900/5 lg:sticky lg:top-28 lg:col-span-7" data-reveal="scale">
+          <div class="overflow-hidden rounded-[2rem] bg-white p-2 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 lg:sticky lg:top-28 lg:col-span-7" data-reveal="scale">
             <div class="overflow-hidden rounded-[1.6rem]"><TownRouteMap town="mojacar" tone="light" seaLabel={t('areas.sea')} /></div>
           </div>
           <div class="grid gap-5 lg:col-span-5">
             {routeCards.map((c, i) => (
-              <article class:list={['relative rounded-[1.75rem] border bg-white p-7', c.fastest ? 'border-[#1D4E89]/25 shadow-[var(--shadow-card)]' : 'border-ocean-900/[0.07]']} data-reveal style={`--d:${i * 0.1}s`}>
+              <article class:list={['relative rounded-[1.75rem] border bg-white p-7', c.fastest ? 'border-[#5A6670]/25 shadow-[var(--shadow-card)]' : 'border-ink-900/[0.07]']} data-reveal style={`--d:${i * 0.1}s`}>
                 <div class="flex items-start justify-between gap-4">
-                  <h3 class="font-sans text-lg font-semibold tracking-tight text-ocean-900">{c.name}</h3>
-                  {c.fastest && <span class="shrink-0 rounded-full bg-[#1D4E89] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">{copy.routes.fastest}</span>}
+                  <h3 class="font-sans text-lg font-semibold tracking-tight text-ink-900">{c.name}</h3>
+                  {c.fastest && <span class="shrink-0 rounded-full bg-[#5A6670] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white">{copy.routes.fastest}</span>}
                 </div>
                 <p class="mt-4 flex items-baseline gap-3">
-                  <span class="font-display text-6xl leading-none text-[#1D4E89] tabular" data-count={String(c.route.min)}>{c.route.min}</span>
-                  <span class="text-lg font-semibold text-ocean-900">min</span>
+                  <span class="font-display text-6xl leading-none text-[#5A6670] tabular" data-count={String(c.route.min)}>{c.route.min}</span>
+                  <span class="text-lg font-semibold text-ink-900">min</span>
                   <span class="text-slate-400">·</span>
                   <span class="text-lg text-slate-600 tabular">{num(c.route.km)} km</span>
                 </p>
                 <ol class="mt-5 flex flex-wrap items-center gap-1.5" aria-label={c.route.roads.join(', ')}>
                   {c.route.roads.map((r, j) => (
                     <li class="flex items-center gap-1.5">
-                      <span class="rounded-md border border-[#1D4E89]/20 bg-[#EEF3F9] px-2 py-1 text-[12px] font-bold tracking-wide text-[#1D4E89] tabular">{r}</span>
-                      {j < c.route.roads.length - 1 && <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="text-coral"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>}
+                      <span class="rounded-md border border-[#5A6670]/20 bg-[#EEF3F9] px-2 py-1 text-[12px] font-bold tracking-wide text-[#5A6670] tabular">{r}</span>
+                      {j < c.route.roads.length - 1 && <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" class="text-bronze"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>}
                     </li>
                   ))}
                 </ol>
@@ -684,8 +684,8 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
           <ul class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             {copy.smile.cards.map(([key, title, text, link], i) => (
               <li class="surface-card group flex flex-col p-7" data-reveal style={`--d:${i * 0.08}s`}>
-                <span class="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF2DE] text-[#1D4E89]"><TreatmentIcon name={key} size={26} strokeWidth={1.6} /></span>
-                <h3 class="font-sans text-xl font-semibold tracking-tight text-ocean-900">{title}</h3>
+                <span class="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF2DE] text-[#5A6670]"><TreatmentIcon name={key} size={26} strokeWidth={1.6} /></span>
+                <h3 class="font-sans text-xl font-semibold tracking-tight text-ink-900">{title}</h3>
                 <p class="mt-2 flex-1 text-[15px] leading-relaxed text-slate-600">{text}</p>
                 <a href={pathFor(key, lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">
                   <span class="link-u">{link}</span>
@@ -743,42 +743,42 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
           <ul class="grid content-start gap-x-10 gap-y-9 sm:grid-cols-2">
             {copy.best.reasons.map(([title, text], i) => (
               <li class="relative pl-12" data-reveal style={`--d:${(i % 2) * 0.08}s`}>
-                <svg width="30" height="32" viewBox="0 0 20 24" fill="none" stroke="#1D4E89" stroke-width="1.3" stroke-linecap="round" class="absolute left-0 top-0.5" aria-hidden="true"><path d={indaloGlyph} /><circle cx={indaloHead.cx} cy={indaloHead.cy} r={indaloHead.r} fill="#F2617A" stroke="none" /></svg>
-                <h3 class="font-sans text-lg font-semibold tracking-tight text-ocean-900">{title}</h3>
+                <svg width="30" height="32" viewBox="0 0 20 24" fill="none" stroke="#5A6670" stroke-width="1.3" stroke-linecap="round" class="absolute left-0 top-0.5" aria-hidden="true"><path d={indaloGlyph} /><circle cx={indaloHead.cx} cy={indaloHead.cy} r={indaloHead.r} fill="#88664E" stroke="none" /></svg>
+                <h3 class="font-sans text-lg font-semibold tracking-tight text-ink-900">{title}</h3>
                 <p class="mt-1.5 text-[15px] leading-relaxed text-slate-600" set:html={text} />
               </li>
             ))}
           </ul>
-          <div class="mt-12 flex flex-col gap-3 border-t border-ocean-900/[0.07] pt-10 sm:flex-row sm:items-center" data-reveal>
-            <a href="#appointment" class="btn btn-coral shine-effect">
+          <div class="mt-12 flex flex-col gap-3 border-t border-ink-900/[0.07] pt-10 sm:flex-row sm:items-center" data-reveal>
+            <a href="#appointment" class="btn btn-bronze shine-effect">
               {t('nav.appointment')}
               <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
             <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="btn btn-outline">WhatsApp · +34 634 68 36 39</a>
           </div>
           </div>
-          <div class="rounded-[2rem] border border-ocean-900/[0.07] bg-[#FBF6EE] p-7 md:p-8 lg:col-span-5" data-reveal="scale">
-            <h3 class="text-3xl text-ocean-900">{copy.best.hoursTitle}</h3>
+          <div class="rounded-[2rem] border border-ink-900/[0.07] bg-[#FBF6EE] p-7 md:p-8 lg:col-span-5" data-reveal="scale">
+            <h3 class="text-3xl text-ink-900">{copy.best.hoursTitle}</h3>
             <svg viewBox="0 0 340 212" class="mt-5 w-full" role="img" aria-labelledby="moj-hours-t">
               <title id="moj-hours-t">{copy.best.hoursSvg}</title>
               <path d={`M${SC.x - 24} ${SC.y}a24 24 0 0 1 48 0Z`} fill="#FFC27A" />
               <g fill="none" stroke-linecap="round" stroke-width="10">
-                {radii.map((r) => <path d={arc(r, 8, 20)} stroke="#0A1F33" stroke-opacity=".06" />)}
+                {radii.map((r) => <path d={arc(r, 8, 20)} stroke="#1D2125" stroke-opacity=".06" />)}
               </g>
               <g class="draw" fill="none" stroke-linecap="round" stroke-width="10">
-                {radii.map((r, i) => <path d={arc(r, HOURS[i][0], HOURS[i][1])} stroke={i === 0 ? '#F2617A' : '#1D4E89'} pathLength="1" style={`--dd:${0.2 + i * 0.12}s`} />)}
+                {radii.map((r, i) => <path d={arc(r, HOURS[i][0], HOURS[i][1])} stroke={i === 0 ? '#88664E' : '#5A6670'} pathLength="1" style={`--dd:${0.2 + i * 0.12}s`} />)}
               </g>
-              <path d={`M${SC.x - radii[0] - 14} ${SC.y + 1}H${SC.x + radii[0] + 14}`} stroke="#0A1F33" stroke-opacity=".15" />
+              <path d={`M${SC.x - radii[0] - 14} ${SC.y + 1}H${SC.x + radii[0] + 14}`} stroke="#1D2125" stroke-opacity=".15" />
               <g font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B" text-anchor="middle">
                 <text x={SC.x - radii[0]} y={SC.y + 20}>8:00</text>
                 <text x={SC.x} y={SC.y - radii[0] - 14}>14:00</text>
                 <text x={SC.x + radii[0]} y={SC.y + 20}>20:00</text>
               </g>
             </svg>
-            <dl class="mt-6 divide-y divide-ocean-900/[0.07] text-[15px]">
+            <dl class="mt-6 divide-y divide-ink-900/[0.07] text-[15px]">
               {copy.best.days.map((d, i) => (
                 <div class="flex items-center justify-between py-2.5">
-                  <dt class="flex items-center gap-2.5 font-medium text-ocean-900"><span class:list={['h-2.5 w-2.5 rounded-full', i === 0 ? 'bg-coral' : 'bg-[#1D4E89]']}></span>{d}</dt>
+                  <dt class="flex items-center gap-2.5 font-medium text-ink-900"><span class:list={['h-2.5 w-2.5 rounded-full', i === 0 ? 'bg-bronze' : 'bg-[#5A6670]']}></span>{d}</dt>
                   <dd class="tabular text-slate-600">{hhmm(HOURS[i][0])} – {hhmm(HOURS[i][1])}</dd>
                 </div>
               ))}
@@ -800,7 +800,7 @@ const indaloHead = { cx: 10, cy: 6.4, r: 1.5 };
 
 <style is:global>
   /* Light hero: the transparent header switches to dark text on this page only */
-  body:has(.moj-hero) .site-header[data-solid='false']:not([data-menu='true']) { color: var(--color-ocean-900); }
+  body:has(.moj-hero) .site-header[data-solid='false']:not([data-menu='true']) { color: var(--color-ink-900); }
   body:has(.moj-hero) .site-header[data-solid='false']:not([data-menu='true']) .logo-img { filter: none; }
 
   .moj-hero { background: linear-gradient(180deg, #fffaf2 0%, #fbf3e6 55%, #f6ead9 100%); }

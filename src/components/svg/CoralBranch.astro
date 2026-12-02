@@ -1,14 +1,14 @@
 ---
 /**
- * Procedurally grown coral branch (sea-fan style), echoing the coral "K" of the
- * Koral logo. Deterministic: the same `seed` always draws the same coral.
+ * Procedurally grown bronze branch (sea-fan style), echoing the bronze "K" of the
+ * Koral logo. Deterministic: the same `seed` always draws the same bronze.
  * With `draw`, branches draw themselves when an ancestor gets `.visible`.
  */
 interface Props {
   seed?: number;
   depth?: number;
   spread?: number;
-  color?: 'aqua' | 'coral' | 'duo' | 'white' | 'teal';
+  color?: 'champagne' | 'bronze' | 'duo' | 'white' | 'teal';
   draw?: boolean;
   sway?: boolean;
   thickness?: number;
@@ -88,11 +88,11 @@ const levels = Array.from({ length: depth + 1 }, (_, level) => segments.filter((
 
 const uid = `coral-${seed}-${Math.random().toString(36).slice(2, 8)}`;
 const palette = {
-  aqua: ['#2CC5D2', '#8FE3EA'],
-  coral: ['#F2617A', '#FF9AAA'],
-  duo: ['#2CC5D2', '#F2617A'],
+  champagne: ['#C9A27E', '#E2C9AD'],
+  bronze: ['#88664E', '#D4B08F'],
+  duo: ['#C9A27E', '#88664E'],
   white: ['rgba(255,255,255,0.9)', 'rgba(255,255,255,0.55)'],
-  teal: ['#0B7C86', '#2CC5D2'],
+  teal: ['#7A5B43', '#C9A27E'],
 }[color];
 ---
 

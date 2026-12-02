@@ -1,5 +1,5 @@
 ---
-/** Small rising bubbles for dark ocean sections. Pure CSS, deterministic layout. */
+/** Small rising bubbles for dark ink sections. Pure CSS, deterministic layout. */
 interface Props {
   count?: number;
   seed?: number;
@@ -42,7 +42,7 @@ const bubbles = Array.from({ length: count }, () => {
     position: absolute;
     bottom: -24px;
     border-radius: 999px;
-    border: 1px solid rgba(143, 227, 234, 0.55);
+    border: 1px solid rgba(226, 201, 173, 0.55);
     background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), transparent 60%);
     animation-name: rise;
     animation-timing-function: ease-in;
@@ -51,7 +51,7 @@ const bubbles = Array.from({ length: count }, () => {
   }
   .bubble-filled {
     border-color: transparent;
-    background: radial-gradient(circle at 30% 30%, rgba(255, 154, 170, 0.7), rgba(242, 97, 122, 0.15));
+    background: radial-gradient(circle at 30% 30%, rgba(255, 154, 170, 0.7), rgba(136, 102, 78, 0.15));
   }
   @media (prefers-reduced-motion: reduce) {
     .bubble { display: none; }

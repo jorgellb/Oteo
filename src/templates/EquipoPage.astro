@@ -173,12 +173,12 @@ const languageBubbles = [
   { code: 'FR', x: 164, y: 134, r: 27 },
 ];
 
-// Hero visual: the four dentists, joined like a coral network.
+// Hero visual: the four dentists, joined like a bronze network.
 const heroFaces = [
   { m: doctors[0], x: 42, y: 47, d: 50, ring: 'ring-white/80' },
-  { m: doctors[1], x: 79, y: 19, d: 26, ring: 'ring-aqua/70' },
-  { m: doctors[2], x: 84, y: 63, d: 24, ring: 'ring-coral-soft/70' },
-  { m: doctors[3], x: 24, y: 85, d: 22, ring: 'ring-aqua/70' },
+  { m: doctors[1], x: 79, y: 19, d: 26, ring: 'ring-champagne/70' },
+  { m: doctors[2], x: 84, y: 63, d: 24, ring: 'ring-bronze-soft/70' },
+  { m: doctors[3], x: 24, y: 85, d: 22, ring: 'ring-champagne/70' },
 ];
 
 // Some original strings are wrapped in quotes or written in capitals.
@@ -234,7 +234,7 @@ const pageSchema = JSON.stringify({
           {heroFaces.slice(1).map((f, i) => (
             <path
               d={`M42 47Q${(42 + f.x) / 2 + (i === 1 ? 10 : -6)} ${(47 + f.y) / 2 + (i === 0 ? -8 : 6)} ${f.x} ${f.y}`}
-              stroke={i === 1 ? '#F2617A' : '#2CC5D2'}
+              stroke={i === 1 ? '#88664E' : '#C9A27E'}
               stroke-opacity=".7"
               stroke-width=".5"
               stroke-dasharray=".2 1.6"
@@ -243,8 +243,8 @@ const pageSchema = JSON.stringify({
               style={`--dd:${0.5 + i * 0.2}s`}
             />
           ))}
-          <circle cx="42" cy="47" r="31" stroke="#8FE3EA" stroke-opacity=".3" stroke-width=".3" stroke-dasharray=".6 1.4" />
-          <circle cx="42" cy="47" r="36.5" stroke="#8FE3EA" stroke-opacity=".12" stroke-width=".3" />
+          <circle cx="42" cy="47" r="31" stroke="#E2C9AD" stroke-opacity=".3" stroke-width=".3" stroke-dasharray=".6 1.4" />
+          <circle cx="42" cy="47" r="36.5" stroke="#E2C9AD" stroke-opacity=".12" stroke-width=".3" />
         </svg>
         {heroFaces.map((f, i) => (
           <div
@@ -261,20 +261,20 @@ const pageSchema = JSON.stringify({
               fetchpriority={i === 0 ? 'high' : undefined}
               decoding="async"
             />
-            {i === 0 && <span class="absolute inset-[-7%] animate-spin-slow rounded-full border border-dashed border-aqua/40"></span>}
+            {i === 0 && <span class="absolute inset-[-7%] animate-spin-slow rounded-full border border-dashed border-champagne/40"></span>}
           </div>
         ))}
         <CoralBranch seed={27} depth={4} color="duo" sway class="absolute -left-2 top-[4%] h-[26%] w-auto opacity-80" />
         <div class="absolute bottom-[6%] right-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
           <span class="font-display text-3xl leading-none text-white">{TEAM.length}</span>
-          <span class="text-[11px] font-semibold uppercase leading-tight tracking-[0.16em] text-aqua-soft">{copy.people}<br />{t('hero.in.vera')}</span>
+          <span class="text-[11px] font-semibold uppercase leading-tight tracking-[0.16em] text-champagne-soft">{copy.people}<br />{t('hero.in.vera')}</span>
         </div>
       </div>
     </PageHero>
 
     <!-- Director -->
     <section id={director.id} class="section-y relative overflow-hidden bg-white">
-      <div class="pointer-events-none absolute -right-24 top-6 select-none font-display text-[18vw] italic leading-none text-ocean-900/[0.025]" aria-hidden="true">Koral</div>
+      <div class="pointer-events-none absolute -right-24 top-6 select-none font-display text-[18vw] italic leading-none text-ink-900/[0.025]" aria-hidden="true">Koral</div>
 
       <div class="container-k relative">
         <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
@@ -293,9 +293,9 @@ const pageSchema = JSON.stringify({
               loading="lazy"
               decoding="async"
             />
-            <div class="absolute -right-2 bottom-10 rounded-[1.5rem] bg-white p-5 shadow-[var(--shadow-elevated)] ring-1 ring-ocean-900/5 md:-right-10" data-reveal style="--d:.3s">
+            <div class="absolute -right-2 bottom-10 rounded-[1.5rem] bg-white p-5 shadow-[var(--shadow-elevated)] ring-1 ring-ink-900/5 md:-right-10" data-reveal style="--d:.3s">
               <p class="font-display text-5xl leading-none text-accent"><span data-count="10" data-suffix="+">10+</span></p>
-              <p class="mt-2 max-w-[11rem] text-[12px] font-semibold leading-snug text-ocean-900">{copy.years}</p>
+              <p class="mt-2 max-w-[11rem] text-[12px] font-semibold leading-snug text-ink-900">{copy.years}</p>
             </div>
           </div>
 
@@ -304,20 +304,20 @@ const pageSchema = JSON.stringify({
             <h2 class="text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.2rem]">{t('team.page.quote.author')}</h2>
             <p class="mt-4 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent">{t(director.role)}</p>
 
-            <figure class="relative mt-10 border-l-2 border-coral pl-7">
-              <svg class="absolute -left-[13px] -top-5 h-6 w-6 bg-white p-0.5 text-coral" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-              <blockquote class="font-display text-2xl italic leading-snug text-ocean-900 md:text-[1.9rem]">{unquote(t('team.page.quote'))}</blockquote>
+            <figure class="relative mt-10 border-l-2 border-bronze pl-7">
+              <svg class="absolute -left-[13px] -top-5 h-6 w-6 bg-white p-0.5 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
+              <blockquote class="font-display text-2xl italic leading-snug text-ink-900 md:text-[1.9rem]">{unquote(t('team.page.quote'))}</blockquote>
             </figure>
 
             <p class="mt-8 max-w-2xl text-lg leading-relaxed text-slate-600">{copy.bio}</p>
 
-            <div class="mt-10 rounded-[1.75rem] border border-ocean-900/[0.07] bg-sand p-6 md:p-7">
+            <div class="mt-10 rounded-[1.75rem] border border-ink-900/[0.07] bg-sand p-6 md:p-7">
               <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{copy.specialties}</p>
               <ul class="mt-4 flex flex-wrap gap-3">
                 {director.treatments.map((key) => (
                   <li>
-                    <a href={pathFor(key, lang)} class="group inline-flex items-center gap-2.5 rounded-full border border-ocean-900/10 bg-white py-2 pl-2 pr-4 text-[15px] font-semibold text-ocean-900 transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
-                      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-aqua-pale text-accent transition-colors group-hover:bg-accent group-hover:text-white" style="--icon-accent:#F2617A">
+                    <a href={pathFor(key, lang)} class="group inline-flex items-center gap-2.5 rounded-full border border-ink-900/10 bg-white py-2 pl-2 pr-4 text-[15px] font-semibold text-ink-900 transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
+                      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-champagne-pale text-accent transition-colors group-hover:bg-accent group-hover:text-white" style="--icon-accent:#88664E">
                         <TreatmentIcon name={key} size={20} />
                       </span>
                       {treatmentLabel(key)}
@@ -325,7 +325,7 @@ const pageSchema = JSON.stringify({
                   </li>
                 ))}
               </ul>
-              <p class="mt-5 text-[13px] text-slate-500">{copy.reg} <span class="tabular font-semibold text-ocean-900">{director.reg}</span></p>
+              <p class="mt-5 text-[13px] text-slate-500">{copy.reg} <span class="tabular font-semibold text-ink-900">{director.reg}</span></p>
             </div>
           </div>
         </div>
@@ -340,7 +340,7 @@ const pageSchema = JSON.stringify({
 
         <div class="mt-16 grid gap-6 md:grid-cols-3">
           {otherDoctors.map((d, i) => (
-            <article id={d.id} class="group flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-card)] ring-1 ring-ocean-900/5" data-reveal style={`--d:${i * 0.08}s`}>
+            <article id={d.id} class="group flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-[var(--shadow-card)] ring-1 ring-ink-900/5" data-reveal style={`--d:${i * 0.08}s`}>
               <div class="relative overflow-hidden">
                 <img
                   src={d.image}
@@ -351,25 +351,25 @@ const pageSchema = JSON.stringify({
                   loading="lazy"
                   decoding="async"
                 />
-                <span class="font-display absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-lg italic text-coral-deep backdrop-blur-md" aria-hidden="true">{String(i + 2).padStart(2, '0')}</span>
+                <span class="font-display absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-lg italic text-bronze-deep backdrop-blur-md" aria-hidden="true">{String(i + 2).padStart(2, '0')}</span>
                 <CoralBranch seed={90 + i} depth={4} color="white" class="pointer-events-none absolute -bottom-2 right-4 h-24 w-auto translate-y-4 opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-80" />
               </div>
               <div class="flex flex-1 flex-col p-7 md:p-8">
-                <h3 class="text-[1.7rem] text-ocean-900">{d.name}</h3>
+                <h3 class="text-[1.7rem] text-ink-900">{d.name}</h3>
                 <p class="mt-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">{t(d.role)}</p>
-                <p class="mt-3 text-[13px] text-slate-500">{copy.reg} <span class="tabular font-semibold text-ocean-900">{d.reg}</span></p>
+                <p class="mt-3 text-[13px] text-slate-500">{copy.reg} <span class="tabular font-semibold text-ink-900">{d.reg}</span></p>
                 {d.aede && (
-                  <p class="mt-3 flex gap-2 text-[13px] leading-snug text-ocean-900">
+                  <p class="mt-3 flex gap-2 text-[13px] leading-snug text-ink-900">
                     <svg class="shrink-0 text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="m9.5 9 1.7 1.7L14.5 7.5" /><path d="M8.5 14 7 22l5-2.5 5 2.5-1.5-8" /></svg>
                     {copy.aede}
                   </p>
                 )}
                 <div class="mt-auto pt-6">
-                  <div class="flex flex-wrap gap-2 border-t border-ocean-900/[0.07] pt-5">
+                  <div class="flex flex-wrap gap-2 border-t border-ink-900/[0.07] pt-5">
                     {d.treatments.length > 0 ? (
                       d.treatments.map((key) => (
-                        <a href={pathFor(key, lang)} class="group/l inline-flex items-center gap-2 rounded-full bg-sand py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ocean-900 ring-1 ring-ocean-900/[0.06] transition-colors hover:bg-accent hover:text-white">
-                          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-accent" style="--icon-accent:#F2617A"><TreatmentIcon name={key} size={18} /></span>
+                        <a href={pathFor(key, lang)} class="group/l inline-flex items-center gap-2 rounded-full bg-sand py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink-900 ring-1 ring-ink-900/[0.06] transition-colors hover:bg-accent hover:text-white">
+                          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-accent" style="--icon-accent:#88664E"><TreatmentIcon name={key} size={18} /></span>
                           {treatmentLabel(key)}
                         </a>
                       ))
@@ -386,8 +386,8 @@ const pageSchema = JSON.stringify({
     </section>
 
     <!-- Values & joint planning -->
-    <section class="relative isolate overflow-hidden bg-ocean text-white">
-      <Waves fill="#FBF8F4" flip class="absolute inset-x-0 top-[-1px] z-10" />
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
       <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Bubbles count={12} seed={41} />
@@ -401,14 +401,14 @@ const pageSchema = JSON.stringify({
             <ul class="mt-10 space-y-4">
               {copy.values.map((v, i) => (
                 <li class="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm" data-reveal style={`--d:${0.1 + i * 0.08}s`}>
-                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-aqua ring-1 ring-white/10">
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/[0.07] text-champagne ring-1 ring-white/10">
                     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       {valueIcons[i] === 'closeness' && (
                         <>
                           <circle cx="11" cy="9" r="3.5" />
                           <circle cx="21" cy="9" r="3.5" />
                           <path d="M4 26c0-5 3-8.5 7-8.5 2 0 3.7.9 5 2.4 1.3-1.5 3-2.4 5-2.4 4 0 7 3.5 7 8.5" />
-                          <path d="M16 15.5c-.9-1.4-3-1.1-3 .6 0 1.5 3 3.4 3 3.4s3-1.9 3-3.4c0-1.7-2.1-2-3-.6Z" stroke="#FF9AAA" fill="#FF9AAA" fill-opacity=".25" />
+                          <path d="M16 15.5c-.9-1.4-3-1.1-3 .6 0 1.5 3 3.4 3 3.4s3-1.9 3-3.4c0-1.7-2.1-2-3-.6Z" stroke="#D4B08F" fill="#D4B08F" fill-opacity=".25" />
                         </>
                       )}
                       {valueIcons[i] === 'honesty' && (
@@ -416,13 +416,13 @@ const pageSchema = JSON.stringify({
                           <path d="M16 4v24M9 28h14" />
                           <path d="M6 9h20" />
                           <path d="m6 9-3.5 8a3.5 3.5 0 0 0 7 0L6 9ZM26 9l-3.5 8a3.5 3.5 0 0 0 7 0L26 9Z" />
-                          <circle cx="16" cy="5.5" r="1.6" stroke="#FF9AAA" />
+                          <circle cx="16" cy="5.5" r="1.6" stroke="#D4B08F" />
                         </>
                       )}
                       {valueIcons[i] === 'communication' && (
                         <>
                           <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5Z" />
-                          <path d="M23 11h2.5a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H25v3.5L21 22h-5.5a2.5 2.5 0 0 1-2.5-2.5V19" stroke="#FF9AAA" />
+                          <path d="M23 11h2.5a2.5 2.5 0 0 1 2.5 2.5v6a2.5 2.5 0 0 1-2.5 2.5H25v3.5L21 22h-5.5a2.5 2.5 0 0 1-2.5-2.5V19" stroke="#D4B08F" />
                           <path d="M8.5 10.5h7" />
                         </>
                       )}
@@ -441,13 +441,13 @@ const pageSchema = JSON.stringify({
           <div class="lg:col-span-6" data-reveal="scale">
             <div class="relative mx-auto aspect-square w-full max-w-[520px]">
               <svg class="draw absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                <circle cx="50" cy="50" r="37" stroke="#8FE3EA" stroke-opacity=".18" stroke-width=".3" />
-                <circle cx="50" cy="50" r="27" stroke="#8FE3EA" stroke-opacity=".25" stroke-width=".3" stroke-dasharray=".5 1.5" />
-                <circle cx="50" cy="50" r="46" stroke="#8FE3EA" stroke-opacity=".08" stroke-width=".3" />
+                <circle cx="50" cy="50" r="37" stroke="#E2C9AD" stroke-opacity=".18" stroke-width=".3" />
+                <circle cx="50" cy="50" r="27" stroke="#E2C9AD" stroke-opacity=".25" stroke-width=".3" stroke-dasharray=".5 1.5" />
+                <circle cx="50" cy="50" r="46" stroke="#E2C9AD" stroke-opacity=".08" stroke-width=".3" />
                 {hub.map((n, i) => (
                   <path
                     d={`M50 50L${n.x.toFixed(2)} ${n.y.toFixed(2)}`}
-                    stroke={i % 2 ? '#F2617A' : '#2CC5D2'}
+                    stroke={i % 2 ? '#88664E' : '#C9A27E'}
                     stroke-opacity=".6"
                     stroke-width=".4"
                     stroke-linecap="round"
@@ -457,8 +457,8 @@ const pageSchema = JSON.stringify({
                 ))}
               </svg>
 
-              <div class="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-aqua to-accent text-center shadow-[var(--shadow-glow)]">
-                <span class="absolute inset-[-10%] animate-spin-slow rounded-full border border-dashed border-aqua/40" aria-hidden="true"></span>
+              <div class="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-gradient-to-br from-champagne to-accent text-center shadow-[var(--shadow-glow)]">
+                <span class="absolute inset-[-10%] animate-spin-slow rounded-full border border-dashed border-champagne/40" aria-hidden="true"></span>
                 <TreatmentIcon name="tooth" size={34} strokeWidth={1.6} class="text-white" />
                 <span class="font-display mt-1 text-base italic leading-tight text-white sm:text-lg">{copy.yourPlan}</span>
               </div>
@@ -467,7 +467,7 @@ const pageSchema = JSON.stringify({
                 {hub.map((n) => (
                   <li class:list={['absolute -translate-x-1/2', n.labelAbove ? '-translate-y-[calc(100%-1.75rem)] sm:-translate-y-[calc(100%-2rem)]' : '-translate-y-7 sm:-translate-y-8']} style={`left:${n.x.toFixed(2)}%;top:${n.y.toFixed(2)}%`}>
                     <a href={pathFor(n.key, lang)} class:list={['group flex items-center gap-2 text-center', n.labelAbove ? 'flex-col-reverse' : 'flex-col']}>
-                      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-ocean-800 text-aqua ring-1 ring-white/15 transition-all duration-500 group-hover:bg-white group-hover:text-accent sm:h-16 sm:w-16" style="--icon-accent:#FF9AAA">
+                      <span class="flex h-14 w-14 items-center justify-center rounded-full bg-ink-800 text-champagne ring-1 ring-white/15 transition-all duration-500 group-hover:bg-white group-hover:text-accent sm:h-16 sm:w-16" style="--icon-accent:#D4B08F">
                         <TreatmentIcon name={n.key} size={30} />
                       </span>
                       <span class="w-max max-w-[7.5rem] text-[12px] font-semibold leading-tight text-white/85 group-hover:text-white sm:text-[13px]">{treatmentLabel(n.key)}</span>
@@ -490,8 +490,8 @@ const pageSchema = JSON.stringify({
           {staff.map((m, i) => (
             <li class="group" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
               <div class="relative">
-                <span class="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[1.75rem] bg-[linear-gradient(135deg,#D5F6F8,#FFE4E8)] transition-transform duration-700 group-hover:translate-x-3.5 group-hover:translate-y-3.5" aria-hidden="true"></span>
-                <div class="relative overflow-hidden rounded-[1.75rem] bg-sand ring-1 ring-ocean-900/5">
+                <span class="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[1.75rem] bg-[linear-gradient(135deg,#F3E9DE,#F3E8DD)] transition-transform duration-700 group-hover:translate-x-3.5 group-hover:translate-y-3.5" aria-hidden="true"></span>
+                <div class="relative overflow-hidden rounded-[1.75rem] bg-sand ring-1 ring-ink-900/5">
                   <img
                     src={m.image}
                     alt={alt(m)}
@@ -508,12 +508,12 @@ const pageSchema = JSON.stringify({
             </li>
           ))}
 
-          <li class="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-[1.75rem] bg-ocean p-6 text-white md:p-7" data-reveal style="--d:.18s">
+          <li class="relative isolate flex flex-col justify-between gap-6 overflow-hidden rounded-[1.75rem] bg-ink p-6 text-white md:p-7" data-reveal style="--d:.18s">
             <svg class="w-full" viewBox="8 8 222 162" fill="none" aria-hidden="true">
-              <path d="M30 128C70 92 96 150 132 112S200 70 222 40" stroke="#8FE3EA" stroke-opacity=".35" stroke-dasharray="2 5" stroke-linecap="round" />
+              <path d="M30 128C70 92 96 150 132 112S200 70 222 40" stroke="#E2C9AD" stroke-opacity=".35" stroke-dasharray="2 5" stroke-linecap="round" />
               {languageBubbles.map((b) => (
                 <g transform={`translate(${b.x} ${b.y})`}>
-                  <path d={`M${-b.r} 0a${b.r} ${b.r} 0 1 1 ${b.r * 0.62} ${b.r * 0.94}l${-b.r * 0.5} ${b.r * 0.34}l${b.r * 0.06} ${-b.r * 0.52}A${b.r} ${b.r} 0 0 1 ${-b.r} 0Z`} fill={b.main ? '#F2617A' : 'rgba(255,255,255,0.06)'} stroke={b.main ? 'none' : '#8FE3EA'} stroke-opacity=".5" />
+                  <path d={`M${-b.r} 0a${b.r} ${b.r} 0 1 1 ${b.r * 0.62} ${b.r * 0.94}l${-b.r * 0.5} ${b.r * 0.34}l${b.r * 0.06} ${-b.r * 0.52}A${b.r} ${b.r} 0 0 1 ${-b.r} 0Z`} fill={b.main ? '#88664E' : 'rgba(255,255,255,0.06)'} stroke={b.main ? 'none' : '#E2C9AD'} stroke-opacity=".5" />
                   <text y="6" text-anchor="middle" font-family="Inter, sans-serif" font-size={b.main ? 18 : 15} font-weight="700" letter-spacing="1" fill="#fff">{b.code}</text>
                 </g>
               ))}

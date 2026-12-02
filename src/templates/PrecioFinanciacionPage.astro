@@ -303,39 +303,39 @@ const pageSchema = JSON.stringify({
           <div class="lg:col-span-6" data-reveal>
             <p class="eyebrow mb-6">{t('nav.pricing')}</p>
             <h2 class="text-[2.35rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]">{planTitle}</h2>
-            <p class="mt-8 border-l-2 border-coral pl-6 text-lg leading-relaxed text-slate-700 md:text-xl">{t('financiacion.hero.p1')}</p>
+            <p class="mt-8 border-l-2 border-bronze pl-6 text-lg leading-relaxed text-slate-700 md:text-xl">{t('financiacion.hero.p1')}</p>
             <ul class="mt-9 flex flex-wrap gap-2">
               {keywords.map((k) => (
-                <li class="rounded-full border border-ocean-900/10 bg-sand px-3.5 py-1.5 text-[13px] text-slate-600">{k}</li>
+                <li class="rounded-full border border-ink-900/10 bg-sand px-3.5 py-1.5 text-[13px] text-slate-600">{k}</li>
               ))}
             </ul>
           </div>
 
           <!-- Instalment calendar -->
           <figure class="relative mx-auto w-full max-w-[520px] lg:col-span-6" data-reveal="right">
-            <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(44,197,210,0.18)_0%,transparent_70%)] blur-2xl" aria-hidden="true"></div>
+            <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.18)_0%,transparent_70%)] blur-2xl" aria-hidden="true"></div>
             <svg class="draw relative w-full" viewBox="0 0 380 304" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="cal-head" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#0B7C86" />
-                  <stop offset="1" stop-color="#143B5C" />
+                  <stop offset="0" stop-color="#7A5B43" />
+                  <stop offset="1" stop-color="#343A40" />
                 </linearGradient>
                 <linearGradient id="cal-seal" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#FF9AAA" />
-                  <stop offset="1" stop-color="#C9304A" />
+                  <stop offset="0" stop-color="#D4B08F" />
+                  <stop offset="1" stop-color="#6E5039" />
                 </linearGradient>
                 <clipPath id="cal-card"><rect x="20" y="40" width="320" height="246" rx="26" /></clipPath>
               </defs>
-              <rect x="26" y="50" width="320" height="246" rx="26" fill="#0A1F33" fill-opacity=".08" />
-              <rect x="20" y="40" width="320" height="246" rx="26" fill="#fff" stroke="#0A1F33" stroke-opacity=".08" />
+              <rect x="26" y="50" width="320" height="246" rx="26" fill="#1D2125" fill-opacity=".08" />
+              <rect x="20" y="40" width="320" height="246" rx="26" fill="#fff" stroke="#1D2125" stroke-opacity=".08" />
               <g clip-path="url(#cal-card)">
                 <rect x="20" y="40" width="320" height="56" fill="url(#cal-head)" />
                 <rect x="40" y="72" width="200" height="6" rx="3" fill="#fff" fill-opacity=".18" />
-                <rect x="40" y="72" width={(200 * PAID) / 12} height="6" rx="3" fill="#8FE3EA" />
+                <rect x="40" y="72" width={(200 * PAID) / 12} height="6" rx="3" fill="#E2C9AD" />
               </g>
               {[96, 180, 264].map((x) => (
                 <g>
-                  <rect x={x - 6} y="26" width="12" height="30" rx="6" fill="#143B5C" />
+                  <rect x={x - 6} y="26" width="12" height="30" rx="6" fill="#343A40" />
                   <circle cx={x} cy="51" r="2.5" fill="#fff" fill-opacity=".6" />
                 </g>
               ))}
@@ -347,28 +347,28 @@ const pageSchema = JSON.stringify({
                       width="62"
                       height="44"
                       rx="11"
-                      fill={paid ? '#D5F6F8' : '#FBF8F4'}
-                      stroke={current ? '#F2617A' : '#0A1F33'}
+                      fill={paid ? '#F3E9DE' : '#FAF8F5'}
+                      stroke={current ? '#88664E' : '#1D2125'}
                       stroke-opacity={current ? 1 : 0.07}
                       stroke-width={current ? 1.6 : 1}
                     />
-                    <text x={m.x + 10} y={m.y + 17} font-family="Inter, sans-serif" font-size="10" font-weight="600" fill={paid ? '#0B7C86' : '#94A3B8'}>{String(m.n).padStart(2, '0')}</text>
+                    <text x={m.x + 10} y={m.y + 17} font-family="Inter, sans-serif" font-size="10" font-weight="600" fill={paid ? '#7A5B43' : '#94A3B8'}>{String(m.n).padStart(2, '0')}</text>
                     {paid && (
-                      <path d={`M${m.x + 33} ${m.y + 27}l5 5 10-11`} stroke="#0B7C86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style={`--dd:${0.4 + m.n * 0.12}s`} />
+                      <path d={`M${m.x + 33} ${m.y + 27}l5 5 10-11`} stroke="#7A5B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style={`--dd:${0.4 + m.n * 0.12}s`} />
                     )}
-                    {current && <circle cx={m.x + 46} cy={m.y + 26} r="5" fill="#F2617A" class="animate-pulse" />}
+                    {current && <circle cx={m.x + 46} cy={m.y + 26} r="5" fill="#88664E" class="animate-pulse" />}
                     {!paid && !current && <circle cx={m.x + 46} cy={m.y + 26} r="5" stroke="#CBD5E1" stroke-dasharray="2 2" />}
                   </g>
               ))}
               <g class="animate-float">
-                <circle cx="330" cy="62" r="44" fill="#0A1F33" fill-opacity=".12" transform="translate(4 6)" />
+                <circle cx="330" cy="62" r="44" fill="#1D2125" fill-opacity=".12" transform="translate(4 6)" />
                 <circle cx="330" cy="62" r="44" fill="url(#cal-seal)" />
-                <circle cx="330" cy="62" r="36" stroke="#FFE4E8" stroke-opacity=".7" stroke-dasharray="2 3" />
+                <circle cx="330" cy="62" r="36" stroke="#F3E8DD" stroke-opacity=".7" stroke-dasharray="2 3" />
                 <text x="330" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600" fill="#fff">0%</text>
               </g>
             </svg>
             <figcaption class="mx-auto mt-4 max-w-sm text-center text-[15px] text-slate-600">
-              <span class="mr-2 inline-block h-2 w-2 rounded-full bg-coral align-middle" aria-hidden="true"></span>{copy.calendarCaption}
+              <span class="mr-2 inline-block h-2 w-2 rounded-full bg-bronze align-middle" aria-hidden="true"></span>{copy.calendarCaption}
             </figcaption>
           </figure>
         </div>
@@ -383,23 +383,23 @@ const pageSchema = JSON.stringify({
 
         <div class="mt-16 grid gap-5 md:grid-cols-3">
           {copy.options.map((o, i) => (
-            <article class:list={['group relative overflow-hidden rounded-[2rem] p-8 md:p-9', i === 0 ? 'bg-ocean text-white shadow-[var(--shadow-premium)]' : 'surface-card']} data-reveal style={`--d:${i * 0.08}s`}>
+            <article class:list={['group relative overflow-hidden rounded-[2rem] p-8 md:p-9', i === 0 ? 'bg-ink text-white shadow-[var(--shadow-premium)]' : 'surface-card']} data-reveal style={`--d:${i * 0.08}s`}>
               {i === 0 && <CoralBranch seed={8} depth={4} color="duo" class="pointer-events-none absolute right-5 top-5 h-24 w-auto opacity-40" />}
-              <span class:list={['relative mb-8 flex h-16 w-16 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-aqua ring-1 ring-white/15' : 'bg-aqua-pale text-accent']}>
+              <span class:list={['relative mb-8 flex h-16 w-16 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-champagne ring-1 ring-white/15' : 'bg-champagne-pale text-accent']}>
                 <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {optionIcons[i] === 'calendar' && (
                     <>
                       <rect x="6" y="9" width="36" height="33" rx="6" />
                       <path d="M6 18h36M15 5v8M33 5v8" />
                       <path d="M14 26h.01M21 26h.01M28 26h.01M14 33h.01M21 33h.01" stroke-width="3" />
-                      <path d="m28.5 33.5 2.5 2.5 5-5.5" stroke="#F2617A" stroke-width="2.4" />
+                      <path d="m28.5 33.5 2.5 2.5 5-5.5" stroke="#88664E" stroke-width="2.4" />
                     </>
                   )}
                   {optionIcons[i] === 'sliders' && (
                     <>
                       <path d="M12 6v36M24 6v36M36 6v36" stroke-opacity=".35" />
                       <rect x="7" y="25" width="10" height="7" rx="3.5" fill="currentColor" fill-opacity=".15" />
-                      <rect x="19" y="12" width="10" height="7" rx="3.5" fill="#F2617A" stroke="#F2617A" fill-opacity=".25" />
+                      <rect x="19" y="12" width="10" height="7" rx="3.5" fill="#88664E" stroke="#88664E" fill-opacity=".25" />
                       <rect x="31" y="30" width="10" height="7" rx="3.5" fill="currentColor" fill-opacity=".15" />
                     </>
                   )}
@@ -408,19 +408,19 @@ const pageSchema = JSON.stringify({
                       <rect x="4" y="11" width="32" height="22" rx="4.5" />
                       <path d="M4 18h32" />
                       <rect x="9" y="23" width="7" height="5" rx="1.5" />
-                      <circle cx="35" cy="34" r="9" fill="#FFE4E8" stroke="#F2617A" />
-                      <path d="M37.6 31a3.6 3.6 0 1 0 0 6M31.5 33.2h4.2M31.5 35.4h4.2" stroke="#F2617A" stroke-width="1.6" />
+                      <circle cx="35" cy="34" r="9" fill="#F3E8DD" stroke="#88664E" />
+                      <path d="M37.6 31a3.6 3.6 0 1 0 0 6M31.5 33.2h4.2M31.5 35.4h4.2" stroke="#88664E" stroke-width="1.6" />
                     </>
                   )}
                 </svg>
               </span>
-              <h3 class:list={['relative font-sans text-xl font-semibold tracking-tight', i === 0 ? 'text-white' : 'text-ocean-900']}>{o.title}</h3>
+              <h3 class:list={['relative font-sans text-xl font-semibold tracking-tight', i === 0 ? 'text-white' : 'text-ink-900']}>{o.title}</h3>
               <p class:list={['relative mt-3 text-[15px] leading-relaxed', i === 0 ? 'text-white/70' : 'text-slate-600']}>{o.desc}</p>
             </article>
           ))}
         </div>
 
-        <div class="mt-24 border-t border-ocean-900/[0.08] pt-16">
+        <div class="mt-24 border-t border-ink-900/[0.08] pt-16">
           <p class="eyebrow mb-12" data-reveal>{copy.stepsLabel}</p>
           <ProcessSteps steps={copy.steps.map((s) => ({ title: s.title, desc: s.desc }))} />
         </div>
@@ -428,12 +428,12 @@ const pageSchema = JSON.stringify({
     </section>
 
     <!-- Multidisciplinary quote + financial advisor -->
-    <section class="relative isolate overflow-hidden bg-ocean text-white">
-      <Waves fill="#FBF8F4" flip class="absolute inset-x-0 top-[-1px] z-10" />
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
       <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Bubbles count={12} seed={21} />
-        <svg class="absolute inset-0 h-full w-full opacity-[0.06]"><defs><pattern id="fin-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#8FE3EA" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#fin-grid)" /></svg>
+        <svg class="absolute inset-0 h-full w-full opacity-[0.06]"><defs><pattern id="fin-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#fin-grid)" /></svg>
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
@@ -446,31 +446,31 @@ const pageSchema = JSON.stringify({
               <ul class="grid gap-2 sm:gap-3">
                 {specialists.map((key) => (
                   <li>
-                    <a href={pathFor(key, lang)} class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 pr-3 transition-colors hover:border-aqua/50 hover:bg-white/10">
-                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-aqua" style="--icon-accent:#FF9AAA"><TreatmentIcon name={key} size={22} /></span>
+                    <a href={pathFor(key, lang)} class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 pr-3 transition-colors hover:border-champagne/50 hover:bg-white/10">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-champagne" style="--icon-accent:#D4B08F"><TreatmentIcon name={key} size={22} /></span>
                       <span class="min-w-0 text-sm font-semibold leading-tight text-white/90 [overflow-wrap:anywhere]">{t(`nav.treatments.${key}` as any)}</span>
                     </a>
                   </li>
                 ))}
               </ul>
               <svg class="draw mx-auto my-1 h-12 w-6 sm:hidden" viewBox="0 0 24 48" fill="none" aria-hidden="true">
-                <path d="M12 2v40" stroke="#2CC5D2" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="1" pathLength="1" />
-                <path d="m6 36 6 7 6-7" stroke="#F2617A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.8s" />
+                <path d="M12 2v40" stroke="#C9A27E" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="1" pathLength="1" />
+                <path d="m6 36 6 7 6-7" stroke="#88664E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.8s" />
               </svg>
               <svg class="draw hidden h-full w-full sm:block" viewBox="0 0 80 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
                 {[30, 90, 150].map((y, i) => (
-                  <path d={`M0 ${y}C40 ${y} 40 90 80 90`} stroke={i === 1 ? '#F2617A' : '#2CC5D2'} stroke-opacity=".75" stroke-width="1.4" vector-effect="non-scaling-stroke" pathLength="1" style={`--dd:${0.3 + i * 0.15}s`} />
+                  <path d={`M0 ${y}C40 ${y} 40 90 80 90`} stroke={i === 1 ? '#88664E' : '#C9A27E'} stroke-opacity=".75" stroke-width="1.4" vector-effect="non-scaling-stroke" pathLength="1" style={`--dd:${0.3 + i * 0.15}s`} />
                 ))}
               </svg>
-              <div class="relative mx-auto w-full max-w-[18rem] rounded-2xl bg-white p-5 text-ocean-900 shadow-2xl sm:max-w-none">
-                <span class="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full bg-coral-deep text-[13px] font-bold text-white shadow-[var(--shadow-coral)]">0%</span>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B7C86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>
+              <div class="relative mx-auto w-full max-w-[18rem] rounded-2xl bg-white p-5 text-ink-900 shadow-2xl sm:max-w-none">
+                <span class="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full bg-bronze-deep text-[13px] font-bold text-white shadow-[var(--shadow-bronze)]">0%</span>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A5B43" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>
                 <p class="font-display mt-3 text-lg leading-tight [overflow-wrap:anywhere]">{copy.oneQuote}</p>
                 <p class="mt-1 text-[12px] leading-snug text-slate-500">{copy.allInOne}</p>
                 <div class="mt-3 space-y-1.5" aria-hidden="true">
-                  <span class="block h-1.5 w-full rounded-full bg-aqua-pale"></span>
-                  <span class="block h-1.5 w-4/5 rounded-full bg-aqua-pale"></span>
-                  <span class="block h-1.5 w-3/5 rounded-full bg-coral-pale"></span>
+                  <span class="block h-1.5 w-full rounded-full bg-champagne-pale"></span>
+                  <span class="block h-1.5 w-4/5 rounded-full bg-champagne-pale"></span>
+                  <span class="block h-1.5 w-3/5 rounded-full bg-bronze-pale"></span>
                 </div>
               </div>
             </div>
@@ -481,7 +481,7 @@ const pageSchema = JSON.stringify({
             <div class="relative rounded-[2rem] border border-white/10 bg-white/[0.05] p-8 backdrop-blur-xl md:p-10">
               <div class="flex flex-col gap-6 sm:flex-row sm:items-end">
                 <div class="relative w-40 shrink-0">
-                  <span class="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.5rem] bg-gradient-to-br from-aqua/50 to-coral/50" aria-hidden="true"></span>
+                  <span class="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.5rem] bg-gradient-to-br from-champagne/50 to-bronze/50" aria-hidden="true"></span>
                   <img
                     src="/precio-financiacion/precio-financiacion-dental-vera-almeria.jpg"
                     alt={`Ellé-Louise Warner – ${t('role.advisor')} · ${t('financiacion.image.alt')}`}
@@ -500,7 +500,7 @@ const pageSchema = JSON.stringify({
               </div>
               <p class="mt-8 leading-relaxed text-white/70">{allyText}</p>
               <figure class="mt-8 border-t border-white/10 pt-8">
-                <svg class="h-6 w-8 text-coral" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
+                <svg class="h-6 w-8 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
                 <blockquote class="font-display mt-4 text-2xl italic leading-snug text-white md:text-[1.75rem]">{t('financiacion.quote')}</blockquote>
               </figure>
             </div>
@@ -520,28 +520,28 @@ const pageSchema = JSON.stringify({
             <p class="mt-5 text-lg leading-relaxed text-slate-600">{t('financiacion.quality.p2')}</p>
           </div>
 
-          <figure class="rounded-[2rem] bg-sand p-6 ring-1 ring-ocean-900/5 md:p-9 lg:col-span-6" data-reveal="right">
+          <figure class="rounded-[2rem] bg-sand p-6 ring-1 ring-ink-900/5 md:p-9 lg:col-span-6" data-reveal="right">
             <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{copy.chartCost} (€)</p>
             <svg class="draw mt-3 w-full" viewBox="0 0 400 230" fill="none" aria-hidden="true">
               {[0, 40, 80, 120].map((c) => (
-                <path d={`M${chartX(0)} ${chartY(c)}H${chartX(10)}`} stroke="#0A1F33" stroke-opacity=".07" stroke-dasharray="3 4" />
+                <path d={`M${chartX(0)} ${chartY(c)}H${chartX(10)}`} stroke="#1D2125" stroke-opacity=".07" stroke-dasharray="3 4" />
               ))}
-              <path d={`M${chartX(0)} ${chartY(0)}H${chartX(10)}`} stroke="#0A1F33" stroke-opacity=".25" />
+              <path d={`M${chartX(0)} ${chartY(0)}H${chartX(10)}`} stroke="#1D2125" stroke-opacity=".25" />
               {[0, 2, 4, 6, 8, 10].map((y) => (
                 <text x={chartX(y)} y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#64748B">{y}</text>
               ))}
-              <path d={`${qualityPath}V${chartY(0)}H${chartX(0)}Z`} fill="#2CC5D2" fill-opacity=".08" />
-              <path d={lowCostPath} stroke="#F2617A" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="1" pathLength="1" style="--dd:.3s" />
-              <path d={qualityPath} stroke="#0B7C86" stroke-width="3" stroke-linecap="round" pathLength="1" style="--dd:.5s" />
+              <path d={`${qualityPath}V${chartY(0)}H${chartX(0)}Z`} fill="#C9A27E" fill-opacity=".08" />
+              <path d={lowCostPath} stroke="#88664E" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="1" pathLength="1" style="--dd:.3s" />
+              <path d={qualityPath} stroke="#7A5B43" stroke-width="3" stroke-linecap="round" pathLength="1" style="--dd:.5s" />
               {[2.2, 4.4, 6.6, 8.6].map((y, i) => (
-                <circle cx={chartX(y)} cy={chartY([52, 74, 96, 112][i])} r="4" fill="#fff" stroke="#F2617A" stroke-width="2" />
+                <circle cx={chartX(y)} cy={chartY([52, 74, 96, 112][i])} r="4" fill="#fff" stroke="#88664E" stroke-width="2" />
               ))}
-              <circle cx={chartX(10)} cy={chartY(62)} r="6" fill="#0B7C86" stroke="#fff" stroke-width="2.5" />
-              <circle cx={chartX(10)} cy={chartY(112)} r="6" fill="#F2617A" stroke="#fff" stroke-width="2.5" />
+              <circle cx={chartX(10)} cy={chartY(62)} r="6" fill="#7A5B43" stroke="#fff" stroke-width="2.5" />
+              <circle cx={chartX(10)} cy={chartY(112)} r="6" fill="#88664E" stroke="#fff" stroke-width="2.5" />
             </svg>
-            <figcaption class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ocean-900">
+            <figcaption class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-900">
               <span class="inline-flex items-center gap-2"><span class="h-[3px] w-6 rounded-full bg-accent"></span>{copy.chartQuality}</span>
-              <span class="inline-flex items-center gap-2"><span class="h-[3px] w-6 rounded-full bg-coral"></span>{copy.chartLow}</span>
+              <span class="inline-flex items-center gap-2"><span class="h-[3px] w-6 rounded-full bg-bronze"></span>{copy.chartLow}</span>
               <span class="ml-auto text-[12px] uppercase tracking-[0.14em] text-slate-500">{copy.chartTime} →</span>
             </figcaption>
           </figure>
@@ -554,7 +554,7 @@ const pageSchema = JSON.stringify({
             { title: t('financiacion.quality.card3.title'), desc: t('financiacion.quality.card3.desc'), icon: 'nobank' },
           ].map((card, i) => (
             <div class="surface-card group p-8" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class:list={['mb-6 flex h-14 w-14 items-center justify-center rounded-2xl transition-colors duration-500', i === 1 ? 'bg-coral-pale text-coral-deep group-hover:bg-coral-deep group-hover:text-white' : 'bg-aqua-pale text-accent group-hover:bg-accent group-hover:text-white']}>
+              <span class:list={['mb-6 flex h-14 w-14 items-center justify-center rounded-2xl transition-colors duration-500', i === 1 ? 'bg-bronze-pale text-bronze-deep group-hover:bg-bronze-deep group-hover:text-white' : 'bg-champagne-pale text-accent group-hover:bg-accent group-hover:text-white']}>
                 <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {card.icon === 'lasting' && (
                     <>
@@ -593,11 +593,11 @@ const pageSchema = JSON.stringify({
         <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {TREATMENTS.map((tr, i) => (
             <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
-              <a href={pathFor(tr.key, lang)} class="group glow-border flex items-center gap-5 rounded-[1.5rem] border border-ocean-900/[0.07] bg-white p-5 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)]">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-aqua-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white" style="--icon-accent:#F2617A">
+              <a href={pathFor(tr.key, lang)} class="group glow-border flex items-center gap-5 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-5 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)]">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white" style="--icon-accent:#88664E">
                   <TreatmentIcon name={tr.key} size={30} />
                 </span>
-                <span class="flex-1 text-lg font-semibold tracking-tight text-ocean-900">{t(tr.label as any)}</span>
+                <span class="flex-1 text-lg font-semibold tracking-tight text-ink-900">{t(tr.label as any)}</span>
                 <svg class="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
             </li>

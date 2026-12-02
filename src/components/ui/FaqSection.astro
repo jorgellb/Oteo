@@ -35,7 +35,7 @@ const faqSchema = JSON.stringify({
 ---
 
 <section id={id} class:list={['section-y relative overflow-clip bg-sand', className]}>
-  <CoralBranch seed={41} color="coral" class="pointer-events-none absolute -right-10 bottom-0 hidden h-[360px] w-auto opacity-[0.12] md:block" />
+  <CoralBranch seed={41} color="bronze" class="pointer-events-none absolute -right-10 bottom-0 hidden h-[360px] w-auto opacity-[0.12] md:block" />
 
   <div class="container-k relative">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -43,8 +43,8 @@ const faqSchema = JSON.stringify({
         <div class="lg:sticky lg:top-32">
           <SectionHeading eyebrow={eyebrow} title={title} accent={accent} description={description} />
 
-          <div class="mt-10 rounded-[1.75rem] border border-ocean-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)]" data-reveal style="--d:.15s">
-            <p class="font-display text-2xl text-ocean-900">{t('faq.more.title')}</p>
+          <div class="mt-10 rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)]" data-reveal style="--d:.15s">
+            <p class="font-display text-2xl text-ink-900">{t('faq.more.title')}</p>
             <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{t('faq.more.desc')}</p>
             <div class="mt-5 flex flex-wrap gap-3">
               <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="btn btn-teal !px-5 !py-3 text-sm">
@@ -58,17 +58,17 @@ const faqSchema = JSON.stringify({
       </div>
 
       <div class="lg:col-span-7">
-        <div class="divide-y divide-ocean-900/[0.08] border-y border-ocean-900/[0.08]">
+        <div class="divide-y divide-ink-900/[0.08] border-y border-ink-900/[0.08]">
           {faqs.map((faq, i) => (
             <details class="faq-item group" data-reveal style={`--d:${Math.min(i, 6) * 0.05}s`} open={i === 0}>
               <summary class="flex cursor-pointer list-none items-start gap-5 py-6 md:py-7">
-                <span class="font-display mt-0.5 w-8 shrink-0 text-lg italic text-coral">{String(i + 1).padStart(2, '0')}</span>
-                <h3 class="flex-1 font-sans text-lg font-semibold leading-snug tracking-tight text-ocean-900 md:text-xl" set:html={faq.question} />
-                <span class="faq-toggle relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ocean-900/10 bg-white text-accent transition-all duration-500 group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-white" aria-hidden="true">
+                <span class="font-display mt-0.5 w-8 shrink-0 text-lg italic text-bronze">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="flex-1 font-sans text-lg font-semibold leading-snug tracking-tight text-ink-900 md:text-xl" set:html={faq.question} />
+                <span class="faq-toggle relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-900/10 bg-white text-accent transition-all duration-500 group-open:rotate-45 group-open:border-accent group-open:bg-accent group-open:text-white" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
                 </span>
               </summary>
-              <div class="faq-answer pb-7 pl-13 pr-2 text-[16px] leading-relaxed text-slate-600 md:pr-14 [&_a]:font-semibold [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-[3px] [&_strong]:font-semibold [&_strong]:text-ocean-900" set:html={faq.answer} />
+              <div class="faq-answer pb-7 pl-13 pr-2 text-[16px] leading-relaxed text-slate-600 md:pr-14 [&_a]:font-semibold [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-[3px] [&_strong]:font-semibold [&_strong]:text-ink-900" set:html={faq.answer} />
             </details>
           ))}
         </div>

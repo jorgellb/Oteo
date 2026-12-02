@@ -86,7 +86,7 @@ const kmPx = 1 / kmPerPx;
 const vera = TOWNS.vera;
 const palomares = TOWNS.palomares;
 const uid = 'gar-chart';
-const sand = '#E6D8C6';
+const sand = '#E3D8CB';
 ---
 
 <svg viewBox={`0 0 ${W} ${H}`} class:list={['gar-chart', className]} role="img" aria-labelledby={`${uid}-t`}>
@@ -100,20 +100,20 @@ const sand = '#E6D8C6';
       <path d={trackD} fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw-me" style="--dd:.5s" />
     </mask>
     <radialGradient id={`${uid}-glow`}>
-      <stop offset="0" stop-color="#F2617A" stop-opacity=".45" />
-      <stop offset="1" stop-color="#F2617A" stop-opacity="0" />
+      <stop offset="0" stop-color="#88664E" stop-opacity=".45" />
+      <stop offset="1" stop-color="#88664E" stop-opacity="0" />
     </radialGradient>
   </defs>
 
   <g clip-path={`url(#${uid}-clip)`}>
     <!-- Land and sea -->
-    <rect width={W} height={H} fill="#143754" />
+    <rect width={W} height={H} fill="#30363C" />
     <rect width={W} height={H} fill={`url(#${uid}-hatch)`} />
-    <path d={seaD} fill="#0A1F33" />
+    <path d={seaD} fill="#1D2125" />
     {[12, 30, 56, 92].map((o, i) => (
-      <path d={offsetCoast(o)} fill="none" stroke="#8FE3EA" stroke-opacity={0.3 - i * 0.06} stroke-dasharray={i % 2 ? '3 5' : i === 3 ? '10 4 2 4' : undefined} />
+      <path d={offsetCoast(o)} fill="none" stroke="#E2C9AD" stroke-opacity={0.3 - i * 0.06} stroke-dasharray={i % 2 ? '3 5' : i === 3 ? '10 4 2 4' : undefined} />
     ))}
-    <path d={soundings.map(([sx, sy]) => `M${sx} ${sy}h0`).join("")} stroke="#8FE3EA" stroke-opacity=".25" stroke-width="2" stroke-linecap="round" />
+    <path d={soundings.map(([sx, sy]) => `M${sx} ${sy}h0`).join("")} stroke="#E2C9AD" stroke-opacity=".25" stroke-width="2" stroke-linecap="round" />
     <path d={coastD} fill="none" stroke={sand} stroke-opacity=".75" stroke-width="1.4" />
 
     <!-- Graticule -->
@@ -132,12 +132,12 @@ const sand = '#E6D8C6';
       </g>
       <path d="M0-38 5-5 38 0 5 5 0 38-5 5-38 0-5-5Z" fill={sand} fill-opacity=".08" stroke={sand} stroke-opacity=".5" stroke-width=".8" />
       <path d="M0-38 5-5 0 0Z M38 0 5 5 0 0Z M0 38-5 5 0 0Z M-38 0-5-5 0 0Z" fill={sand} fill-opacity=".45" />
-      <path d="M0-24 3-3 0 0Z" fill="#F2617A" />
+      <path d="M0-24 3-3 0 0Z" fill="#88664E" />
       <path d="M17-17 3-1-1-3Z M17 17 1 3 3-1Z M-17 17-3 1 1 3Z M-17-17-1-3-3 1Z" fill={sand} fill-opacity=".25" />
       <text y="-60" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" font-style="italic" fill={sand}>N</text>
     </g>
 
-    <text x={W - 78} y={y(37.198)} text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#8FE3EA" fill-opacity=".7">{seaLabel}</text>
+    <text x={W - 78} y={y(37.198)} text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#E2C9AD" fill-opacity=".7">{seaLabel}</text>
 
     <!-- Towns -->
     <g font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="2.2" fill={sand} fill-opacity=".75">
@@ -149,19 +149,19 @@ const sand = '#E6D8C6';
     </g>
 
     <!-- Track -->
-    <path d={trackD} fill="none" stroke="#0A1F33" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75" />
-    <path d={trackD} fill="none" stroke="#8FE3EA" stroke-opacity=".28" stroke-width="1.4" stroke-linejoin="round" />
+    <path d={trackD} fill="none" stroke="#1D2125" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75" />
+    <path d={trackD} fill="none" stroke="#E2C9AD" stroke-opacity=".28" stroke-width="1.4" stroke-linejoin="round" />
     <g mask={`url(#${uid}-reveal)`}>
-      <path id={`${uid}-track`} d={trackD} fill="none" stroke="#F2617A" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id={`${uid}-track`} d={trackD} fill="none" stroke="#88664E" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round" />
     </g>
-    <path d="M7 0-5-4.5-2.5 0-5 4.5Z" fill={sand} stroke="#0A1F33" stroke-width="1" class="gar-vessel">
+    <path d="M7 0-5-4.5-2.5 0-5 4.5Z" fill={sand} stroke="#1D2125" stroke-width="1" class="gar-vessel">
       <animateMotion dur="9s" repeatCount="indefinite" begin="2.6s" rotate="auto">
         <mpath href={`#${uid}-track`} />
       </animateMotion>
     </path>
 
     <!-- Courses -->
-    <g font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1" fill="#8FE3EA" fill-opacity=".85">
+    <g font-family="Inter, system-ui, sans-serif" font-size="9.5" letter-spacing="1" fill="#E2C9AD" fill-opacity=".85">
       {courseLabels.map((c) => <text x={c.px + 12} y={c.py + 3}>{String(c.course).padStart(3, '0')}°</text>)}
     </g>
 
@@ -169,9 +169,9 @@ const sand = '#E6D8C6';
     <g font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" letter-spacing=".8">
       {wps.map((w) => (
         <g class="gar-wp" style={`--d:${0.9 + w.n * 0.45}s`}>
-          <rect x={w.px - 6} y={w.py - 6} width="12" height="12" transform={`rotate(45 ${w.px} ${w.py})`} fill="#0A1F33" stroke={sand} stroke-width="1.4" />
-          <circle cx={w.px} cy={w.py} r="2.2" fill="#F2617A" />
-          <text x={w.px - 13} y={w.py + 4} text-anchor="end" fill={sand} paint-order="stroke" stroke="#143754" stroke-width="4" stroke-linejoin="round">WP{w.n} · {w.road}</text>
+          <rect x={w.px - 6} y={w.py - 6} width="12" height="12" transform={`rotate(45 ${w.px} ${w.py})`} fill="#1D2125" stroke={sand} stroke-width="1.4" />
+          <circle cx={w.px} cy={w.py} r="2.2" fill="#88664E" />
+          <text x={w.px - 13} y={w.py + 4} text-anchor="end" fill={sand} paint-order="stroke" stroke="#30363C" stroke-width="4" stroke-linejoin="round">WP{w.n} · {w.road}</text>
         </g>
       ))}
     </g>
@@ -179,7 +179,7 @@ const sand = '#E6D8C6';
     <!-- Origin: Garrucha harbour -->
     <g>
       <circle cx={start.px} cy={start.py} r="9" fill="none" stroke={sand} stroke-opacity=".6" />
-      <circle cx={start.px} cy={start.py} r="4" fill="#2CC5D2" />
+      <circle cx={start.px} cy={start.py} r="4" fill="#C9A27E" />
       <g transform={`translate(${start.px + 16} ${start.py + 14})`} fill="none" stroke={sand} stroke-width="1.3" stroke-linecap="round">
         <path d="M6 0v12M2 3h8M0 8c1 3 3 4 6 4s5-1 6-4" />
         <circle cx="6" cy="-1.5" r="1.5" />
@@ -190,11 +190,11 @@ const sand = '#E6D8C6';
     <!-- Destination: clinic -->
     <g>
       <circle cx={clinic.px} cy={clinic.py} r="30" fill={`url(#${uid}-glow)`} />
-      <circle cx={clinic.px} cy={clinic.py} r="10" fill="none" stroke="#F2617A" stroke-width="1.4" class="gar-pulse" />
-      <path d={`M${clinic.px} ${clinic.py + 1}c-6-7.5-9.5-12-9.5-16.6a9.5 9.5 0 0 1 19 0c0 4.6-3.5 9.1-9.5 16.6Z`} fill="#F2617A" stroke="#fff" stroke-width="1.6" />
+      <circle cx={clinic.px} cy={clinic.py} r="10" fill="none" stroke="#88664E" stroke-width="1.4" class="gar-pulse" />
+      <path d={`M${clinic.px} ${clinic.py + 1}c-6-7.5-9.5-12-9.5-16.6a9.5 9.5 0 0 1 19 0c0 4.6-3.5 9.1-9.5 16.6Z`} fill="#88664E" stroke="#fff" stroke-width="1.6" />
       <circle cx={clinic.px} cy={clinic.py - 15} r="3.4" fill="#fff" />
-      <text x={clinic.px + 16} y={clinic.py - 8} font-family="Fraunces, Georgia, serif" font-style="italic" font-size="19" fill="#fff" paint-order="stroke" stroke="#143754" stroke-width="4">Koral</text>
-      <text x={clinic.px + 16} y={clinic.py + 6} font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#FF9AAA" paint-order="stroke" stroke="#143754" stroke-width="3">{clinicSub}</text>
+      <text x={clinic.px + 16} y={clinic.py - 8} font-family="Fraunces, Georgia, serif" font-style="italic" font-size="19" fill="#fff" paint-order="stroke" stroke="#30363C" stroke-width="4">Koral</text>
+      <text x={clinic.px + 16} y={clinic.py + 6} font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.3" fill="#D4B08F" paint-order="stroke" stroke="#30363C" stroke-width="3">{clinicSub}</text>
     </g>
 
     <!-- Scale -->

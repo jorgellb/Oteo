@@ -7,15 +7,15 @@ const t = useTranslations(lang);
 ---
 
 <div id="cookie-banner" class="cookie-banner no-print fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[430px]" data-show="false" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
-  <div class="relative overflow-hidden rounded-[1.75rem] border border-ocean-900/[0.06] bg-white/95 p-6 shadow-[var(--shadow-premium)] backdrop-blur-xl">
-    <div class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(242,97,122,0.18)_0%,transparent_70%)]" aria-hidden="true"></div>
+  <div class="relative overflow-hidden rounded-[1.75rem] border border-ink-900/[0.06] bg-white/95 p-6 shadow-[var(--shadow-premium)] backdrop-blur-xl">
+    <div class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(136,102,78,0.18)_0%,transparent_70%)]" aria-hidden="true"></div>
 
     <div class="flex items-start gap-4">
-      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-coral-pale text-coral-deep" aria-hidden="true">
+      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-bronze-pale text-bronze-deep" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5Z" /><path d="M8.5 8.5h.01M16 15.5h.01M11 17h.01M7 14h.01" stroke-width="2.4" /></svg>
       </span>
       <div class="min-w-0">
-        <p id="cookie-title" class="font-display text-xl text-ocean-900">{t('cookies.banner.title')}</p>
+        <p id="cookie-title" class="font-display text-xl text-ink-900">{t('cookies.banner.title')}</p>
         <p id="cookie-desc" class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">
           {t('cookies.banner.desc')}
           <a href={pathFor('cookies', lang)} class="font-semibold text-accent underline underline-offset-2">{t('footer.legal.cookies')}</a>
@@ -27,14 +27,14 @@ const t = useTranslations(lang);
       <div class="flex items-start gap-3 rounded-2xl bg-sand p-4">
         <span class="mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full bg-accent p-0.5" aria-hidden="true"><span class="ml-auto h-4 w-4 rounded-full bg-white"></span></span>
         <div>
-          <p class="text-sm font-semibold text-ocean-900">{t('cookies.settings.essential.title')}</p>
+          <p class="text-sm font-semibold text-ink-900">{t('cookies.settings.essential.title')}</p>
           <p class="mt-0.5 text-[12.5px] leading-snug text-slate-500">{t('cookies.settings.essential.desc')}</p>
         </div>
       </div>
       <div class="flex items-start gap-3 rounded-2xl bg-sand/60 p-4 opacity-70">
         <span class="mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full bg-slate-300 p-0.5" aria-hidden="true"><span class="h-4 w-4 rounded-full bg-white"></span></span>
         <div>
-          <p class="text-sm font-semibold text-ocean-900">{t('cookies.settings.marketing.title')}</p>
+          <p class="text-sm font-semibold text-ink-900">{t('cookies.settings.marketing.title')}</p>
           <p class="mt-0.5 text-[12.5px] leading-snug text-slate-500">{t('cookies.settings.marketing.desc')}</p>
         </div>
       </div>

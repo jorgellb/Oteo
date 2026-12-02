@@ -72,51 +72,51 @@ const routeD = 'M367 470C470 478 560 470 640 452S820 432 900 426S990 418 1001 40
   <title id={`${uid}-t`}>{title}</title>
   <defs>
     <linearGradient id={`${uid}-road`} x1="0" x2="1">
-      <stop offset="0" stop-color="#0B7C86" />
-      <stop offset="1" stop-color="#F2617A" />
+      <stop offset="0" stop-color="#7A5B43" />
+      <stop offset="1" stop-color="#88664E" />
     </linearGradient>
   </defs>
 
   <!-- Sun and haze -->
-  <g fill="none" stroke="#0B7C86" stroke-opacity=".35">
+  <g fill="none" stroke="#7A5B43" stroke-opacity=".35">
     <circle cx="1090" cy="112" r="34" />
     <path d="M1020 160h140M1040 172h100M1060 184h60" stroke-opacity=".25" />
   </g>
 
-  <g class="draw" fill="none" stroke="#0A1F33" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="draw" fill="none" stroke="#1D2125" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M40 300C160 270 260 286 380 262S620 236 760 258S1000 230 1160 250" stroke-opacity=".18" pathLength="1" style="--dd:0s" />
-    <path d={plazaD} stroke="#0B7C86" stroke-opacity=".45" stroke-width="1.1" pathLength="1" style="--dd:.1s" />
-    {churchD.map((d, i) => <path d={d} fill={i < 3 ? '#FBF8F4' : 'none'} pathLength="1" style={`--dd:${0.2 + i * 0.12}s`} />)}
+    <path d={plazaD} stroke="#7A5B43" stroke-opacity=".45" stroke-width="1.1" pathLength="1" style="--dd:.1s" />
+    {churchD.map((d, i) => <path d={d} fill={i < 3 ? '#FAF8F5' : 'none'} pathLength="1" style={`--dd:${0.2 + i * 0.12}s`} />)}
     {houses.map((d, i) => <path d={d} fill="#fff" stroke-opacity=".55" pathLength="1" style={`--dd:${0.6 + i * 0.12}s`} />)}
-    <path d={clinicD} fill="#fff" stroke="#0B7C86" stroke-width="2" pathLength="1" style="--dd:.9s" />
-    {palms.map((d) => <path d={d} stroke="#0B7C86" stroke-opacity=".7" pathLength="1" style="--dd:1s" />)}
+    <path d={clinicD} fill="#fff" stroke="#7A5B43" stroke-width="2" pathLength="1" style="--dd:.9s" />
+    {palms.map((d) => <path d={d} stroke="#7A5B43" stroke-opacity=".7" pathLength="1" style="--dd:1s" />)}
     <path d="M40 392H1160" stroke-opacity=".5" pathLength="1" style="--dd:0s" />
   </g>
 
-  <text x="955" y="316" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#0B7C86">KORAL</text>
+  <text x="955" y="316" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#7A5B43">KORAL</text>
 
   <!-- Route through the streets -->
   <path d={routeD} fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" />
   <g class="draw">
     <path id={`${uid}-route`} d={routeD} fill="none" stroke={`url(#${uid}-road)`} stroke-width="3.5" stroke-linecap="round" pathLength="1" style="--dd:1.3s" />
   </g>
-  <circle r="6" fill="#fff" stroke="#F2617A" stroke-width="2.5" class="ver-car">
+  <circle r="6" fill="#fff" stroke="#88664E" stroke-width="2.5" class="ver-car">
     <animateMotion dur="6s" begin="3.2s" repeatCount="indefinite" calcMode="linear"><mpath href={`#${uid}-route`} /></animateMotion>
   </circle>
-  <circle cx="367" cy="470" r="7" fill="#FBF8F4" stroke="#0B7C86" stroke-width="3" />
+  <circle cx="367" cy="470" r="7" fill="#FAF8F5" stroke="#7A5B43" stroke-width="3" />
 
   <!-- Clinic pin -->
   <g class="ver-pin">
-    <path d="M955 282c-11-13.6-17-21.8-17-30a17 17 0 0 1 34 0c0 8.2-6 16.4-17 30Z" fill="#F2617A" stroke="#fff" stroke-width="2.5" />
+    <path d="M955 282c-11-13.6-17-21.8-17-30a17 17 0 0 1 34 0c0 8.2-6 16.4-17 30Z" fill="#88664E" stroke="#fff" stroke-width="2.5" />
     <circle cx="955" cy="252" r="6" fill="#fff" />
   </g>
 
   <g class="ver-plaza-lbl" font-family="Inter, system-ui, sans-serif">
-    <path d="M367 146V244" stroke="#0A1F33" stroke-opacity=".35" stroke-dasharray="2 4" />
-    <text x="367" y="132" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="21" fill="#0A1F33">{church}</text>
-    <text x="230" y="520" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2.4" fill="#0B7C86" paint-order="stroke" stroke="#FBF8F4" stroke-width="5">{plaza.toUpperCase()}</text>
-    <text x="955" y="214" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2.4" fill="#C9304A" paint-order="stroke" stroke="#FBF8F4" stroke-width="5">{clinic.toUpperCase()}</text>
-    <text x="760" y="486" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="22" fill="#C9304A" paint-order="stroke" stroke="#FBF8F4" stroke-width="6">{route}</text>
+    <path d="M367 146V244" stroke="#1D2125" stroke-opacity=".35" stroke-dasharray="2 4" />
+    <text x="367" y="132" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="21" fill="#1D2125">{church}</text>
+    <text x="230" y="520" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2.4" fill="#7A5B43" paint-order="stroke" stroke="#FAF8F5" stroke-width="5">{plaza.toUpperCase()}</text>
+    <text x="955" y="214" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2.4" fill="#6E5039" paint-order="stroke" stroke="#FAF8F5" stroke-width="5">{clinic.toUpperCase()}</text>
+    <text x="760" y="486" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="22" fill="#6E5039" paint-order="stroke" stroke="#FAF8F5" stroke-width="6">{route}</text>
   </g>
 </svg>
 

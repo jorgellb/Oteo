@@ -41,13 +41,13 @@ const spark = (path: [number, number][]) => {
         const r = n.routes[0];
         return (
           <li data-reveal style={`--d:${i * 0.08}s`}>
-            <a href={pathFor(n.key, lang)} class="group glow-border relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ocean-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]">
+            <a href={pathFor(n.key, lang)} class="group glow-border relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]">
               <svg viewBox="0 0 120 50" class="mb-6 h-14 w-auto" aria-hidden="true">
-                <path d={spark(r.path)} fill="none" stroke="#0A1F33" stroke-opacity=".08" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-                <path d={spark(r.path)} fill="none" stroke="#0B7C86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d={spark(r.path)} fill="none" stroke="#1D2125" stroke-opacity=".08" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d={spark(r.path)} fill="none" stroke="#7A5B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{fill(t('areas.drive'), { min: r.min, km: String(r.km).replace('.', lang === 'en' ? '.' : ',') })}</p>
-              <h3 class="mt-2 text-2xl text-ocean-900">{fill(t('areas.dentist.in'), { town: n.name })}</h3>
+              <h3 class="mt-2 text-2xl text-ink-900">{fill(t('areas.dentist.in'), { town: n.name })}</h3>
               <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent">
                 {fill(t('areas.route'), { town: n.name })}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -58,10 +58,10 @@ const spark = (path: [number, number][]) => {
       })}
     </ul>
 
-    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ocean-900/[0.07] pt-8 text-sm" data-reveal>
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink-900/[0.07] pt-8 text-sm" data-reveal>
       <span class="font-semibold text-slate-500">{t('areas.dentist.list')}:</span>
       {others.map((o) => (
-        <a href={pathFor(o.key, lang)} class="link-u font-semibold text-ocean-900 hover:text-accent">{o.name}</a>
+        <a href={pathFor(o.key, lang)} class="link-u font-semibold text-ink-900 hover:text-accent">{o.name}</a>
       ))}
       <a href={pathFor('areas', lang)} class="link-u ml-auto font-semibold text-accent">{t('areas.all')} →</a>
     </div>

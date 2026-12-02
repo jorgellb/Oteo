@@ -33,18 +33,18 @@ export async function onRequestPost({ request, env }) {
     const row = (label, value) => `<p style="margin: 0 0 12px 0;"><strong>${label}:</strong> ${escapeHtml(value)}</p>`;
 
     const htmlContent = `
-      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; border: 1px solid #e2e8f0; border-radius: 24px; color: #0a1f33; line-height: 1.6;">
-        <h2 style="color: #0b7c86; margin-bottom: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 20px;">
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 40px; border: 1px solid #e2e8f0; border-radius: 24px; color: #1d2125; line-height: 1.6;">
+        <h2 style="color: #7a5b43; margin-bottom: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 20px;">
           ${isAppointment ? 'Solicitud de Cita' : 'Nuevo Mensaje de Contacto'}
         </h2>
-        <div style="background-color: #fbf8f4; padding: 24px; border-radius: 16px; margin-bottom: 24px;">
+        <div style="background-color: #faf8f5; padding: 24px; border-radius: 16px; margin-bottom: 24px;">
           ${row('Nombre', name)}
           ${row('Email', email)}
           ${row('Teléfono', phone)}
           ${reason ? row('Motivo', reason) : ''}
           ${time ? row('Horario', time) : ''}
         </div>
-        <div style="border-left: 4px solid #f2617a; padding-left: 20px; font-style: italic; color: #475569; margin-bottom: 24px;">
+        <div style="border-left: 4px solid #88664e; padding-left: 20px; font-style: italic; color: #475569; margin-bottom: 24px;">
           <p style="margin: 0;">"${escapeHtml(message || 'Sin mensaje')}"</p>
         </div>
         <div style="border-top: 1px solid #e2e8f0; padding-top: 24px; font-size: 12px; color: #94a3b8; text-align: center;">

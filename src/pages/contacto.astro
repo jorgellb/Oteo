@@ -121,7 +121,7 @@ const featured: TreatmentKey[] = ['implantes', 'ortodoncia', 'estetica', 'odonto
 const towns = TOWN_KEYS.map((k) => ({ key: k, name: TOWNS[k].name }));
 
 const field =
-  'w-full rounded-2xl border border-ocean-900/10 bg-sand px-5 py-3.5 text-[15px] text-ocean-900 outline-none transition-all placeholder:text-slate-400 hover:border-ocean-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-aqua/15';
+  'w-full rounded-2xl border border-ink-900/10 bg-sand px-5 py-3.5 text-[15px] text-ink-900 outline-none transition-all placeholder:text-slate-400 hover:border-ink-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-champagne/15';
 const label = 'mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500';
 
 const url = absoluteUrl(pathFor('contact', lang));
@@ -166,42 +166,42 @@ const pageSchema = JSON.stringify({
                 href={c.href}
                 target={'external' in c ? '_blank' : undefined}
                 rel={'external' in c ? 'noopener' : undefined}
-                class="group glow-border relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ocean-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]"
+                class="group glow-border relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]"
               >
-                <span class="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(44,197,210,0.16)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-125" aria-hidden="true"></span>
-                <span class="relative mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-aqua-pale to-white text-accent ring-1 ring-accent/10 transition-all duration-500 group-hover:from-accent group-hover:to-ocean-700 group-hover:text-white">
+                <span class="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.16)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-125" aria-hidden="true"></span>
+                <span class="relative mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-champagne-pale to-white text-accent ring-1 ring-accent/10 transition-all duration-500 group-hover:from-accent group-hover:to-ink-700 group-hover:text-white">
                   <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     {c.icon === 'phone' && (
                       <>
                         <path d="M36 32.5v4.4a3 3 0 0 1-3.3 3A30 30 0 0 1 8.1 15.3 3 3 0 0 1 11.1 12h4.4a3 3 0 0 1 3 2.6c.2 1.4.5 2.8 1 4.2a3 3 0 0 1-.7 3.1l-1.9 1.9a24 24 0 0 0 9.4 9.4l1.9-1.9a3 3 0 0 1 3.1-.7c1.4.5 2.8.8 4.2 1a3 3 0 0 1 2.6 3Z" />
-                        <path d="M28 8a13 13 0 0 1 12 12M28 14a7 7 0 0 1 6 6" stroke="#F2617A" />
+                        <path d="M28 8a13 13 0 0 1 12 12M28 14a7 7 0 0 1 6 6" stroke="#88664E" />
                       </>
                     )}
                     {c.icon === 'whatsapp' && (
                       <>
                         <path d="M24 6a17 17 0 0 0-14.6 25.7L7 41l9.6-2.4A17 17 0 1 0 24 6Z" />
-                        <path d="m16.5 24.5 3.5 3.5 6.5-7M24.5 27.5l1 .5 6.5-7" stroke="#F2617A" />
+                        <path d="m16.5 24.5 3.5 3.5 6.5-7M24.5 27.5l1 .5 6.5-7" stroke="#88664E" />
                       </>
                     )}
                     {c.icon === 'email' && (
                       <>
                         <rect x="5" y="11" width="38" height="27" rx="5" />
                         <path d="m6.5 13.5 15.2 11.3a4 4 0 0 0 4.6 0L41.5 13.5" />
-                        <circle cx="38" cy="36" r="6" fill="#FFE4E8" stroke="#F2617A" />
-                        <path d="M38 33.6c-.6-.8-2.2-.6-2.2.6 0 1 2.2 2.4 2.2 2.4s2.2-1.4 2.2-2.4c0-1.2-1.6-1.4-2.2-.6Z" fill="#F2617A" stroke="none" />
+                        <circle cx="38" cy="36" r="6" fill="#F3E8DD" stroke="#88664E" />
+                        <path d="M38 33.6c-.6-.8-2.2-.6-2.2.6 0 1 2.2 2.4 2.2 2.4s2.2-1.4 2.2-2.4c0-1.2-1.6-1.4-2.2-.6Z" fill="#88664E" stroke="none" />
                       </>
                     )}
                     {c.icon === 'address' && (
                       <>
                         <path d="M24 33S13 24.5 13 16a11 11 0 0 1 22 0c0 8.5-11 17-11 17Z" />
-                        <circle cx="24" cy="16" r="4" stroke="#F2617A" />
+                        <circle cx="24" cy="16" r="4" stroke="#88664E" />
                         <path d="M5 40c3.2-2.4 6.4-2.4 9.6 0s6.4 2.4 9.6 0 6.4-2.4 9.6 0 6.4 2.4 9.2 0" stroke-opacity=".55" />
                       </>
                     )}
                   </svg>
                 </span>
                 <p class="relative text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{c.label}</p>
-                <p class="relative mt-2 flex-1 text-lg font-semibold leading-snug text-ocean-900" set:html={c.value.replace('@', '<wbr>@')} />
+                <p class="relative mt-2 flex-1 text-lg font-semibold leading-snug text-ink-900" set:html={c.value.replace('@', '<wbr>@')} />
                 <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
                   {c.action}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -215,13 +215,13 @@ const pageSchema = JSON.stringify({
 
     <!-- Contact form + opening hours -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={41} color="coral" class="pointer-events-none absolute -right-10 bottom-0 h-[300px] w-auto opacity-[0.1]" />
+      <CoralBranch seed={41} color="bronze" class="pointer-events-none absolute -right-10 bottom-0 h-[300px] w-auto opacity-[0.1]" />
       <div class="container-k relative">
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div class="lg:col-span-7">
             <SectionHeading eyebrow={t('contact.form.title')} title={sentence(t('contact.hero.title'))} />
 
-            <div class="mt-10 rounded-[2rem] bg-white p-7 shadow-[var(--shadow-card)] ring-1 ring-ocean-900/5 md:p-10" data-reveal style="--d:.1s">
+            <div class="mt-10 rounded-[2rem] bg-white p-7 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 md:p-10" data-reveal style="--d:.1s">
               <form id="simpleContactForm" class="space-y-5" data-type="simple">
                 <div>
                   <label for="cf-name" class={label}>{t('form.name')}</label>
@@ -243,20 +243,20 @@ const pageSchema = JSON.stringify({
                 </div>
 
                 <label class="flex cursor-pointer items-start gap-3 pt-1 text-[13px] leading-relaxed text-slate-500">
-                  <input type="checkbox" name="consent" class="mt-0.5 h-5 w-5 shrink-0 rounded border-ocean-900/20 accent-[#0B7C86]" required />
+                  <input type="checkbox" name="consent" class="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-900/20 accent-[#7A5B43]" required />
                   <span set:html={consentHtml(lang)} />
                 </label>
 
-                <button type="submit" class="btn btn-coral shine-effect w-full !py-4 text-base">
+                <button type="submit" class="btn btn-bronze shine-effect w-full !py-4 text-base">
                   {t('contact.form.send')}
                   <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z" /><path d="M22 2 11 13" /></svg>
                 </button>
               </form>
 
-              <dl class="mt-9 grid gap-x-8 gap-y-3 border-t border-ocean-900/[0.07] pt-7 text-[12px] leading-relaxed text-slate-500 sm:grid-cols-2">
+              <dl class="mt-9 grid gap-x-8 gap-y-3 border-t border-ink-900/[0.07] pt-7 text-[12px] leading-relaxed text-slate-500 sm:grid-cols-2">
                 {legalRows.map(([term, desc]) => (
                   <div>
-                    <dt class="inline font-semibold text-ocean-900">{t(term)}:</dt>
+                    <dt class="inline font-semibold text-ink-900">{t(term)}:</dt>
                     <dd class="inline">{t(desc)}</dd>
                   </div>
                 ))}
@@ -266,10 +266,10 @@ const pageSchema = JSON.stringify({
 
           <aside class="space-y-6 lg:col-span-5 lg:pt-4">
             <!-- Opening hours -->
-            <div class="relative overflow-hidden rounded-[2rem] bg-ocean p-7 text-white shadow-[var(--shadow-premium)] md:p-9" data-reveal="right">
+            <div class="relative overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-premium)] md:p-9" data-reveal="right">
               <div class="relative flex items-start justify-between gap-4">
                 <div class="flex items-center gap-3">
-                  <svg class="text-aqua" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="12.5" /><path d="M16 9v7l4.5 3" /><path d="M16 3.5v2M28.5 16h-2M16 28.5v-2M3.5 16h2" stroke="#FF9AAA" /></svg>
+                  <svg class="text-champagne" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="12.5" /><path d="M16 9v7l4.5 3" /><path d="M16 3.5v2M28.5 16h-2M16 28.5v-2M3.5 16h2" stroke="#D4B08F" /></svg>
                   <h2 class="text-2xl text-white md:text-3xl">{t('footer.schedule.title')}</h2>
                 </div>
                 <p class="open-status hidden items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold" data-open={copy.openNow} data-closed={copy.closedNow} aria-live="polite">
@@ -286,10 +286,10 @@ const pageSchema = JSON.stringify({
               <dl class="relative mt-2 space-y-2.5" id="opening-hours">
                 {schedule.map((row) => (
                   <div class="hours-row relative grid grid-cols-[5.75rem_1fr] items-center gap-2 rounded-xl px-1 py-1" data-day={row.day} data-from={row.from} data-to={row.to}>
-                    <dt class="text-[14px] text-white/75">{row.label}<span class="today-tag absolute -left-2.5 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-coral"><span class="sr-only">{copy.today}</span></span></dt>
+                    <dt class="text-[14px] text-white/75">{row.label}<span class="today-tag absolute -left-2.5 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-bronze"><span class="sr-only">{copy.today}</span></span></dt>
                     <dd class="relative h-8 rounded-full bg-white/[0.05] ring-1 ring-white/10">
                       <span
-                        class="absolute inset-y-1 flex items-center justify-center rounded-full bg-gradient-to-r from-aqua to-accent text-[11.5px] font-semibold text-white"
+                        class="absolute inset-y-1 flex items-center justify-center rounded-full bg-gradient-to-r from-champagne to-accent text-[11.5px] font-semibold text-white"
                         style={`left:${((row.from - OPEN_FROM) / span) * 100}%;right:${((OPEN_TO - row.to) / span) * 100}%`}
                       >
                         <span class="tabular">{hhmm(row.from)}–{hhmm(row.to)}</span>
@@ -298,26 +298,26 @@ const pageSchema = JSON.stringify({
                   </div>
                 ))}
                 <div class="hours-row relative grid grid-cols-[5.75rem_1fr] items-center gap-2 rounded-xl px-1 py-1" data-day="6 0">
-                  <dt class="text-[14px] text-white/50">{t('footer.closed')}<span class="today-tag absolute -left-2.5 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-coral"><span class="sr-only">{copy.today}</span></span></dt>
-                  <dd class="flex h-8 items-center justify-center rounded-full border border-dashed border-white/15 text-[12px] font-semibold text-coral-soft">{t('footer.closed.value')}</dd>
+                  <dt class="text-[14px] text-white/50">{t('footer.closed')}<span class="today-tag absolute -left-2.5 top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-bronze"><span class="sr-only">{copy.today}</span></span></dt>
+                  <dd class="flex h-8 items-center justify-center rounded-full border border-dashed border-white/15 text-[12px] font-semibold text-bronze-soft">{t('footer.closed.value')}</dd>
                 </div>
               </dl>
             </div>
 
             <!-- Before your visit -->
-            <div class="rounded-[2rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ocean-900/5 md:p-9" data-reveal="right" style="--d:.1s">
+            <div class="rounded-[2rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5 md:p-9" data-reveal="right" style="--d:.1s">
               <h2 class="text-2xl md:text-3xl">{copy.beforeTitle}</h2>
               <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{copy.beforeDesc}</p>
-              <a href={pathFor('pricing', lang)} class="group mt-6 flex items-center gap-4 rounded-2xl bg-coral-pale/60 p-4 transition-colors hover:bg-coral-pale">
-                <span class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-coral-deep text-lg text-white">0%</span>
-                <span class="flex-1 font-semibold text-ocean-900">{t('nav.pricing')}</span>
-                <svg class="text-coral-deep transition-transform duration-300 group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              <a href={pathFor('pricing', lang)} class="group mt-6 flex items-center gap-4 rounded-2xl bg-bronze-pale/60 p-4 transition-colors hover:bg-bronze-pale">
+                <span class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bronze-deep text-lg text-white">0%</span>
+                <span class="flex-1 font-semibold text-ink-900">{t('nav.pricing')}</span>
+                <svg class="text-bronze-deep transition-transform duration-300 group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
               <ul class="mt-3 grid gap-2 sm:grid-cols-2">
                 {featured.map((key) => (
                   <li>
-                    <a href={pathFor(key, lang)} class="group flex items-center gap-3 rounded-2xl border border-ocean-900/[0.07] p-2.5 pr-3 text-[14px] font-semibold text-ocean-900 transition-colors hover:border-accent hover:text-accent">
-                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-aqua-pale text-accent" style="--icon-accent:#F2617A"><TreatmentIcon name={key} size={22} /></span>
+                    <a href={pathFor(key, lang)} class="group flex items-center gap-3 rounded-2xl border border-ink-900/[0.07] p-2.5 pr-3 text-[14px] font-semibold text-ink-900 transition-colors hover:border-accent hover:text-accent">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-accent" style="--icon-accent:#88664E"><TreatmentIcon name={key} size={22} /></span>
                       {t(`nav.treatments.${key}` as any)}
                     </a>
                   </li>
@@ -334,9 +334,9 @@ const pageSchema = JSON.stringify({
     </section>
 
     <!-- Map -->
-    <section class="relative isolate overflow-hidden bg-ocean text-white">
-      <Waves fill="#FBF8F4" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#FBF8F4" class="absolute inset-x-0 bottom-[-1px] z-10" />
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <Waves fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Bubbles count={10} seed={52} />
       </div>
@@ -347,11 +347,11 @@ const pageSchema = JSON.stringify({
             <SectionHeading eyebrow={t('areas.eyebrow')} title={t('areas.title')} description={t('areas.desc')} tone="dark" />
             <ul class="mt-8 flex flex-wrap gap-2" data-reveal style="--d:.1s">
               {towns.map((town, i) => (
-                <li><a href={pathFor(town.key, lang)} class:list={['inline-block rounded-full px-4 py-2 text-sm transition-colors', i === 0 ? 'bg-coral-deep text-white hover:bg-coral' : 'border border-white/15 bg-white/[0.05] text-white/80 hover:border-aqua hover:text-white']}>{town.name}</a></li>
+                <li><a href={pathFor(town.key, lang)} class:list={['inline-block rounded-full px-4 py-2 text-sm transition-colors', i === 0 ? 'bg-bronze-deep text-white hover:bg-bronze' : 'border border-white/15 bg-white/[0.05] text-white/80 hover:border-champagne hover:text-white']}>{town.name}</a></li>
               ))}
             </ul>
             <address class="mt-10 flex items-start gap-4 not-italic" data-reveal style="--d:.15s">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/[0.07] text-aqua ring-1 ring-white/10">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/[0.07] text-champagne ring-1 ring-white/10">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
               </span>
               <span class="leading-relaxed">
@@ -359,7 +359,7 @@ const pageSchema = JSON.stringify({
                 <span class="block text-white/70">Av. de Baria, 4, local · 04620 Vera, Almería</span>
               </span>
             </address>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=Clinica+Dental+Koral+Vera+Almeria" target="_blank" rel="noopener" class="btn btn-coral shine-effect mt-8" data-reveal style="--d:.2s">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Clinica+Dental+Koral+Vera+Almeria" target="_blank" rel="noopener" class="btn btn-bronze shine-effect mt-8" data-reveal style="--d:.2s">
               {t('footer.location.how-to-get')}
               <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </a>
@@ -367,8 +367,8 @@ const pageSchema = JSON.stringify({
 
           <div class="lg:col-span-7" data-reveal="scale">
             <div class="relative">
-              <div class="absolute -inset-3 rounded-[2.6rem] border border-dashed border-aqua/30" aria-hidden="true"></div>
-              <div class="relative overflow-hidden rounded-[2.25rem] bg-ocean-800 shadow-[var(--shadow-premium)] ring-1 ring-white/10">
+              <div class="absolute -inset-3 rounded-[2.6rem] border border-dashed border-champagne/30" aria-hidden="true"></div>
+              <div class="relative overflow-hidden rounded-[2.25rem] bg-ink-800 shadow-[var(--shadow-premium)] ring-1 ring-white/10">
                 <iframe
                   src="https://maps.google.com/maps?q=Cl%C3%ADnica%20Dental%20Koral%2C%20Av.%20de%20Baria%204%2C%2004620%20Vera%2C%20Almer%C3%ADa&z=16&output=embed"
                   title={copy.mapTitle}
@@ -412,7 +412,7 @@ const pageSchema = JSON.stringify({
 
   if (status) {
     status.querySelector('.status-text')!.textContent = (open ? status.dataset.open : status.dataset.closed) || '';
-    status.querySelector('.status-dot')!.classList.add(open ? 'bg-emerald-400' : 'bg-coral');
+    status.querySelector('.status-dot')!.classList.add(open ? 'bg-emerald-400' : 'bg-bronze');
     status.classList.replace('hidden', 'inline-flex');
   }
 </script>

@@ -88,41 +88,41 @@ const uid = `map-${Math.random().toString(36).slice(2, 7)}`;
   <title id={`${uid}-t`}>Vera, Garrucha, Mojácar, Cuevas del Almanzora, Turre, Antas, Los Gallardos</title>
   <defs>
     <linearGradient id={`${uid}-land`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#143B5C" />
-      <stop offset="1" stop-color="#0E2B45" />
+      <stop offset="0" stop-color="#343A40" />
+      <stop offset="1" stop-color="#262B30" />
     </linearGradient>
     <pattern id={`${uid}-dots`} width="9" height="9" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1" fill="#8FE3EA" fill-opacity="0.16" />
+      <circle cx="1.5" cy="1.5" r="1" fill="#E2C9AD" fill-opacity="0.16" />
     </pattern>
     <radialGradient id={`${uid}-glow`}>
-      <stop offset="0" stop-color="#F2617A" stop-opacity="0.45" />
-      <stop offset="1" stop-color="#F2617A" stop-opacity="0" />
+      <stop offset="0" stop-color="#88664E" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#88664E" stop-opacity="0" />
     </radialGradient>
   </defs>
 
   <!-- Sea -->
-  <rect width={W} height={H} fill="#0A1F33" />
-  <g fill="none" stroke="#2CC5D2" stroke-linecap="round">
+  <rect width={W} height={H} fill="#1D2125" />
+  <g fill="none" stroke="#C9A27E" stroke-linecap="round">
     {contours.map((d, i) => <path d={d} stroke-opacity={0.22 - i * 0.05} stroke-width="1" stroke-dasharray={i === 2 ? '2 6' : undefined} />)}
   </g>
 
   <!-- Land -->
   <path d={land} fill={`url(#${uid}-land)`} />
   <path d={land} fill={`url(#${uid}-dots)`} />
-  <path d={coastLine} fill="none" stroke="#8FE3EA" stroke-opacity="0.7" stroke-width="1.6" />
+  <path d={coastLine} fill="none" stroke="#E2C9AD" stroke-opacity="0.7" stroke-width="1.6" />
 
   <!-- Sierra contours -->
-  <g fill="none" stroke="#8FE3EA" stroke-opacity="0.12">
+  <g fill="none" stroke="#E2C9AD" stroke-opacity="0.12">
     <ellipse cx={px(-1.93)} cy={py(37.11)} rx="46" ry="22" transform={`rotate(-18 ${px(-1.93)} ${py(37.11)})`} />
     <ellipse cx={px(-1.93)} cy={py(37.11)} rx="30" ry="13" transform={`rotate(-18 ${px(-1.93)} ${py(37.11)})`} />
     <ellipse cx={px(-1.93)} cy={py(37.11)} rx="14" ry="6" transform={`rotate(-18 ${px(-1.93)} ${py(37.11)})`} />
   </g>
 
   <!-- River Almanzora -->
-  <path d={river} fill="none" stroke="#2CC5D2" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" />
+  <path d={river} fill="none" stroke="#C9A27E" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" />
 
   <!-- Routes to Vera (draw on reveal) -->
-  <g class="draw" fill="none" stroke="#FF9AAA" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.75">
+  <g class="draw" fill="none" stroke="#D4B08F" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.75">
     {towns.map((t, i) => <path d={route(t.x, t.y)} pathLength="1" style={`--dd:${0.3 + i * 0.12}s`} />)}
   </g>
 
@@ -132,12 +132,12 @@ const uid = `map-${Math.random().toString(36).slice(2, 7)}`;
       linkLang ? (
         <a href={href(t.name)} class="map-town">
           <circle cx={t.x} cy={t.y} r="12" fill="transparent" />
-          <circle cx={t.x} cy={t.y} r="3.6" fill="#0A1F33" stroke="#8FE3EA" stroke-width="1.6" class="map-town-dot" />
-          <text x={t.x + t.dx} y={t.y + t.dy} text-anchor={t.anchor} fill-opacity="0.85" text-decoration="underline" text-decoration-color="rgba(143,227,234,.4)">{t.name}</text>
+          <circle cx={t.x} cy={t.y} r="3.6" fill="#1D2125" stroke="#E2C9AD" stroke-width="1.6" class="map-town-dot" />
+          <text x={t.x + t.dx} y={t.y + t.dy} text-anchor={t.anchor} fill-opacity="0.85" text-decoration="underline" text-decoration-color="rgba(226,201,173,.4)">{t.name}</text>
         </a>
       ) : (
         <g>
-          <circle cx={t.x} cy={t.y} r="3.6" fill="#0A1F33" stroke="#8FE3EA" stroke-width="1.6" />
+          <circle cx={t.x} cy={t.y} r="3.6" fill="#1D2125" stroke="#E2C9AD" stroke-width="1.6" />
           <text x={t.x + t.dx} y={t.y + t.dy} text-anchor={t.anchor} fill-opacity="0.85">{t.name}</text>
         </g>
       ),
@@ -147,10 +147,10 @@ const uid = `map-${Math.random().toString(36).slice(2, 7)}`;
   <!-- Vera (clinic) -->
   <a href={href('Vera')}>
     <circle cx={vera.x} cy={vera.y} r="34" fill={`url(#${uid}-glow)`} />
-    <circle cx={vera.x} cy={vera.y} r="10" fill="none" stroke="#F2617A" stroke-width="1.5" class="map-pulse" />
+    <circle cx={vera.x} cy={vera.y} r="10" fill="none" stroke="#88664E" stroke-width="1.5" class="map-pulse" />
     <path
       d={`M${vera.x} ${vera.y + 2}c-6-7.6-9.6-12.4-9.6-17a9.6 9.6 0 0 1 19.2 0c0 4.6-3.6 9.4-9.6 17Z`}
-      fill="#F2617A"
+      fill="#88664E"
       stroke="#fff"
       stroke-width="1.6"
     />
@@ -162,7 +162,7 @@ const uid = `map-${Math.random().toString(36).slice(2, 7)}`;
       font-size="22"
       font-style="italic"
       fill="#fff">Vera</text>
-    <text x={vera.x + 15} y={vera.y - 4} font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.6" fill="#FF9AAA">KORAL</text>
+    <text x={vera.x + 15} y={vera.y - 4} font-family="Inter, system-ui, sans-serif" font-size="8.5" letter-spacing="1.6" fill="#D4B08F">KORAL</text>
   </a>
 
   <!-- Sea label -->
@@ -172,25 +172,25 @@ const uid = `map-${Math.random().toString(36).slice(2, 7)}`;
     font-family="Fraunces, Georgia, serif"
     font-style="italic"
     font-size="15"
-    fill="#8FE3EA"
+    fill="#E2C9AD"
     fill-opacity="0.6"
     text-anchor="middle"
     transform={`rotate(-72 ${px(-1.74)} ${py(37.16)})`}>{seaLabel}</text>
 
   <!-- Compass -->
-  <g transform={`translate(${W - 40} ${H - 44})`} fill="none" stroke="#8FE3EA" stroke-opacity="0.5">
+  <g transform={`translate(${W - 40} ${H - 44})`} fill="none" stroke="#E2C9AD" stroke-opacity="0.5">
     <circle r="16" />
     <path d="M0-22V22M-22 0H22" stroke-opacity="0.25" />
-    <path d="M0-13l4 13-4 13-4-13Z" fill="#8FE3EA" fill-opacity="0.25" />
-    <text y="-26" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#8FE3EA" stroke="none">N</text>
+    <path d="M0-13l4 13-4 13-4-13Z" fill="#E2C9AD" fill-opacity="0.25" />
+    <text y="-26" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#E2C9AD" stroke="none">N</text>
   </g>
 </svg>
 
 <style is:global>
   .coast-map { display: block; width: 100%; height: auto; }
   .coast-map .map-town text { transition: fill 0.2s ease; }
-  .coast-map .map-town:hover text, .coast-map .map-town:focus-visible text { fill: #ff9aaa; fill-opacity: 1; }
-  .coast-map .map-town:hover .map-town-dot { fill: #f2617a; stroke: #fff; }
+  .coast-map .map-town:hover text, .coast-map .map-town:focus-visible text { fill: #d4b08f; fill-opacity: 1; }
+  .coast-map .map-town:hover .map-town-dot { fill: #88664e; stroke: #fff; }
   .map-pulse {
     transform-box: fill-box;
     transform-origin: center;

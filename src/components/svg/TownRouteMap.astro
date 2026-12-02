@@ -76,8 +76,8 @@ const scalePx = Math.round(scaleKm / kmPerPx);
 
 const uid = `trm-${key}-${Math.random().toString(36).slice(2, 7)}`;
 const c = dark
-  ? { land: '#0E2B45', sea: '#0A1F33', grid: '#8FE3EA', coast: '#8FE3EA', text: '#E8F2F5', sub: '#8FE3EA', casing: '#0A1F33' }
-  : { land: '#F3ECE3', sea: '#D5F6F8', grid: '#0B7C86', coast: '#0B7C86', text: '#0A1F33', sub: '#0B7C86', casing: '#FFFFFF' };
+  ? { land: '#262B30', sea: '#1D2125', grid: '#E2C9AD', coast: '#E2C9AD', text: '#F0F1F2', sub: '#E2C9AD', casing: '#1D2125' }
+  : { land: '#F2EDE6', sea: '#F3E9DE', grid: '#7A5B43', coast: '#7A5B43', text: '#1D2125', sub: '#7A5B43', casing: '#FFFFFF' };
 ---
 
 <svg viewBox={`0 0 ${W} ${H}`} class:list={['town-route-map', className]} role="img" aria-labelledby={`${uid}-t`}>
@@ -87,12 +87,12 @@ const c = dark
       <circle cx="2" cy="2" r="1" fill={c.grid} fill-opacity={dark ? 0.14 : 0.12} />
     </pattern>
     <linearGradient id={`${uid}-road`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2CC5D2" />
-      <stop offset="1" stop-color="#F2617A" />
+      <stop offset="0" stop-color="#C9A27E" />
+      <stop offset="1" stop-color="#88664E" />
     </linearGradient>
     <radialGradient id={`${uid}-glow`}>
-      <stop offset="0" stop-color="#F2617A" stop-opacity=".5" />
-      <stop offset="1" stop-color="#F2617A" stop-opacity="0" />
+      <stop offset="0" stop-color="#88664E" stop-opacity=".5" />
+      <stop offset="1" stop-color="#88664E" stop-opacity="0" />
     </radialGradient>
   </defs>
 
@@ -115,7 +115,7 @@ const c = dark
   {routes.slice(1).map((r) => (
     <g>
       <path d={r.d} fill="none" stroke={c.casing} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6" />
-      <path d={r.d} fill="none" stroke="#2CC5D2" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" />
+      <path d={r.d} fill="none" stroke="#C9A27E" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" />
     </g>
   ))}
 
@@ -124,7 +124,7 @@ const c = dark
   <g class="draw">
     <path id={`${uid}-route`} d={routes[0].d} fill="none" stroke={`url(#${uid}-road)`} stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.2s" />
   </g>
-  <circle r="6" fill="#fff" stroke="#F2617A" stroke-width="2.5" class="route-car">
+  <circle r="6" fill="#fff" stroke="#88664E" stroke-width="2.5" class="route-car">
     <animateMotion dur={`${Math.max(5, routes[0].min * 0.45)}s`} repeatCount="indefinite" begin="2.4s" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
       <mpath href={`#${uid}-route`} />
     </animateMotion>
@@ -136,7 +136,7 @@ const c = dark
       const left = r.start[0] > W * 0.6;
       return (
         <g>
-          <circle cx={r.start[0]} cy={r.start[1]} r={i === 0 ? 7 : 5.5} fill={c.land} stroke="#2CC5D2" stroke-width="3" />
+          <circle cx={r.start[0]} cy={r.start[1]} r={i === 0 ? 7 : 5.5} fill={c.land} stroke="#C9A27E" stroke-width="3" />
           <text x={r.start[0] + (left ? -14 : 14)} y={r.start[1] + 4.5} text-anchor={left ? 'end' : 'start'} paint-order="stroke" stroke={c.land} stroke-width="5" stroke-linejoin="round">{r.from}</text>
         </g>
       );
@@ -146,8 +146,8 @@ const c = dark
   <!-- Clinic -->
   <g>
     <circle cx={clinic.x} cy={clinic.y} r="38" fill={`url(#${uid}-glow)`} />
-    <circle cx={clinic.x} cy={clinic.y} r="12" fill="none" stroke="#F2617A" stroke-width="1.5" class="map-pulse" />
-    <path d={`M${clinic.x} ${clinic.y + 2}c-7-8.8-11-14.2-11-19.6a11 11 0 0 1 22 0c0 5.4-4 10.8-11 19.6Z`} fill="#F2617A" stroke="#fff" stroke-width="2" />
+    <circle cx={clinic.x} cy={clinic.y} r="12" fill="none" stroke="#88664E" stroke-width="1.5" class="map-pulse" />
+    <path d={`M${clinic.x} ${clinic.y + 2}c-7-8.8-11-14.2-11-19.6a11 11 0 0 1 22 0c0 5.4-4 10.8-11 19.6Z`} fill="#88664E" stroke="#fff" stroke-width="2" />
     <circle cx={clinic.x} cy={clinic.y - 17} r="4" fill="#fff" />
     <text
       x={clinic.x + (clinic.x > W * 0.7 ? -18 : 18)}
@@ -167,7 +167,7 @@ const c = dark
       font-family="Inter, system-ui, sans-serif"
       font-size="10"
       letter-spacing="1.4"
-      fill="#F2617A"
+      fill="#88664E"
       paint-order="stroke"
       stroke={c.land}
       stroke-width="4">AV. DE BARIA, 4 · VERA</text>

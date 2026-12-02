@@ -73,9 +73,9 @@ const copy = ({
 
 /* ---------------------------------------------------------------------------
    Icon geometry. Icons are drawn on a 48 (or 24) grid with `currentColor`
-   strokes and one coral detail, and injected with set:html.
+   strokes and one bronze detail, and injected with set:html.
    --------------------------------------------------------------------------- */
-const CORAL = '#F2617A';
+const CORAL = '#88664E';
 // Milk tooth, centred on (24, 23), 30 × 24 units.
 const BABY =
   'M16.5 11C12 11 9 14.6 9 19.4c0 4.2 2 6.6 2.8 10.2.7 3 1.6 5.4 4 5.4s3.2-2.6 4.2-4.8c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4c1 2.2 1.8 4.8 4.2 4.8s3.3-2.4 4-5.4c.8-3.6 2.8-6 2.8-10.2 0-4.8-3-8.4-7.5-8.4-2.9 0-4.7 1.6-7.5 1.6S19.4 11 16.5 11Z';
@@ -151,17 +151,17 @@ const stages = stageIcons.map((icon, i) => {
 });
 
 // Healthy → white spot (reversible) → cavity, drawn on the 48 grid.
-const toothBase = `<path d="${BABY}" fill="rgba(255,255,255,0.07)" stroke="#8FE3EA" stroke-width="1.3"/><path d="M14.2 16.8c.8-2 2.3-3 4.3-3.2" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
+const toothBase = `<path d="${BABY}" fill="rgba(255,255,255,0.07)" stroke="#E2C9AD" stroke-width="1.3"/><path d="M14.2 16.8c.8-2 2.3-3 4.3-3.2" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
 const cariesSteps = [
   { label: copy.healthy, svg: toothBase },
   {
     label: copy.whiteSpot,
     tag: copy.reversible,
-    svg: `${toothBase}<ellipse cx="29.5" cy="17.2" rx="3.4" ry="2.5" fill="#FFFFFF" fill-opacity=".92"/><circle cx="29.5" cy="17.2" r="6.4" fill="none" stroke="#8FE3EA" stroke-width=".9" stroke-dasharray="1.4 1.8"/>`,
+    svg: `${toothBase}<ellipse cx="29.5" cy="17.2" rx="3.4" ry="2.5" fill="#FFFFFF" fill-opacity=".92"/><circle cx="29.5" cy="17.2" r="6.4" fill="none" stroke="#E2C9AD" stroke-width=".9" stroke-dasharray="1.4 1.8"/>`,
   },
   {
     label: copy.cavity,
-    svg: `${toothBase}<path d="M26.4 12.6c2-.8 4.6-.4 5.7 1.5 1 1.7.3 4.1-1.4 5.4-1.7 1.3-4.2 1.1-5.3-.5-1-1.5-.8-3.6.1-4.9Z" fill="#F2617A"/><path d="M27.8 14.6c1-.3 2.2-.1 2.7.7.5.8.1 1.9-.7 2.5-.8.6-2 .5-2.5-.3-.4-.7-.3-1.6.5-2.9Z" fill="#C9304A"/>`,
+    svg: `${toothBase}<path d="M26.4 12.6c2-.8 4.6-.4 5.7 1.5 1 1.7.3 4.1-1.4 5.4-1.7 1.3-4.2 1.1-5.3-.5-1-1.5-.8-3.6.1-4.9Z" fill="#88664E"/><path d="M27.8 14.6c1-.3 2.2-.1 2.7.7.5.8.1 1.9-.7 2.5-.8.6-2 .5-2.5-.3-.4-.7-.3-1.6.5-2.9Z" fill="#6E5039"/>`,
   },
 ];
 
@@ -223,10 +223,10 @@ const pageSchema = JSON.stringify({
     <!-- Early prevention -->
     <section class="section-y relative overflow-hidden bg-white">
       <svg class="pointer-events-none absolute right-[4%] top-16 hidden h-28 w-36 lg:block" viewBox="0 0 144 112" aria-hidden="true">
-        <path d={star4(30, 30, 11)} fill="#FF9AAA" fill-opacity=".55" class="animate-twinkle" />
-        <path d={star4(104, 18, 7)} fill="#8FE3EA" class="animate-twinkle" style="animation-delay:-1.2s" />
-        <path d={star5(118, 80, 9)} fill="none" stroke="#F2617A" stroke-opacity=".35" stroke-width="1.4" stroke-linejoin="round" />
-        <circle cx="62" cy="88" r="5" fill="none" stroke="#2CC5D2" stroke-opacity=".45" />
+        <path d={star4(30, 30, 11)} fill="#D4B08F" fill-opacity=".55" class="animate-twinkle" />
+        <path d={star4(104, 18, 7)} fill="#E2C9AD" class="animate-twinkle" style="animation-delay:-1.2s" />
+        <path d={star5(118, 80, 9)} fill="none" stroke="#88664E" stroke-opacity=".35" stroke-width="1.4" stroke-linejoin="round" />
+        <circle cx="62" cy="88" r="5" fill="none" stroke="#C9A27E" stroke-opacity=".45" />
       </svg>
 
       <div class="container-k relative">
@@ -236,23 +236,23 @@ const pageSchema = JSON.stringify({
           </div>
 
           <div class="lg:col-span-5" data-reveal style="--d:.1s">
-            <div class="flex items-center gap-5 rounded-[1.75rem] border border-ocean-900/[0.07] bg-sand p-5 pr-6">
+            <div class="flex items-center gap-5 rounded-[1.75rem] border border-ink-900/[0.07] bg-sand p-5 pr-6">
               <img src="/equipo/ana-soler.jpg" alt="" width="80" height="80" class="h-20 w-20 shrink-0 rounded-2xl object-cover ring-4 ring-white" loading="lazy" decoding="async" />
               <div class="min-w-0">
-                <p class="font-semibold text-ocean-900">Dra. Ana Soler</p>
+                <p class="font-semibold text-ink-900">Dra. Ana Soler</p>
                 <p class="text-sm text-slate-500">{t('role.ortho')}</p>
                 <p class="mt-2.5 flex items-start gap-2 text-sm font-medium leading-snug text-accent">
-                  <svg class="mt-px shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z" /><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11" /><path d="M21.5 9v5.5" stroke="#F2617A" /></svg>
+                  <svg class="mt-px shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z" /><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11" /><path d="M21.5 9v5.5" stroke="#88664E" /></svg>
                   {t('odontopediatria.hero.staff')}
                 </p>
-                <a href={pathFor('team', lang)} class="link-u mt-3 inline-block text-sm font-semibold text-ocean-900 hover:text-accent">{t('team.cta')} →</a>
+                <a href={pathFor('team', lang)} class="link-u mt-3 inline-block text-sm font-semibold text-ink-900 hover:text-accent">{t('team.cta')} →</a>
               </div>
             </div>
           </div>
         </div>
 
         <figure class="relative mt-14 md:mt-16" data-reveal="scale">
-          <div class="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-elevated)] ring-1 ring-ocean-900/5 md:rounded-[2.5rem]">
+          <div class="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-elevated)] ring-1 ring-ink-900/5 md:rounded-[2.5rem]">
             <img
               src="/Slider%20imagen/clinica-koral-slider.jpg"
               alt={copy.photoAlt}
@@ -262,27 +262,27 @@ const pageSchema = JSON.stringify({
               loading="lazy"
               decoding="async"
             />
-            <div class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(10,31,51,0.28)_0%,transparent_32%)] lg:block" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(29,33,37,0.28)_0%,transparent_32%)] lg:block" aria-hidden="true"></div>
           </div>
 
           <figcaption class="relative mx-4 -mt-12 rounded-[1.5rem] border border-white/60 bg-white/90 p-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl sm:mx-8 sm:max-w-sm lg:absolute lg:left-6 lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[250px] lg:-translate-y-1/2 xl:left-8 xl:w-[280px]">
-            <svg class="h-7 w-8 text-coral" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-            <p class="font-display mt-4 text-2xl italic leading-snug text-ocean-900">{unquote(t('odontopediatria.hero.quote'))}</p>
+            <svg class="h-7 w-8 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
+            <p class="font-display mt-4 text-2xl italic leading-snug text-ink-900">{unquote(t('odontopediatria.hero.quote'))}</p>
             <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{t('odontopediatria.hero.protocol')}</p>
           </figcaption>
 
           <svg class="pointer-events-none absolute -bottom-7 right-8 hidden h-14 w-24 md:block" viewBox="0 0 96 56" aria-hidden="true">
-            <path d={star4(20, 28, 10)} fill="#F2617A" fill-opacity=".6" class="animate-twinkle" />
-            <path d={star4(60, 16, 6)} fill="#2CC5D2" fill-opacity=".7" class="animate-twinkle" style="animation-delay:-1.6s" />
-            <circle cx="82" cy="40" r="4" fill="none" stroke="#2CC5D2" stroke-opacity=".5" />
+            <path d={star4(20, 28, 10)} fill="#88664E" fill-opacity=".6" class="animate-twinkle" />
+            <path d={star4(60, 16, 6)} fill="#C9A27E" fill-opacity=".7" class="animate-twinkle" style="animation-delay:-1.6s" />
+            <circle cx="82" cy="40" r="4" fill="none" stroke="#C9A27E" stroke-opacity=".5" />
           </svg>
         </figure>
 
         <ol class="mt-16 grid gap-5 md:grid-cols-3">
           {intro.map((item, i) => (
             <li class="surface-card group relative overflow-hidden p-8" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="font-display pointer-events-none absolute right-6 top-5 select-none text-5xl italic text-ocean-900/[0.06]" aria-hidden="true">{pad(i + 1)}</span>
-              <span class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+              <span class="font-display pointer-events-none absolute right-6 top-5 select-none text-5xl italic text-ink-900/[0.06]" aria-hidden="true">{pad(i + 1)}</span>
+              <span class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
                 <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={item.icon} />
               </span>
               <h3 class="font-sans text-xl font-semibold tracking-tight">{item.title}</h3>
@@ -295,11 +295,11 @@ const pageSchema = JSON.stringify({
 
     <!-- Health calendar -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={52} color="coral" class="pointer-events-none absolute -left-12 bottom-0 h-[240px] w-auto opacity-[0.1] md:h-[320px]" />
+      <CoralBranch seed={52} color="bronze" class="pointer-events-none absolute -left-12 bottom-0 h-[240px] w-auto opacity-[0.1] md:h-[320px]" />
       <svg class="pointer-events-none absolute left-[6%] top-24 hidden h-24 w-28 lg:block" viewBox="0 0 112 96" aria-hidden="true">
-        <path d={star4(24, 30, 9)} fill="#2CC5D2" fill-opacity=".55" class="animate-twinkle" />
-        <path d={star4(80, 64, 6)} fill="#F2617A" fill-opacity=".5" class="animate-twinkle" style="animation-delay:-2s" />
-        <circle cx="86" cy="20" r="4.5" fill="none" stroke="#F2617A" stroke-opacity=".35" />
+        <path d={star4(24, 30, 9)} fill="#C9A27E" fill-opacity=".55" class="animate-twinkle" />
+        <path d={star4(80, 64, 6)} fill="#88664E" fill-opacity=".5" class="animate-twinkle" style="animation-delay:-2s" />
+        <circle cx="86" cy="20" r="4.5" fill="none" stroke="#88664E" stroke-opacity=".35" />
       </svg>
 
       <div class="container-k relative">
@@ -309,7 +309,7 @@ const pageSchema = JSON.stringify({
           {stages.map((stage, i) => (
             <li class="surface-card group relative flex flex-col overflow-hidden p-7 md:p-8" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
               <div class="flex items-start justify-between gap-4">
-                <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-aqua-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
                   <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={stage.icon} />
                 </span>
                 <!-- growth chart: where this stage sits in the child's development -->
@@ -321,7 +321,7 @@ const pageSchema = JSON.stringify({
                       width="4.5"
                       height={7 + j * 3.8}
                       rx="2.25"
-                      fill={j === i ? '#F2617A' : j < i ? '#0B7C86' : '#0A1F33'}
+                      fill={j === i ? '#88664E' : j < i ? '#7A5B43' : '#1D2125'}
                       fill-opacity={j === i ? 1 : j < i ? 0.35 : 0.08}
                     />
                   ))}
@@ -330,7 +330,7 @@ const pageSchema = JSON.stringify({
               <p class="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.stage} {pad(stage.n)}</p>
               <h3 class="mt-2 font-sans text-xl font-semibold tracking-tight">{stage.title}</h3>
               <p class="font-display mt-1 text-lg italic text-accent">{stage.subtitle}</p>
-              <ul class="mt-6 space-y-3 border-t border-ocean-900/[0.07] pt-6">
+              <ul class="mt-6 space-y-3 border-t border-ink-900/[0.07] pt-6">
                 {stage.points.map((point) => (
                   <li class="flex gap-3 text-[15px] leading-snug text-slate-600">
                     <svg class="mt-0.5 shrink-0 text-accent" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" fill-opacity=".12" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -345,15 +345,15 @@ const pageSchema = JSON.stringify({
     </section>
 
     <!-- Milk teeth & childhood caries -->
-    <section class="relative isolate overflow-hidden bg-ocean text-white">
-      <Waves fill="#FBF8F4" flip class="absolute inset-x-0 top-[-1px] z-10" />
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
       <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Bubbles count={14} seed={47} />
         <CoralBranch seed={61} color="duo" class="absolute -left-12 bottom-24 h-[220px] w-auto opacity-20 md:h-[280px]" />
         <svg class="absolute right-[5%] top-36 hidden h-24 w-32 lg:block" viewBox="0 0 128 96">
-          <path d={star4(20, 24, 8)} fill="#FF9AAA" fill-opacity=".6" class="animate-twinkle" />
-          <path d={star4(96, 60, 11)} fill="#8FE3EA" fill-opacity=".45" class="animate-twinkle" style="animation-delay:-1.4s" />
+          <path d={star4(20, 24, 8)} fill="#D4B08F" fill-opacity=".6" class="animate-twinkle" />
+          <path d={star4(96, 60, 11)} fill="#E2C9AD" fill-opacity=".45" class="animate-twinkle" style="animation-delay:-1.4s" />
           <path d={star4(64, 14, 4)} fill="#FFFFFF" fill-opacity=".6" class="animate-twinkle" style="animation-delay:-2.4s" />
         </svg>
       </div>
@@ -362,7 +362,7 @@ const pageSchema = JSON.stringify({
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
             <SectionHeading eyebrow={t('odontopediatria.caries.badge')} title={t('odontopediatria.caries.title')} tone="dark" />
-            <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/75 [&_span]:font-semibold [&_span]:text-coral-soft [&_strong]:font-semibold [&_strong]:text-white" data-reveal style="--d:.1s">
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/75 [&_span]:font-semibold [&_span]:text-bronze-soft [&_strong]:font-semibold [&_strong]:text-white" data-reveal style="--d:.1s">
               <p set:html={t('odontopediatria.caries.p1')} />
               <p set:html={t('odontopediatria.caries.p2')} />
             </div>
@@ -373,7 +373,7 @@ const pageSchema = JSON.stringify({
                 { val: t('odontopediatria.caries.stat2.val'), label: t('odontopediatria.caries.stat2.label'), icon: icons.shield },
               ].map((stat) => (
                 <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-6">
-                  <svg class="text-aqua" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={stat.icon} />
+                  <svg class="text-champagne" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={stat.icon} />
                   <p class="font-display tabular mt-4 text-4xl text-white md:text-5xl">{stat.val}</p>
                   <p class="mt-2 text-sm leading-snug text-white/65">{stat.label}</p>
                 </div>
@@ -385,17 +385,17 @@ const pageSchema = JSON.stringify({
             <div class="rounded-[2rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-xl md:p-10">
               <div class="relative">
                 <svg class="draw absolute inset-x-[16%] top-[37px] h-0.5 w-[68%] md:top-[45px]" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><linearGradient id="odp-caries-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#2CC5D2" /><stop offset="1" stop-color="#F2617A" /></linearGradient></defs>
+                  <defs><linearGradient id="odp-caries-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#C9A27E" /><stop offset="1" stop-color="#88664E" /></linearGradient></defs>
                   <line x1="0" y1="1" x2="100" y2="1" stroke="url(#odp-caries-line)" stroke-opacity=".7" stroke-width="2" stroke-dasharray="1" pathLength="1" />
                 </svg>
                 <ol class="relative grid grid-cols-3 gap-2 text-center">
                   {cariesSteps.map((step) => (
                     <li class="flex flex-col items-center">
-                      <span class="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-ocean-900 ring-1 ring-white/10 md:h-[92px] md:w-[92px]">
+                      <span class="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-ink-900 ring-1 ring-white/10 md:h-[92px] md:w-[92px]">
                         <svg class="h-14 w-14 md:h-[68px] md:w-[68px]" viewBox="6 6 36 34" aria-hidden="true" set:html={step.svg} />
                       </span>
                       <p class="mt-3 text-sm font-semibold leading-tight text-white">{step.label}</p>
-                      {step.tag && <p class="mt-2 rounded-full bg-aqua/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-aqua-soft">{step.tag}</p>}
+                      {step.tag && <p class="mt-2 rounded-full bg-champagne/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne-soft">{step.tag}</p>}
                     </li>
                   ))}
                 </ol>
@@ -407,8 +407,8 @@ const pageSchema = JSON.stringify({
 
               <div class="mt-8 grid gap-4 sm:grid-cols-2">
                 {[
-                  { title: t('odontopediatria.caries.cause.title'), desc: t('odontopediatria.caries.cause.desc'), icon: icons.candy, tone: 'bg-coral/15 text-coral-soft' },
-                  { title: t('odontopediatria.caries.diag.title'), desc: t('odontopediatria.caries.diag.desc'), icon: icons.lens, tone: 'bg-aqua/15 text-aqua-soft' },
+                  { title: t('odontopediatria.caries.cause.title'), desc: t('odontopediatria.caries.cause.desc'), icon: icons.candy, tone: 'bg-bronze/15 text-bronze-soft' },
+                  { title: t('odontopediatria.caries.diag.title'), desc: t('odontopediatria.caries.diag.desc'), icon: icons.lens, tone: 'bg-champagne/15 text-champagne-soft' },
                 ].map((card) => (
                   <div class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
                     <span class:list={['flex h-11 w-11 shrink-0 items-center justify-center rounded-xl', card.tone]}>
@@ -436,11 +436,11 @@ const pageSchema = JSON.stringify({
 
             <ul class="mt-10 grid gap-3 sm:grid-cols-2">
               {indicators.map((item, i) => (
-                <li class="flex items-center gap-4 rounded-2xl border border-ocean-900/[0.07] bg-white p-4 pr-5 shadow-[var(--shadow-soft)] transition-colors duration-300 hover:border-accent/30" data-reveal style={`--d:${i * 0.05}s`}>
-                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-aqua-pale text-accent">
+                <li class="flex items-center gap-4 rounded-2xl border border-ink-900/[0.07] bg-white p-4 pr-5 shadow-[var(--shadow-soft)] transition-colors duration-300 hover:border-accent/30" data-reveal style={`--d:${i * 0.05}s`}>
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-accent">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={item.icon} />
                   </span>
-                  <span class="text-[15px] font-medium leading-snug text-ocean-900">{item.label}</span>
+                  <span class="text-[15px] font-medium leading-snug text-ink-900">{item.label}</span>
                 </li>
               ))}
             </ul>
@@ -455,18 +455,18 @@ const pageSchema = JSON.stringify({
                   <line x1={k % 5 === 0 ? 10 : 16} y1={10 + k * 18.6} x2="24" y2={10 + k * 18.6} stroke="#FFFFFF" stroke-opacity={k % 5 === 0 ? 0.5 : 0.25} stroke-width="1.5" />
                 ))}
               </svg>
-              <svg class="pointer-events-none absolute right-3 top-10 -z-10 h-10 w-10 md:right-5" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={`${baby(24, 26, 0.7, 2, 'stroke="#FFE4E8" fill="#FFE4E8" fill-opacity=".18"')}<path d="M18 9l6-5 6 5" stroke="#FFE4E8" stroke-width="2"/>`} />
+              <svg class="pointer-events-none absolute right-3 top-10 -z-10 h-10 w-10 md:right-5" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={`${baby(24, 26, 0.7, 2, 'stroke="#F3E8DD" fill="#F3E8DD" fill-opacity=".18"')}<path d="M18 9l6-5 6 5" stroke="#F3E8DD" stroke-width="2"/>`} />
               <CoralBranch seed={74} color="white" class="pointer-events-none absolute -bottom-6 -left-6 -z-10 h-[160px] w-auto opacity-[0.08]" />
 
               <p class="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7.5v5.5" /><circle cx="12" cy="16.5" r=".6" fill="#FFE4E8" stroke="#FFE4E8" /></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7.5v5.5" /><circle cx="12" cy="16.5" r=".6" fill="#F3E8DD" stroke="#F3E8DD" /></svg>
                 {t('odontopediatria.ortho.note.title').replace(/\s*:\s*$/, '')}
               </p>
-              <p class="font-display mt-6 text-2xl leading-snug md:text-[1.7rem] [&_strong]:font-normal [&_strong]:italic [&_strong]:text-coral-pale" set:html={t('odontopediatria.ortho.note.desc')} />
+              <p class="font-display mt-6 text-2xl leading-snug md:text-[1.7rem] [&_strong]:font-normal [&_strong]:italic [&_strong]:text-bronze-pale" set:html={t('odontopediatria.ortho.note.desc')} />
 
               <div class="mt-8 border-t border-white/15 pt-6">
                 <p class="text-sm text-white/85">{copy.orthoLead}</p>
-                <a href={pathFor('ortodoncia', lang)} class="btn mt-4 bg-white text-accent-dark hover:-translate-y-0.5 hover:bg-aqua-pale">
+                <a href={pathFor('ortodoncia', lang)} class="btn mt-4 bg-white text-accent-dark hover:-translate-y-0.5 hover:bg-champagne-pale">
                   {t('nav.treatments.ortodoncia')}
                   <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>

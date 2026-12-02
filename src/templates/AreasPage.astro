@@ -249,20 +249,20 @@ const icons = [
             const r = tw.routes[0];
             return (
               <li data-reveal style={`--d:${(i % 4) * 0.07}s`}>
-                <a href={pathFor(tw.key, lang)} class="group relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ocean-900/[0.07] bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[var(--shadow-premium)]">
-                  <span class="absolute inset-0 -z-10 bg-ocean opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
+                <a href={pathFor(tw.key, lang)} class="group relative isolate flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-6 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:border-transparent hover:shadow-[var(--shadow-premium)]">
+                  <span class="absolute inset-0 -z-10 bg-ink opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true"></span>
                   <div class="flex items-start justify-between">
-                    <span class="font-display text-lg italic text-coral">{String(i + 1).padStart(2, '0')}</span>
-                    <span class="rounded-full bg-aqua-pale px-3 py-1 text-[12px] font-semibold tabular text-accent transition-colors duration-500 group-hover:bg-white/10 group-hover:text-aqua-soft">{r.min} min</span>
+                    <span class="font-display text-lg italic text-bronze">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="rounded-full bg-champagne-pale px-3 py-1 text-[12px] font-semibold tabular text-accent transition-colors duration-500 group-hover:bg-white/10 group-hover:text-champagne-soft">{r.min} min</span>
                   </div>
                   <svg viewBox="0 0 160 64" class="my-5 h-16 w-full" aria-hidden="true">
-                    <path d={spark(r.path)} fill="none" stroke="#0A1F33" stroke-opacity=".07" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" class="transition-[stroke-opacity] duration-500 group-hover:[stroke-opacity:.3]" />
-                    <path d={spark(r.path)} fill="none" stroke="#0B7C86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-500 group-hover:stroke-[#2CC5D2]" />
-                    <circle cx={spark(r.path).split('L').pop()!.split(' ')[0]} cy={spark(r.path).split('L').pop()!.split(' ')[1]} r="4.5" fill="#F2617A" />
+                    <path d={spark(r.path)} fill="none" stroke="#1D2125" stroke-opacity=".07" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" class="transition-[stroke-opacity] duration-500 group-hover:[stroke-opacity:.3]" />
+                    <path d={spark(r.path)} fill="none" stroke="#7A5B43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="transition-colors duration-500 group-hover:stroke-[#C9A27E]" />
+                    <circle cx={spark(r.path).split('L').pop()!.split(' ')[0]} cy={spark(r.path).split('L').pop()!.split(' ')[1]} r="4.5" fill="#88664E" />
                   </svg>
-                  <h3 class="text-[1.45rem] leading-tight text-ocean-900 transition-colors duration-500 group-hover:text-white">{fill(t('areas.dentist.in'), { town: tw.name })}</h3>
+                  <h3 class="text-[1.45rem] leading-tight text-ink-900 transition-colors duration-500 group-hover:text-white">{fill(t('areas.dentist.in'), { town: tw.name })}</h3>
                   <p class="mt-2 text-[13px] text-slate-500 transition-colors duration-500 group-hover:text-white/60">{num(r.km)} km · {r.roads.slice(0, 3).join(' · ')}</p>
-                  <span class="mt-auto pt-5 text-sm font-semibold text-accent transition-colors duration-500 group-hover:text-aqua-soft">{fill(t('areas.route'), { town: tw.name })} →</span>
+                  <span class="mt-auto pt-5 text-sm font-semibold text-accent transition-colors duration-500 group-hover:text-champagne-soft">{fill(t('areas.route'), { town: tw.name })} →</span>
                 </a>
               </li>
             );
@@ -285,10 +285,10 @@ const icons = [
               return (
                 <li>
                   <a href={pathFor(tw.key, lang)} class="group grid grid-cols-[8.5rem_1fr] items-center gap-4 sm:grid-cols-[11rem_1fr]">
-                    <span class="truncate text-[15px] font-semibold text-ocean-900 group-hover:text-accent">{tw.name}</span>
-                    <span class="relative h-10 overflow-hidden rounded-full bg-white ring-1 ring-ocean-900/5">
+                    <span class="truncate text-[15px] font-semibold text-ink-900 group-hover:text-accent">{tw.name}</span>
+                    <span class="relative h-10 overflow-hidden rounded-full bg-white ring-1 ring-ink-900/5">
                       <span
-                        class="bar absolute inset-y-0 left-0 flex items-center justify-end rounded-full bg-gradient-to-r from-aqua to-accent pr-3 text-[12px] font-semibold tabular text-white group-hover:from-accent group-hover:to-coral-deep"
+                        class="bar absolute inset-y-0 left-0 flex items-center justify-end rounded-full bg-gradient-to-r from-champagne to-accent pr-3 text-[12px] font-semibold tabular text-white group-hover:from-accent group-hover:to-bronze-deep"
                         style={`--w:${Math.max(18, (r.min / maxMin) * 100)}%;--i:${i}`}
                       >
                         {r.min} min
@@ -304,9 +304,9 @@ const icons = [
     </section>
 
     <!-- Why -->
-    <section class="relative isolate overflow-hidden bg-ocean text-white">
-      <Waves fill="#FBF8F4" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#FBF8F4" class="absolute inset-x-0 bottom-[-1px] z-10" />
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <Waves fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Bubbles count={12} seed={812} />
         <CoralBranch seed={813} color="duo" class="absolute -right-10 bottom-20 h-[240px] w-auto opacity-25" />
@@ -316,7 +316,7 @@ const icons = [
         <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {copy.why.map(([title, desc], i) => (
             <li class="rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-aqua/15 text-aqua ring-1 ring-aqua/25">
+              <span class="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-champagne/15 text-champagne ring-1 ring-champagne/25">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]} /></svg>
               </span>
               <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{title}</h3>
@@ -324,8 +324,8 @@ const icons = [
             </li>
           ))}
         </ul>
-        <div class="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-4 rounded-[1.75rem] border border-coral/30 bg-coral/10 p-6 text-center sm:flex-row sm:text-left" data-reveal>
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-coral-deep text-white">
+        <div class="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-4 rounded-[1.75rem] border border-bronze/30 bg-bronze/10 p-6 text-center sm:flex-row sm:text-left" data-reveal>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-bronze-deep text-white">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
           </span>
           <div>

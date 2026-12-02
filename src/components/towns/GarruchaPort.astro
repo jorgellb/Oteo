@@ -11,8 +11,8 @@ interface Props {
 }
 const { title, stamp, class: className = '' } = Astro.props;
 
-const navy = '#0A1F33';
-const sand = '#F3ECE3';
+const navy = '#1D2125';
+const sand = '#F2EDE6';
 const wave = (yy: number, amp: number, period: number) => {
   let d = `M0 ${yy}`;
   for (let xx = 0; xx < 1280; xx += period) d += `q${period / 4} ${-amp} ${period / 2} 0t${period / 2} 0`;
@@ -33,16 +33,16 @@ const houses = [
   <title id="gar-port-t">{title}</title>
   <defs>
     <linearGradient id="gar-port-sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#143B5C" />
-      <stop offset="1" stop-color="#0A1F33" />
+      <stop offset="0" stop-color="#343A40" />
+      <stop offset="1" stop-color="#1D2125" />
     </linearGradient>
     <path id="gar-stamp-ring" d="M84 124a40 40 0 1 1 0.01 0" />
   </defs>
 
   <!-- Sun and hills -->
-  <circle cx="520" cy="118" r="52" fill="#FFE4E8" />
-  <circle cx="520" cy="118" r="70" fill="none" stroke="#F2617A" stroke-opacity=".25" stroke-dasharray="2 6" class="gar-sunring" />
-  <path d="M0 214C70 190 150 196 226 206S372 176 456 194 590 186 640 196V262H0Z" fill="#E6D8C6" fill-opacity=".7" />
+  <circle cx="520" cy="118" r="52" fill="#F3E8DD" />
+  <circle cx="520" cy="118" r="70" fill="none" stroke="#88664E" stroke-opacity=".25" stroke-dasharray="2 6" class="gar-sunring" />
+  <path d="M0 214C70 190 150 196 226 206S372 176 456 194 590 186 640 196V262H0Z" fill="#E3D8CB" fill-opacity=".7" />
 
   <!-- Gulls -->
   <g fill="none" stroke={navy} stroke-width="1.4" stroke-linecap="round" class="gar-gulls">
@@ -65,7 +65,7 @@ const houses = [
     <rect x="138" y="164" width="40" height="26" fill={sand} />
     <path d="M136 164h44" />
     <path d="M158 164v-24" fill="none" />
-    <path d="M158 141h16l-4 5 4 5h-16" fill="#F2617A" stroke="none" />
+    <path d="M158 141h16l-4 5 4 5h-16" fill="#88664E" stroke="none" />
   </g>
   <g fill={navy}>
     {[92, 118, 196, 222].map((ex) => <rect x={ex} y="196" width="8" height="9" rx="1" />)}
@@ -75,7 +75,7 @@ const houses = [
 
   <!-- Promenade -->
   <rect x="0" y="262" width="640" height="8" fill={navy} />
-  <g stroke={navy} stroke-width="1.4" fill="#F2617A">
+  <g stroke={navy} stroke-width="1.4" fill="#88664E">
     {[290, 350, 410, 470, 530, 590].map((lx) => (
       <g><path d={`M${lx} 262v-26`} /><circle cx={lx} cy="234" r="3" /></g>
     ))}
@@ -83,20 +83,20 @@ const houses = [
 
   <!-- Sea -->
   <rect x="0" y="270" width="640" height="130" fill="url(#gar-port-sea)" />
-  <g fill="none" stroke="#8FE3EA" stroke-linecap="round">
+  <g fill="none" stroke="#E2C9AD" stroke-linecap="round">
     <path d={wave(296, 3, 64)} stroke-opacity=".28" class="gar-wave" />
     <path d={wave(338, 4, 80)} stroke-opacity=".2" class="gar-wave gar-wave-2" />
     <path d={wave(380, 3, 160)} stroke-opacity=".16" class="gar-wave gar-wave-3" />
   </g>
 
   <!-- Breakwater with harbour light -->
-  <path d="M640 292H520c-10 0-14 4-24 4s-12 6-22 6-14 4-20 4v10H640Z" fill="#1C5175" />
-  <g fill="#143B5C">
+  <path d="M640 292H520c-10 0-14 4-24 4s-12 6-22 6-14 4-20 4v10H640Z" fill="#474E55" />
+  <g fill="#343A40">
     {[470, 496, 524, 554, 584, 614].map((rx, i) => <path d={`M${rx - 12} 306l4-${8 + (i % 3) * 2} 9-${3 + (i % 2) * 2} 10 ${4 + (i % 2)} 3 ${7 + (i % 3)}Z`} />)}
   </g>
   <rect x="446" y="276" width="10" height="30" fill="#fff" stroke={navy} stroke-width="1.2" />
-  <rect x="446" y="284" width="10" height="5" fill="#F2617A" />
-  <circle cx="451" cy="272" r="4" fill="#F2617A" class="gar-light" />
+  <rect x="446" y="284" width="10" height="5" fill="#88664E" />
+  <circle cx="451" cy="272" r="4" fill="#88664E" class="gar-light" />
 
   <!-- Fishing boats -->
   {boats.map((b) => (
@@ -107,8 +107,8 @@ const houses = [
         <rect x="76" y="-18" width="8" height="7" fill={navy} />
         <rect x="88" y="-18" width="8" height="7" fill={navy} />
         <path d="M0 -2H124L110 20H14Z" fill="#fff" stroke={navy} stroke-width="1.6" stroke-linejoin="round" />
-        <path d="M4 5H120" stroke="#F2617A" stroke-width="3" />
-        <path d="M18 13H106" stroke="#2CC5D2" stroke-width="1.5" />
+        <path d="M4 5H120" stroke="#88664E" stroke-width="3" />
+        <path d="M18 13H106" stroke="#C9A27E" stroke-width="1.5" />
         <g stroke="#fff" stroke-opacity=".35" stroke-linecap="round">
           <path d="M20 28h30M66 30h40M36 36h24" />
         </g>
@@ -118,12 +118,12 @@ const houses = [
 
   <!-- Red prawn stamp -->
   <g class="gar-stamp">
-    <circle cx="84" cy="84" r="52" fill="#fff" fill-opacity=".6" stroke="#F2617A" stroke-opacity=".7" />
-    <circle cx="84" cy="84" r="34" fill="none" stroke="#F2617A" stroke-opacity=".35" stroke-dasharray="1 3" />
-    <text font-family="Inter, system-ui, sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.4" fill="#C9304A">
+    <circle cx="84" cy="84" r="52" fill="#fff" fill-opacity=".6" stroke="#88664E" stroke-opacity=".7" />
+    <circle cx="84" cy="84" r="34" fill="none" stroke="#88664E" stroke-opacity=".35" stroke-dasharray="1 3" />
+    <text font-family="Inter, system-ui, sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.4" fill="#6E5039">
       <textPath href="#gar-stamp-ring">{stamp}</textPath>
     </text>
-    <g transform="translate(52 66) scale(.64)" fill="none" stroke="#F2617A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(52 66) scale(.64)" fill="none" stroke="#88664E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path pathLength="1" class="draw-me" d="M18 30C26 16 50 10 70 18c14 6 20 20 14 32-4 8-14 10-18 2" />
       <path pathLength="1" class="draw-me" d="M18 32c10 8 26 12 44 8" />
       <path pathLength="1" class="draw-me" d="M66 52l-8 7M66 52l1 10M66 52l9 4" />
@@ -131,7 +131,7 @@ const houses = [
       <path pathLength="1" class="draw-me" d="M18 30 2 26" />
       <path pathLength="1" class="draw-me" d="M20 27C8 10 34 0 72 4M21 28C2 18 8 2 46-4" stroke-width="1.4" style="--dd:.7s" />
       <path pathLength="1" class="draw-me" d="M28 36l-4 11M35 38l-2 12M42 39l-1 11M49 39l1 10" stroke-width="1.6" style="--dd:.9s" />
-      <circle cx="23" cy="25" r="1.8" fill="#F2617A" stroke="none" />
+      <circle cx="23" cy="25" r="1.8" fill="#88664E" stroke="none" />
     </g>
   </g>
 </svg>

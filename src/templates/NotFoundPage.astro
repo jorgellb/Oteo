@@ -31,7 +31,7 @@ const copy = ({
 <Layout title={`${copy.title} | Clínica Dental Koral`} description={t('meta.default.description')} lang={lang} noindex>
   <Navigation />
   <main id="main">
-    <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ocean text-white noise-overlay">
+    <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-white noise-overlay">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Bubbles count={16} seed={404} />
         <CoralBranch seed={404} color="duo" class="absolute -bottom-4 right-[-40px] h-[380px] w-auto opacity-30" />
@@ -39,15 +39,15 @@ const copy = ({
       </div>
 
       <div class="container-k relative py-40">
-        <p class="font-display text-[7rem] leading-none text-aqua-soft/30 md:text-[11rem]" aria-hidden="true">404</p>
+        <p class="font-display text-[7rem] leading-none text-champagne-soft/30 md:text-[11rem]" aria-hidden="true">404</p>
         <h1 class="mt-2 text-5xl text-white md:text-6xl">
           {copy.title}
-          <span class="accent-italic block text-coral-soft">{copy.lead}</span>
+          <span class="accent-italic block text-bronze-soft">{copy.lead}</span>
         </h1>
         <p class="mt-6 max-w-xl text-lg text-white/70">{copy.desc}</p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={pathFor('home', lang)} class="btn btn-coral">{copy.home}</a>
+          <a href={pathFor('home', lang)} class="btn btn-bronze">{copy.home}</a>
           <a href={pathFor('contact', lang)} class="btn btn-ghost-light">{t('nav.contact')}</a>
         </div>
 
@@ -55,7 +55,7 @@ const copy = ({
           {TREATMENTS.map((tr) => (
             <li>
               <a href={pathFor(tr.key, lang)} class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-sm transition-colors hover:bg-white/10">
-                <span class="shrink-0 text-aqua"><TreatmentIcon name={tr.key} size={24} strokeWidth={1.7} /></span>
+                <span class="shrink-0 text-champagne"><TreatmentIcon name={tr.key} size={24} strokeWidth={1.7} /></span>
                 {t(tr.label as any)}
               </a>
             </li>
@@ -64,5 +64,5 @@ const copy = ({
       </div>
     </section>
   </main>
-  <FooterInfo above="#0A1F33" />
+  <FooterInfo above="#1D2125" />
 </Layout>

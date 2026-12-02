@@ -12,7 +12,7 @@ interface Props {
 const { title, seaLabel, class: className = '' } = Astro.props;
 
 const W = 560;
-const BLUE = '#1D4E89';
+const BLUE = '#5A6670';
 
 // Hill ridge as a polyline, used both to draw it and to sit the houses on it
 const ridge: [number, number][] = [[0, 405], [70, 352], [130, 292], [190, 206], [228, 166], [252, 156], [282, 168], [330, 214], [400, 282], [470, 322], [560, 344]];
@@ -84,7 +84,7 @@ const rays = Array.from({ length: 16 }, (_, i) => {
     </radialGradient>
     <linearGradient id="moj-sea" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#9BE3EA" />
-      <stop offset="1" stop-color="#2CC5D2" />
+      <stop offset="1" stop-color="#C9A27E" />
     </linearGradient>
     <linearGradient id="moj-hill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#E4CFB2" />
@@ -98,7 +98,7 @@ const rays = Array.from({ length: 16 }, (_, i) => {
   <circle cx={sun.x} cy={sun.y} r="44" fill="url(#moj-sun)" />
 
   <!-- Gulls -->
-  <path d="M330 92q7-7 14 0q7-7 14 0M372 130q5-5 10 0q5-5 10 0" fill="none" stroke="#0A1F33" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" class="moj-gulls" />
+  <path d="M330 92q7-7 14 0q7-7 14 0M372 130q5-5 10 0q5-5 10 0" fill="none" stroke="#1D2125" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" class="moj-gulls" />
 
   <!-- Sierra behind, then the hill -->
   <path d="M0 300C70 262 140 240 210 256C290 214 370 196 450 228C500 246 530 240 560 232V500H0Z" fill="#EFE2D0" />
@@ -142,8 +142,8 @@ const rays = Array.from({ length: 16 }, (_, i) => {
   </g>
 
   <!-- Labels -->
-  <g font-family="Fraunces, Georgia, serif" font-style="italic" fill="#0A1F33">
-    <path d="M252 140V112" stroke="#0A1F33" stroke-opacity=".35" stroke-dasharray="2 3" />
+  <g font-family="Fraunces, Georgia, serif" font-style="italic" fill="#1D2125">
+    <path d="M252 140V112" stroke="#1D2125" stroke-opacity=".35" stroke-dasharray="2 3" />
     <text x="252" y="104" text-anchor="middle" font-size="15">Mojácar pueblo</text>
     <text x="540" y="477" text-anchor="end" font-size="14" fill-opacity=".75">Mojácar Playa</text>
     <text x="22" y="490" font-size="12" fill="#fff">{seaLabel}</text>
@@ -160,7 +160,7 @@ const rays = Array.from({ length: 16 }, (_, i) => {
   .moj-village.visible .moj-house { opacity: 1; transform: none; }
   .moj-village .ms { fill: #dce5ee; }
   .moj-village .mt { fill: #fffdf9; }
-  .moj-village .mf { fill: #fff; stroke: rgba(10, 31, 51, 0.1); }
+  .moj-village .mf { fill: #fff; stroke: rgba(29, 33, 37, 0.1); }
   .moj-village .mw { fill: rgba(29, 78, 137, 0.85); }
   .moj-village .md { fill: rgba(29, 78, 137, 0.7); }
   .moj-village .moj-rays {
