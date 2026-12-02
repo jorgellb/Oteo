@@ -349,7 +349,7 @@ const en: Dict = {
   'trust.4': 'Digital Smile Design',
   'trust.5': '3D intraoral scanner',
   'trust.6': 'A family team',
-  'trust.7': '#peoplecaringforpeople',
+  'trust.7': '#personastratandopersonas',
 
   'home.presentation.badge': 'The clinic',
   'home.presentation.title': 'A passion for dentistry,',

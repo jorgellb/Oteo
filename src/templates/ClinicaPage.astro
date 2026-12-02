@@ -1,8 +1,1077 @@
 ---
-/* Placeholder: being rebuilt for Oteo Dental. */
+/**
+ * "Nuestra clínica" / "Our clinic": who we are, why patients trust us, the
+ * premises (photo bento + panorama strip with a lightbox), the video gallery,
+ * technology and how to get here (Metro, opening hours, map).
+ */
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
-interface Props { town?: string }
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import ClinicLightbox from '../components/clinic/ClinicLightbox.astro';
+import PanoramaStrip from '../components/clinic/PanoramaStrip.astro';
+import MetroMap from '../components/clinic/MetroMap.astro';
+import ScannerArt from '../components/clinic/ScannerArt.astro';
+import { LINE_COLORS, walkMinutes } from '../components/clinic/metro';
+import type { PanoramaItem } from '../components/clinic/types';
+import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
+import { TEAM } from '../data/team';
+import { CLINIC, TRANSIT } from '../data/towns';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS } from '../i18n/routes';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const locale = HTML_LANG[lang];
+
+const copy = ({
+  es: {
+    metaTitle: 'Nuestra clínica dental en Alcorcón | Oteo Dental',
+    metaDescription:
+      'Conoce Oteo Dental, clínica familiar en San José de Valderas (Alcorcón) desde hace más de 35 años: instalaciones, tecnología, vídeos y cómo llegar en metro.',
+    badge: 'Desde hace más de 35 años en Alcorcón',
+    title: 'Nuestra clínica',
+    accent: 'en San José de Valderas',
+    subtitle:
+      'Una clínica familiar fundada por el Dr. Jesús Oteo Calatayud, donde los valores de siempre, el trato cercano y la confianza, conviven con la última tecnología y los mejores materiales.',
+    heroYears: 'años cuidando sonrisas en Valderas',
+    aboutEyebrow: '¿Quiénes somos?',
+    aboutTitle: 'Pasión por la profesión,',
+    aboutAccent: 'desde hace más de 35 años',
+    aboutLead:
+      'Oteo Dental es una clínica dental situada en San José de Valderas, en Alcorcón. La abrió el Dr. Jesús Oteo Calatayud hace más de 35 años con una idea clara: ofrecer una atención dental de calidad a todas las personas del barrio.',
+    aboutBody:
+      'Hoy la familia Oteo es una de las familias con más dentistas de España, y de ahí nace nuestra pasión por la profesión. Al frente de la clínica están los doctores Álvaro, Marta y Beatriz Oteo Zaccagnini, formados en las mejores universidades españolas, junto a Mónica López Jurado en recepción y como auxiliar.',
+    motto: 'no es solo un lema: es nuestra forma de trabajar. Queremos ser tu dentista de confianza, el que cuida tu boca y la mantiene sana en todo momento.',
+    timeline: [
+      { when: 'Hace más de 35 años', what: 'El Dr. Jesús Oteo Calatayud abre la clínica en San José de Valderas.' },
+      { when: 'Hoy', what: 'Álvaro, Marta y Beatriz Oteo Zaccagnini continúan la pasión familiar por la odontología.' },
+    ],
+    stats: { years: 'años en Alcorcón', doctors: 'odontólogos de la familia Oteo', specialties: 'especialidades en un mismo lugar' },
+    meetTeam: 'Conoce al equipo',
+    trustEyebrow: 'Confianza',
+    trustTitle: 'Confianza y seguridad',
+    trustAccent: 'en cada tratamiento',
+    trustDesc:
+      'En todos nuestros tratamientos ponemos el mayor entusiasmo, pasión y profesionalidad, con un único objetivo: que salgas de la consulta completamente satisfecho.',
+    pillars: [
+      {
+        title: 'Un equipo altamente cualificado',
+        desc: 'Odontólogos formados en las mejores universidades españolas, con másteres en estética, cirugía e implantología, ortodoncia, implanto-prótesis y endodoncia.',
+      },
+      {
+        title: 'Familiar y cercano',
+        desc: 'Un equipo familiar que te hará sentir como en tu propia casa, desde el «¡hola!» de recepción hasta la última revisión.',
+      },
+      {
+        title: 'Los mejores materiales y laboratorios',
+        desc: 'Trabajamos solo con primeras marcas y laboratorios de primer nivel: porcelana, disilicato de litio, zirconio e implantes de titanio.',
+      },
+      {
+        title: 'Valores de siempre, tecnología de hoy',
+        desc: 'Creemos en los valores tradicionales y, a la vez, contamos con la última tecnología para ofrecerte el mejor servicio posible.',
+      },
+    ],
+    spacesEyebrow: 'Instalaciones',
+    spacesTitle: 'Un espacio pensado',
+    spacesAccent: 'para tu tranquilidad',
+    spacesDesc:
+      'Luminosa, ordenada y cuidada al detalle: así es la clínica que te recibe en la Calle Betanzos. Pulsa cualquier foto para verla a pantalla completa.',
+    zoom: 'Ampliar foto',
+    photos: [
+      { alt: 'Fachada de la clínica Oteo Dental en la Calle Betanzos 6, San José de Valderas (Alcorcón)', caption: 'La fachada, en Calle Betanzos 6' },
+      { alt: 'Recepción de Oteo Dental con el logotipo de la clínica, en Alcorcón', caption: 'Recepción' },
+      { alt: 'Pasillo de los gabinetes de Oteo Dental, con mamparas de cristal', caption: 'Gabinetes de tratamiento' },
+      { alt: 'Sillón dental en una sala de tratamiento de Oteo Dental, Alcorcón', caption: 'Sala de tratamiento' },
+    ],
+    findUs: 'Encuéntranos',
+    howToGet: 'Cómo llegar',
+    galleryEyebrow: 'Galería',
+    galleryTitle: 'Recorre la clínica',
+    galleryAccent: 'rincón a rincón',
+    galleryDesc: 'Fotografías panorámicas de nuestras instalaciones. Arrastra o desliza para recorrerlas y pulsa una foto para verla en grande.',
+    galleryLabel: 'Fotografías panorámicas de la clínica',
+    panoramas: [
+      { alt: 'Escaparate de Oteo Dental iluminado al atardecer, en la Calle Betanzos de Alcorcón', caption: 'La entrada, al caer la tarde' },
+      { alt: 'Recepción y sala de espera de Oteo Dental, con sofás y mostrador', caption: 'Recepción y sala de espera' },
+      { alt: 'Pasillo de acceso a los gabinetes con barandilla de cristal y cuadros', caption: 'Hacia los gabinetes' },
+      { alt: 'Gabinete dental 02 de Oteo Dental, con sillón y equipo de tratamiento', caption: 'Gabinete 02' },
+      { alt: 'Gabinete dental luminoso con sillón y lámpara de tratamiento', caption: 'Gabinete de tratamiento' },
+      { alt: 'Gabinete de Oteo Dental con una maqueta dental en primer plano', caption: 'Gabinete y maqueta dental' },
+      { alt: 'Zona de esterilización del instrumental de Oteo Dental', caption: 'Esterilización' },
+      { alt: 'Sala de formación de Oteo Dental con proyector y mesas', caption: 'Sala de formación' },
+      { alt: 'Sala de formación con zona de descanso y una proyección dental', caption: 'Formación y descanso' },
+      { alt: 'Sala de formación con la proyección de un implante dental', caption: 'Formación continua' },
+      { alt: 'Sala de radiología de Oteo Dental con ortopantomógrafo para radiografías panorámicas', caption: 'Radiología panorámica' },
+    ],
+    videosEyebrow: 'Galería de vídeos',
+    videosTitle: 'Casos reales,',
+    videosAccent: 'en movimiento',
+    videosDesc: 'Dos tratamientos estéticos de la clínica, de principio a fin. Los vídeos tienen sonido.',
+    play: 'Reproducir el vídeo',
+    videos: [
+      {
+        title: 'Una paciente satisfecha',
+        desc: 'Una carilla sin tallado en un incisivo lateral y una gingivectomía en el lateral opuesto para igualar la encía: el resultado, en movimiento.',
+      },
+      {
+        title: 'Un tratamiento completo',
+        desc: 'Del diagnóstico al resultado: fotografías, diseño digital de la sonrisa, prueba con mock-up y la sonrisa terminada.',
+      },
+    ],
+    videoFallback: 'Tu navegador no puede reproducir este vídeo.',
+    videoDownload: 'Descárgalo aquí',
+    techEyebrow: 'Tecnología',
+    techTitle: 'Valores de siempre,',
+    techAccent: 'tecnología de hoy',
+    techDesc:
+      'La tecnología no sustituye a la experiencia, pero nos ayuda a diagnosticar con precisión, a planificar sin prisas y a enseñarte el resultado antes de empezar.',
+    tech: [
+      {
+        tag: 'Estudio digital',
+        title: 'Escáner de última generación',
+        desc: 'Un estudio exhaustivo de cada caso en menos de un minuto, para decidir la mejor opción de tratamiento sin demoras ni imprevistos.',
+      },
+      {
+        tag: 'Diagnóstico',
+        title: 'Radiología panorámica',
+        desc: 'Una visión completa de todos los dientes y los maxilares en una sola imagen, que completamos con radiografías de detalle y fotografías clínicas.',
+        alt: 'Ortopantomógrafo para radiografías panorámicas en Oteo Dental, Alcorcón',
+      },
+      {
+        tag: 'Estética',
+        title: 'Digital Smile Design',
+        desc: 'Diseñamos tu nueva sonrisa en el ordenador y ves el resultado final antes de empezar. Después trasladamos ese diseño a tu boca.',
+        alt: 'Diseño digital de la sonrisa con Digital Smile Design sobre una fotografía de los dientes',
+      },
+      {
+        tag: 'Blanqueamiento',
+        title: 'Sistema Zoom',
+        desc: 'Para nosotros, el sistema de blanqueamiento más eficaz: una sesión de alrededor de una hora en la clínica, sin dañar el esmalte.',
+        alt: 'Sonrisa blanca y natural tras un blanqueamiento dental Zoom',
+      },
+    ],
+    also: 'También:',
+    extras: ['Sondaje periodontal digital', 'Estudio microbiológico de la encía', 'Ortodoncia invisible Invisalign', 'Limpieza con ultrasonidos'],
+    scannerLabel: 'Ilustración de una arcada dental escaneada en menos de un minuto',
+    seeMore: 'Saber más',
+    visitEyebrow: 'Cómo llegar',
+    visitTitle: 'Te esperamos',
+    visitAccent: 'en San José de Valderas',
+    visitDesc: 'Estamos en la Calle Betanzos 6, a un paseo del metro Joaquín Vilumbrales (línea 10).',
+    address: 'Dirección',
+    phone: 'Teléfono',
+    email: 'Email',
+    hours: 'Horario',
+    metro: 'Metro',
+    straight: 'en línea recta',
+    walk: 'min a pie',
+    directions: 'Cómo llegar',
+    openMap: 'Ver en el mapa',
+    areas: 'Si vienes en coche, mira la ruta desde tu zona',
+    to: 'a',
+    today: 'Hoy',
+    dayNames: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'],
+    openNow: 'Abierto ahora · hasta las {time}',
+    closedNow: 'Ahora cerrado · abrimos {day} a las {time}',
+    tomorrow: 'mañana',
+    todayLower: 'hoy',
+    on: 'el',
+    faqEyebrow: 'Preguntas frecuentes',
+    faqTitle: 'Antes de',
+    faqAccent: 'tu visita',
+    faqUrgentQ: '¿Atendéis urgencias?',
+    faqUrgentA:
+      'Sí. Si tienes dolor, llámanos al <a href="{tel}">{phone}</a> o indícalo en el formulario de cita («Necesito que me atiendan de urgencia») y te atenderemos lo antes posible.',
+    faqWhereQ: '¿Dónde está Oteo Dental?',
+    faqWhereA: 'En la {street}, {postal} {city} (Madrid), en el barrio de San José de Valderas.',
+    faqMetroQ: '¿Cómo llego en metro?',
+    faqHoursQ: '¿Cuál es vuestro horario?',
+    faqTechQ: '¿Qué tecnología utilizáis?',
+    faqTechA:
+      'Contamos con un escáner de última generación (el estudio dura menos de un minuto), radiología panorámica, sondaje periodontal digital, Digital Smile Design para planificar los tratamientos estéticos y el sistema de blanqueamiento Zoom.',
+    line: 'línea',
+    lines: 'líneas',
+    and: 'y',
+    metroNearest: 'La estación más cercana es {name} ({lines}), a unos {m} m.',
+    metroAlso: 'También tienes cerca {list}.',
+    closed: 'cerrado',
+  },
+  en: {
+    metaTitle: 'Our dental clinic in Alcorcón | Oteo Dental',
+    metaDescription:
+      'Meet Oteo Dental, a family clinic in San José de Valderas, Alcorcón, for over 35 years: our premises, technology, videos and how to get here by Metro.',
+    badge: 'In Alcorcón for over 35 years',
+    title: 'Our clinic',
+    accent: 'in San José de Valderas',
+    subtitle:
+      'A family clinic founded by Dr Jesús Oteo Calatayud, where old-fashioned values, a personal touch and trust sit alongside the latest technology and the finest materials.',
+    heroYears: 'years caring for smiles in Valderas',
+    aboutEyebrow: 'Who we are',
+    aboutTitle: 'A passion for dentistry,',
+    aboutAccent: 'for over 35 years',
+    aboutLead:
+      'Oteo Dental is a dental clinic in San José de Valderas, Alcorcón. Dr Jesús Oteo Calatayud opened it over 35 years ago with a clear aim: to give everyone in the neighbourhood high-quality dental care.',
+    aboutBody:
+      'Today the Oteo family is one of the families with the most dentists in Spain, and that is where our passion for the profession comes from. The clinic is led by Dr Álvaro, Dr Marta and Dr Beatriz Oteo Zaccagnini, who trained at some of Spain’s best universities, together with Mónica López Jurado on reception and as dental assistant.',
+    motto: 'is more than a slogan: it is how we work. We want to be the dentist you trust, the one who looks after your mouth and keeps it healthy at every stage.',
+    timeline: [
+      { when: 'Over 35 years ago', what: 'Dr Jesús Oteo Calatayud opens the clinic in San José de Valderas.' },
+      { when: 'Today', what: 'Álvaro, Marta and Beatriz Oteo Zaccagnini carry on the family’s passion for dentistry.' },
+    ],
+    stats: { years: 'years in Alcorcón', doctors: 'dentists from the Oteo family', specialties: 'specialities under one roof' },
+    meetTeam: 'Meet the team',
+    trustEyebrow: 'Trust',
+    trustTitle: 'Confidence and peace of mind',
+    trustAccent: 'in every treatment',
+    trustDesc:
+      'We bring enthusiasm, passion and professionalism to every treatment, with one goal: that you leave the surgery completely satisfied.',
+    pillars: [
+      {
+        title: 'A highly qualified team',
+        desc: 'Dentists trained at Spain’s leading universities, with master’s degrees in cosmetic dentistry, surgery and implantology, orthodontics, implant prosthodontics and endodontics.',
+      },
+      {
+        title: 'Family-run and personal',
+        desc: 'A family team that makes you feel at home, from the first “hello” at reception to your final check-up.',
+      },
+      {
+        title: 'The finest materials and laboratories',
+        desc: 'We only work with leading brands and top-tier dental laboratories: porcelain, lithium disilicate, zirconia and titanium implants.',
+      },
+      {
+        title: 'Traditional values, modern technology',
+        desc: 'We believe in old-fashioned values and, at the same time, use the latest technology to give you the best possible care.',
+      },
+    ],
+    spacesEyebrow: 'The premises',
+    spacesTitle: 'A space designed',
+    spacesAccent: 'to put you at ease',
+    spacesDesc:
+      'Bright, orderly and cared for down to the last detail: this is the clinic that welcomes you on Calle Betanzos. Select any photo to view it full screen.',
+    zoom: 'Enlarge photo',
+    photos: [
+      { alt: 'Front of the Oteo Dental clinic at Calle Betanzos 6, San José de Valderas, Alcorcón', caption: 'Our entrance, at Calle Betanzos 6' },
+      { alt: 'Reception desk at Oteo Dental in Alcorcón, with the clinic’s logo', caption: 'Reception' },
+      { alt: 'Corridor leading to the treatment rooms at Oteo Dental, with glass partitions', caption: 'Treatment rooms' },
+      { alt: 'Dental chair in a treatment room at Oteo Dental, Alcorcón', caption: 'Treatment room' },
+    ],
+    findUs: 'Find us',
+    howToGet: 'Getting here',
+    galleryEyebrow: 'Gallery',
+    galleryTitle: 'Take a tour',
+    galleryAccent: 'of the clinic',
+    galleryDesc: 'Panoramic photos of our premises. Drag or swipe to look around, and select a photo to see it full size.',
+    galleryLabel: 'Panoramic photos of the clinic',
+    panoramas: [
+      { alt: 'The Oteo Dental shopfront lit up at dusk on Calle Betanzos, Alcorcón', caption: 'The entrance at dusk' },
+      { alt: 'Reception and waiting area at Oteo Dental, with sofas and front desk', caption: 'Reception and waiting area' },
+      { alt: 'Corridor to the treatment rooms with a glass balustrade and artwork', caption: 'Towards the treatment rooms' },
+      { alt: 'Treatment room 02 at Oteo Dental, with dental chair and equipment', caption: 'Treatment room 02' },
+      { alt: 'Bright treatment room with dental chair and operating light', caption: 'Treatment room' },
+      { alt: 'Treatment room at Oteo Dental with a dental model in the foreground', caption: 'Treatment room and dental model' },
+      { alt: 'Instrument sterilisation area at Oteo Dental', caption: 'Sterilisation' },
+      { alt: 'Training room at Oteo Dental with a projector and tables', caption: 'Training room' },
+      { alt: 'Training room with a seating area and a dental projection', caption: 'Training and break area' },
+      { alt: 'Training room with a projection of a dental implant', caption: 'Ongoing training' },
+      { alt: 'X-ray room at Oteo Dental with an orthopantomograph for panoramic radiographs', caption: 'Panoramic X-ray' },
+    ],
+    videosEyebrow: 'Video gallery',
+    videosTitle: 'Real cases,',
+    videosAccent: 'in motion',
+    videosDesc: 'Two cosmetic treatments from the clinic, from start to finish. The videos have sound.',
+    play: 'Play the video',
+    videos: [
+      {
+        title: 'A happy patient',
+        desc: 'A no-prep veneer on one lateral incisor and a gingivectomy on the other to even out the gum line: the result, in motion.',
+      },
+      {
+        title: 'A complete treatment',
+        desc: 'From diagnosis to result: photographs, digital smile design, a mock-up trial and the finished smile.',
+      },
+    ],
+    videoFallback: 'Your browser cannot play this video.',
+    videoDownload: 'Download it here',
+    techEyebrow: 'Technology',
+    techTitle: 'Traditional values,',
+    techAccent: 'modern technology',
+    techDesc:
+      'Technology is no substitute for experience, but it helps us diagnose precisely, plan without rushing and show you the result before we begin.',
+    tech: [
+      {
+        tag: 'Digital study',
+        title: 'State-of-the-art scanner',
+        desc: 'A thorough study of every case in under a minute, so we can choose the best treatment option without delays or surprises.',
+      },
+      {
+        tag: 'Diagnosis',
+        title: 'Panoramic X-rays',
+        desc: 'A complete view of all your teeth and jaws in a single image, which we complete with detailed radiographs and clinical photographs.',
+        alt: 'Orthopantomograph for panoramic X-rays at Oteo Dental, Alcorcón',
+      },
+      {
+        tag: 'Cosmetic',
+        title: 'Digital Smile Design',
+        desc: 'We design your new smile on screen and you see the final result before we start. Then we transfer that design to your mouth.',
+        alt: 'Digital Smile Design guidelines drawn over a photograph of the teeth',
+      },
+      {
+        tag: 'Whitening',
+        title: 'Zoom system',
+        desc: 'In our view, the most effective whitening system: a session of about an hour at the clinic, with no harm to the enamel.',
+        alt: 'A natural, white smile after Zoom teeth whitening',
+      },
+    ],
+    also: 'Also:',
+    extras: ['Digital periodontal probing', 'Microbiological gum testing', 'Invisalign clear aligners', 'Ultrasonic cleaning'],
+    scannerLabel: 'Illustration of a dental arch scanned in under a minute',
+    seeMore: 'Find out more',
+    visitEyebrow: 'Getting here',
+    visitTitle: 'Come and see us',
+    visitAccent: 'in San José de Valderas',
+    visitDesc: 'We are at Calle Betanzos 6, a short walk from Joaquín Vilumbrales Metro station (Line 10).',
+    address: 'Address',
+    phone: 'Phone',
+    email: 'Email',
+    hours: 'Opening hours',
+    metro: 'Metro',
+    straight: 'as the crow flies',
+    walk: 'min walk',
+    directions: 'Get directions',
+    openMap: 'View on map',
+    areas: 'Coming by car? See the route from your area',
+    to: 'to',
+    today: 'Today',
+    dayNames: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    openNow: 'Open now · until {time}',
+    closedNow: 'Closed now · we open {day} at {time}',
+    tomorrow: 'tomorrow',
+    todayLower: 'today',
+    on: 'on',
+    faqEyebrow: 'FAQ',
+    faqTitle: 'Before',
+    faqAccent: 'your visit',
+    faqUrgentQ: 'Do you see emergencies?',
+    faqUrgentA:
+      'Yes. If you are in pain, call us on <a href="{tel}">{phone}</a> or say so in the booking form (“I need urgent care”) and we will see you as soon as possible.',
+    faqWhereQ: 'Where is Oteo Dental?',
+    faqWhereA: 'At {street}, {postal} {city} (Madrid), in the San José de Valderas neighbourhood.',
+    faqMetroQ: 'How do I get there by Metro?',
+    faqHoursQ: 'What are your opening hours?',
+    faqTechQ: 'What technology do you use?',
+    faqTechA:
+      'We have a state-of-the-art scanner (the scan takes under a minute), panoramic X-rays, digital periodontal probing, Digital Smile Design to plan cosmetic treatments and the Zoom whitening system.',
+    line: 'Line',
+    lines: 'Lines',
+    and: 'and',
+    metroNearest: 'The nearest station is {name} ({lines}), about {m} m away.',
+    metroAlso: '{list} are also close by.',
+    closed: 'closed',
+  },
+} as const)[lang];
+
+const fill = (text: string, vars: Record<string, string | number>) => text.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ''));
+const pad = (n: number) => String(n).padStart(2, '0');
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const list = (items: string[]) => new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(items);
+
+// ── Photos ────────────────────────────────────────────────────────────────
+const clinicPhoto = (name: string, width: number, height: number) => ({
+  src: `/img/clinica/${name}.jpg`,
+  large: `/img/clinica/${name}.webp`,
+  webp: [
+    { src: `/img/clinica/${name}-640.webp`, w: 640 },
+    { src: `/img/clinica/${name}-960.webp`, w: 960 },
+    { src: `/img/clinica/${name}.webp`, w: width },
+  ],
+  width,
+  height,
+});
+// File names do not match their content: "consulta" shows the reception desk,
+// "recepcion" the corridor of treatment rooms and "gabinete" a dental chair.
+const bento = [
+  clinicPhoto('fachada-clinica-dental-alcorcon', 1920, 1162),
+  clinicPhoto('consulta-oteo-dental', 1920, 1275),
+  clinicPhoto('recepcion-oteo-dental', 1920, 1276),
+  clinicPhoto('gabinete-oteo-dental', 1920, 1275),
+].map((p, i) => ({ ...p, ...copy.photos[i] }));
+const [facade, reception, corridor, surgery] = bento;
+
+const panoramaFiles: [string, number, number][] = [
+  ['01', 2400, 782], ['03', 2400, 886], ['04', 2400, 1211], ['05', 2400, 893], ['06', 2400, 886], ['07', 2400, 886],
+  ['08', 2400, 822], ['09', 2400, 886], ['10', 2400, 723], ['11', 2400, 885], ['12', 1600, 1189],
+];
+const panoramas: PanoramaItem[] = panoramaFiles.map(([n, width, height], i) => ({
+  src: `/img/clinica/instalaciones-${n}.jpg`,
+  large: `/img/clinica/instalaciones-${n}.webp`,
+  webp: [
+    { src: `/img/clinica/instalaciones-${n}-960.webp`, w: 960 },
+    { src: `/img/clinica/instalaciones-${n}.webp`, w: width },
+  ],
+  width,
+  height,
+  ...copy.panoramas[i],
+}));
+const xray = panoramas[panoramas.length - 1];
+const waitingRoom = panoramas[1];
+
+// ── Videos ────────────────────────────────────────────────────────────────
+const videos = [
+  { id: 'paciente-satisfecho', seconds: 50, ...copy.videos[0] },
+  { id: 'tratamiento-completo', seconds: 95, ...copy.videos[1] },
+].map((v) => ({
+  ...v,
+  src: `/video/${v.id}.mp4`,
+  poster: `/video/${v.id}.jpg`,
+  clock: `${Math.floor(v.seconds / 60)}:${pad(v.seconds % 60)}`,
+  iso: `PT${Math.floor(v.seconds / 60) ? `${Math.floor(v.seconds / 60)}M` : ''}${v.seconds % 60}S`,
+}));
+
+// ── Technology ────────────────────────────────────────────────────────────
+const techImages = [
+  null,
+  { src: xray.src, webp: [{ src: '/img/clinica/instalaciones-12-960.webp', w: 960 }], width: 1600, height: 1189 },
+  { src: '/img/tratamientos/digital-smile-design.jpg', webp: [{ src: '/img/tratamientos/digital-smile-design-640.webp', w: 640 }, { src: '/img/tratamientos/digital-smile-design.webp', w: 1024 }], width: 1024, height: 768 },
+  { src: '/img/tratamientos/blanqueamiento-zoom.jpg', webp: [{ src: '/img/tratamientos/blanqueamiento-zoom-640.webp', w: 640 }, { src: '/img/tratamientos/blanqueamiento-zoom.webp', w: 1400 }], width: 1400, height: 928 },
+];
+const techLinks = [null, pathFor('periodoncia', lang), pathFor('estetica', lang), pathFor('estetica', lang)];
+const extraLinks = [pathFor('periodoncia', lang), pathFor('periodoncia', lang), pathFor('ortodoncia', lang), pathFor('periodoncia', lang)];
+
+// ── Hours & Metro ─────────────────────────────────────────────────────────
+const dayName = (iso: number) => copy.dayNames[iso - 1];
+const hoursRows = OPENING_HOURS.map((h) => ({
+  days: h.days,
+  label: h.days.length > 1 ? `${cap(dayName(h.days[0]))} ${copy.to} ${dayName(h.days[h.days.length - 1])}` : cap(dayName(h.days[0])),
+  value: `${h.opens} – ${h.closes}`,
+}));
+const closedDays = [1, 2, 3, 4, 5, 6, 7].filter((d) => !OPENING_HOURS.some((h) => h.days.includes(d)));
+const closedLabel = cap(list(closedDays.map(dayName)));
+
+const lineNames = (lines: string[]) =>
+  `${lines.length > 1 ? copy.lines : copy.line} ${list(lines.map((l) => l.replace(/^L/, '')))}`;
+const metroFaq = [
+  fill(copy.metroNearest, { name: TRANSIT[0].name, lines: lineNames(TRANSIT[0].lines), m: TRANSIT[0].m }),
+  fill(copy.metroAlso, { list: list(TRANSIT.slice(1).map((s) => `${s.name} (${lineNames(s.lines)})`)) }),
+].join(' ');
+
+const faqs = [
+  { question: copy.faqWhereQ, answer: fill(copy.faqWhereA, { street: CLINIC_INFO.street, postal: CLINIC_INFO.postalCode, city: CLINIC_INFO.city }) },
+  { question: copy.faqMetroQ, answer: metroFaq },
+  {
+    question: copy.faqHoursQ,
+    answer: `${hoursRows.map((r) => `${r.label}: ${r.value}`).join('. ')}. ${closedLabel}: ${copy.closed}.`,
+  },
+  { question: copy.faqUrgentQ, answer: fill(copy.faqUrgentA, { tel: CLINIC_INFO.phoneHref, phone: CLINIC_INFO.phone }) },
+  { question: copy.faqTechQ, answer: copy.faqTechA },
+];
+
+const doctors = TEAM.filter((m) => m.doctor);
+
+// ── Structured data ───────────────────────────────────────────────────────
+const url = absoluteUrl(pathFor('clinic', lang));
+const ISO_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const imageObject = (img: { src: string; width: number; height: number; alt: string }) => ({
+  '@type': 'ImageObject',
+  contentUrl: absoluteUrl(img.src),
+  width: img.width,
+  height: img.height,
+  caption: img.alt,
+});
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: copy.metaTitle,
+      description: copy.metaDescription,
+      inLanguage: HTML_LANG[lang],
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#dentist` },
+      mainEntity: { '@id': `${url}#clinic` },
+      primaryImageOfPage: imageObject(facade),
+      hasPart: [{ '@id': `${url}#gallery` }, ...videos.map((v) => ({ '@id': `${url}#video-${v.id}` }))],
+    },
+    {
+      '@type': 'MedicalClinic',
+      '@id': `${url}#clinic`,
+      name: CLINIC_INFO.name,
+      url,
+      description: copy.aboutLead,
+      parentOrganization: { '@id': `${SITE_URL}/#dentist` },
+      founder: { '@type': 'Person', name: 'Jesús Oteo Calatayud', honorificPrefix: 'Dr.' },
+      medicalSpecialty: 'Dentistry',
+      telephone: CLINIC_INFO.phoneE164,
+      email: CLINIC_INFO.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: CLINIC_INFO.street,
+        postalCode: CLINIC_INFO.postalCode,
+        addressLocality: CLINIC_INFO.city,
+        addressRegion: CLINIC_INFO.region,
+        addressCountry: 'ES',
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: CLINIC.lat, longitude: CLINIC.lon },
+      hasMap: CLINIC_INFO.mapsSearch,
+      containedInPlace: { '@type': 'Place', name: `${CLINIC_INFO.neighbourhood}, ${CLINIC_INFO.city}` },
+      openingHoursSpecification: OPENING_HOURS.flatMap((h) =>
+        h.days.map((d) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ISO_DAYS[d - 1], opens: h.opens, closes: h.closes })),
+      ),
+      amenityFeature: [...copy.photos.slice(1), ...copy.panoramas.slice(6, 7), copy.panoramas[copy.panoramas.length - 1]].map((p) => ({
+        '@type': 'LocationFeatureSpecification',
+        name: p.caption,
+        value: true,
+      })),
+      image: absoluteUrl(facade.src),
+      photo: { '@id': `${url}#gallery` },
+      employee: doctors.map((m) => ({ '@type': 'Person', name: m.name.replace(/^Dra?\.\s*/, ''), jobTitle: t(m.role) })),
+    },
+    {
+      '@type': 'ImageGallery',
+      '@id': `${url}#gallery`,
+      name: `${copy.galleryTitle} ${copy.galleryAccent}`,
+      description: copy.galleryDesc,
+      about: { '@id': `${url}#clinic` },
+      image: [...bento, ...panoramas].map(imageObject),
+    },
+    ...videos.map((v) => ({
+      '@type': 'VideoObject',
+      '@id': `${url}#video-${v.id}`,
+      name: `${v.title} · Oteo Dental`,
+      description: v.desc,
+      thumbnailUrl: [absoluteUrl(v.poster)],
+      contentUrl: absoluteUrl(v.src),
+      uploadDate: '2020-04-01',
+      duration: v.iso,
+      width: 1280,
+      height: 720,
+      inLanguage: 'es-ES',
+      publisher: { '@id': `${SITE_URL}/#dentist` },
+    })),
+  ],
+});
+
+const pillarIcons = [
+  // Mortarboard
+  '<path d="M4 18 24 9l20 9-20 9-20-9Z"/><path d="M12 22v9c0 3 5.4 6 12 6s12-3 12-6v-9"/><path d="M44 18v11"/>',
+  // House with a heart
+  '<path d="M7 22 24 8l17 14"/><path d="M11 19v21h26V19"/><path d="M24 34s-6-3.6-6-7.6c0-2 1.5-3.4 3.3-3.4 1.2 0 2.2.6 2.7 1.6.5-1 1.5-1.6 2.7-1.6 1.8 0 3.3 1.4 3.3 3.4 0 4-6 7.6-6 7.6Z"/>',
+  // Gem / layered materials
+  '<path d="M14 9h20l8 10-18 21L6 19l8-10Z"/><path d="M6 19h36M19 9l-3 10 8 21 8-21-3-10"/>',
+  // Clock + spark
+  '<circle cx="22" cy="26" r="14"/><path d="M22 18v8l5 4"/><path d="M38 6v8M34 10h8"/>',
+];
 ---
-<Layout title="Oteo Dental"><Navigation /><main id="main" class="py-40 container-k"><h1>ClinicaPage</h1></main><FooterInfo /></Layout>
+
+<Layout title={copy.metaTitle} description={copy.metaDescription} lang={lang} schema={pageSchema} ogImage={facade.src} ogImageAlt={facade.alt}>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.badge}
+      title={copy.title}
+      accent={copy.accent}
+      subtitle={copy.subtitle}
+      breadcrumbs={[{ label: t('nav.clinic') }]}
+      highlights={[t('trust.1'), t('trust.6'), t('trust.7')]}
+    >
+      <div slot="visual" class="relative mx-auto aspect-[5/6] w-full max-w-[440px]">
+        <GeoFrames seed={17} depth={4} color="duo" class="absolute -right-6 -top-8 h-[44%] w-auto opacity-60" />
+        <div class="absolute inset-0 bottom-[18%] right-[12%] overflow-hidden rounded-[2rem] shadow-[var(--shadow-premium)] ring-1 ring-white/15">
+          <Picture src={reception.src} webp={reception.webp} sizes="(min-width: 1024px) 400px, 80vw" alt={reception.alt} width={reception.width} height={reception.height} loading="eager" fetchpriority="high" class="h-full w-full object-cover object-[70%_50%]" />
+        </div>
+        <div class="absolute bottom-0 right-0 aspect-[16/10] w-[62%] overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-premium)] ring-4 ring-ink-900">
+          <Picture src={facade.src} webp={facade.webp} sizes="(min-width: 1024px) 280px, 58vw" alt={facade.alt} width={facade.width} height={facade.height} loading="eager" class="h-full w-full object-cover object-[78%_50%]" />
+        </div>
+        <div class="absolute bottom-[7%] left-[-4%] rounded-[1.25rem] border border-white/15 bg-ink-900/70 px-5 py-4 backdrop-blur-xl sm:left-[-8%]">
+          <p class="font-display text-5xl leading-none text-white">+<span data-count={CLINIC_INFO.foundedYearsAgo}>{CLINIC_INFO.foundedYearsAgo}</span></p>
+          <p class="mt-1.5 max-w-[9.5rem] text-[11px] font-semibold uppercase leading-snug tracking-[0.14em] text-champagne-soft">{copy.heroYears}</p>
+        </div>
+      </div>
+    </PageHero>
+
+    <!-- Who we are -->
+    <section class="section-y relative overflow-clip bg-white">
+      <GeoFrames seed={63} color="bronze" class="pointer-events-none absolute -left-16 bottom-10 hidden h-[300px] w-auto opacity-[0.08] lg:block" />
+      <div class="container-k relative">
+        <div class="grid gap-14 lg:grid-cols-12 lg:gap-20">
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.aboutEyebrow} title={copy.aboutTitle} accent={copy.aboutAccent} />
+            <p class="mt-8 text-xl leading-relaxed text-ink-900" data-reveal>{copy.aboutLead}</p>
+            <p class="mt-5 text-lg leading-relaxed text-slate-600" data-reveal style="--d:.05s">{copy.aboutBody}</p>
+
+            <figure class="mt-10 border-l-2 border-bronze pl-6" data-reveal style="--d:.1s">
+              <blockquote class="font-display text-2xl leading-snug text-ink-900 md:text-[1.75rem]">
+                <span class="accent-italic">{t('trust.7')}</span> {copy.motto}
+              </blockquote>
+            </figure>
+
+            <ol class="relative mt-12 space-y-6" data-reveal style="--d:.15s">
+              <span class="absolute bottom-3 left-[7px] top-3 w-px bg-gradient-to-b from-bronze via-champagne to-transparent" aria-hidden="true"></span>
+              {copy.timeline.map((step, i) => (
+                <li class="relative flex gap-5">
+                  <span class:list={['relative mt-1.5 h-[15px] w-[15px] shrink-0 rounded-[4px] border-2', i === 0 ? 'border-bronze bg-white' : 'border-bronze bg-bronze']}></span>
+                  <div>
+                    <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-accent">{step.when}</p>
+                    <p class="mt-1 text-[16px] leading-relaxed text-slate-700">{step.what}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="lg:sticky lg:top-32">
+<figure class="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] shadow-[var(--shadow-elevated)]" data-reveal="scale">
+                <Picture src={waitingRoom.src} webp={waitingRoom.webp} sizes="(min-width: 1024px) 600px, 100vw" alt={waitingRoom.alt} width={waitingRoom.width} height={waitingRoom.height} class="h-full w-full object-cover object-[62%_50%]" />
+                <figcaption class="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-2 text-[13px] font-semibold text-ink-900 backdrop-blur">{waitingRoom.caption}</figcaption>
+              </figure>
+
+              <div class="relative z-10 mx-4 -mt-14 grid grid-cols-3 divide-x divide-ink-900/[0.07] rounded-[1.75rem] bg-white p-5 shadow-[var(--shadow-elevated)] ring-1 ring-ink-900/5 md:mx-8 md:p-7" data-reveal style="--d:.1s">
+                <div class="px-2 text-center md:px-4">
+                  <p class="font-display text-4xl leading-none text-ink-900 md:text-5xl">+<span data-count={CLINIC_INFO.foundedYearsAgo}>{CLINIC_INFO.foundedYearsAgo}</span></p>
+                  <p class="mt-2 text-[12px] leading-snug text-slate-500 md:text-[13px]">{copy.stats.years}</p>
+                </div>
+                <div class="px-2 text-center md:px-4">
+                  <p class="font-display text-4xl leading-none text-ink-900 md:text-5xl"><span data-count={doctors.length}>{doctors.length}</span></p>
+                  <p class="mt-2 text-[12px] leading-snug text-slate-500 md:text-[13px]">{copy.stats.doctors}</p>
+                </div>
+                <div class="px-2 text-center md:px-4">
+                  <p class="font-display text-4xl leading-none text-ink-900 md:text-5xl"><span data-count={TREATMENTS.length}>{TREATMENTS.length}</span></p>
+                  <p class="mt-2 text-[12px] leading-snug text-slate-500 md:text-[13px]">{copy.stats.specialties}</p>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 rounded-[1.75rem] bg-sand p-6 md:p-7" data-reveal style="--d:.15s">
+                <ul class="flex -space-x-3">
+                  {TEAM.map((m) => (
+                    <li>
+                      <Picture src={m.image} webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="56px" alt="" width={1000} height={1000} class="h-14 w-14 rounded-full object-cover ring-4 ring-sand" />
+                    </li>
+                  ))}
+                </ul>
+                <div class="min-w-[11rem] flex-1">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{t('team.factor')}</p>
+                  <p class="mt-1 text-[15px] font-semibold text-ink-900">{list(TEAM.map((m) => m.name.replace(/^Dra?\.\s*/, '').split(' ')[0]))}</p>
+                </div>
+                <a href={pathFor('team', lang)} class="btn btn-dark !px-5 !py-3 text-sm">
+                  {copy.meetTeam}
+                  <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={77} color="teal" class="pointer-events-none absolute -right-10 top-10 h-[280px] w-auto opacity-[0.1]" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.trustEyebrow} title={copy.trustTitle} accent={copy.trustAccent} description={copy.trustDesc} split />
+        <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {copy.pillars.map((p, i) => (
+            <div class="surface-card group relative overflow-hidden p-8" data-reveal style={`--d:${i * 0.07}s`}>
+              <span class="font-display absolute right-6 top-5 text-5xl italic text-bronze/15 transition-colors duration-500 group-hover:text-bronze/30">{pad(i + 1)}</span>
+              <span class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={pillarIcons[i]} />
+              </span>
+              <h3 class="font-sans text-lg font-semibold leading-snug tracking-tight text-ink-900">{p.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Premises: photo bento -->
+    <section id="instalaciones" class="section-y relative overflow-clip bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.spacesEyebrow} title={copy.spacesTitle} accent={copy.spacesAccent} description={copy.spacesDesc} split />
+
+        <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+          {[
+            { p: facade, cls: 'sm:col-span-2 lg:col-span-8 aspect-[16/10] lg:aspect-auto lg:h-[460px]' },
+            { p: reception, cls: 'lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[460px]' },
+            { p: corridor, cls: 'lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[300px]' },
+            { p: surgery, cls: 'lg:col-span-4 aspect-[4/3] lg:aspect-auto lg:h-[300px]' },
+          ].map(({ p, cls }, i) => (
+            <button
+              type="button"
+              class:list={['group relative overflow-hidden rounded-[1.75rem] bg-sand-200 text-left shadow-[var(--shadow-card)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent', cls]}
+              data-lightbox="clinic"
+              data-lb-src={p.large}
+              data-lb-alt={p.alt}
+              data-lb-caption={p.caption}
+              data-lb-w={p.width}
+              data-lb-h={p.height}
+              aria-label={`${copy.zoom}: ${p.caption}`}
+              data-reveal
+              style={`--d:${i * 0.06}s`}
+            >
+              <Picture src={p.src} webp={p.webp} sizes={i === 0 ? '(min-width: 1024px) 820px, 100vw' : '(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw'} alt={p.alt} width={p.width} height={p.height} class="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]" />
+              <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/55 via-transparent to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100"></span>
+              <span class="pointer-events-none absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-[13px] font-semibold text-ink-900 backdrop-blur md:bottom-5 md:left-5">
+                {p.caption}
+              </span>
+              <span class="pointer-events-none absolute right-4 top-4 flex h-10 w-10 scale-90 items-center justify-center rounded-full bg-white/90 text-accent opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:opacity-100">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+              </span>
+            </button>
+          ))}
+
+          <a href="#como-llegar" class="group relative isolate flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white shadow-[var(--shadow-card)] sm:col-span-2 lg:col-span-4 lg:h-[300px]" data-reveal style="--d:.24s">
+            <GeoFrames seed={29} depth={3} color="duo" class="pointer-events-none absolute -bottom-6 -right-6 -z-10 h-[150px] w-auto opacity-30" />
+            <div>
+              <p class="eyebrow eyebrow-light">{copy.findUs}</p>
+              <p class="font-display mt-5 text-3xl leading-tight">{CLINIC_INFO.street}</p>
+              <p class="mt-1 text-white/65">{CLINIC_INFO.postalCode} {CLINIC_INFO.city} · {CLINIC_INFO.neighbourhood}</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-4">
+              <span class="flex flex-wrap gap-1.5">
+                {[...new Set(TRANSIT.flatMap((s) => s.lines))].map((l) => (
+                  <span class="rounded-full px-2.5 py-1 text-[11px] font-bold text-white" style={`background:${LINE_COLORS[l] ?? '#88664E'}`}>Metro {l}</span>
+                ))}
+              </span>
+              <span class="inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
+                {copy.howToGet}
+                <svg class="transition-transform duration-300 group-hover:translate-y-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery: panoramas + videos -->
+    <section id="galeria" class="relative isolate overflow-clip bg-ink text-white">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={14} seed={52} />
+        <div class="absolute -left-40 top-24 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.14)_0%,transparent_65%)]"></div>
+        <div class="absolute -right-40 bottom-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(136,102,78,0.16)_0%,transparent_65%)]"></div>
+        <GeoFrames seed={101} color="white" class="absolute right-[4%] top-28 hidden h-[180px] w-auto opacity-[0.07] lg:block" />
+      </div>
+
+      <div class="pb-36 pt-32 md:pb-44 md:pt-40">
+        <div class="container-k">
+          <SectionHeading eyebrow={copy.galleryEyebrow} title={copy.galleryTitle} accent={copy.galleryAccent} description={copy.galleryDesc} tone="dark" split />
+        </div>
+
+        <div class="mt-14" data-reveal>
+          <PanoramaStrip items={panoramas} group="clinic" label={copy.galleryLabel} zoomLabel={copy.zoom} />
+        </div>
+
+        <div id="videos" class="container-k mt-28 scroll-mt-28 md:mt-36">
+          <SectionHeading eyebrow={copy.videosEyebrow} title={copy.videosTitle} accent={copy.videosAccent} description={copy.videosDesc} tone="dark" as="h2" />
+          <div class="mt-12 grid gap-6 md:grid-cols-2 md:gap-8">
+            {videos.map((v, i) => (
+              <article class="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal style={`--d:${i * 0.08}s`}>
+                <div class="relative aspect-video bg-ink-950" data-video>
+                  <video
+                    class="h-full w-full object-cover"
+                    controls
+                    preload="none"
+                    playsinline
+                    poster={v.poster}
+                    width="1280"
+                    height="720"
+                    aria-label={v.title}
+                  >
+                    <source src={v.src} type="video/mp4" />
+                    <p>{copy.videoFallback} <a href={v.src}>{copy.videoDownload}</a>.</p>
+                  </video>
+                  <button type="button" class="video-cover group absolute inset-0 hidden items-center justify-center" data-video-play aria-label={`${copy.play}: ${v.title} (${v.clock})`}>
+                    <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/70 via-ink-950/10 to-ink-950/10"></span>
+                    <span class="relative flex h-20 w-20 items-center justify-center rounded-full bg-white/90 text-accent shadow-[var(--shadow-premium)] transition-transform duration-500 group-hover:scale-110">
+                      <span class="absolute inset-0 animate-pulse-ring rounded-full bg-white/40"></span>
+                      <svg class="relative ml-1" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" /></svg>
+                    </span>
+                    <span class="absolute bottom-4 left-4 rounded-full bg-ink-950/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur tabular">{v.clock}</span>
+                  </button>
+                </div>
+                <div class="p-7 md:p-8">
+                  <h3 class="font-display text-[1.9rem] leading-tight text-white">{v.title}</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-white/65">{v.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p class="mt-8 text-sm text-white/55" data-reveal>
+            <a href={pathFor('cases', lang)} class="link-u font-semibold text-champagne-soft">{t('cases.cta')} →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section id="tecnologia" class="section-y relative overflow-clip bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.techEyebrow} title={copy.techTitle} accent={copy.techAccent} description={copy.techDesc} split />
+
+        <div class="mt-14 grid gap-5 lg:grid-cols-12">
+          {copy.tech.map((item, i) => {
+            const img = techImages[i];
+            const link = techLinks[i];
+            const wide = i === 0 || i === 3;
+            return (
+              <article class:list={['surface-card group flex flex-col overflow-hidden', wide ? 'lg:col-span-7' : 'lg:col-span-5']} data-reveal style={`--d:${(i % 2) * 0.08}s`}>
+                <div class:list={['relative h-[220px] overflow-hidden md:h-[260px]', !img && 'bg-ink']}>
+                  {img ? (
+                    <Picture src={img.src} webp={img.webp} sizes="(min-width: 1024px) 700px, 100vw" alt={'alt' in item ? item.alt : ''} width={img.width} height={img.height} class="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]" />
+                  ) : (
+                    <>
+                      <Particles count={6} seed={9} />
+                      <ScannerArt label={copy.scannerLabel} class="absolute inset-0 m-auto h-full w-full max-w-[520px] p-4" />
+                    </>
+                  )}
+                  <span class:list={['absolute left-5 top-5 rounded-full px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] backdrop-blur', img ? 'bg-white/90 text-accent' : 'border border-white/15 bg-white/10 text-champagne-soft']}>{item.tag}</span>
+                </div>
+                <div class="flex flex-1 flex-col p-7 md:p-8">
+                  <h3 class="font-display text-[1.9rem] leading-tight text-ink-900">{item.title}</h3>
+                  <p class="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">{item.desc}</p>
+                  {link && (
+                    <a href={link} class="link-u mt-5 self-start text-sm font-semibold text-accent">{copy.seeMore} →</a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal>
+          <span class="mr-1 text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{copy.also}</span>
+          {copy.extras.map((label, i) => (
+            <a href={extraLinks[i]} class="rounded-full border border-ink-900/10 bg-sand px-4 py-2 text-sm font-medium text-ink-900 transition-colors hover:border-accent hover:text-accent">{label}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- How to get here -->
+    <section id="como-llegar" class="section-y relative scroll-mt-20 overflow-clip bg-sand">
+      <GeoFrames seed={88} color="bronze" class="pointer-events-none absolute -left-10 top-16 hidden h-[260px] w-auto opacity-[0.1] lg:block" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.visitEyebrow} title={copy.visitTitle} accent={copy.visitAccent} description={copy.visitDesc} />
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <div class="space-y-5 lg:col-span-5">
+            <!-- Address & contact -->
+            <div class="rounded-[1.75rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" data-reveal>
+              <dl class="space-y-5">
+                <div class="flex gap-4">
+                  <dt class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent">
+                    <span class="sr-only">{copy.address}</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+                  </dt>
+                  <dd>
+                    <p class="font-semibold text-ink-900">{CLINIC_INFO.street}</p>
+                    <p class="text-[15px] text-slate-600">{CLINIC_INFO.postalCode} {CLINIC_INFO.city}, {CLINIC_INFO.region} · {CLINIC_INFO.neighbourhood}</p>
+                  </dd>
+                </div>
+                <div class="flex gap-4">
+                  <dt class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent">
+                    <span class="sr-only">{copy.phone}</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" /></svg>
+                  </dt>
+                  <dd class="flex flex-col justify-center">
+                    <a href={CLINIC_INFO.phoneHref} class="link-u self-start font-semibold text-ink-900 tabular">{CLINIC_INFO.phone}</a>
+                  </dd>
+                </div>
+                <div class="flex gap-4">
+                  <dt class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent">
+                    <span class="sr-only">{copy.email}</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 1.5 8 6 8-6" /></svg>
+                  </dt>
+                  <dd class="flex flex-col justify-center">
+                    <a href={CLINIC_INFO.emailHref} class="link-u self-start font-semibold text-ink-900">{CLINIC_INFO.email}</a>
+                  </dd>
+                </div>
+              </dl>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href={CLINIC_INFO.mapsDirections} target="_blank" rel="noopener" class="btn btn-bronze !px-5 !py-3 text-sm">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8-8-2Z" /></svg>
+                  {copy.directions}
+                </a>
+                <a href={CLINIC_INFO.mapsSearch} target="_blank" rel="noopener" class="btn btn-outline !px-5 !py-3 text-sm">{copy.openMap}</a>
+              </div>
+            </div>
+
+            <!-- Opening hours -->
+            <div
+              class="rounded-[1.75rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5"
+              data-reveal
+              style="--d:.06s"
+              data-hours={JSON.stringify(OPENING_HOURS)}
+              data-day-names={JSON.stringify(copy.dayNames)}
+              data-open-now={copy.openNow}
+              data-closed-now={copy.closedNow}
+              data-today={copy.todayLower}
+              data-tomorrow={copy.tomorrow}
+              data-on={copy.on}
+            >
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-accent">{copy.hours}</h3>
+                <p class="hidden items-center gap-2 rounded-full bg-sand px-3 py-1 text-[12px] font-semibold text-ink-900" data-hours-status>
+                  <span class="h-2 w-2 rounded-full" data-hours-dot></span>
+                  <span data-hours-text></span>
+                </p>
+              </div>
+              <table class="mt-4 w-full text-[15px]">
+                <tbody class="divide-y divide-ink-900/[0.06]">
+                  {hoursRows.map((r) => (
+                    <tr data-days={r.days.join(',')} class="hours-row">
+                      <th scope="row" class="py-3 text-left font-medium text-ink-900">
+                        {r.label}
+                        <span class="hours-today ml-2 hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{copy.today}</span>
+                      </th>
+                      <td class="py-3 text-right text-slate-600 tabular">{r.value}</td>
+                    </tr>
+                  ))}
+                  <tr data-days={closedDays.join(',')} class="hours-row">
+                    <th scope="row" class="py-3 text-left font-medium text-ink-900">
+                      {closedLabel}
+                      <span class="hours-today ml-2 hidden rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">{copy.today}</span>
+                    </th>
+                    <td class="py-3 text-right text-slate-400">{t('footer.closed.value')}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Metro -->
+            <div class="rounded-[1.75rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" data-reveal style="--d:.12s">
+              <h3 class="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-accent">{copy.metro}</h3>
+              <ul class="mt-4 divide-y divide-ink-900/[0.06]">
+                {TRANSIT.map((s) => (
+                  <li class="flex items-center justify-between gap-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <span class="flex gap-1">
+                        {s.lines.map((l) => (
+                          <span class="rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white" style={`background:${LINE_COLORS[l] ?? '#88664E'}`}>{l}</span>
+                        ))}
+                      </span>
+                      <span class="font-medium text-ink-900">{s.name}</span>
+                    </div>
+                    <span class="text-right text-[13px] leading-tight text-slate-500">
+                      <span class="block font-semibold text-ink-900 tabular">≈ {walkMinutes(s.m)} {copy.walk}</span>
+                      <span class="tabular">{s.m} m {copy.straight}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="lg:sticky lg:top-32" data-reveal="right">
+              <MetroMap class="shadow-[var(--shadow-premium)]" />
+              <a href={pathFor('areas', lang)} class="group mt-5 flex items-center justify-between gap-4 rounded-[1.5rem] bg-white px-6 py-5 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5 transition-colors hover:ring-accent/40">
+                <span class="text-[15px] font-semibold text-ink-900">{copy.areas}</span>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-white transition-transform duration-500 group-hover:translate-x-1">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-white py-10 md:py-14">
+      <CtaBand />
+    </div>
+
+    <FaqSection eyebrow={copy.faqEyebrow} title={copy.faqTitle} accent={copy.faqAccent} faqs={faqs} />
+
+    <Contact />
+  </main>
+
+  <ClinicLightbox />
+  <FooterInfo />
+</Layout>
+
+<style is:global>
+  .video-cover { display: none; }
+  .js-video .video-cover { display: flex; }
+  .hours-row.is-today th,
+  .hours-row.is-today td { color: var(--color-accent); font-weight: 600; }
+  .hours-row.is-today .hours-today { display: inline-block; }
+</style>
+
+<script>
+  // Videos: a large play button over the poster; native controls once playing.
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((box) => {
+    const video = box.querySelector('video');
+    const cover = box.querySelector<HTMLButtonElement>('[data-video-play]');
+    if (!video || !cover) return;
+    box.classList.add('js-video');
+    video.controls = false;
+    video.tabIndex = -1;
+    cover.addEventListener('click', () => {
+      box.classList.remove('js-video');
+      video.controls = true;
+      video.tabIndex = 0;
+      video.play().catch(() => {});
+      video.focus({ preventScroll: true });
+    });
+    video.addEventListener('play', () => {
+      document.querySelectorAll('video').forEach((other) => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+
+  // Opening hours: highlight today and show whether the clinic is open now (Madrid time).
+  const hoursBox = document.querySelector<HTMLElement>('[data-hours]');
+  if (hoursBox) {
+    type Slot = { days: number[]; opens: string; closes: string };
+    const slots: Slot[] = JSON.parse(hoursBox.dataset.hours || '[]');
+    const names: string[] = JSON.parse(hoursBox.dataset.dayNames || '[]');
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    const get = (type: string) => parts.find((p) => p.type === type)?.value || '';
+    const day = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(get('weekday')) + 1;
+    const now = `${get('hour')}:${get('minute')}`;
+    const slotFor = (d: number) => slots.find((s) => s.days.includes(d));
+
+    hoursBox.querySelectorAll<HTMLElement>('[data-days]').forEach((row) => {
+      if ((row.dataset.days || '').split(',').map(Number).includes(day)) row.classList.add('is-today');
+    });
+
+    const today = slotFor(day);
+    let text = '';
+    let open = false;
+    if (today && now >= today.opens && now < today.closes) {
+      open = true;
+      text = (hoursBox.dataset.openNow || '').replace('{time}', today.closes);
+    } else {
+      for (let i = 0; i < 7; i++) {
+        const d = ((day - 1 + i) % 7) + 1;
+        const s = slotFor(d);
+        if (!s || (i === 0 && now >= s.opens)) continue;
+        const label = i === 0 ? hoursBox.dataset.today : i === 1 ? hoursBox.dataset.tomorrow : `${hoursBox.dataset.on} ${names[d - 1]}`;
+        text = (hoursBox.dataset.closedNow || '').replace('{day}', label || '').replace('{time}', s.opens);
+        break;
+      }
+    }
+    const status = hoursBox.querySelector<HTMLElement>('[data-hours-status]');
+    if (status && text) {
+      status.querySelector('[data-hours-text]')!.textContent = text;
+      status.querySelector<HTMLElement>('[data-hours-dot]')!.style.background = open ? '#3f9b62' : '#b5503f';
+      status.classList.remove('hidden');
+      status.classList.add('inline-flex');
+    }
+  }
+</script>

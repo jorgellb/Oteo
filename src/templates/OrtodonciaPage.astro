@@ -8,96 +8,402 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import ProcessSteps from '../components/ui/ProcessSteps.astro';
+import Picture from '../components/ui/Picture.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
-import { TEAM } from '../data/team';
+import { member } from '../data/team';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Short UI labels that only exist on this page.
+const marta = member('marta');
+/** "Dra." is Spanish; British English uses "Dr" without a full stop. */
+const martaName = lang === 'en' ? marta.name.replace(/^Dra?\.\s*/, 'Dr ') : marta.name;
+
+// Everything this page says, in both languages. Facts come from oteodental.com.
 const copy = ({
   es: {
-    simulation: 'Simulación digital',
-    before: 'Posición inicial',
-    after: 'Posición planificada',
-    phases: ['Diagnóstico', 'Movimiento', 'Retención'],
-    finishes: ['Metal', 'Cerámica', 'Oro'],
-    goodToKnow: 'Bueno saberlo',
-    kids: 'En niños recomendamos la primera revisión de ortodoncia hacia los 6 años.',
-    finish: 'Al terminar, el blanqueamiento o las carillas pueden completar tu nueva sonrisa.',
-    budget: 'Te damos un presupuesto claro y te explicamos las opciones de financiación.',
+    meta: {
+      title: 'Ortodoncia e Invisalign en Alcorcón | Oteo Dental',
+      description:
+        'Ortodoncia en Alcorcón con brackets metálicos, brackets estéticos o Invisalign, para niños y adultos. Dra. Marta Oteo, Máster en Ortodoncia (UCM).',
+      ogAlt: 'Férula transparente de Invisalign · Ortodoncia en Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Invisalign · brackets metálicos y estéticos',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Alineamos tus dientes y corregimos tu mordida con la técnica que mejor encaja contigo: brackets metálicos, brackets estéticos o férulas transparentes Invisalign. No hay una edad específica para empezar.',
+      highlights: ['Acreditación Invisalign', 'Máster en Ortodoncia UCM', 'Niños y adultos'],
+    },
+    approach: {
+      eyebrow: 'Nuestro enfoque',
+      title: 'Más que dientes rectos:',
+      accent: 'una mordida que funciona',
+      points: [
+        {
+          text: 'La ortodoncia mejora la alineación de tus dientes, pero sobre todo busca que funcionen bien entre sí y en equilibrio con la articulación temporomandibular, la bisagra que abre y cierra tu boca.',
+          strong: 'funcionen bien entre sí',
+        },
+        {
+          text: 'Un problema de mordida puede venir de los huesos —un maxilar y una mandíbula que no crecen coordinados— o de la falta de espacio, que provoca el apiñamiento. Distinguirlo es lo primero, y por eso todo empieza con un estudio completo.',
+          strong: 'un estudio completo',
+        },
+      ],
+      photoAlt: 'Dra. Marta Oteo Zaccagnini, ortodoncista de Oteo Dental en Alcorcón',
+      doctor:
+        'La Dra. Marta Oteo Zaccagnini es la responsable de ortodoncia de la clínica: estudia tu caso, te explica las opciones con calma y planifica contigo cada paso del tratamiento.',
+    },
+    sim: {
+      eyebrow: 'Tu plan, antes de empezar',
+      title: 'De la posición inicial',
+      accent: 'a la final',
+      badge: '3D',
+      before: 'Posición inicial',
+      after: 'Posición planificada',
+      phases: ['Estudio', 'Movimiento', 'Retención'],
+      note: 'Con Invisalign ves tu plan completo, desde la posición inicial hasta la final deseada, antes de colocarte la primera férula.',
+    },
+    problems: {
+      eyebrow: 'Problemas de mordida',
+      title: 'Lo que la ortodoncia',
+      accent: 'puede corregir',
+      quote: 'Alinear es lo que se ve; que la mordida encaje es lo que hace que el resultado dure.',
+      items: [
+        { title: 'Apiñamiento', desc: 'Falta de espacio: los dientes se montan unos sobre otros, cuesta más limpiarlos y se acumula la placa.' },
+        { title: 'Mordida abierta', desc: 'Los dientes de delante no llegan a tocarse al cerrar, lo que dificulta cortar los alimentos y puede afectar al habla.' },
+        { title: 'Mordida cruzada', desc: 'Uno o varios dientes superiores cierran por dentro de los inferiores, cuando deberían quedar por fuera.' },
+        { title: 'Diastemas', desc: 'Espacios entre los dientes, a menudo entre los dos incisivos centrales, que la ortodoncia puede cerrar.' },
+        { title: 'Clase II', desc: 'El maxilar superior o sus dientes quedan muy adelantados respecto a los inferiores: el llamado resalte.' },
+        { title: 'Clase III', desc: 'La mandíbula o los dientes inferiores quedan por delante de los superiores al morder.' },
+      ],
+    },
+    study: {
+      eyebrow: 'Estudio de ortodoncia',
+      title: 'Todo empieza',
+      accent: 'con un buen diagnóstico',
+      items: [
+        {
+          title: 'Escáner 3D en menos de un minuto',
+          desc: 'Registramos tu boca con un escáner de última generación y completamos el estudio con radiografía panorámica y fotografías.',
+        },
+        {
+          title: 'Huesos, dientes y articulación',
+          desc: 'Valoramos cómo encajan el maxilar y la mandíbula y cómo trabaja la articulación, no solo la posición de cada diente.',
+        },
+      ],
+      cta: 'Pedir mi estudio de ortodoncia',
+      stepsEyebrow: 'Paso a paso',
+      steps: [
+        { title: 'Primera visita', desc: 'Nos cuentas qué te preocupa y hacemos el estudio completo de tu boca y tu mordida.' },
+        { title: 'Plan y presupuesto', desc: 'Te explicamos las opciones y la duración estimada, con un presupuesto detallado por escrito.' },
+        { title: 'Tratamiento', desc: 'Revisiones periódicas para ajustar los brackets o comprobar cada nueva férula de Invisalign.' },
+        { title: 'Retención', desc: 'Al terminar, los retenedores ayudan a que los dientes no vuelvan a su posición inicial.' },
+      ],
+    },
+    options: {
+      eyebrow: 'Técnicas',
+      title: 'Brackets o Invisalign:',
+      accent: 'lo decidimos contigo',
+      desc: 'No hay un sistema único para todo el mundo. Te explicamos los pros y los contras de cada técnica en tu caso concreto y elegimos juntos.',
+      advantage: 'Ventaja principal',
+      duration: 'La duración depende de cada paciente: tras el estudio te damos una estimación para tu caso.',
+      aligner: {
+        tag: 'Removible',
+        title: 'Invisalign',
+        subtitle: 'Férulas transparentes a medida',
+        desc: 'Férulas removibles prácticamente invisibles y personalizadas para ti. Es la mejor alternativa si no quieres llevar nada fijo en los dientes, y antes de empezar ves tu plan completo, de la posición inicial a la final.',
+        advantage: 'Te las quitas para comer y para cepillarte, así que mantienes tu rutina y tu higiene de siempre.',
+        alt: 'Paciente colocándose una férula transparente de Invisalign, ortodoncia invisible en Oteo Dental, Alcorcón',
+      },
+      brackets: {
+        tag: 'Fijo',
+        title: 'Brackets',
+        subtitle: 'Metálicos o estéticos',
+        desc: 'La técnica convencional y la más utilizada en niños. Cementamos un bracket en cada diente y los unimos con un arco, que es el que hace la fuerza para moverlos hasta lograr una buena oclusión, funcional y estética.',
+        advantage: 'Trabajan de forma continua, sin depender de que te acuerdes de llevar el aparato puesto.',
+        alt: 'Ortodoncia fija con brackets metálicos en ambas arcadas, tratamiento de ortodoncia en Oteo Dental, Alcorcón',
+        finishes: ['Metálicos', 'Estéticos'],
+      },
+    },
+    ages: {
+      eyebrow: 'Sin edad límite',
+      title: 'Una técnica',
+      accent: 'para cada edad',
+      desc: 'No hay una edad específica para empezar un tratamiento de ortodoncia: lo que cambia es el momento y la técnica más adecuada.',
+      items: [
+        {
+          age: 'Infancia',
+          title: 'Niñas y niños',
+          desc: 'Con la valoración de ortodoncia infantil vigilamos el crecimiento de los maxilares para actuar en el momento oportuno. Los brackets son la técnica más utilizada a estas edades.',
+        },
+        {
+          age: 'Adolescencia',
+          title: 'Adolescentes',
+          desc: 'Brackets metálicos, estéticos o Invisalign: elegimos con ellos la opción que mejor encaja con su caso y con su día a día.',
+        },
+        {
+          age: 'Edad adulta',
+          title: 'Adultos',
+          desc: 'Nunca es tarde para alinear los dientes. Si no quieres llevar nada fijo, Invisalign es la alternativa más discreta.',
+        },
+        {
+          age: '¿Ya llevas aparato?',
+          title: 'Segunda opinión',
+          desc: 'Si estás en tratamiento y tienes dudas, revisamos tu caso y te explicamos en qué punto está y qué opciones tienes.',
+        },
+      ],
+      kidsLink: 'Odontopediatría',
+      secondLink: 'Pedir segunda opinión',
+    },
+    tips: {
+      eyebrow: 'Bueno saberlo',
+      finish: 'Al terminar, un blanqueamiento Zoom o unas carillas pueden completar tu nueva sonrisa.',
+      gums: 'Con aparatos fijos la higiene es clave: te enseñamos a cepillarte bien y vigilamos tus encías.',
+      budget: 'Te entregamos un presupuesto detallado por escrito. Pregúntanos por el pago a plazos.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'ortodoncia',
+      items: [
+        {
+          q: '¿Hay una edad para empezar la ortodoncia?',
+          a: 'No hay una edad específica. En niños conviene una valoración temprana para vigilar el crecimiento de los maxilares y decidir el mejor momento; en adultos la ortodoncia funciona igual de bien y, con Invisalign, puedes hacerla sin llevar nada fijo en los dientes.',
+        },
+        {
+          q: '¿Cuánto dura un tratamiento de ortodoncia?',
+          a: 'Depende de cada paciente: de cuánto haya que mover los dientes, de si hay que corregir la relación entre el maxilar y la mandíbula y de la técnica elegida. Tras el estudio inicial te damos una estimación para tu caso concreto.',
+        },
+        {
+          q: '¿Qué es mejor, Invisalign o brackets?',
+          a: 'Depende del caso y de ti. Invisalign es la mejor alternativa si no quieres llevar nada fijo: las férulas son prácticamente invisibles y te las quitas para comer y cepillarte, aunque hay que llevarlas puestas el tiempo que te indiquemos. Los brackets, metálicos o estéticos, trabajan de forma continua y son la técnica más utilizada en niños. En la primera visita te explicamos qué opción encaja mejor contigo.',
+        },
+        {
+          q: '¿Duele llevar ortodoncia?',
+          a: 'Al colocar los brackets o al cambiar de férula es normal notar presión o cierta molestia durante unos días, mientras los dientes empiezan a moverse. Es pasajero y se lleva bien.',
+        },
+        {
+          q: '¿Qué pasa cuando termino el tratamiento?',
+          a: 'Los dientes tienden a volver a su posición original, así que al terminar te ponemos retenedores y seguimos revisándote para que el resultado se mantenga en el tiempo.',
+        },
+        {
+          q: 'Ya llevo ortodoncia, ¿podéis darme una segunda opinión?',
+          a: 'Sí. Tráenos la información que tengas de tu tratamiento y revisaremos tu caso para explicarte en qué punto está y qué opciones tienes. En el formulario de cita puedes elegir el motivo «Segunda opinión».',
+        },
+      ],
+    },
   },
   en: {
-    simulation: 'Digital simulation',
-    before: 'Starting position',
-    after: 'Planned position',
-    phases: ['Diagnosis', 'Movement', 'Retention'],
-    finishes: ['Metal', 'Ceramic', 'Gold'],
-    goodToKnow: 'Good to know',
-    kids: 'For children, we recommend a first orthodontic check-up at around age 6.',
-    finish: 'Once you finish, whitening or veneers can complete your new smile.',
-    budget: 'We give you a clear quote and explain your financing options.',
-  },
-  de: {
-    simulation: 'Digitale Simulation',
-    before: 'Ausgangsposition',
-    after: 'Geplante Position',
-    phases: ['Diagnose', 'Bewegung', 'Retention'],
-    finishes: ['Metall', 'Keramik', 'Gold'],
-    goodToKnow: 'Gut zu wissen',
-    kids: 'Bei Kindern empfehlen wir die erste kieferorthopädische Kontrolle mit etwa 6 Jahren.',
-    finish: 'Nach der Behandlung können Bleaching oder Veneers Ihr neues Lächeln vollenden.',
-    budget: 'Sie erhalten einen klaren Kostenvoranschlag und wir erklären Ihnen die Finanzierungsmöglichkeiten.',
-  },
-  nl: {
-    simulation: 'Digitale simulatie',
-    before: 'Beginpositie',
-    after: 'Geplande positie',
-    phases: ['Diagnose', 'Verplaatsing', 'Retentie'],
-    finishes: ['Metaal', 'Keramiek', 'Goud'],
-    goodToKnow: 'Goed om te weten',
-    kids: 'Bij kinderen raden we een eerste orthodontische controle aan rond de leeftijd van 6 jaar.',
-    finish: 'Na de behandeling kunnen bleken of facings uw nieuwe glimlach afmaken.',
-    budget: 'U krijgt een duidelijke offerte en wij leggen de financieringsmogelijkheden uit.',
-  },
-  fr: {
-    simulation: 'Simulation numérique',
-    before: 'Position initiale',
-    after: 'Position planifiée',
-    phases: ['Diagnostic', 'Déplacement', 'Contention'],
-    finishes: ['Métal', 'Céramique', 'Or'],
-    goodToKnow: 'Bon à savoir',
-    kids: 'Chez l’enfant, nous recommandons un premier contrôle orthodontique vers 6 ans.',
-    finish: 'Une fois le traitement terminé, le blanchiment ou les facettes peuvent parfaire votre sourire.',
-    budget: 'Nous vous remettons un devis clair et vous expliquons les options de financement.',
+    meta: {
+      title: 'Orthodontics & Invisalign in Alcorcón | Oteo Dental',
+      description:
+        'Orthodontics in Alcorcón: metal or tooth-coloured braces and Invisalign clear aligners for children and adults, led by Dr Marta Oteo (MSc Orthodontics, UCM).',
+      ogAlt: 'Invisalign clear aligner · Orthodontics at Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Invisalign · metal and tooth-coloured braces',
+      accent: 'in Alcorcón',
+      subtitle:
+        'We straighten your teeth and correct your bite with the technique that suits you best: metal braces, tooth-coloured braces or Invisalign clear aligners. There’s no set age to start.',
+      highlights: ['Invisalign accredited', 'MSc in Orthodontics (UCM)', 'Children and adults'],
+    },
+    approach: {
+      eyebrow: 'Our approach',
+      title: 'More than straight teeth:',
+      accent: 'a bite that works',
+      points: [
+        {
+          text: 'Orthodontics lines your teeth up, but above all it aims to make them work well together and in balance with the temporomandibular joint, the hinge that opens and closes your mouth.',
+          strong: 'work well together',
+        },
+        {
+          text: 'A bite problem can come from the bones — an upper and lower jaw that haven’t grown in step — or from a lack of space, which causes crowding. Telling the two apart comes first, which is why everything starts with a thorough assessment.',
+          strong: 'a thorough assessment',
+        },
+      ],
+      photoAlt: 'Dr Marta Oteo Zaccagnini, orthodontist at Oteo Dental in Alcorcón',
+      doctor:
+        'Dr Marta Oteo Zaccagnini leads orthodontics at the practice: she studies your case, talks you through the options without rushing and plans every step of your treatment with you.',
+    },
+    sim: {
+      eyebrow: 'Your plan, before you start',
+      title: 'From where your teeth are',
+      accent: 'to where they’ll be',
+      badge: '3D',
+      before: 'Starting position',
+      after: 'Planned position',
+      phases: ['Assessment', 'Movement', 'Retention'],
+      note: 'With Invisalign you see your whole plan, from the starting position to the final result, before you wear your first aligner.',
+    },
+    problems: {
+      eyebrow: 'Bite problems',
+      title: 'What orthodontics',
+      accent: 'can correct',
+      quote: 'Straight teeth are what people see; a bite that fits is what makes the result last.',
+      items: [
+        { title: 'Crowding', desc: 'Not enough room: teeth overlap, they’re harder to clean and plaque builds up more easily.' },
+        { title: 'Open bite', desc: 'The front teeth don’t meet when you close, which makes biting into food harder and can affect speech.' },
+        { title: 'Crossbite', desc: 'One or more upper teeth close inside the lower ones, when they should sit outside them.' },
+        { title: 'Gaps (diastema)', desc: 'Spaces between teeth, often between the two front teeth, which orthodontics can close.' },
+        { title: 'Class II', desc: 'The upper jaw or upper teeth sit well ahead of the lower ones: what’s known as an overjet.' },
+        { title: 'Class III', desc: 'The lower jaw or lower teeth sit in front of the upper ones when you bite.' },
+      ],
+    },
+    study: {
+      eyebrow: 'Orthodontic assessment',
+      title: 'It all starts',
+      accent: 'with a sound diagnosis',
+      items: [
+        {
+          title: '3D scan in under a minute',
+          desc: 'We record your mouth with a state-of-the-art scanner and complete the assessment with a panoramic X-ray and photographs.',
+        },
+        {
+          title: 'Bones, teeth and joint',
+          desc: 'We look at how your upper and lower jaws fit together and how the joint works, not just where each tooth sits.',
+        },
+      ],
+      cta: 'Book my orthodontic assessment',
+      stepsEyebrow: 'Step by step',
+      steps: [
+        { title: 'First visit', desc: 'You tell us what bothers you and we carry out a full assessment of your teeth and bite.' },
+        { title: 'Plan and quote', desc: 'We explain the options and the estimated length of treatment, with a detailed written quote.' },
+        { title: 'Treatment', desc: 'Regular check-ups to adjust your braces or check each new set of Invisalign aligners.' },
+        { title: 'Retention', desc: 'Once you finish, retainers help stop your teeth drifting back to where they started.' },
+      ],
+    },
+    options: {
+      eyebrow: 'Techniques',
+      title: 'Braces or Invisalign:',
+      accent: 'we decide together',
+      desc: 'There’s no one system for everybody. We explain the pros and cons of each technique for your particular case and choose together.',
+      advantage: 'Main advantage',
+      duration: 'How long it takes depends on each patient: after your assessment we’ll give you an estimate for your case.',
+      aligner: {
+        tag: 'Removable',
+        title: 'Invisalign',
+        subtitle: 'Custom-made clear aligners',
+        desc: 'Removable aligners that are virtually invisible and made just for you. They’re the best option if you’d rather not have anything fixed to your teeth, and before you start you see your whole plan, from start to finish.',
+        advantage: 'You take them out to eat and brush, so you keep your usual routine and oral hygiene.',
+        alt: 'Patient fitting an Invisalign clear aligner, invisible orthodontics at Oteo Dental, Alcorcón',
+      },
+      brackets: {
+        tag: 'Fixed',
+        title: 'Braces',
+        subtitle: 'Metal or tooth-coloured',
+        desc: 'The conventional technique, and the one most used with children. We bond a bracket to each tooth and join them with an archwire, which applies the force that moves them into a good bite, both functional and aesthetic.',
+        advantage: 'They work around the clock, without relying on you remembering to wear them.',
+        alt: 'Fixed metal braces on both arches, orthodontic treatment at Oteo Dental, Alcorcón',
+        finishes: ['Metal', 'Tooth-coloured'],
+      },
+    },
+    ages: {
+      eyebrow: 'No age limit',
+      title: 'The right technique',
+      accent: 'at every age',
+      desc: 'There’s no set age to start orthodontic treatment: what changes is the timing and the most suitable technique.',
+      items: [
+        {
+          age: 'Childhood',
+          title: 'Children',
+          desc: 'With an early orthodontic check we keep an eye on how the jaws are growing, so we can step in at the right moment. Braces are the technique most used at this age.',
+        },
+        {
+          age: 'Teenage years',
+          title: 'Teenagers',
+          desc: 'Metal or tooth-coloured braces, or Invisalign: together we choose the option that best suits their case and their everyday life.',
+        },
+        {
+          age: 'Adulthood',
+          title: 'Adults',
+          desc: 'It’s never too late to straighten your teeth. If you’d rather not wear anything fixed, Invisalign is the most discreet option.',
+        },
+        {
+          age: 'Already in treatment?',
+          title: 'Second opinion',
+          desc: 'If you’re already wearing braces or aligners and have doubts, we’ll review your case and explain where things stand and what your options are.',
+        },
+      ],
+      kidsLink: 'Children’s dentistry',
+      secondLink: 'Ask for a second opinion',
+    },
+    tips: {
+      eyebrow: 'Good to know',
+      finish: 'Once you finish, Zoom whitening or veneers can complete your new smile.',
+      gums: 'With fixed braces, hygiene is key: we show you how to brush properly and keep an eye on your gums.',
+      budget: 'We give you a detailed written quote. Ask us about paying in instalments.',
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      title: 'Questions about',
+      accent: 'orthodontics',
+      items: [
+        {
+          q: 'Is there a right age to start orthodontic treatment?',
+          a: 'There’s no set age. For children, an early check helps us monitor how the jaws are growing and choose the best moment; for adults, orthodontics works just as well and, with Invisalign, you can do it without anything fixed to your teeth.',
+        },
+        {
+          q: 'How long does orthodontic treatment take?',
+          a: 'It depends on each patient: how far the teeth need to move, whether the relationship between the upper and lower jaw needs correcting, and the technique chosen. After your initial assessment we’ll give you an estimate for your particular case.',
+        },
+        {
+          q: 'Which is better, Invisalign or braces?',
+          a: 'It depends on your case and on you. Invisalign is the best option if you’d rather not have anything fixed: the aligners are virtually invisible and come out for eating and brushing, although you need to wear them for as long as we advise each day. Braces, metal or tooth-coloured, work continuously and are the technique most used with children. At your first visit we’ll explain which suits you best.',
+        },
+        {
+          q: 'Does orthodontic treatment hurt?',
+          a: 'When braces are fitted or you move on to a new aligner, it’s normal to feel some pressure or soreness for a few days while the teeth start to move. It soon passes and is easy to manage.',
+        },
+        {
+          q: 'What happens when treatment finishes?',
+          a: 'Teeth tend to drift back towards where they started, so once you finish we fit retainers and keep seeing you for check-ups so the result lasts.',
+        },
+        {
+          q: 'I already wear braces. Can you give me a second opinion?',
+          a: 'Yes. Bring along whatever information you have about your treatment and we’ll review your case, explaining where things stand and what your options are. In the appointment form you can choose “Second opinion” as the reason for your visit.',
+        },
+      ],
+    },
   },
 } as const)[lang];
 
-const unquote = (s: string) => s.replace(/^["“]|["”]$/g, '');
-const withoutEmoji = (s: string) => s.replace(/\s*\p{Extended_Pictographic}️?/gu, '').trim();
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** Splits a paragraph around its highlighted phrase so it can be wrapped in <strong>. */
 const emphasize = (text: string, phrase: string) => {
   const i = text.indexOf(phrase);
   return i < 0 ? { before: text, strong: '', after: '' } : { before: text.slice(0, i), strong: phrase, after: text.slice(i + phrase.length) };
 };
-/** "Ventaja principal: …" → label + text. */
-const splitLabel = (s: string) => {
-  const i = s.indexOf(':');
-  return i < 0 ? { label: '', text: s } : { label: s.slice(0, i).trim(), text: s.slice(i + 1).trim() };
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const BRONZE = '#88664E';
+
+/* ---------- 48-grid line icons (currentColor + one bronze detail) ---------- */
+// Permanent tooth, 32 × 33 units, centred on (24, 23.5).
+const TOOTH =
+  'M16 7c-4.4 0-8 3.4-8 8.6 0 5 2.6 7.9 3.6 13.4.9 5 1.5 11 5 11 3.2 0 3.3-5.6 4.6-9.6.6-1.9 1.6-2.9 2.8-2.9s2.2 1 2.8 2.9c1.3 4 1.4 9.6 4.6 9.6 3.5 0 4.1-6 5-11 1-5.5 3.6-8.4 3.6-13.4C40 10.4 36.4 7 32 7c-3.4 0-5 1.8-8 1.8S19.4 7 16 7Z';
+const toothAt = (cx: number, cy: number, s: number, extra = '') =>
+  `<path d="${TOOTH}" transform="translate(${cx - 24 * s} ${cy - 23.5 * s}) scale(${s})" vector-effect="non-scaling-stroke" ${extra}/>`;
+const star4 = (cx: number, cy: number, r: number) =>
+  `M${cx} ${cy - r}Q${cx} ${cy} ${cx + r} ${cy}Q${cx} ${cy} ${cx} ${cy + r}Q${cx} ${cy} ${cx - r} ${cy}Q${cx} ${cy} ${cx} ${cy - r}Z`;
+
+const icons = {
+  // Upper and lower arch meeting: the bite.
+  bite: `<path d="M6 17c5-6.8 31-6.8 36 0M6 31c5 6.8 31 6.8 36 0"/><path d="m10 22 4 4 4-4 4 4 4-4 4 4 4-4 4 4" stroke="${BRONZE}"/><path d="M4 24h3M41 24h3" stroke-opacity=".45"/>`,
+  // Tooth under a magnifying glass: diagnosis.
+  diagnosis: `${toothAt(21, 21, 0.78)}<circle cx="33" cy="32" r="7" stroke="${BRONZE}"/><path d="m38 37 6 6" stroke="${BRONZE}"/>`,
+  // Growing ages: small tooth, tooth with bracket, tooth with aligner, second opinion.
+  child: `${toothAt(22, 27, 0.66)}<path d="${star4(37, 11, 5.5)}" stroke="${BRONZE}" fill="${BRONZE}" fill-opacity=".15"/>`,
+  teen: `${toothAt(24, 24.5, 0.92)}<path d="M3 22.5h42" stroke="${BRONZE}" stroke-opacity=".55"/><rect x="18.5" y="18" width="11" height="9" rx="2" stroke="${BRONZE}" fill="#fff"/><path d="M18.5 22.5h11" stroke="${BRONZE}"/>`,
+  adult: `${toothAt(24, 24.5, 0.92)}<path d="${TOOTH}" transform="translate(24 24) scale(1.08) translate(-24 -24)" stroke="${BRONZE}" stroke-dasharray="2.6 3" vector-effect="non-scaling-stroke"/>`,
+  second: `${toothAt(20, 21, 0.74)}<circle cx="33.5" cy="32.5" r="7.5" stroke="${BRONZE}"/><path d="m39 38 5.5 5.5" stroke="${BRONZE}"/><path d="M31.3 30.5q2.2-2.6 4.4 0-.4 1.6-2.2 2.2v1.2" stroke="${BRONZE}"/>`,
 };
 
-const philosophy = [
-  { ...emphasize(t('ortodoncia.philosophy.p1'), t('ortodoncia.philosophy.p1.strong')), icon: 'diagnosis' },
-  { ...emphasize(t('ortodoncia.philosophy.p2'), t('ortodoncia.philosophy.p2.strong')), icon: 'digital' },
-];
-
-const orthodontist = TEAM.find((m) => m.image === '/equipo/ana-soler.jpg')!;
+const approachPoints = copy.approach.points.map((p, i) => ({ ...emphasize(p.text, p.strong), icon: i === 0 ? icons.bite : icons.diagnosis }));
 
 /* ---------- Front-view teeth shared by the simulation and the appliance drawings ---------- */
 const INCISOR = 'M-15 0Q0-5 15 0C21 14 23 36 21 55Q20 64 12 65.5H-12Q-20 64-21 55C-23 36-21 14-15 0Z';
@@ -111,7 +417,7 @@ const arch = [
   { d: INCISOR, x: 62, y: 4, s: 0.82 },
   { d: CANINE, x: 99, y: -2, s: 0.92 },
 ];
-// Where each tooth starts before treatment (simulation ghost).
+// Where each tooth starts before treatment (simulation ghost and animation start).
 const crooked = [
   { x: -95, y: -20, r: -12 },
   { x: -64, y: 10, r: 14 },
@@ -137,22 +443,24 @@ const crown = (w: number, h: number) => {
   const a = w / 2;
   return `M${r1(-a + 2)} 0Q0 -2.5 ${r1(a - 2)} 0C${r1(a + 0.8)} ${r1(h * 0.35)} ${r1(a + 0.8)} ${r1(h * 0.7)} ${r1(a - 0.6)} ${r1(h - 3)}Q${r1(a - 1.6)} ${h} ${r1(a - 4.5)} ${h}H${r1(-a + 4.5)}Q${r1(-a + 1.6)} ${h} ${r1(-a + 0.6)} ${r1(h - 3)}C${r1(-a - 0.8)} ${r1(h * 0.7)} ${r1(-a - 0.8)} ${r1(h * 0.35)} ${r1(-a + 2)} 0Z`;
 };
+const HL_FILL = '#F3E8DD';
 type ToothOpts = { rot?: number; lower?: boolean; hl?: boolean; fade?: boolean };
 const tooth = (x: number, y: number, w: number, h: number, { rot = 0, lower = false, hl = false, fade = false }: ToothOpts = {}) =>
-  `<path d="${crown(w, h)}" transform="translate(${x} ${y})${lower ? ' scale(1 -1)' : ''}${rot ? ` rotate(${rot})` : ''}" fill="${hl ? '#F3E8DD' : '#fff'}"${hl ? ' stroke="#88664E"' : ''}${fade ? ' stroke-opacity=".45"' : ''}/>`;
+  `<path d="${crown(w, h)}" transform="translate(${x} ${y})${lower ? ' scale(1 -1)' : ''}${rot ? ` rotate(${rot})` : ''}" fill="${hl ? HL_FILL : '#fff'}"${hl ? ` stroke="${BRONZE}"` : ''}${fade ? ' stroke-opacity=".45"' : ''}/>`;
 // Side view (facing right): incisor profile with the labial surface on +x.
 const PROFILE = 'M-7 0H5C9 10 10 22 6 34Q4 38 1 36C-3 26-7 12-7 0Z';
 type SideOpts = { lower?: boolean; hl?: boolean; s?: number };
 const side = (x: number, y: number, rot: number, { lower = false, hl = false, s = 1 }: SideOpts = {}) =>
-  `<path d="${PROFILE}" transform="translate(${x} ${y})${lower ? ' scale(1 -1)' : ''} rotate(${rot}) scale(${s})" fill="${hl ? '#F3E8DD' : '#fff'}"${hl ? ' stroke="#88664E"' : ''} vector-effect="non-scaling-stroke"/>`;
-const gum = (fill: string, edge: string) => `<path d="${fill}" fill="#F3E8DD" stroke="none"/><path d="${edge}" stroke="#88664E" stroke-opacity=".5"/>`;
+  `<path d="${PROFILE}" transform="translate(${x} ${y})${lower ? ' scale(1 -1)' : ''} rotate(${rot}) scale(${s})" fill="${hl ? HL_FILL : '#fff'}"${hl ? ` stroke="${BRONZE}"` : ''} vector-effect="non-scaling-stroke"/>`;
+const gum = (fill: string, edge: string) => `<path d="${fill}" fill="${HL_FILL}" stroke="none"/><path d="${edge}" stroke="${BRONZE}" stroke-opacity=".5"/>`;
 const gumUp = gum('M4 2H116V15Q60 9 4 15Z', 'M4 15Q60 9 116 15');
 const gumLow = gum('M4 88H116V76Q60 82 4 76Z', 'M4 76Q60 82 116 76');
 const molars =
   '<path d="M13 20H39V36C39 41 37 43 35 43L32 40.5 29 43 26 40.5 23 43 20 40.5 17 43C15 43 13 41 13 36Z" fill="#fff"/>' +
   '<path d="M13 70H39V53C39 48 37 46 35 46L32 48.5 29 46 26 48.5 23 46 20 48.5 17 46C15 46 13 48 13 53Z" fill="#fff"/>' +
   '<path d="M4 44.5H48" stroke-opacity=".3" stroke-dasharray="2 3"/>';
-const coralMark = (d: string) => `<path d="${d}" stroke="#88664E" stroke-width="1.8"/>`;
+/** Bronze measuring mark that draws itself when the card scrolls into view. */
+const accentMark = (d: string) => `<path d="${d}" stroke="${BRONZE}" stroke-width="1.8" pathLength="1" class="draw-me" style="--dd:.5s"/>`;
 const lowerRow = (h: number, fade = false, xs = [22.5, 37.5, 52.5, 67.5, 82.5, 97.5]) => xs.map((x) => tooth(x, 78, 15, h, { lower: true, fade })).join('');
 
 const bites = {
@@ -164,61 +472,63 @@ const bites = {
   openBite:
     lowerRow(30, false, [22.5, 37.5, 82.5, 97.5]) + lowerRow(19, false, [52.5, 67.5]) +
     [18, 35, 86, 103].map((x) => tooth(x, 13, 17, 35)).join('') + [52, 69].map((x) => tooth(x, 13, 17, 24)).join('') +
-    gumUp + gumLow + coralMark('M60.5 41V55M57.5 44l3-3 3 3M57.5 52l3 3 3-3'),
+    gumUp + gumLow + accentMark('M60.5 41V55M57.5 44l3-3 3 3M57.5 52l3 3 3-3'),
   crossbite:
     tooth(69, 13, 17, 37, { hl: true }) + lowerRow(32) + [18, 35, 52, 86, 103].map((x) => tooth(x, 13, 17, 37)).join('') +
     gumUp + gumLow,
   diastema:
     [39, 53, 67, 81].map((x) => tooth(x, 78, 14, 26, { lower: true, fade: true })).join('') +
     tooth(22, 13, 19, 34) + tooth(42, 13, 19, 38) + tooth(78, 13, 19, 38) + tooth(98, 13, 19, 34) +
-    gumUp + gumLow + coralMark('M54 31H66M57 28l-3 3 3 3M63 28l3 3-3 3'),
+    gumUp + gumLow + accentMark('M54 31H66M57 28l-3 3 3 3M63 28l3 3-3 3'),
   // Upper incisors far ahead of the lower ones (overjet).
   classII:
     molars + side(84, 17, -20, { hl: true, s: 1.1 }) + side(72, 76, -6, { lower: true }) +
     gum('M4 2H96C106 4 108 14 100 20Q52 16 4 21Z', 'M4 21Q52 16 100 20C108 14 106 4 96 2') +
     gum('M4 88H74C82 88 86 80 82 72Q44 76 4 70Z', 'M4 70Q44 76 82 72C86 80 82 88 74 88') +
-    coralMark('M77 60H99M77 57v6M99 57v6'),
+    accentMark('M77 60H99M77 57v6M99 57v6'),
   // Lower jaw and incisors in front of the upper ones.
   classIII:
     molars + side(76, 17, -6, { s: 1.1 }) + side(94, 78, -18, { lower: true, hl: true, s: 0.95 }) +
     gum('M4 2H84C94 4 96 14 88 20Q46 16 4 21Z', 'M4 21Q46 16 88 20C96 14 94 4 84 2') +
     gum('M4 88H104C114 88 118 78 110 72Q56 78 4 70Z', 'M4 70Q56 78 110 72C118 78 114 88 104 88') +
-    coralMark('M72 82H98M93 78.5l5 3.5-5 3.5'),
+    accentMark('M72 82H98M93 78.5l5 3.5-5 3.5'),
 };
-
-const problems = [
-  { title: t('ortodoncia.prob.t1'), desc: t('ortodoncia.prob.d1'), art: bites.crowding },
-  { title: t('ortodoncia.prob.t2'), desc: t('ortodoncia.prob.d2'), art: bites.openBite },
-  { title: t('ortodoncia.prob.t3'), desc: t('ortodoncia.prob.d3'), art: bites.crossbite },
-  { title: t('ortodoncia.prob.t4'), desc: t('ortodoncia.prob.d4'), art: bites.diastema },
-  { title: t('ortodoncia.prob.t5'), desc: t('ortodoncia.prob.d5'), art: bites.classII },
-  { title: t('ortodoncia.prob.t6'), desc: t('ortodoncia.prob.d6'), art: bites.classIII },
-];
+const bitesInOrder = [bites.crowding, bites.openBite, bites.crossbite, bites.diastema, bites.classII, bites.classIII];
+const problems = copy.problems.items.map((p, i) => ({ ...p, art: bitesInOrder[i] }));
 
 const options = [
   {
-    key: 'aligner',
-    title: t('ortodoncia.options.invisalign.title'),
-    desc: t('ortodoncia.options.invisalign.desc'),
-    advantage: splitLabel(t('ortodoncia.options.invisalign.advantage')),
+    key: 'aligner' as const,
+    ...copy.options.aligner,
+    photo: { src: '/img/tratamientos/invisalign-alineadores.jpg', w: 1134, h: 756, pos: 'object-[50%_45%]' },
   },
   {
-    key: 'brackets',
-    title: t('ortodoncia.options.brackets.title'),
-    desc: t('ortodoncia.options.brackets.desc'),
-    advantage: splitLabel(t('ortodoncia.options.brackets.advantage')),
+    key: 'brackets' as const,
+    ...copy.options.brackets,
+    photo: { src: '/img/tratamientos/ortodoncia-brackets.jpg', w: 1029, h: 682, pos: 'object-center' },
   },
 ];
 const finishes = [
-  { label: copy.finishes[0], from: '#E7EDF2', to: '#8D9DAB' },
-  { label: copy.finishes[1], from: '#FFFFFF', to: '#E9E2D6' },
-  { label: copy.finishes[2], from: '#F4D58D', to: '#B98A2E' },
+  { from: '#F7F7F6', to: '#8F969C' },
+  { from: '#FFFFFF', to: '#E3D8CB' },
 ];
 
+const ageIcons = [icons.child, icons.teen, icons.adult, icons.second];
+const ages = copy.ages.items.map((item, i) => ({
+  ...item,
+  icon: ageIcons[i],
+  link:
+    i === 0
+      ? { href: pathFor('odontopediatria', lang), label: copy.ages.kidsLink, reason: undefined }
+      : i === 3
+        ? { href: '#appointment', label: copy.ages.secondLink, reason: t('form.reason.orthoSecond') }
+        : null,
+}));
+
 const tips = [
-  { href: pathFor('odontopediatria', lang), label: t('nav.treatments.odontopediatria'), text: copy.kids, icon: 'odontopediatria' as const },
-  { href: pathFor('estetica', lang), label: t('nav.treatments.estetica'), text: copy.finish, icon: 'estetica' as const },
-  { href: pathFor('pricing', lang), label: t('nav.pricing'), text: copy.budget, icon: null },
+  { href: pathFor('estetica', lang), label: t('nav.treatments.estetica'), text: copy.tips.finish, icon: 'estetica' as const },
+  { href: pathFor('periodoncia', lang), label: t('nav.treatments.periodoncia'), text: copy.tips.gums, icon: 'periodoncia' as const },
+  { href: pathFor('pricing', lang), label: t('nav.pricing'), text: copy.tips.budget, icon: null },
 ];
 
 // Cephalometric landmarks for the diagnosis drawing.
@@ -232,10 +542,7 @@ const landmarks = [
   { x: 160, y: 336, label: 'Go', dx: -26, dy: 4 },
 ];
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`ortodoncia.faq.q${n}` as any),
-  answer: t(`ortodoncia.faq.a${n}` as any),
-}));
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
 
 const url = absoluteUrl(pathFor('ortodoncia', lang));
 const pageSchema = JSON.stringify({
@@ -243,8 +550,8 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('ortodoncia.meta.title'),
-  description: t('ortodoncia.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: {
@@ -253,42 +560,46 @@ const pageSchema = JSON.stringify({
     procedureType: 'https://schema.org/NoninvasiveProcedure',
     bodyLocation: 'Mouth',
   },
+  reviewedBy: { '@type': 'Person', name: 'Marta Oteo Zaccagnini', jobTitle: t('role.marta') },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
 });
 ---
 
-<Layout title={t('ortodoncia.meta.title')} description={t('ortodoncia.meta.description')} lang={lang} schema={pageSchema}>
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={lang}
+  schema={pageSchema}
+  ogImage="/img/tratamientos/invisalign-alineadores.jpg"
+  ogImageAlt={copy.meta.ogAlt}
+>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={withoutEmoji(t('ortodoncia.hero.badge'))}
+      badge={copy.hero.badge}
       title={t('nav.treatments.ortodoncia')}
-      accent={t('hero.in.vera')}
-      subtitle={t('ortodoncia.hero.subtitle')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       breadcrumbs={[{ label: t('nav.treatments.ortodoncia') }]}
       illustration="ortodoncia"
       illustrationTitle={t('nav.treatments.ortodoncia')}
-      highlights={[({ es: 'Alineadores transparentes', en: 'Clear aligners', de: 'Transparente Aligner', nl: 'Transparante aligners', fr: 'Aligneurs transparents' } as Record<string, string>)[lang], t('ortodoncia.study.tech.title'), capitalize(t('ortodoncia.philosophy.p2.strong'))]}
+      highlights={[...copy.hero.highlights]}
     />
 
-    <!-- Philosophy: diagnosis first, digital planning -->
+    <!-- Approach: function first, then the digital plan -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('ortodoncia.philosophy.badge')} title={t('ortodoncia.philosophy.title')} />
+            <SectionHeading eyebrow={copy.approach.eyebrow} title={copy.approach.title} accent={copy.approach.accent} />
 
             <div class="mt-10 space-y-7">
-              {philosophy.map((p, i) => (
+              {approachPoints.map((p, i) => (
                 <div class="flex flex-col gap-4 sm:flex-row sm:gap-5" data-reveal style={`--d:${0.08 + i * 0.08}s`}>
                   <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent">
-                    {p.icon === 'diagnosis' ? (
-                      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7c-4.4 0-8 3.4-8 8.6 0 5 2.6 7.9 3.6 13.4.9 5 1.5 11 5 11 3.2 0 3.3-5.6 4.6-9.6.6-1.9 1.6-2.9 2.8-2.9s2.2 1 2.8 2.9c1.3 4 1.4 9.6 4.6 9.6 3.5 0 4.1-6 5-11 1-5.5 3.6-8.4 3.6-13.4C40 10.4 36.4 7 32 7c-3.4 0-5 1.8-8 1.8S19.4 7 16 7Z" transform="translate(-2 -1) scale(.82)" vector-effect="non-scaling-stroke" /><circle cx="33" cy="32" r="7" stroke="#88664E" /><path d="m38 37 6 6" stroke="#88664E" /></svg>
-                    ) : (
-                      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5 40 14v20L24 43 8 34V14Z" /><path d="m8 14 16 9 16-9M24 23v20" /><path d="M3 26h42" stroke="#88664E" stroke-dasharray="2.5 3.5" /></svg>
-                    )}
+                    <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.icon} />
                   </span>
                   <p class="text-lg leading-relaxed text-slate-600">
                     {p.before}<strong class="font-semibold text-ink-900">{p.strong}</strong>{p.after}
@@ -297,73 +608,107 @@ const pageSchema = JSON.stringify({
               ))}
             </div>
 
-            <figure class="mt-10 flex flex-col gap-5 rounded-[1.75rem] border border-accent/15 bg-champagne-pale/40 p-6 sm:flex-row sm:items-center md:p-7" data-reveal style="--d:.2s">
-              <img src={orthodontist.image} alt={`${orthodontist.name}, ${t(orthodontist.role)}`} width="80" height="80" class="h-20 w-20 shrink-0 rounded-2xl object-cover ring-4 ring-white" loading="lazy" decoding="async" />
+            <figure class="mt-10 flex flex-col gap-5 rounded-[1.75rem] border border-accent/15 bg-champagne-pale/40 p-6 sm:flex-row sm:items-start md:p-7" data-reveal style="--d:.2s">
+              <div class="shrink-0">
+                <Picture
+                  src={marta.image}
+                  webp={[{ src: '/img/equipo/marta-oteo-zaccagnini-480.webp', w: 480 }]}
+                  sizes="96px"
+                  alt={copy.approach.photoAlt}
+                  width={96}
+                  height={96}
+                  class="h-24 w-24 rounded-2xl object-cover object-top ring-4 ring-white"
+                />
+              </div>
               <figcaption>
-                <p class="text-[15px] leading-relaxed text-slate-700">{t('ortodoncia.philosophy.warning')}</p>
+                <p class="text-[15px] leading-relaxed text-slate-700">{copy.approach.doctor}</p>
                 <p class="mt-3 text-sm">
-                  <span class="font-semibold text-ink-900">{orthodontist.name}</span>
-                  <span class="text-slate-500"> · {t(orthodontist.role)}</span>
+                  <span class="font-semibold text-ink-900">{martaName}</span>
+                  <span class="text-slate-500"> · {t('role.marta')}</span>
                 </p>
-                <a href={pathFor('team', lang)} class="prose-link mt-2 inline-block text-sm">{t('team.cta')}</a>
+                <ul class="mt-3 flex flex-wrap gap-2">
+                  {(['cred.marta.2', 'cred.marta.3'] as const).map((key) => (
+                    <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-accent/10">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#88664E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z" /><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11" /></svg>
+                      {t(key)}
+                    </li>
+                  ))}
+                </ul>
+                <a href={pathFor('team', lang)} class="prose-link mt-3 inline-block text-sm">{t('team.cta')}</a>
               </figcaption>
             </figure>
           </div>
 
-          <!-- Digital simulation -->
+          <!-- Digital simulation: the teeth move from the starting to the planned position -->
           <div class="lg:col-span-6" data-reveal="right">
             <figure class="relative overflow-hidden rounded-[2rem] bg-sand p-6 ring-1 ring-ink-900/5 md:p-8">
               <div class="flex items-center justify-between gap-4">
                 <div>
-                  <p class="eyebrow">{copy.simulation}</p>
+                  <p class="eyebrow">{copy.sim.eyebrow}</p>
                   <p class="font-display mt-2 text-2xl text-ink-900 md:text-3xl">
-                    {t('ortodoncia.hero.title')} <span class="italic text-bronze">{t('ortodoncia.hero.title.italic')}</span>
+                    {copy.sim.title} <span class="italic text-bronze">{copy.sim.accent}</span>
                   </p>
                 </div>
-                <span class="font-display shrink-0 rounded-full bg-white px-3.5 py-1.5 text-sm italic text-accent shadow-[var(--shadow-soft)]">3D</span>
+                <span class="font-display shrink-0 rounded-full bg-white px-3.5 py-1.5 text-sm italic text-accent shadow-[var(--shadow-soft)]">{copy.sim.badge}</span>
               </div>
 
               <div class="mt-6 rounded-[1.5rem] bg-white ring-1 ring-ink-900/5" aria-hidden="true">
-                <svg viewBox="0 0 520 268" class="block h-auto w-full" fill="none">
+                <svg viewBox="0 0 520 268" class="orto-sim block h-auto w-full" fill="none">
                   <defs>
                     <pattern id="orto-canvas" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#7A5B43" stroke-opacity=".07" /></pattern>
-                    <linearGradient id="orto-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E4F5F6" /></linearGradient>
-                    <linearGradient id="orto-gum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E8DD" stop-opacity=".2" /><stop offset=".55" stop-color="#FFC9D2" /><stop offset="1" stop-color="#FFB3C0" /></linearGradient>
+                    <linearGradient id="orto-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#F2EDE6" /></linearGradient>
+                    <linearGradient id="orto-gum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E8DD" stop-opacity=".25" /><stop offset=".55" stop-color="#E9D6C4" /><stop offset="1" stop-color="#DCC0A6" /></linearGradient>
                   </defs>
                   <rect width="520" height="268" fill="url(#orto-canvas)" />
                   <path d="M260 12V222" stroke="#7A5B43" stroke-opacity=".25" stroke-dasharray="3 6" />
                   <g transform="translate(260 96) scale(1.42)">
-                    {arch.map((a) => (
-                      <path d={a.d} transform={`translate(${a.x} ${a.y}) scale(${a.s})`} fill="url(#orto-enamel)" stroke="#7A5B43" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+                    {arch.map((a, i) => (
+                      <path
+                        d={a.d}
+                        class="orto-sim-tooth"
+                        transform={`translate(${a.x} ${a.y}) scale(${a.s})`}
+                        style={`--cx:${crooked[i].x};--cy:${crooked[i].y};--cr:${crooked[i].r};--ax:${a.x};--ay:${a.y};--s:${a.s}`}
+                        fill="url(#orto-enamel)"
+                        stroke="#7A5B43"
+                        stroke-width="1.6"
+                        vector-effect="non-scaling-stroke"
+                      />
                     ))}
                     <path d={GUM} fill="url(#orto-gum)" />
                     <path d={GUM_EDGE} stroke="#88664E" stroke-opacity=".6" stroke-width="1.1" pathLength="1" class="draw-me" />
                     {arch.map((a, i) => (
-                      <path d={a.d} transform={`translate(${crooked[i].x} ${crooked[i].y}) rotate(${crooked[i].r}) scale(${a.s})`} stroke="#1D2125" stroke-opacity=".38" stroke-width="1.3" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+                      <path d={a.d} transform={`translate(${crooked[i].x} ${crooked[i].y}) rotate(${crooked[i].r}) scale(${a.s})`} stroke="#1D2125" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
                     ))}
                     <path d="M-130 56Q0 80 130 56" stroke="#88664E" stroke-width="1.5" stroke-linecap="round" pathLength="1" class="draw-me" style="--dd:.6s" />
-                    <path d="M-128-6V14M-132 9.5l4 4.5 4-4.5" stroke="#88664E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw-me" style="--dd:1s" />
                   </g>
+                  <!-- treatment timeline, in step with the teeth -->
                   <g transform="translate(60 244)">
                     <path d="M0 0H400" stroke="#1D2125" stroke-opacity=".1" stroke-width="2" />
-                    <path d="M0 0H400" stroke="#7A5B43" stroke-width="2.4" stroke-linecap="round" pathLength="1" class="draw-me" style="--dd:.4s" />
+                    <path d="M0 0H400" class="orto-sim-progress" stroke="#7A5B43" stroke-width="2.4" stroke-linecap="round" pathLength="1" />
                     <circle r="7" fill="#7A5B43" />
                     <circle cx="200" r="7" fill="#fff" stroke="#7A5B43" stroke-width="2" />
                     <circle cx="400" r="7" fill="#fff" stroke="#88664E" stroke-width="2" />
                     <circle cx="400" r="2.6" fill="#88664E" />
+                    <g class="orto-sim-marker">
+                      <circle r="11" fill="#88664E" fill-opacity=".18" />
+                      <rect x="-4" y="-4" width="8" height="8" rx="1.2" fill="#88664E" transform="rotate(45)" />
+                    </g>
                   </g>
                 </svg>
               </div>
 
               <ol class="mt-4 grid grid-cols-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
-                {copy.phases.map((phase, i) => (
+                {copy.sim.phases.map((phase, i) => (
                   <li class:list={[i === 0 ? 'text-left' : i === 1 ? 'text-center' : 'text-right', i === 2 && 'text-bronze-deep']}>{phase}</li>
                 ))}
               </ol>
 
-              <figcaption class="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-ink-900/[0.07] pt-5 text-sm text-slate-600">
-                <span class="inline-flex items-center gap-2"><svg width="26" height="10" aria-hidden="true"><path d="M1 5h24" stroke="#1D2125" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="4 3" /></svg>{copy.before}</span>
-                <span class="inline-flex items-center gap-2"><svg width="26" height="10" aria-hidden="true"><path d="M1 5h24" stroke="#7A5B43" stroke-width="2" /></svg>{copy.after}</span>
+              <figcaption class="mt-5 border-t border-ink-900/[0.07] pt-5">
+                <p class="text-[15px] leading-relaxed text-slate-600">{copy.sim.note}</p>
+                <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+                  <span class="inline-flex items-center gap-2"><svg width="26" height="10" aria-hidden="true"><path d="M1 5h24" stroke="#1D2125" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="4 3" /></svg>{copy.sim.before}</span>
+                  <span class="inline-flex items-center gap-2"><svg width="26" height="10" aria-hidden="true"><path d="M1 5h24" stroke="#7A5B43" stroke-width="2" /></svg>{copy.sim.after}</span>
+                </p>
               </figcaption>
             </figure>
           </div>
@@ -371,19 +716,19 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <!-- Common problems -->
+    <!-- Common bite problems -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <GeoFrames seed={52} color="teal" class="pointer-events-none absolute -left-12 top-16 h-[260px] w-auto opacity-[0.09]" />
+      <GeoFrames seed={52} color="bronze" class="pointer-events-none absolute -left-12 top-16 h-[260px] w-auto opacity-[0.09]" />
       <div class="container-k relative">
-        <SectionHeading eyebrow={t('ortodoncia.problems.badge')} title={t('ortodoncia.problems.title')} align="center">
-          <p class="font-display mx-auto mt-6 max-w-2xl text-2xl italic leading-snug text-bronze-deep md:text-[1.75rem]">{unquote(t('ortodoncia.problems.quote'))}</p>
+        <SectionHeading eyebrow={copy.problems.eyebrow} title={copy.problems.title} accent={copy.problems.accent} align="center">
+          <p class="font-display mx-auto mt-6 max-w-2xl text-2xl italic leading-snug text-bronze-deep md:text-[1.75rem]">{copy.problems.quote}</p>
         </SectionHeading>
 
         <ul class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {problems.map((p, i) => (
             <li class="surface-card group flex flex-col p-6 md:p-7" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
-              <div class="relative flex h-40 items-center justify-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(160deg,#EAF8F9_0%,#FFFFFF_100%)] ring-1 ring-accent/10">
-                <span class="font-display absolute left-4 top-3 text-sm italic text-bronze">{String(i + 1).padStart(2, '0')}</span>
+              <div class="relative flex h-40 items-center justify-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(160deg,#F3E8DD_0%,#FAF8F5_55%,#FFFFFF_100%)] ring-1 ring-accent/10">
+                <span class="font-display absolute left-4 top-3 text-sm italic text-bronze">{pad(i + 1)}</span>
                 <svg viewBox="0 0 120 90" class="h-32 w-auto text-accent transition-transform duration-700 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.art} />
               </div>
               <h3 class="mt-6 font-sans text-xl font-semibold tracking-tight">{p.title}</h3>
@@ -394,7 +739,7 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <!-- Orthodontic study (dark) -->
+    <!-- Orthodontic assessment (dark) -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
       <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
       <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
@@ -407,32 +752,29 @@ const pageSchema = JSON.stringify({
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('ortodoncia.study.badge')} title={t('ortodoncia.study.title')} tone="dark" />
+            <SectionHeading eyebrow={copy.study.eyebrow} title={copy.study.title} accent={copy.study.accent} tone="dark" />
 
             <ul class="mt-10 space-y-4" data-reveal style="--d:.1s">
-              <li class="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-accent">
-                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" /><path d="M19 13c-2.6 0-4.7 2-4.7 5 0 3 1.5 4.6 2.1 7.8.5 2.9.9 6.4 2.9 6.4 1.9 0 1.9-3.3 2.7-5.6.3-1.1.9-1.7 1.6-1.7s1.3.6 1.6 1.7c.8 2.3.8 5.6 2.7 5.6 2 0 2.4-3.5 2.9-6.4.6-3.2 2.1-4.8 2.1-7.8 0-3-2.1-5-4.7-5-2 0-2.9 1-4.6 1S21 13 19 13Z" /><path d="M8 24h32" stroke="#88664E" /></svg>
-                </span>
-                <div>
-                  <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{t('ortodoncia.study.tech.title')}</h3>
-                  <p class="mt-1 text-white/70">{t('ortodoncia.study.tech.desc')}</p>
-                </div>
-              </li>
-              <li class="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-accent">
-                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 4c7 2 11 8 11 15l5 7.5-3.4 1.5.9 3.6-2.2 1 .4 3.6c0 2.6-2.4 3.6-5.6 3.1l-3.6-.6V44" /><circle cx="15" cy="22" r="3.4" stroke="#88664E" /><path d="M15 25.4c0 5 1.6 8.4 5.5 10.2" stroke-opacity=".5" /><path d="M6 10v28" stroke-dasharray="2 4" stroke-opacity=".45" /></svg>
-                </span>
-                <div>
-                  <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{t('ortodoncia.study.harmony.title')}</h3>
-                  <p class="mt-1 text-white/70">{t('ortodoncia.study.harmony.desc')}</p>
-                </div>
-              </li>
+              {copy.study.items.map((item, i) => (
+                <li class="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-accent">
+                    {i === 0 ? (
+                      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14V8a3 3 0 0 1 3-3h6M34 5h6a3 3 0 0 1 3 3v6M43 34v6a3 3 0 0 1-3 3h-6M14 43H8a3 3 0 0 1-3-3v-6" /><path d="M19 13c-2.6 0-4.7 2-4.7 5 0 3 1.5 4.6 2.1 7.8.5 2.9.9 6.4 2.9 6.4 1.9 0 1.9-3.3 2.7-5.6.3-1.1.9-1.7 1.6-1.7s1.3.6 1.6 1.7c.8 2.3.8 5.6 2.7 5.6 2 0 2.4-3.5 2.9-6.4.6-3.2 2.1-4.8 2.1-7.8 0-3-2.1-5-4.7-5-2 0-2.9 1-4.6 1S21 13 19 13Z" /><path d="M8 24h32" stroke="#88664E" /></svg>
+                    ) : (
+                      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 4c7 2 11 8 11 15l5 7.5-3.4 1.5.9 3.6-2.2 1 .4 3.6c0 2.6-2.4 3.6-5.6 3.1l-3.6-.6V44" /><circle cx="15" cy="22" r="3.4" stroke="#88664E" /><path d="M15 25.4c0 5 1.6 8.4 5.5 10.2" stroke-opacity=".5" /><path d="M6 10v28" stroke-dasharray="2 4" stroke-opacity=".45" /></svg>
+                    )}
+                  </span>
+                  <div>
+                    <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{item.title}</h3>
+                    <p class="mt-1 text-white/70">{item.desc}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
 
             <div class="mt-10" data-reveal style="--d:.15s">
-              <a href="#appointment" class="btn btn-bronze shine-effect">
-                {t('ortodoncia.study.cta')}
+              <a href="#appointment" class="btn btn-bronze shine-effect" data-reason={t('form.reason.ortho')}>
+                {copy.study.cta}
                 <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
             </div>
@@ -447,8 +789,11 @@ const pageSchema = JSON.stringify({
                     <linearGradient id="orto-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A27E" stop-opacity="0" /><stop offset="1" stop-color="#C9A27E" stop-opacity=".22" /></linearGradient>
                   </defs>
                   <rect width="400" height="430" fill="url(#orto-ceph-grid)" />
-                  <rect y="236" width="400" height="34" fill="url(#orto-scan)" />
-                  <path d="M0 270H400" stroke="#C9A27E" stroke-opacity=".6" />
+                  <!-- scanning band sweeping over the profile -->
+                  <g class="orto-scan" transform="translate(0 236)">
+                    <rect width="400" height="34" fill="url(#orto-scan)" />
+                    <path d="M0 34H400" stroke="#C9A27E" stroke-opacity=".6" />
+                  </g>
                   <!-- skeletal tracing -->
                   <g stroke="#FFFFFF" stroke-opacity=".32" stroke-width="1.3" stroke-dasharray="3 4">
                     <path d="M70 176C78 112 128 60 200 44C234 37 254 60 258 100C260 122 256 140 256 156" />
@@ -463,7 +808,7 @@ const pageSchema = JSON.stringify({
                     <path d="M274 262 292 304 284 304Z" fill="#F3E9DE" fill-opacity=".85" />
                     <path d="M268 336 288 300 280 298Z" fill="#F3E9DE" fill-opacity=".6" />
                   </g>
-                  <!-- soft-tissue profile + cephalometric planes (drawn on reveal) -->
+                  <!-- soft-tissue profile + reference planes (drawn on reveal) -->
                   <path d="M236 22C254 52 270 92 274 130C275 142 270 152 270 160C284 186 312 214 330 232C333 238 328 244 318 246L298 254C302 264 308 272 306 282C304 290 296 293 294 297C300 301 304 307 302 315C300 325 288 331 286 339C292 353 302 365 300 379C296 397 280 405 262 407C242 409 222 407 206 414" stroke="#D4B08F" stroke-width="2" pathLength="1" class="draw-me" />
                   <g stroke="#E2C9AD" stroke-width="1.4">
                     <path d="M146 182 256 156" pathLength="1" class="draw-me" style="--dd:.5s" />
@@ -473,10 +818,11 @@ const pageSchema = JSON.stringify({
                   </g>
                   <path d="M150 297 320 283" stroke="#88664E" stroke-width="1.4" pathLength="1" class="draw-me" style="--dd:1.2s" />
                   <path d="M261.8 181.3A26 26 0 0 1 230.7 162" stroke="#88664E" stroke-width="1.8" pathLength="1" class="draw-me" style="--dd:1.4s" />
-                  {landmarks.map((l) => (
+                  {landmarks.map((l, i) => (
                     <g>
+                      <circle cx={l.x} cy={l.y} r="7" fill="#C9A27E" fill-opacity=".25" class="orto-landmark-pulse" style={`animation-delay:${-i * 0.45}s`} />
                       <circle cx={l.x} cy={l.y} r="4" fill="#1D2125" stroke="#E2C9AD" stroke-width="1.6" />
-                      <text x={l.x + l.dx} y={l.y + l.dy} fill="#E2C9AD" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing=".04em">{l.label}</text>
+                      <text x={l.x + l.dx} y={l.y + l.dy} fill="#E2C9AD" font-family="Manrope, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing=".04em">{l.label}</text>
                     </g>
                   ))}
                   <g stroke="#E2C9AD" stroke-opacity=".7" stroke-width="1.6">
@@ -487,75 +833,105 @@ const pageSchema = JSON.stringify({
 
               <figure class="mt-8">
                 <svg class="h-6 w-8 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-                <blockquote class="font-display mt-4 text-lg italic leading-relaxed text-white/85 md:text-xl">{unquote(t('ortodoncia.study.quote'))}</blockquote>
-                <figcaption class="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{t('ortodoncia.study.team')}</figcaption>
+                <blockquote class="font-display mt-4 text-lg italic leading-relaxed text-white/85 md:text-xl">{t('quote.marta')}</blockquote>
+                <figcaption class="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{martaName}</figcaption>
               </figure>
             </div>
           </div>
         </div>
+
+        <div class="mt-20 border-t border-white/10 pt-14 md:mt-24 md:pt-16">
+          <p class="eyebrow eyebrow-light mb-10" data-reveal>{copy.study.stepsEyebrow}</p>
+          <ProcessSteps steps={[...copy.study.steps]} tone="dark" />
+        </div>
       </div>
     </section>
 
-    <!-- Types of orthodontics -->
+    <!-- Techniques: Invisalign and braces -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
-        <SectionHeading eyebrow={t('ortodoncia.options.badge')} title={t('ortodoncia.options.title')} description={t('ortodoncia.options.subtitle')} split />
+        <SectionHeading eyebrow={copy.options.eyebrow} title={copy.options.title} accent={copy.options.accent} description={copy.options.desc} split />
 
         <div class="mt-14 grid gap-6 md:grid-cols-2">
           {options.map((o, i) => (
             <article class="surface-card glow-border group flex flex-col overflow-hidden !rounded-[2rem]" data-reveal style={`--d:${i * 0.1}s`}>
-              <div class:list={['relative px-6 pt-8 md:px-10', o.key === 'aligner' ? 'bg-[linear-gradient(160deg,#D5F6F8_0%,#F3FCFC_55%,#FFFFFF_100%)]' : 'bg-[linear-gradient(160deg,#FFE4E8_0%,#FBF8F4_55%,#FFFFFF_100%)]']} aria-hidden="true">
-                <span class="font-display absolute left-6 top-5 text-sm italic text-bronze md:left-10">{String(i + 1).padStart(2, '0')}</span>
-                <svg viewBox="0 0 360 200" class="mx-auto block h-auto w-full max-w-[400px] transition-transform duration-700 group-hover:-translate-y-1" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                  <defs>
-                    <linearGradient id={`orto-opt-enamel-${o.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#EDF5F6" /></linearGradient>
-                    <linearGradient id={`orto-opt-gum-${o.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECDCCB" stop-opacity=".3" /><stop offset=".6" stop-color="#F9B6C2" /><stop offset="1" stop-color="#F49AAA" /></linearGradient>
-                    <linearGradient id={`orto-metal-${o.key}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F5F8" /><stop offset="1" stop-color="#8D9DAB" /></linearGradient>
-                  </defs>
-                  <ellipse cx="180" cy="186" rx="130" ry="7" fill="#1D2125" fill-opacity=".06" />
-                  <g transform="translate(180 72)">
-                    {arch.map((a) => (
-                      <path d={a.d} transform={`translate(${a.x} ${a.y}) scale(${a.s})`} fill={`url(#orto-opt-enamel-${o.key})`} stroke="#1D2125" stroke-opacity=".22" stroke-width="1.4" vector-effect="non-scaling-stroke" />
-                    ))}
-                    <path d={GUM} fill={`url(#orto-opt-gum-${o.key})`} />
-                    <path d={GUM_EDGE} stroke="#88664E" stroke-opacity=".6" stroke-width="1.4" />
-                    {o.key === 'aligner' ? (
-                      <>
-                        {arch.map((a) => (
-                          <path d={a.d} transform={`translate(${a.x} ${a.y + 3}) scale(${a.s * 1.07})`} fill="#C9A27E" fill-opacity=".16" stroke="#7A5B43" stroke-opacity=".7" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-                        ))}
-                        <path d={GUM_EDGE} transform="translate(0 4)" stroke="#7A5B43" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="3 3" />
-                        <path d="M0 104V86M-6 92l6-6 6 6" stroke="#88664E" stroke-width="2.2" />
-                        <path d="M118 -24l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4Z" fill="#C9A27E" class="animate-twinkle" />
-                        <path d="M-128 82l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6Z" fill="#88664E" class="animate-twinkle" style="animation-delay:-1.4s" />
-                      </>
-                    ) : (
-                      <>
-                        <path d="M-126 31Q0 43 126 31" stroke="#1D2125" stroke-opacity=".25" stroke-width="3.4" transform="translate(0 1.2)" />
-                        <path d="M-126 31Q0 43 126 31" stroke="#5E7183" stroke-width="2.2" />
-                        {brackets.map((b, j) => (
-                          <g transform={`translate(${b.x} ${b.y})`}>
-                            <rect x="-9" y="-8" width="18" height="16" rx="3.5" fill={`url(#orto-metal-${o.key})`} stroke="#1D2125" stroke-opacity=".35" />
-                            <path d="M-9 0h18" stroke="#1D2125" stroke-opacity=".4" />
-                            <path d="M-3.5-8v16M3.5-8v16" stroke="#1D2125" stroke-opacity=".18" />
-                            {(j === 2 || j === 3) && <rect x="-11.5" y="-10.5" width="23" height="21" rx="6" stroke="#88664E" stroke-width="2" />}
-                          </g>
-                        ))}
-                      </>
-                    )}
-                  </g>
-                </svg>
+              <div class="relative overflow-hidden">
+                <Picture
+                  src={o.photo.src}
+                  webp={[
+                    { src: o.photo.src.replace('.jpg', '-640.webp'), w: 640 },
+                    { src: o.photo.src.replace('.jpg', '.webp'), w: o.photo.w },
+                  ]}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  alt={o.alt}
+                  width={o.photo.w}
+                  height={o.photo.h}
+                  class={`aspect-[16/10] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.03] ${o.photo.pos}`}
+                />
+                <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(29,33,37,0.28)_0%,transparent_38%)]" aria-hidden="true"></div>
+                <span class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-900 shadow-[var(--shadow-soft)] backdrop-blur-md md:left-7 md:top-6">
+                  <span class="font-display text-sm normal-case italic tracking-normal text-bronze">{pad(i + 1)}</span>
+                  {o.tag}
+                </span>
               </div>
 
-              <div class="flex flex-1 flex-col p-7 md:p-10">
-                <h3 class="text-2xl text-ink-900 md:text-[1.75rem]">{o.title}</h3>
+              <div class="relative flex flex-1 flex-col p-7 md:p-10">
+                <!-- Line drawing of the appliance, overlapping the photo -->
+                <div class="absolute -top-12 right-4 w-[44%] max-w-[250px] rounded-2xl bg-white p-1.5 shadow-[var(--shadow-elevated)] ring-1 ring-ink-900/5 md:-top-24 md:right-8 md:w-[42%]" aria-hidden="true">
+                  <svg viewBox="30 0 300 196" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                      <linearGradient id={`orto-opt-bg-${o.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E8DD" /><stop offset="1" stop-color="#FFFFFF" /></linearGradient>
+                      <linearGradient id={`orto-opt-enamel-${o.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#F2EDE6" /></linearGradient>
+                      <linearGradient id={`orto-opt-gum-${o.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E8DD" stop-opacity=".3" /><stop offset=".6" stop-color="#E9D6C4" /><stop offset="1" stop-color="#DCC0A6" /></linearGradient>
+                      <linearGradient id={`orto-metal-${o.key}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F7F6" /><stop offset="1" stop-color="#8F969C" /></linearGradient>
+                    </defs>
+                    <rect x="30" width="300" height="196" rx="14" fill={`url(#orto-opt-bg-${o.key})`} />
+                    <ellipse cx="180" cy="180" rx="120" ry="6" fill="#1D2125" fill-opacity=".06" />
+                    <g transform="translate(180 64)">
+                      {arch.map((a) => (
+                        <path d={a.d} transform={`translate(${a.x} ${a.y}) scale(${a.s})`} fill={`url(#orto-opt-enamel-${o.key})`} stroke="#1D2125" stroke-opacity=".22" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+                      ))}
+                      <path d={GUM} fill={`url(#orto-opt-gum-${o.key})`} />
+                      <path d={GUM_EDGE} stroke="#88664E" stroke-opacity=".6" stroke-width="1.4" />
+                      {o.key === 'aligner' ? (
+                        <>
+                          <g class="orto-aligner">
+                            {arch.map((a) => (
+                              <path d={a.d} transform={`translate(${a.x} ${a.y + 3}) scale(${a.s * 1.07})`} fill="#C9A27E" fill-opacity=".16" stroke="#7A5B43" stroke-opacity=".7" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+                            ))}
+                            <path d={GUM_EDGE} transform="translate(0 4)" stroke="#7A5B43" stroke-opacity=".6" stroke-width="1.3" stroke-dasharray="3 3" />
+                          </g>
+                          <path d="M118 -24l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4Z" fill="#C9A27E" class="animate-twinkle" />
+                          <path d="M-128 82l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6Z" fill="#88664E" class="animate-twinkle" style="animation-delay:-1.4s" />
+                        </>
+                      ) : (
+                        <>
+                          <path d="M-126 31Q0 43 126 31" stroke="#1D2125" stroke-opacity=".25" stroke-width="3.4" transform="translate(0 1.2)" />
+                          <path d="M-126 31Q0 43 126 31" stroke="#6B7278" stroke-width="2.2" />
+                          <path d="M-126 31Q0 43 126 31" class="orto-glint" stroke="#FFFFFF" stroke-width="2.2" pathLength="1" />
+                          {brackets.map((b, j) => (
+                            <g transform={`translate(${b.x} ${b.y})`}>
+                              <rect x="-9" y="-8" width="18" height="16" rx="3.5" fill={`url(#orto-metal-${o.key})`} stroke="#1D2125" stroke-opacity=".35" />
+                              <path d="M-9 0h18" stroke="#1D2125" stroke-opacity=".4" />
+                              <path d="M-3.5-8v16M3.5-8v16" stroke="#1D2125" stroke-opacity=".18" />
+                              {(j === 2 || j === 3) && <rect x="-11.5" y="-10.5" width="23" height="21" rx="6" stroke="#88664E" stroke-width="2" />}
+                            </g>
+                          ))}
+                        </>
+                      )}
+                    </g>
+                  </svg>
+                </div>
+
+                <h3 class="text-3xl text-ink-900 md:text-[2.1rem]">{o.title}</h3>
+                <p class="font-display mt-1 text-xl italic text-accent">{o.subtitle}</p>
                 <p class="mt-3 text-[15px] leading-relaxed text-slate-600 md:text-base">{o.desc}</p>
                 {o.key === 'brackets' && (
                   <ul class="mt-5 flex flex-wrap gap-2">
-                    {finishes.map((f) => (
+                    {copy.options.brackets.finishes.map((label, j) => (
                       <li class="inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white px-3 py-1.5 text-xs font-medium text-slate-600">
-                        <span class="h-3.5 w-3.5 rounded-[4px] ring-1 ring-ink-900/15" style={`background:linear-gradient(135deg,${f.from},${f.to})`} aria-hidden="true"></span>
-                        {f.label}
+                        <span class="h-3.5 w-3.5 rounded-[4px] ring-1 ring-ink-900/15" style={`background:linear-gradient(135deg,${finishes[j].from},${finishes[j].to})`} aria-hidden="true"></span>
+                        {label}
                       </li>
                     ))}
                   </ul>
@@ -563,7 +939,7 @@ const pageSchema = JSON.stringify({
                 <div class="mt-auto pt-7">
                   <p class="flex gap-3 rounded-2xl bg-sand p-5 text-[15px] leading-relaxed text-slate-700">
                     <svg class="mt-0.5 shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="m7.8 12.3 2.8 2.8 5.6-5.8" stroke="#88664E" /></svg>
-                    <span>{o.advantage.label && <strong class="font-semibold text-ink-900">{o.advantage.label}: </strong>}{o.advantage.text}</span>
+                    <span><strong class="font-semibold text-ink-900">{copy.options.advantage}: </strong>{o.advantage}</span>
                   </p>
                 </div>
               </div>
@@ -571,9 +947,14 @@ const pageSchema = JSON.stringify({
           ))}
         </div>
 
+        <p class="mt-8 flex items-start justify-center gap-3 text-center text-[15px] text-slate-500" data-reveal>
+          <svg class="mt-0.5 shrink-0 text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7v5.2l3.2 2" stroke="#88664E" /></svg>
+          {copy.options.duration}
+        </p>
+
         <!-- Contextual internal links -->
         <div class="mt-14" data-reveal>
-          <p class="eyebrow">{copy.goodToKnow}</p>
+          <p class="eyebrow">{copy.tips.eyebrow}</p>
           <div class="mt-6 grid gap-4 md:grid-cols-3">
             {tips.map((tip, i) => (
               <a href={tip.href} class="group flex items-start gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/25 hover:bg-white hover:shadow-[var(--shadow-soft)]" data-reveal style={`--d:${i * 0.08}s`}>
@@ -581,7 +962,7 @@ const pageSchema = JSON.stringify({
                   {tip.icon ? (
                     <TreatmentIcon name={tip.icon} size={28} strokeWidth={1.8} />
                   ) : (
-                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18" /><path d="M30.5 16.6a9.5 9.5 0 1 0 0 14.8" /><path d="M13 21.5h12M13 26.5h12" stroke="#88664E" /></svg>
+                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4" /><path d="M16 15h16M16 21h16M16 27h9" /><path d="m27 34 3 3 6-6.5" stroke="#88664E" /></svg>
                   )}
                 </span>
                 <span>
@@ -598,11 +979,49 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <div class="bg-white pb-10 md:pb-14">
+    <!-- No age limit: a technique for every stage of life -->
+    <section class="section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={77} color="bronze" class="pointer-events-none absolute -right-10 top-10 hidden h-[260px] w-auto opacity-[0.1] md:block" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.ages.eyebrow} title={copy.ages.title} accent={copy.ages.accent} description={copy.ages.desc} split />
+
+        <div class="relative mt-16">
+          <!-- life line joining the four stages (desktop) -->
+          <div class="pointer-events-none absolute inset-x-0 top-8 hidden lg:block" aria-hidden="true">
+            <svg class="draw block h-px w-full" viewBox="0 0 100 2" preserveAspectRatio="none" data-reveal="fade">
+              <line x1="0" y1="1" x2="100" y2="1" stroke="#7A5B43" stroke-opacity=".3" stroke-width="2" pathLength="1" />
+            </svg>
+            <div class="orto-ages-runner absolute inset-x-0 top-0"><span class="absolute left-0 top-0 block h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[2px] bg-bronze shadow-[0_0_0_6px_rgba(136,102,78,0.15)]"></span></div>
+          </div>
+
+          <ol class="relative grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+            {ages.map((item, i) => (
+              <li class="relative flex flex-col rounded-[1.75rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/[0.06] lg:rounded-none lg:bg-transparent lg:p-0 lg:pr-10 lg:shadow-none lg:ring-0" data-reveal style={`--d:${i * 0.1}s`}>
+                <span class="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-white text-accent shadow-[var(--shadow-card)] ring-1 ring-accent/15">
+                  <span class="absolute inset-[-6px] rounded-full border border-dashed border-bronze/40" aria-hidden="true"></span>
+                  <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={item.icon} />
+                </span>
+                <p class="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{item.age}</p>
+                <h3 class="mt-2 font-sans text-xl font-semibold tracking-tight">{item.title}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{item.desc}</p>
+                {item.link && (
+                  <a href={item.link.href} class="link-u mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent" data-reason={item.link.reason}>
+                    {item.link.label}
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-white py-14 md:py-20">
       <CtaBand />
     </div>
 
-    <FaqSection eyebrow={t('ortodoncia.faq.badge')} title={t('ortodoncia.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="ortodoncia" />
 
@@ -611,3 +1030,139 @@ const pageSchema = JSON.stringify({
 
   <FooterInfo />
 </Layout>
+
+<script>
+  // Links that point at the appointment form pre-select the matching reason, when the form offers it.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-reason]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const select = document.getElementById('apt-reason') as HTMLSelectElement | null;
+      const wanted = link.dataset.reason?.trim().toLowerCase();
+      if (!select || !wanted) return;
+      const option = Array.from(select.options).find((o) => o.text.trim().toLowerCase() === wanted);
+      if (!option) return;
+      select.value = option.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+</script>
+
+<style>
+  /* Simulation: each tooth travels from its starting position to the planned one, holds, and the loop restarts. */
+  .orto-sim-tooth {
+    animation: orto-align 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes orto-align {
+    0%,
+    14% {
+      opacity: 1;
+      transform: translate(calc(var(--cx) * 1px), calc(var(--cy) * 1px)) rotate(calc(var(--cr) * 1deg)) scale(var(--s));
+    }
+    56%,
+    90% {
+      opacity: 1;
+      transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px)) rotate(0deg) scale(var(--s));
+    }
+    96% {
+      opacity: 0;
+      transform: translate(calc(var(--ax) * 1px), calc(var(--ay) * 1px)) rotate(0deg) scale(var(--s));
+    }
+    97% {
+      opacity: 0;
+      transform: translate(calc(var(--cx) * 1px), calc(var(--cy) * 1px)) rotate(calc(var(--cr) * 1deg)) scale(var(--s));
+    }
+    100% {
+      opacity: 1;
+      transform: translate(calc(var(--cx) * 1px), calc(var(--cy) * 1px)) rotate(calc(var(--cr) * 1deg)) scale(var(--s));
+    }
+  }
+  .orto-sim-progress {
+    stroke-dasharray: 1;
+    animation: orto-progress 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes orto-progress {
+    0%, 14% { stroke-dashoffset: 1; opacity: 1; }
+    56%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    96% { stroke-dashoffset: 0; opacity: 0; }
+    97% { stroke-dashoffset: 1; opacity: 0; }
+    100% { stroke-dashoffset: 1; opacity: 1; }
+  }
+  .orto-sim-marker {
+    animation: orto-marker 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes orto-marker {
+    0%, 14% { transform: translateX(0); opacity: 1; }
+    56% { transform: translateX(300px); opacity: 1; }
+    66%, 90% { transform: translateX(400px); opacity: 1; }
+    96% { transform: translateX(400px); opacity: 0; }
+    97% { transform: translateX(0); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+  }
+
+  /* Assessment drawing: a scanning band sweeps over the profile; landmarks pulse in turn. */
+  .orto-scan {
+    animation: orto-scan 6.5s ease-in-out infinite;
+  }
+  @keyframes orto-scan {
+    0% { transform: translateY(-34px); opacity: 0; }
+    12% { opacity: 1; }
+    88% { opacity: 1; }
+    100% { transform: translateY(400px); opacity: 0; }
+  }
+  .orto-landmark-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: orto-pulse 3.2s ease-out infinite;
+  }
+  @keyframes orto-pulse {
+    0% { transform: scale(0.6); opacity: 0.9; }
+    70%, 100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* Appliance insets: the aligner comes off and goes back on; light runs along the archwire. */
+  .orto-aligner {
+    animation: orto-lift 5s ease-in-out infinite;
+  }
+  @keyframes orto-lift {
+    0%, 35%, 100% { transform: translateY(0); opacity: 1; }
+    55%, 70% { transform: translateY(13px); opacity: 0.55; }
+  }
+  .orto-glint {
+    stroke-dasharray: 0.08 1.3;
+    stroke-dashoffset: 0.1;
+    opacity: 0.9;
+    animation: orto-glint 3.8s ease-in-out infinite;
+  }
+  @keyframes orto-glint {
+    0% { stroke-dashoffset: 0.1; }
+    65%, 100% { stroke-dashoffset: -1.05; }
+  }
+
+  /* Ages: a small bronze square walks along the life line. */
+  .orto-ages-runner {
+    animation: orto-run 10s linear infinite;
+  }
+  @keyframes orto-run {
+    0% { transform: translateX(0); opacity: 0; }
+    6% { opacity: 1; }
+    80% { opacity: 1; }
+    86%, 100% { transform: translateX(86%); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orto-sim-tooth,
+    .orto-sim-progress,
+    .orto-sim-marker,
+    .orto-scan,
+    .orto-landmark-pulse,
+    .orto-aligner,
+    .orto-glint,
+    .orto-ages-runner {
+      animation: none !important;
+    }
+    .orto-sim-progress { stroke-dasharray: none; }
+    .orto-sim-marker { transform: translateX(400px); }
+    .orto-landmark-pulse,
+    .orto-glint,
+    .orto-ages-runner { opacity: 0; }
+  }
+</style>

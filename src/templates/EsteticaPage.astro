@@ -8,101 +8,375 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
+import ZoomWhitening from '../components/clinical/ZoomWhitening.astro';
+import GumContour from '../components/clinical/GumContour.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
-import { TEAM } from '../data/team';
+import { member } from '../data/team';
+import { caseById } from '../data/cases';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Short UI labels that only exist on this page.
+const alvaro = member('alvaro');
+/** "Dr." is Spanish; British English uses "Dr" without a full stop. */
+const alvaroName = lang === 'en' ? alvaro.name.replace(/^Dra?\.\s*/, 'Dr ') : alvaro.name;
+
+// Everything this page says, in both languages. Facts come from oteodental.com.
 const copy = ({
   es: {
-    smileDesign: 'Diseño de sonrisa',
-    dsd: 'Diseño digital de la sonrisa',
-    golden: 'Proporción áurea',
-    arc: 'Arco de la sonrisa',
-    midline: 'Línea media',
-    enamel: 'Esmalte',
-    dentin: 'Dentina',
-    solutions: 'Soluciones',
-    goodToKnow: 'Bueno saberlo',
-    ortho: 'Si los espacios o los dientes torcidos son el origen, la ortodoncia invisible puede ser la opción más conservadora.',
-    lips: 'Los labios enmarcan la sonrisa: complétala con un tratamiento de ácido hialurónico.',
-    budget: 'Consulta nuestros precios y las opciones de financiación para tu tratamiento estético.',
+    meta: {
+      title: 'Estética dental y carillas en Alcorcón | Oteo Dental',
+      description:
+        'Carillas de porcelana y composite, blanqueamiento Zoom en una sesión y Digital Smile Design en Alcorcón, con el Dr. Álvaro Oteo, Máster en Estética (UCM).',
+      ogAlt: 'Sonrisa natural tras un tratamiento de estética dental en Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Dr. Álvaro Oteo · Máster en Odontología Estética (UCM)',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Carillas de porcelana y de composite, blanqueamiento Zoom y Digital Smile Design. Diseñamos tu nueva sonrisa en digital, la ves antes de empezar y la llevamos a tu boca con el mínimo desgaste posible.',
+      highlights: ['Ves el resultado antes de empezar', 'Blanqueamiento Zoom en una sesión', 'Carillas de porcelana y composite'],
+    },
+    design: {
+      eyebrow: 'Diseño de sonrisa',
+      title: 'Una sonrisa bonita, sana',
+      accent: 'y, sobre todo, tuya',
+      p1: 'La estética dental reúne todos los tratamientos que hacen que tu sonrisa luzca bonita y saludable: desde un sencillo recontorneado de los bordes o un blanqueamiento hasta carillas o coronas de disilicato de litio.',
+      p2: 'No buscamos una sonrisa de catálogo, sino la tuya en su mejor versión: proporciones que encajen con tu cara, un color natural y un resultado tan bien integrado que nadie note que te has hecho nada.',
+      dsdTitle: 'Digital Smile Design: ves tu sonrisa antes de empezar',
+      dsdDesc:
+        'Con un software de planificación diseñamos tu nueva sonrisa a partir de tus fotografías y del escáner intraoral. Así ves el resultado final antes de tocar un solo diente; después trasladamos ese diseño a tu boca para que se integre a la perfección.',
+      steps: [
+        { title: 'Fotografías y escáner', desc: 'Registramos tu sonrisa, tu cara y tu mordida.' },
+        { title: 'Diseño digital', desc: 'Proporciones, línea media y arco de la sonrisa, a tu medida.' },
+        { title: 'Lo ves y decides', desc: 'Revisamos juntos el diseño antes de empezar.' },
+      ],
+      figure: 'Digital Smile Design',
+      floatTop: 'Ves el resultado',
+      floatBottom: 'antes de empezar',
+      golden: 'Proporción áurea',
+      arc: 'Arco de la sonrisa',
+      midline: 'Línea media',
+      photoAlt: 'Planificación con Digital Smile Design de la sonrisa de un paciente de Oteo Dental en Alcorcón',
+      photoCaption: 'Planificación digital real de un caso',
+      specialistEyebrow: 'Responsable de estética dental',
+      specialistAlt: 'Dr. Álvaro Oteo Zaccagnini, responsable de estética dental de Oteo Dental en Alcorcón',
+    },
+    statement: {
+      quote: 'Nuestro objetivo es que nadie note que llevas carillas: que sean totalmente naturales y aporten a tu sonrisa la estética que siempre habías soñado.',
+      tag: 'Carillas de porcelana · caso real',
+    },
+    whitening: {
+      eyebrow: 'Blanqueamiento dental',
+      title: 'Blanqueamiento Zoom',
+      accent: 'en una sola sesión',
+      desc: 'Usamos el sistema <strong>Zoom</strong>: un gel que libera oxígeno y que, activado con una lámpara de diodos (LED), elimina las manchas y los pigmentos del <strong>interior del diente</strong>. Suele ser indoloro y no daña el esmalte, porque no lleva sustancias erosivas.',
+      sessionTitle: 'Así es la sesión',
+      sessionSubtitle: 'Alrededor de una hora en la clínica.',
+      steps: [
+        'Fotografiamos tu tono de partida para poder comparar',
+        '45 minutos de gel activado con la lámpara Zoom',
+        'Comparamos el resultado con las fotografías iniciales',
+        'Si hace falta, férulas a medida para casa: 2 o 3 noches, solo para dormir',
+      ],
+      diagram: { before: 'Tono inicial', after: 'Tono final', light: 'LUZ LED · 45 MIN' },
+      photoAlt: 'Sonrisa blanca y natural después de un blanqueamiento dental Zoom en Oteo Dental',
+      photoCaption: 'Un blanco natural, no artificial',
+      enamelTitle: 'Tu esmalte, intacto',
+      enamelDesc: 'El gel actúa sobre los pigmentos del interior del diente, sin sustancias erosivas.',
+      casesEyebrow: 'Casos reales',
+      casesTitle: 'Lo más importante es saber de dónde partimos',
+      casesAccent: 'y hasta dónde podemos llegar',
+    },
+    veneers: {
+      eyebrow: 'Carillas dentales',
+      title: 'Carillas tan naturales',
+      accent: 'que nadie las notará',
+      lead: 'Láminas muy finas que se colocan sobre el diente para corregir su forma, su color o su posición de manera rápida y eficaz.',
+      porcelain: {
+        badge: 'Definitivas',
+        title: 'Carillas de porcelana',
+        desc: 'Se adhieren solo a la cara visible del diente, así que apenas lo desgastan. Son la solución para dientes deteriorados por empastes, ligeramente descolocados, con manchas profundas u oscuros: rápida, eficaz y definitiva.',
+        feature: 'Elaboradas por uno de los mejores laboratorios de España',
+        alt: 'Sonrisa con carillas de porcelana de aspecto natural, Oteo Dental Alcorcón',
+      },
+      composite: {
+        badge: 'Sin tocar el diente',
+        title: 'Carillas de composite',
+        desc: 'Se modelan directamente sobre el diente con un material muy estético. A diferencia de la porcelana, no hay que desgastarlo en absoluto y se pueden retirar con facilidad. A cambio, necesitan un mantenimiento cada cierto tiempo.',
+        feature: 'Modeladas a mano, capa a capa',
+        alt: 'Sonrisa con carillas de composite, Oteo Dental Alcorcón',
+      },
+      tableTitle: 'Porcelana o composite, de un vistazo',
+      table: [
+        ['Desgaste del diente', 'Mínimo, solo la cara visible', 'Ninguno'],
+        ['¿Se pueden retirar?', 'No, son definitivas', 'Sí, con facilidad'],
+        ['Dónde se hacen', 'En el laboratorio', 'En la clínica, sobre el diente'],
+        ['Mantenimiento', 'Revisiones periódicas', 'Pulido y retoques cada cierto tiempo'],
+        ['Ideales para', 'Cambios de color y forma duraderos', 'Bordes rotos y retoques puntuales'],
+      ],
+      casesTitle: 'Dos casos de nuestra clínica',
+      porcelainCase: 'Manchas, tinciones y dientes separados, corregidos de una vez.',
+      compositeCase: 'Dos bordes reconstruidos y una carilla en un lateral más pequeño, sin desgastar el diente.',
+      seeCase: 'Ver el caso completo',
+    },
+    pink: {
+      eyebrow: 'Estética rosa',
+      title: 'La estética también está',
+      accent: 'en las encías',
+      desc: 'Una sonrisa armoniosa no depende solo de los dientes. Con pequeños retoques en la encía corregimos dientes que parecen demasiado cortos o una sonrisa que enseña demasiada encía.',
+      plan: 'NUEVO CONTORNO',
+      before: 'Antes: dientes cortos y mucha encía',
+      after: 'Después: proporción y armonía',
+      items: [
+        { title: 'Gingivectomía', desc: 'Perfilamos y recortamos la encía para igualar su contorno y dejar ver la forma real del diente.' },
+        { title: 'Alargamiento coronario', desc: 'Para dientes muy pequeños en proporción con el resto de la boca, o cuando al sonreír se ve demasiada encía.' },
+        { title: 'Recontorneado dental', desc: 'Pequeños ajustes en los bordes de los dientes para equilibrar la forma de la sonrisa.' },
+      ],
+    },
+    problems: {
+      eyebrow: 'Soluciones',
+      title: '¿Qué podemos mejorar?',
+      list: [
+        'Manchas profundas y dientes oscuros',
+        'Dientes desgastados o deteriorados por empastes',
+        'Dientes rotos o fracturados',
+        'Espacios entre los dientes',
+        'Dientes pequeños o sonrisa con mucha encía',
+      ],
+      goodToKnow: 'Bueno saberlo',
+      ortho: 'Si el origen son dientes apiñados o separados, la ortodoncia invisible Invisalign puede ser la opción más conservadora.',
+      crowns: 'Para dientes muy dañados, las coronas de disilicato de litio, sin metal, se integran con la encía y parecen dientes naturales.',
+      budget: 'Tras la valoración te entregamos un presupuesto detallado por escrito. Pregúntanos también por el pago a plazos.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'estética dental',
+      items: [
+        {
+          q: '¿El blanqueamiento dental daña el esmalte?',
+          a: 'No. El gel del sistema Zoom libera oxígeno, que actúa sobre las manchas y los pigmentos del interior del diente. No contiene sustancias erosivas, así que no desgasta el esmalte. Suele ser indoloro y, si notas algo de sensibilidad, es pasajera.',
+        },
+        {
+          q: '¿Cuánto dura una sesión de blanqueamiento Zoom?',
+          a: 'Alrededor de una hora en la clínica: aplicamos el gel durante 45 minutos mientras la lámpara Zoom lo activa. Si conviene, se completa en casa con férulas a medida y gel durante 2 o 3 noches, solo mientras duermes.',
+        },
+        {
+          q: '¿Qué es mejor, carillas de porcelana o de composite?',
+          a: 'Depende de lo que haya que corregir. La porcelana es definitiva, apenas desgasta la cara visible del diente y la elabora el laboratorio. El composite no obliga a tocar el diente, se puede retirar y necesita mantenimiento cada cierto tiempo. Tras estudiar tu caso te recomendamos la opción más adecuada.',
+        },
+        {
+          q: '¿Se nota que llevas carillas?',
+          a: 'No debería. Nuestro objetivo es que nadie reconozca que llevas carillas: diseñamos su forma y su color con Digital Smile Design y trabajamos con uno de los mejores laboratorios de España para que el resultado sea totalmente natural.',
+        },
+        {
+          q: '¿Puedo ver cómo quedará mi sonrisa antes de empezar?',
+          a: 'Sí. Con Digital Smile Design planificamos tu nueva sonrisa a partir de fotografías y del escáner, la revisamos contigo y solo entonces la trasladamos a tu boca.',
+        },
+        {
+          q: '¿Qué es el alargamiento coronario?',
+          a: 'Una técnica para los dientes que se ven muy pequeños en proporción con el resto de la boca, o cuando al sonreír se enseña demasiada encía. Remodelamos el contorno de la encía para descubrir más diente y equilibrar la sonrisa. En la valoración te explicamos si es tu caso.',
+        },
+        {
+          q: '¿Cuánto cuesta un tratamiento de estética dental?',
+          a: 'Depende de cada caso. Tras la primera visita y el diseño de tu sonrisa te entregamos un presupuesto detallado por escrito y sin compromiso. Pregúntanos también por el pago a plazos.',
+        },
+      ],
+    },
   },
   en: {
-    smileDesign: 'Smile design',
-    dsd: 'Digital smile design',
-    golden: 'Golden proportion',
-    arc: 'Smile arc',
-    midline: 'Midline',
-    enamel: 'Enamel',
-    dentin: 'Dentin',
-    solutions: 'Solutions',
-    goodToKnow: 'Good to know',
-    ortho: 'If gaps or crooked teeth are the cause, clear aligners may be the most conservative option.',
-    lips: 'Your lips frame your smile: complete it with a hyaluronic acid treatment.',
-    budget: 'See our prices and the financing options for your cosmetic treatment.',
-  },
-  de: {
-    smileDesign: 'Smile-Design',
-    dsd: 'Digitales Smile-Design',
-    golden: 'Goldener Schnitt',
-    arc: 'Lachlinie',
-    midline: 'Mittellinie',
-    enamel: 'Zahnschmelz',
-    dentin: 'Dentin',
-    solutions: 'Lösungen',
-    goodToKnow: 'Gut zu wissen',
-    ortho: 'Sind Lücken oder schiefe Zähne die Ursache, kann eine unsichtbare Zahnspange die schonendste Lösung sein.',
-    lips: 'Die Lippen umrahmen Ihr Lächeln: Vollenden Sie es mit einer Hyaluronsäure-Behandlung.',
-    budget: 'Sehen Sie sich unsere Preise und Finanzierungsmöglichkeiten für Ihre ästhetische Behandlung an.',
-  },
-  nl: {
-    smileDesign: 'Glimlachontwerp',
-    dsd: 'Digitaal glimlachontwerp',
-    golden: 'Gulden snede',
-    arc: 'Glimlachlijn',
-    midline: 'Middellijn',
-    enamel: 'Glazuur',
-    dentin: 'Dentine',
-    solutions: 'Oplossingen',
-    goodToKnow: 'Goed om te weten',
-    ortho: 'Zijn spleten of scheve tanden de oorzaak, dan kan onzichtbare orthodontie de meest conservatieve optie zijn.',
-    lips: 'Uw lippen omlijsten uw glimlach: maak hem compleet met een behandeling met hyaluronzuur.',
-    budget: 'Bekijk onze prijzen en de financieringsmogelijkheden voor uw esthetische behandeling.',
-  },
-  fr: {
-    smileDesign: 'Design du sourire',
-    dsd: 'Conception numérique du sourire',
-    golden: 'Proportion dorée',
-    arc: 'Courbe du sourire',
-    midline: 'Ligne médiane',
-    enamel: 'Émail',
-    dentin: 'Dentine',
-    solutions: 'Solutions',
-    goodToKnow: 'Bon à savoir',
-    ortho: 'Si des espaces ou des dents mal alignées sont en cause, l’orthodontie invisible peut être l’option la plus conservatrice.',
-    lips: 'Les lèvres encadrent votre sourire : sublimez-le avec un traitement à l’acide hyaluronique.',
-    budget: 'Consultez nos tarifs et les options de financement de votre traitement esthétique.',
+    meta: {
+      title: 'Cosmetic Dentistry & Veneers in Alcorcón | Oteo Dental',
+      description:
+        'Porcelain and composite veneers, one-visit Zoom whitening and Digital Smile Design in Alcorcón, Madrid, with Dr Álvaro Oteo (MSc Aesthetic Dentistry).',
+      ogAlt: 'A natural smile after cosmetic dental treatment at Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Dr Álvaro Oteo · Master’s in Aesthetic Dentistry (UCM)',
+      accent: 'in Alcorcón',
+      subtitle:
+        'Porcelain and composite veneers, Zoom whitening and Digital Smile Design. We design your new smile digitally, show it to you before we start and recreate it in your mouth while removing as little tooth as possible.',
+      highlights: ['See the result before we start', 'Zoom whitening in one visit', 'Porcelain and composite veneers'],
+    },
+    design: {
+      eyebrow: 'Smile design',
+      title: 'A beautiful, healthy smile',
+      accent: 'that is truly yours',
+      p1: 'Cosmetic dentistry covers every treatment that helps your smile look beautiful and healthy: from simply reshaping the edges of the teeth or whitening them, to veneers and lithium disilicate crowns.',
+      p2: 'We are not after a catalogue smile, but yours at its very best: proportions that suit your face, a natural shade and a result so well blended that nobody can tell you have had anything done.',
+      dsdTitle: 'Digital Smile Design: see your smile before we begin',
+      dsdDesc:
+        'Using planning software, we design your new smile from your photographs and intraoral scan. You see the final result before a single tooth is touched; we then transfer that design to your mouth so it blends in perfectly.',
+      steps: [
+        { title: 'Photos and scan', desc: 'We record your smile, your face and your bite.' },
+        { title: 'Digital design', desc: 'Proportions, midline and smile arc, tailored to you.' },
+        { title: 'You see it and decide', desc: 'We go through the design together before starting.' },
+      ],
+      figure: 'Digital Smile Design',
+      floatTop: 'See the result',
+      floatBottom: 'before we start',
+      golden: 'Golden proportion',
+      arc: 'Smile arc',
+      midline: 'Midline',
+      photoAlt: 'Digital Smile Design plan for a patient’s smile at Oteo Dental in Alcorcón',
+      photoCaption: 'A real digital plan from one of our cases',
+      specialistEyebrow: 'Head of cosmetic dentistry',
+      specialistAlt: 'Dr Álvaro Oteo Zaccagnini, head of cosmetic dentistry at Oteo Dental in Alcorcón',
+    },
+    statement: {
+      quote: 'Our aim is that nobody can tell you are wearing veneers: they should look completely natural and give your smile the look you have always wanted.',
+      tag: 'Porcelain veneers · real case',
+    },
+    whitening: {
+      eyebrow: 'Teeth whitening',
+      title: 'Zoom whitening',
+      accent: 'in a single visit',
+      desc: 'We use the <strong>Zoom</strong> system: an oxygen-releasing gel which, activated by a diode (LED) lamp, lifts stains and pigments from <strong>inside the tooth</strong>. It is usually painless and does not harm the enamel, as it contains no erosive agents.',
+      sessionTitle: 'What the session involves',
+      sessionSubtitle: 'About an hour at the clinic.',
+      steps: [
+        'We photograph your starting shade so we can compare',
+        '45 minutes of gel, activated by the Zoom lamp',
+        'We compare the result with the initial photographs',
+        'If needed, custom trays for home: 2 or 3 nights, only while you sleep',
+      ],
+      diagram: { before: 'Starting shade', after: 'Final shade', light: 'LED LIGHT · 45 MIN' },
+      photoAlt: 'A white, natural-looking smile after Zoom whitening at Oteo Dental',
+      photoCaption: 'Naturally white, never artificial',
+      enamelTitle: 'Your enamel, untouched',
+      enamelDesc: 'The gel works on the pigments inside the tooth, with no erosive agents.',
+      casesEyebrow: 'Real cases',
+      casesTitle: 'It all starts with knowing where we begin',
+      casesAccent: 'and how far we can go',
+    },
+    veneers: {
+      eyebrow: 'Dental veneers',
+      title: 'Veneers so natural',
+      accent: 'nobody will notice',
+      lead: 'Very thin shells placed over the tooth to correct its shape, shade or position quickly and effectively.',
+      porcelain: {
+        badge: 'Long-lasting',
+        title: 'Porcelain veneers',
+        desc: 'Bonded only to the visible surface of the tooth, so very little tooth is removed. The answer for teeth worn down by old fillings, slightly out of line, deeply stained or dark: quick, effective and long-lasting.',
+        feature: 'Made by one of the finest dental laboratories in Spain',
+        alt: 'Smile with natural-looking porcelain veneers, Oteo Dental Alcorcón',
+      },
+      composite: {
+        badge: 'No drilling',
+        title: 'Composite veneers',
+        desc: 'Sculpted directly onto the tooth in a highly aesthetic material. Unlike porcelain, the tooth is not filed down at all and they can easily be removed. In return, they need some upkeep every so often.',
+        feature: 'Shaped by hand, layer by layer',
+        alt: 'Smile with composite veneers, Oteo Dental Alcorcón',
+      },
+      tableTitle: 'Porcelain or composite at a glance',
+      table: [
+        ['Tooth reduction', 'Minimal, front surface only', 'None'],
+        ['Can they be removed?', 'No, they are permanent', 'Yes, easily'],
+        ['Where they are made', 'In the laboratory', 'At the clinic, on the tooth'],
+        ['Upkeep', 'Regular check-ups', 'Polishing and touch-ups now and then'],
+        ['Best for', 'Lasting changes of shade and shape', 'Chipped edges and small touch-ups'],
+      ],
+      casesTitle: 'Two cases from our clinic',
+      porcelainCase: 'Stains, discolouration and gaps, all corrected in one go.',
+      compositeCase: 'Two edges rebuilt and a veneer on an undersized lateral incisor, with no drilling.',
+      seeCase: 'See the full case',
+    },
+    pink: {
+      eyebrow: 'Gum aesthetics',
+      title: 'A great smile is also',
+      accent: 'about the gums',
+      desc: 'A balanced smile is not just about the teeth. Small refinements to the gum can fix teeth that look too short or a smile that shows too much gum.',
+      plan: 'NEW OUTLINE',
+      before: 'Before: short teeth, lots of gum',
+      after: 'After: balance and proportion',
+      items: [
+        { title: 'Gingivectomy', desc: 'We reshape and trim the gum to even out its outline and reveal the true shape of the tooth.' },
+        { title: 'Crown lengthening', desc: 'For teeth that look very small next to the rest of the mouth, or when too much gum shows as you smile.' },
+        { title: 'Tooth recontouring', desc: 'Fine adjustments to the edges of the teeth to balance the shape of the smile.' },
+      ],
+    },
+    problems: {
+      eyebrow: 'Solutions',
+      title: 'What can we improve?',
+      list: [
+        'Deep stains and dark teeth',
+        'Teeth worn or damaged by old fillings',
+        'Chipped or broken teeth',
+        'Gaps between the teeth',
+        'Small teeth or a gummy smile',
+      ],
+      goodToKnow: 'Good to know',
+      ortho: 'If the cause is crowded or gappy teeth, Invisalign clear aligners may be the most conservative option.',
+      crowns: 'For badly damaged teeth, metal-free lithium disilicate crowns blend with the gum and look just like natural teeth.',
+      budget: 'After your assessment we give you a detailed written quote. Ask us about paying in instalments, too.',
+    },
+    faq: {
+      eyebrow: 'FAQs',
+      title: 'Your questions about',
+      accent: 'cosmetic dentistry',
+      items: [
+        {
+          q: 'Does teeth whitening damage the enamel?',
+          a: 'No. The Zoom gel releases oxygen, which works on the stains and pigments inside the tooth. It contains no erosive agents, so it does not wear away the enamel. It is usually painless, and any sensitivity is short-lived.',
+        },
+        {
+          q: 'How long does a Zoom whitening session take?',
+          a: 'About an hour at the clinic: we apply the gel for 45 minutes while the Zoom lamp activates it. If it helps, you can top it up at home with custom-made trays and gel for 2 or 3 nights, only while you sleep.',
+        },
+        {
+          q: 'Which is better, porcelain or composite veneers?',
+          a: 'It depends on what needs correcting. Porcelain is long-lasting, only minimally reduces the front of the tooth and is made in the laboratory. Composite needs no drilling, can be removed and needs upkeep from time to time. Once we have studied your case, we recommend the most suitable option.',
+        },
+        {
+          q: 'Can people tell you have veneers?',
+          a: 'They shouldn’t. Our aim is that nobody can tell you are wearing veneers: we plan their shape and shade with Digital Smile Design and work with one of the finest laboratories in Spain for a completely natural result.',
+        },
+        {
+          q: 'Can I see what my smile will look like before starting?',
+          a: 'Yes. With Digital Smile Design we plan your new smile from photographs and a scan, review it with you, and only then transfer it to your mouth.',
+        },
+        {
+          q: 'What is crown lengthening?',
+          a: 'A technique for teeth that look very small compared with the rest of the mouth, or when too much gum shows as you smile. We reshape the gum line to reveal more of the tooth and balance the smile. At your assessment we will tell you whether it suits your case.',
+        },
+        {
+          q: 'How much does cosmetic dentistry cost?',
+          a: 'It depends on each case. After your first visit and smile design we give you a detailed written quote, with no obligation. Ask us about paying in instalments, too.',
+        },
+      ],
+    },
   },
 } as const)[lang];
 
-const unquote = (s: string) => s.replace(/^["“]|["”]$/g, '');
-/** "Carillas dentales: La magia…" → title + italic accent. */
-const splitTitle = (s: string) => {
-  const i = s.indexOf(':');
-  return i < 0 ? { title: s, accent: undefined } : { title: s.slice(0, i).trim(), accent: s.slice(i + 1).trim() };
+/** Responsive sources for the treatment photos (JPG + WebP 640 and full width). */
+const treatmentPhoto = (name: string, full = 1400) => ({
+  src: `/img/tratamientos/${name}.jpg`,
+  webp: [
+    { src: `/img/tratamientos/${name}-640.webp`, w: 640 },
+    { src: `/img/tratamientos/${name}.webp`, w: full },
+  ],
+});
+const photos = {
+  dsd: treatmentPhoto('digital-smile-design', 1024),
+  smile: treatmentPhoto('estetica-dental'),
+  zoom: treatmentPhoto('blanqueamiento-zoom'),
+  porcelain: treatmentPhoto('carillas-porcelana'),
+  composite: treatmentPhoto('carillas-composite'),
 };
 
-const specialists = ['/equipo/Ana-padilla.jpg', '/equipo/minerva.jpg', '/equipo/blaneirys.jpg']
-  .map((image) => TEAM.find((m) => m.image === image))
-  .filter((m) => m !== undefined);
+const whiteningCase = caseById('blanqueamiento-dental')!;
+const porcelainCase = caseById('carillas-de-porcelana')!;
+const compositeCase = caseById('carillas-de-composite')!;
+const casesUrl = pathFor('cases', lang);
+const statementCase = porcelainCase.comparisons[1];
 
 /* ---------- Smile design drawing (front view, golden proportion) ---------- */
 const INCISOR = 'M-15 0Q0-5 15 0C21 14 23 36 21 55Q20 64 12 65.5H-12Q-20 64-21 55C-23 36-21 14-15 0Z';
@@ -128,66 +402,29 @@ const goldenLabels = [
   { x: 327.3, label: '0.618' },
 ];
 
-const whiteningSteps = [
-  { text: t('estetica.whitening.method.step1'), icon: 'tray' },
-  { text: t('estetica.whitening.method.step2'), icon: 'calendar' },
-  { text: t('estetica.whitening.method.step3'), icon: 'check' },
-];
-const shades = ['#E2C690', '#EAD3A6', '#F0DFBD', '#F6EAD3', '#FBF4E8', '#FFFFFF'];
-
-const veneers = [
-  {
-    key: 'porcelain',
-    badge: t('estetica.veneers.porcelain.badge'),
-    title: t('estetica.veneers.porcelain.title'),
-    desc: t('estetica.veneers.porcelain.desc'),
-    feature: t('estetica.veneers.porcelain.feature'),
-  },
-  {
-    key: 'composite',
-    badge: t('estetica.veneers.composite.badge'),
-    title: t('estetica.veneers.composite.title'),
-    desc: t('estetica.veneers.composite.desc'),
-    feature: t('estetica.veneers.composite.feature'),
-  },
-];
-const veneersTitle = splitTitle(t('estetica.veneers.title'));
-
-// Bespoke 48×48 icons for each problem (teal strokes, bronze detail).
+// Bespoke 48×48 icons for each problem (current colour, bronze detail).
 const CROWN = 'M15 10Q24 7 33 10C36 18 37 28 35 37Q34 42 29 42.5H19Q14 42 13 37C11 28 12 18 15 10Z';
-const problems = [
-  {
-    text: t('estetica.problems.list.1'),
-    icon: `<path d="${CROWN}"/><path d="M5 13C11 6 18 5.5 24 8.5 30 5.5 37 6 43 13" stroke="#88664E"/><path d="M15.6 12.4Q24 9.6 32.4 12.4" stroke="#1D2125" stroke-width="3.2"/>`,
-  },
-  {
-    text: t('estetica.problems.list.2'),
-    icon: `<path d="${CROWN}"/><path d="M14.5 19.5h19M14 26.5h20.5M14.5 33.5h19" stroke="#88664E" stroke-width="2.6" stroke-opacity=".75"/>`,
-  },
-  {
-    text: t('estetica.problems.list.3'),
-    icon: `<path d="${CROWN}" stroke="#88664E" stroke-dasharray="2.5 3"/><path d="M15 10Q24 7 33 10C35.5 17 36.5 24 36 31L32.5 35 29.5 32.5 26 40.5H19.5Q14.5 40 13.5 35.5C11.5 27 12.5 18 15 10Z"/>`,
-  },
-  {
-    text: t('estetica.problems.list.4'),
-    icon: `<path d="M15 10Q24 7 33 10C36 18 37 25 36.2 30L30.5 33.5 32.5 37.5 28.5 42.5H19Q14 42 13 37C11 28 12 18 15 10Z"/><path d="M39 33.5l4 3.5-2.5 5-4.5-2.5Z" stroke="#88664E" fill="#F3E8DD"/><path d="M30.5 33.5 26 31.5" stroke="#88664E"/>`,
-  },
-  {
-    text: t('estetica.problems.list.5'),
-    icon: '<path d="M6 10Q12.5 7.5 19 10C21 18 22 28 20.5 37Q19.5 42 15.5 42.5H10Q6 42 5 37C3.5 28 4 18 6 10Z"/><path d="M29 10Q35.5 7.5 42 10C44 18 44.5 28 43 37Q42 42 38 42.5H32.5Q28.5 42 27.5 37C26 28 27 18 29 10Z"/><path d="M21.5 25h5M23.5 23l-2 2 2 2M24.5 23l2 2-2 2" stroke="#88664E"/>',
-  },
+const problemIcons = [
+  `<path d="${CROWN}"/><path d="M14.5 19.5h19M14 26.5h20.5M14.5 33.5h19" stroke="#88664E" stroke-width="2.6" stroke-opacity=".75"/>`,
+  `<path d="${CROWN}" stroke="#88664E" stroke-dasharray="2.5 3"/><path d="M15 10Q24 7 33 10C35.5 17 36.5 24 36 31L32.5 35 29.5 32.5 26 40.5H19.5Q14.5 40 13.5 35.5C11.5 27 12.5 18 15 10Z"/>`,
+  `<path d="M15 10Q24 7 33 10C36 18 37 25 36.2 30L30.5 33.5 32.5 37.5 28.5 42.5H19Q14 42 13 37C11 28 12 18 15 10Z"/><path d="M39 33.5l4 3.5-2.5 5-4.5-2.5Z" stroke="#88664E" fill="#F3E8DD"/><path d="M30.5 33.5 26 31.5" stroke="#88664E"/>`,
+  '<path d="M6 10Q12.5 7.5 19 10C21 18 22 28 20.5 37Q19.5 42 15.5 42.5H10Q6 42 5 37C3.5 28 4 18 6 10Z"/><path d="M29 10Q35.5 7.5 42 10C44 18 44.5 28 43 37Q42 42 38 42.5H32.5Q28.5 42 27.5 37C26 28 27 18 29 10Z"/><path d="M21.5 25h5M23.5 23l-2 2 2 2M24.5 23l2 2-2 2" stroke="#88664E"/>',
+  '<path d="M15 24Q24 21 33 24C35.5 29 36.5 34 35 38.5Q34 42.5 29 43H19Q14 42.5 13 38.5C11.5 34 12.5 29 15 24Z"/><path d="M4 22C10 12 17 11 24 14.5 31 11 38 12 44 22" stroke="#88664E"/><path d="M4 8h40" stroke="#88664E" stroke-opacity=".35" stroke-dasharray="2 3"/><path d="M40 13v7M38 15l2-2 2 2M38 18l2 2 2-2" stroke="#88664E"/>',
 ];
+const problems = copy.problems.list.map((text, i) => ({ text, icon: problemIcons[i] }));
 
 const tips = [
-  { href: pathFor('ortodoncia', lang), label: t('nav.treatments.ortodoncia'), text: copy.ortho, icon: 'ortodoncia' as const },
-  { href: pathFor('armonia', lang), label: t('nav.treatments.armonia'), text: copy.lips, icon: 'armonia' as const },
-  { href: pathFor('pricing', lang), label: t('nav.pricing'), text: copy.budget, icon: null },
+  { href: pathFor('ortodoncia', lang), label: t('nav.treatments.ortodoncia'), text: copy.problems.ortho, icon: 'ortodoncia' as const },
+  { href: pathFor('rehabilitacion', lang), label: t('nav.treatments.rehabilitacion'), text: copy.problems.crowns, icon: 'rehabilitacion' as const },
+  { href: pathFor('pricing', lang), label: t('nav.pricing'), text: copy.problems.budget, icon: null },
 ];
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`estetica.faq.q${n}.q` as any),
-  answer: t(`estetica.faq.q${n}.a` as any),
-}));
+const veneers = [
+  { key: 'porcelain', ...copy.veneers.porcelain, photo: photos.porcelain },
+  { key: 'composite', ...copy.veneers.composite, photo: photos.composite },
+] as const;
+
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
 
 const url = absoluteUrl(pathFor('estetica', lang));
 const pageSchema = JSON.stringify({
@@ -195,72 +432,89 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('estetica.meta.title'),
-  description: t('estetica.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
+  primaryImageOfPage: absoluteUrl(photos.smile.src),
   about: {
     '@type': 'MedicalProcedure',
     name: t('nav.treatments.estetica'),
-    procedureType: 'https://schema.org/NoninvasiveProcedure',
-    bodyLocation: 'Mouth',
+    bodyLocation: lang === 'es' ? 'Dientes y encías' : 'Teeth and gums',
   },
+  reviewedBy: { '@type': 'Person', name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro') },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
 });
 ---
 
-<Layout title={t('estetica.meta.title')} description={t('estetica.meta.description')} lang={lang} schema={pageSchema}>
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={lang}
+  schema={pageSchema}
+  ogImage={photos.smile.src}
+  ogImageAlt={copy.meta.ogAlt}
+>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('estetica.hero.badge')}
+      badge={copy.hero.badge}
       title={t('nav.treatments.estetica')}
-      accent={t('hero.in.vera')}
-      subtitle={t('estetica.hero.subtitle')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       breadcrumbs={[{ label: t('nav.treatments.estetica') }]}
       illustration="estetica"
       illustrationTitle={t('nav.treatments.estetica')}
-      highlights={[t('estetica.hero.result.natural'), t('estetica.hero.result.minimal'), t('estetica.whitening.box2.title')]}
+      highlights={[...copy.hero.highlights]}
     />
 
-    <!-- Artistic vision: smile design + the team -->
+    <!-- Smile design: philosophy, Digital Smile Design and the specialist -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
-        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+        <div class="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
-            <SectionHeading eyebrow={copy.smileDesign} title={t('estetica.hero.title')} accent={t('estetica.hero.title.italic')} />
-
-            <div class="mt-10 border-l-2 border-bronze pl-6" data-reveal style="--d:.1s">
-              <h3 class="font-sans text-xl font-semibold tracking-tight">{t('estetica.secret.title')}</h3>
-              <blockquote class="font-display mt-3 text-xl italic leading-relaxed text-ink-900/85">{unquote(t('estetica.secret.desc'))}</blockquote>
+            <SectionHeading eyebrow={copy.design.eyebrow} title={copy.design.title} accent={copy.design.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600" data-reveal style="--d:.08s">
+              <p>{copy.design.p1}</p>
+              <p>{copy.design.p2}</p>
             </div>
 
-            <div class="mt-10 rounded-[1.75rem] bg-sand p-6 md:p-7" data-reveal style="--d:.15s">
-              <p class="eyebrow">{t('estetica.hero.specialist.role')}</p>
-              <ul class="mt-5 space-y-4">
-                {specialists.map((m) => (
-                  <li class="flex items-center gap-4">
-                    <img src={m.image} alt={`${m.name}, ${t(m.role)}`} width="52" height="52" class="h-13 w-13 shrink-0 rounded-full object-cover ring-2 ring-white" loading="lazy" decoding="async" />
-                    <span class="text-sm">
-                      <span class="block font-semibold text-ink-900">{m.name}</span>
-                      <span class="block text-slate-500">{t(m.role)}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <a href={pathFor('team', lang)} class="prose-link mt-5 inline-block text-sm">{t('team.cta')}</a>
+            <div class="mt-10 border-l-2 border-bronze pl-6" data-reveal style="--d:.12s">
+              <h3 class="font-sans text-xl font-semibold tracking-tight">{copy.design.dsdTitle}</h3>
+              <p class="mt-3 leading-relaxed text-slate-600">{copy.design.dsdDesc}</p>
             </div>
+
+            <figure class="mt-10 flex items-center gap-5 rounded-[1.75rem] bg-sand p-5 pr-6 md:p-6" data-reveal style="--d:.16s">
+              <Picture
+                src={alvaro.image}
+                webp={[{ src: '/img/equipo/alvaro-oteo-zaccagnini-480.webp', w: 480 }]}
+                sizes="112px"
+                alt={copy.design.specialistAlt}
+                width={112}
+                height={112}
+                class="h-24 w-24 shrink-0 rounded-2xl object-cover ring-1 ring-ink-900/10 sm:h-28 sm:w-28"
+              />
+              <figcaption>
+                <p class="eyebrow !text-[10px]">{copy.design.specialistEyebrow}</p>
+                <p class="mt-2 font-semibold text-ink-900">{alvaroName}</p>
+                <ul class="mt-1.5 space-y-1 text-[13px] leading-snug text-slate-600">
+                  <li>{t('cred.alvaro.2')}</li>
+                  <li>{t('cred.alvaro.4')}</li>
+                </ul>
+                <a href={pathFor('team', lang)} class="prose-link mt-3 inline-block text-sm">{t('team.cta')}</a>
+              </figcaption>
+            </figure>
           </div>
 
           <div class="lg:col-span-7" data-reveal="right">
             <figure class="relative overflow-hidden rounded-[2rem] bg-sand p-5 ring-1 ring-ink-900/5 md:p-8">
               <div class="flex flex-wrap items-start justify-between gap-4">
-                <p class="eyebrow mt-2">{copy.dsd}</p>
+                <p class="eyebrow mt-2">{copy.design.figure}</p>
                 <p class="-rotate-3 rounded-2xl bg-ink-900 px-5 py-3 text-white shadow-[var(--shadow-elevated)]">
-                  <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">{t('estetica.hero.floating.specialists')}</span>
-                  <span class="font-display block text-xl italic leading-tight text-bronze-soft">{t('estetica.hero.floating.harmony')}</span>
+                  <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">{copy.design.floatTop}</span>
+                  <span class="font-display block text-xl italic leading-tight text-bronze-soft">{copy.design.floatBottom}</span>
                 </p>
               </div>
 
@@ -268,14 +522,14 @@ const pageSchema = JSON.stringify({
                 <svg viewBox="0 0 480 290" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round">
                   <defs>
                     <pattern id="est-canvas" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#7A5B43" stroke-opacity=".07" /></pattern>
-                    <linearGradient id="est-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#EAF6F7" /></linearGradient>
-                    <linearGradient id="est-lip-up" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A8B5" /><stop offset="1" stop-color="#EC7489" /></linearGradient>
-                    <linearGradient id="est-lip-low" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0798D" /><stop offset="1" stop-color="#FDBDC7" /></linearGradient>
+                    <linearGradient id="est-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#F3EFE8" /></linearGradient>
+                    <linearGradient id="est-lip-up" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7A497" /><stop offset="1" stop-color="#B9766A" /></linearGradient>
+                    <linearGradient id="est-lip-low" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B87567" /><stop offset="1" stop-color="#DDAA9C" /></linearGradient>
                   </defs>
                   <rect width="480" height="290" fill="url(#est-canvas)" />
                   <!-- mouth, gum and teeth -->
                   <path d="M104 158C140 128 190 113 240 113S340 128 376 158C330 186 284 200 240 200S150 186 104 158Z" fill="#343A40" />
-                  <path d="M104 158C140 128 190 113 240 113S340 128 376 158V174C340 144 290 129 240 129S140 144 104 174Z" fill="#F7A6B4" />
+                  <path d="M104 158C140 128 190 113 240 113S340 128 376 158V174C340 144 290 129 240 129S140 144 104 174Z" fill="#E3B3A5" />
                   {smileTeeth.map((tt) => (
                     <path d={tt.d} transform={`translate(${tt.x} ${tt.y}) scale(${tt.sx} ${tt.sy})`} fill="url(#est-enamel)" stroke="#1D2125" stroke-opacity={tt.back ? 0.15 : 0.22} stroke-width="1.2" vector-effect="non-scaling-stroke" opacity={tt.back ? 0.75 : 1} />
                   ))}
@@ -283,22 +537,22 @@ const pageSchema = JSON.stringify({
                   <!-- lips -->
                   <path d="M100 160C128 134 170 104 210 95Q226 92 240 101Q254 92 270 95C310 104 352 134 380 160C344 133 292 113 240 113S136 133 100 160Z" fill="url(#est-lip-up)" stroke="#6E5039" stroke-opacity=".25" />
                   <path d="M100 160C136 188 188 201 240 201S344 188 380 160C356 200 306 226 240 228S124 200 100 160Z" fill="url(#est-lip-low)" stroke="#6E5039" stroke-opacity=".2" />
-                  <path d="M204 213C226 219 254 219 276 213" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3" />
-                  <path d="M180 107C194 101 206 99 216 100" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2" />
+                  <path d="M204 213C226 219 254 219 276 213" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="3" />
+                  <path d="M180 107C194 101 206 99 216 100" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2" />
                   <!-- design guides -->
                   <path d="M240 16V276" stroke="#7A5B43" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 5" />
                   <path d="M104 158H376" stroke="#7A5B43" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="2 5" />
                   {goldenLines.map((x) => (
                     <path d={`M${x} 58V196`} stroke="#7A5B43" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 4" />
                   ))}
-                  <path d="M143.7 58H336.3" stroke="#7A5B43" stroke-opacity=".6" stroke-width="1.2" />
+                  <path d="M143.7 58H336.3" stroke="#7A5B43" stroke-opacity=".6" stroke-width="1.2" pathLength="1" class="draw-me" style="--dd:.3s" />
                   {goldenLines.map((x) => (
                     <path d={`M${x} 54V62`} stroke="#7A5B43" stroke-width="1.2" />
                   ))}
                   {goldenLabels.map((g) => (
-                    <text x={g.x} y="46" text-anchor="middle" fill="#7A5B43" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600">{g.label}</text>
+                    <text x={g.x} y="46" text-anchor="middle" fill="#7A5B43" font-family="Manrope, system-ui, sans-serif" font-size="10.5" font-weight="700">{g.label}</text>
                   ))}
-                  <path d="M120 176Q240 204 360 176" stroke="#88664E" stroke-width="2.4" pathLength="1" class="draw-me" style="--dd:.5s" />
+                  <path d="M120 176Q240 204 360 176" stroke="#88664E" stroke-width="2.4" pathLength="1" class="draw-me" style="--dd:.6s" />
                   <circle cx="104" cy="158" r="4" fill="#fff" stroke="#7A5B43" stroke-width="1.6" />
                   <circle cx="376" cy="158" r="4" fill="#fff" stroke="#7A5B43" stroke-width="1.6" />
                   <path d="M430 40l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6Z" fill="#88664E" class="animate-twinkle" />
@@ -307,114 +561,132 @@ const pageSchema = JSON.stringify({
               </div>
 
               <figcaption class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
-                <span class="inline-flex items-center gap-2"><svg width="24" height="10" aria-hidden="true"><path d="M1 5h22" stroke="#7A5B43" stroke-width="1.4" stroke-dasharray="2 3" /></svg>{copy.golden}</span>
-                <span class="inline-flex items-center gap-2"><svg width="24" height="10" aria-hidden="true"><path d="M1 3q11 6 22 0" fill="none" stroke="#88664E" stroke-width="2" /></svg>{copy.arc}</span>
-                <span class="inline-flex items-center gap-2"><svg width="24" height="10" aria-hidden="true"><path d="M1 5h22" stroke="#7A5B43" stroke-width="1.4" stroke-dasharray="4 4" /></svg>{copy.midline}</span>
+                <span class="inline-flex items-center gap-2"><svg width="24" height="10" aria-hidden="true"><path d="M1 5h22" stroke="#7A5B43" stroke-width="1.4" stroke-dasharray="2 3" /></svg>{copy.design.golden}</span>
+                <span class="inline-flex items-center gap-2"><svg width="24" height="10" aria-hidden="true"><path d="M1 3q11 6 22 0" fill="none" stroke="#88664E" stroke-width="2" /></svg>{copy.design.arc}</span>
+                <span class="inline-flex items-center gap-2"><svg width="24" height="10" aria-hidden="true"><path d="M1 5h22" stroke="#7A5B43" stroke-width="1.4" stroke-dasharray="4 4" /></svg>{copy.design.midline}</span>
               </figcaption>
             </figure>
+
+            <div class="mt-6 grid gap-6 sm:grid-cols-12 sm:items-center">
+              <figure class="relative overflow-hidden rounded-[1.5rem] bg-ink-900 shadow-[var(--shadow-card)] sm:col-span-5">
+                <Picture src={photos.dsd.src} webp={photos.dsd.webp} sizes="(min-width: 1024px) 280px, (min-width: 640px) 40vw, 100vw" alt={copy.design.photoAlt} width={1024} height={768} class="block aspect-[4/3] h-auto w-full object-cover" />
+                <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent px-4 pb-3 pt-10 text-[12px] font-medium text-white/90">{copy.design.photoCaption}</figcaption>
+              </figure>
+              <ol class="space-y-4 sm:col-span-7">
+                {copy.design.steps.map((step, i) => (
+                  <li class="flex gap-4">
+                    <span class="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[15px] italic text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20">{i + 1}</span>
+                    <span>
+                      <span class="block font-semibold text-ink-900">{step.title}</span>
+                      <span class="block text-[15px] leading-snug text-slate-600">{step.desc}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Teeth whitening -->
+    <!-- Statement: a natural result -->
+    <section class="relative bg-white pb-20 md:pb-28">
+      <div class="container-k">
+        <figure class="relative isolate grid overflow-hidden rounded-[2.25rem] bg-ink-900 text-white shadow-[var(--shadow-premium)] md:grid-cols-12" data-reveal="scale">
+          <div class="relative aspect-[3/2] md:col-span-7 md:aspect-auto md:min-h-[440px]">
+            <Picture src={statementCase.after.src} webp={statementCase.after.webp} sizes="(min-width: 1280px) 700px, (min-width: 768px) 58vw, 100vw" alt={statementCase.after.alt[lang]} width={statementCase.after.width} height={statementCase.after.height} class="absolute inset-0 h-full w-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-ink-900" aria-hidden="true"></div>
+            <span class="absolute bottom-4 left-5 rounded-full border border-white/20 bg-ink-900/55 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">{copy.statement.tag}</span>
+          </div>
+          <div class="relative flex flex-col justify-center px-7 py-12 md:col-span-5 md:py-16 md:pl-4 md:pr-12">
+            <GeoFrames seed={64} depth={4} color="duo" class="pointer-events-none absolute -bottom-4 -right-4 -z-10 h-[140px] w-auto opacity-25" />
+            <svg class="h-8 w-10 text-champagne" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
+            <blockquote class="font-display mt-6 text-[1.65rem] leading-[1.25] text-white lg:text-[2.1rem]">{copy.statement.quote}</blockquote>
+            <figcaption class="mt-7 text-sm font-semibold tracking-wide text-champagne-soft">Oteo Dental · {t('trust.7')}</figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Zoom whitening -->
     <section class="section-y relative overflow-hidden bg-sand">
       <GeoFrames seed={61} color="bronze" class="pointer-events-none absolute -right-12 top-12 h-[260px] w-auto opacity-[0.1]" />
       <div class="container-k relative">
         <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('estetica.whitening.badge')} title={t('estetica.whitening.title')} />
-            <p class="mt-6 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.08s" set:html={t('estetica.whitening.desc')} />
+            <SectionHeading eyebrow={copy.whitening.eyebrow} title={copy.whitening.title} accent={copy.whitening.accent} />
+            <p class="mt-6 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.08s" set:html={copy.whitening.desc} />
 
             <div class="mt-10 rounded-[2rem] bg-white p-7 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 md:p-9" data-reveal style="--d:.12s">
               <div class="flex items-start gap-4">
                 <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-bronze-pale text-bronze-deep">
-                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40V22a16 16 0 0 1 32 0v18" /><path d="M16 40V22a8 8 0 0 1 16 0v18" /><path d="M8 40h8M32 40h8" /><path d="M24 10v-5M14 13l-3-4M34 13l3-4" stroke="#7A5B43" /></svg>
+                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="26" r="16" /><path d="M24 16v10l6 4" /><path d="M20 4h8M24 4v6" stroke="#88664E" /></svg>
                 </span>
                 <div>
-                  <h3 class="font-sans text-xl font-semibold tracking-tight">{t('estetica.whitening.method.title')}</h3>
-                  <p class="mt-1 text-[15px] text-slate-600">{t('estetica.whitening.method.subtitle')}</p>
+                  <h3 class="font-sans text-xl font-semibold tracking-tight">{copy.whitening.sessionTitle}</h3>
+                  <p class="mt-1 text-[15px] text-slate-600">{copy.whitening.sessionSubtitle}</p>
                 </div>
               </div>
 
               <ol class="relative mt-8 space-y-6">
-                <span class="absolute bottom-5 left-[21px] top-5 w-px bg-gradient-to-b from-accent/40 via-bronze/40 to-accent/40" aria-hidden="true"></span>
-                {whiteningSteps.map((step) => (
+                <span class="absolute bottom-5 left-[21px] top-5 w-px bg-gradient-to-b from-accent/40 via-bronze/40 to-accent/10" aria-hidden="true"></span>
+                {copy.whitening.steps.map((step, i) => (
                   <li class="relative flex items-center gap-5">
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-accent ring-1 ring-accent/20 shadow-[var(--shadow-soft)]">
-                      {step.icon === 'tray' && (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-9a8 8 0 0 1 16 0v9" /><path d="M8.5 21v-9a3.5 3.5 0 0 1 7 0v9" /><circle cx="6.2" cy="11" r=".6" fill="#88664E" stroke="#88664E" /><circle cx="12" cy="5.7" r=".6" fill="#88664E" stroke="#88664E" /><circle cx="17.8" cy="11" r=".6" fill="#88664E" stroke="#88664E" /></svg>
+                    <span class:list={['flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-accent ring-1 shadow-[var(--shadow-soft)]', i === 3 ? 'bg-sand ring-accent/10' : 'bg-white ring-accent/20']}>
+                      {i === 0 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2.5h6L16.5 6H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /><circle cx="12" cy="13" r="3.6" stroke="#88664E" /></svg>
                       )}
-                      {step.icon === 'calendar' && (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="m9 15 2 2 4-4" stroke="#88664E" /></svg>
+                      {i === 1 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9c4.5-3.6 11.5-3.6 16 0" /><path d="M7 12.5 6 16M12 13v4M17 12.5l1 3.5" stroke="#88664E" /><path d="M5 20h14" /></svg>
                       )}
-                      {step.icon === 'check' && (
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2.5 2.5 0 0 0-2.5 2.5v12A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5v-12A2.5 2.5 0 0 0 17 4h-2" /><rect x="9" y="2.5" width="6" height="3.5" rx="1.2" /><path d="m8.8 13.5 2.2 2.2 4.4-4.6" stroke="#88664E" /></svg>
+                      {i === 2 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="7.5" height="14" rx="2" /><rect x="13.5" y="5" width="7.5" height="14" rx="2" stroke="#88664E" /><path d="M6.8 9.5v5M17.2 9.5v5" stroke-opacity=".4" /></svg>
+                      )}
+                      {i === 3 && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-9a8 8 0 0 1 16 0v9" /><path d="M8.5 21v-9a3.5 3.5 0 0 1 7 0v9" /><path d="M19 3.5a2.6 2.6 0 0 0 2 3.6 3.6 3.6 0 1 1-4.4-4.4 2.6 2.6 0 0 0 2.4.8Z" stroke="#88664E" /></svg>
                       )}
                     </span>
-                    <span class="text-[15px] font-medium text-ink-900">{step.text}</span>
+                    <span class:list={['text-[15px] font-medium', i === 3 ? 'text-slate-600' : 'text-ink-900']}>{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
           </div>
 
-          <div class="grid gap-5 sm:grid-cols-2 lg:col-span-6 lg:self-center">
-            <!-- enamel vs dentin -->
-            <figure class="relative overflow-hidden rounded-[2rem] bg-white p-6 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 sm:col-span-2" data-reveal="right">
-              <svg viewBox="0 0 320 250" class="mx-auto block h-auto w-full max-w-[360px]" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <defs>
-                  <linearGradient id="est-dentin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6" /><stop offset=".55" stop-color="#F3DFB8" /><stop offset="1" stop-color="#E9CF9C" /></linearGradient>
-                  <linearGradient id="est-enamel-cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#E4F5F6" /></linearGradient><linearGradient id="est-gum-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECDCCB" /><stop offset="1" stop-color="#F3E8DD" stop-opacity="0" /></linearGradient>
-                </defs>
-                <path d="M30 172C64 168 84 156 94 162H166C176 156 196 168 230 172V250H30Z" fill="url(#est-gum-fade)" />
-                <path d="M30 172C64 168 84 156 94 162M166 162C176 156 196 168 230 172" stroke="#88664E" stroke-opacity=".5" stroke-width="1.4" />
-                <path d="M130 18C150 22 166 48 172 88C176 118 172 138 166 154C162 188 152 222 136 240Q130 246 124 240C108 222 98 188 94 154C88 138 84 118 88 88C94 48 110 22 130 18Z" fill="url(#est-dentin)" stroke="#1D2125" stroke-opacity=".3" stroke-width="1.4" />
-                <path d="M94 154C88 138 84 118 88 88C94 48 110 22 130 18C150 22 166 48 172 88C176 118 172 138 166 154L156 150C160 134 163 114 160 90C156 60 144 36 130 33C116 36 104 60 100 90C97 114 100 134 104 150Z" fill="url(#est-enamel-cap)" stroke="#7A5B43" stroke-width="1.4" />
-                <path d="M130 66C138 70 142 92 140 126C138 166 134 204 131 228H129C126 204 122 166 120 126C118 92 122 70 130 66Z" fill="#ECDCCB" stroke="#88664E" stroke-opacity=".6" />
-                <path d="M84 150C78 132 76 112 80 86C86 46 106 16 130 12" stroke="#C9A27E" stroke-opacity=".45" stroke-width="5" />
-                <g stroke="#88664E" stroke-width="1.8">
-                  <path d="M58 64H110M104 59l6 5-6 5" pathLength="1" class="draw-me" style="--dd:.3s" />
-                  <path d="M54 96H108M102 91l6 5-6 5" pathLength="1" class="draw-me" style="--dd:.5s" />
-                  <path d="M58 128H110M104 123l6 5-6 5" pathLength="1" class="draw-me" style="--dd:.7s" />
-                </g>
-                <g fill="#C9A27E">
-                  <circle cx="44" cy="64" r="3" /><circle cx="40" cy="96" r="3" /><circle cx="44" cy="128" r="3" /><circle cx="34" cy="80" r="2" opacity=".6" /><circle cx="34" cy="112" r="2" opacity=".6" />
-                </g>
-                <path d="M170 72 196 56H210" stroke="#7A5B43" stroke-width="1.2" />
-                <circle cx="170" cy="72" r="3" fill="#7A5B43" />
-                <text x="214" y="60" fill="#1D2125" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">{copy.enamel}</text>
-                <path d="M146 112 196 128H210" stroke="#6E5039" stroke-width="1.2" />
-                <circle cx="146" cy="112" r="3" fill="#6E5039" />
-                <text x="214" y="132" fill="#1D2125" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600">{copy.dentin}</text>
-              </svg>
-            </figure>
-
-            <div class="surface-card flex flex-col justify-between p-7" data-reveal style="--d:.08s">
-              <svg viewBox="0 0 160 70" class="h-auto w-full max-w-[200px]" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                {shades.map((c, i) => (
-                  <path d={`M${8 + i * 25} 6h18v28a9 9 0 0 1-18 0Z`} fill={c} stroke="#1D2125" stroke-opacity=".14" />
-                ))}
-                <path d="M8 60H150M143 55l7 5-7 5" stroke="#88664E" stroke-width="2" />
-              </svg>
-              <h3 class="mt-6 text-2xl text-ink-900">{t('estetica.whitening.box1.title')}</h3>
+          <div class="grid content-start gap-5 sm:grid-cols-2 lg:col-span-6">
+            <div class="rounded-[2rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 sm:col-span-2 md:p-7" data-reveal="right">
+              <ZoomWhitening before={copy.whitening.diagram.before} after={copy.whitening.diagram.after} light={copy.whitening.diagram.light} class="mx-auto max-w-[440px]" />
             </div>
+
+            <figure class="relative min-h-[220px] overflow-hidden rounded-[1.75rem] bg-ink-900 shadow-[var(--shadow-card)]" data-reveal style="--d:.08s">
+              <Picture src={photos.zoom.src} webp={photos.zoom.webp} sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" alt={copy.whitening.photoAlt} width={1400} height={928} class="absolute inset-0 h-full w-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent px-5 pb-4 pt-12 text-sm font-semibold text-white">{copy.whitening.photoCaption}</figcaption>
+            </figure>
 
             <div class="relative isolate flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)]" data-reveal style="--d:.14s">
               <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 -z-10 h-[120px] w-auto opacity-30" />
               <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#E2C9AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 40 10v12c0 10-7 18-16 22-9-4-16-12-16-22V10Z" /><path d="M19 15c-2.4 0-4.2 1.8-4.2 4.4 0 2.6 1.3 4 1.8 6.8.4 2.4.8 5.4 2.6 5.4 1.6 0 1.7-2.8 2.3-4.8.3-.9.8-1.4 1.5-1.4s1.2.5 1.5 1.4c.6 2 .7 4.8 2.3 4.8 1.8 0 2.2-3 2.6-5.4.5-2.8 1.8-4.2 1.8-6.8 0-2.6-1.8-4.4-4.2-4.4-1.7 0-2.5.9-4 .9s-2.3-.9-4-.9Z" stroke="#D4B08F" /></svg>
-              <h3 class="mt-6 text-2xl text-white">{t('estetica.whitening.box2.title')}</h3>
-            </div>
-
-            <div class="surface-card flex items-start gap-5 p-7 sm:col-span-2" data-reveal style="--d:.2s">
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent">
-                <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17a4 4 0 0 1 4-4h5l3-5h14l3 5h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z" /><circle cx="24" cy="26" r="8" /><path d="M20.5 26.5 23 29l4.5-5" stroke="#88664E" /><path d="M37 19h1.5" /></svg>
-              </span>
               <div>
-                <h3 class="font-sans text-xl font-semibold tracking-tight">{t('estetica.whitening.box3.title')}</h3>
-                <p class="mt-1.5 text-[15px] leading-relaxed text-slate-600">{t('estetica.whitening.box3.desc')}</p>
+                <h3 class="mt-6 text-2xl text-white">{copy.whitening.enamelTitle}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-white/70">{copy.whitening.enamelDesc}</p>
               </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Real whitening cases -->
+        <div class="mt-20 md:mt-24">
+          <SectionHeading eyebrow={copy.whitening.casesEyebrow} title={copy.whitening.casesTitle} accent={copy.whitening.casesAccent} align="center" />
+          <div class="mt-12 grid gap-8 md:grid-cols-2">
+            {whiteningCase.comparisons.map((cmp, i) => (
+              <figure data-reveal style={`--d:${i * 0.1}s`}>
+                <BeforeAfter before={cmp.before} after={cmp.after} sizes="(min-width: 1280px) 590px, (min-width: 768px) 48vw, 100vw" />
+                <figcaption class="mt-4 flex items-center justify-between gap-4 text-sm">
+                  <span class="font-semibold text-ink-900">{whiteningCase.title[lang]} · {cmp.label[lang]}</span>
+                  <a href={`${casesUrl}#${whiteningCase.id}`} class="link-u shrink-0 font-semibold text-accent">{copy.veneers.seeCase} →</a>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </div>
@@ -431,74 +703,20 @@ const pageSchema = JSON.stringify({
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
-        <!-- Title and subtitle come from one string ("Title: subtitle"), so the accent always gets its own line. -->
-        <div class="mx-auto max-w-3xl text-center" data-reveal>
-          <p class="eyebrow eyebrow-light eyebrow-center mb-5 justify-center">{t('estetica.veneers.badge')}</p>
-          <h2 class="text-[2.35rem] leading-[1.06] text-white sm:text-5xl lg:text-[3.6rem]">
-            {veneersTitle.title}
-            {veneersTitle.accent && <span class="accent-italic block">{veneersTitle.accent}</span>}
-          </h2>
-          <p class="font-display mx-auto mt-6 max-w-2xl text-xl italic leading-relaxed text-white/75 md:text-2xl">{unquote(t('estetica.veneers.quote'))}</p>
-        </div>
+        <SectionHeading eyebrow={copy.veneers.eyebrow} title={copy.veneers.title} accent={copy.veneers.accent} description={copy.veneers.lead} align="center" tone="dark" />
 
         <div class="mt-16 grid gap-6 md:grid-cols-2">
           {veneers.map((v, i) => (
             <article class="group flex flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.05] backdrop-blur-xl transition-colors duration-500 hover:border-champagne/30" data-reveal style={`--d:${i * 0.1}s`}>
-              <div class="relative flex h-60 items-center justify-center md:h-72 bg-[radial-gradient(60%_70%_at_50%_45%,rgba(201,162,126,0.22)_0%,transparent_70%)]" aria-hidden="true">
-                <svg viewBox="0 0 260 200" class="h-full w-auto py-4 transition-transform duration-700 group-hover:scale-[1.04]" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                  <defs>
-                    <linearGradient id={`est-v-enamel-${v.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#F3E9DE" /></linearGradient>
-                    <linearGradient id={`est-v-gum-${v.key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4B08F" stop-opacity=".15" /><stop offset=".55" stop-color="#F48A9B" stop-opacity=".9" /><stop offset="1" stop-color="#88664E" /></linearGradient>
-                    <linearGradient id={`est-v-shell-${v.key}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85" /><stop offset=".55" stop-color="#F3E9DE" stop-opacity=".35" /><stop offset="1" stop-color="#E2C9AD" stop-opacity=".2" /></linearGradient>
-                  </defs>
-                  <ellipse cx="130" cy="186" rx="80" ry="6" fill="#000" fill-opacity=".25" />
-                  {v.key === 'porcelain' ? (
-                    <>
-                      <g transform="translate(96 40) scale(1.75)">
-                        <path d={INCISOR} fill={`url(#est-v-enamel-${v.key})`} />
-                        <path d="M-14 12C-17 26-17 42-14 54" stroke="#FFFFFF" stroke-width="2.4" />
-                      </g>
-                      <path d="M40 46C60 28 132 28 152 46C160 36 156 22 136 18Q96 10 56 18C36 22 32 36 40 46Z" fill={`url(#est-v-gum-${v.key})`} />
-                      <path d="M40 46C60 28 132 28 152 46" stroke="#F3E8DD" stroke-opacity=".7" stroke-width="1.4" />
-                      <g transform="translate(176 52) rotate(10) scale(1.62)"><g class="animate-float-slow">
-                        <path d={INCISOR} fill={`url(#est-v-shell-${v.key})`} stroke="#FFFFFF" stroke-opacity=".95" stroke-width=".9" />
-                        <path d="M-19 44C-8 47 8 47 19 44" stroke="#E2C9AD" stroke-opacity=".7" stroke-width="1" />
-                        <path d="M-17 50C-6 53 6 53 17 50" stroke="#E2C9AD" stroke-opacity=".45" stroke-width=".8" />
-                        <path d="M-12 8C-15 22-15 36-12 48" stroke="#FFFFFF" stroke-width="1.6" /></g>
-                      </g>
-                      <path d="M168 150C156 164 140 168 124 166" stroke="#D4B08F" stroke-width="1.8" stroke-dasharray="3 5" />
-                      <path d="M130 160l-7 6 8 4" stroke="#D4B08F" stroke-width="1.8" />
-                      <path d="M226 30l2.4 6.6 6.6 2.4-6.6 2.4-2.4 6.6-2.4-6.6-6.6-2.4 6.6-2.4Z" fill="#FFFFFF" class="animate-twinkle" />
-                    </>
-                  ) : (
-                    <>
-                      <g transform="translate(118 40) scale(1.75)">
-                        <path d="M-15 0Q0-5 15 0C21 14 23 36 21 55Q20 64 12 65.5L4 61-3 66-8 61-12 65.5Q-20 64-21 55C-23 36-21 14-15 0Z" fill={`url(#est-v-enamel-${v.key})`} />
-                        <path d="M-21 46C-8 50 8 50 21 46L21 55Q20 64 12 65.5H-12Q-20 64-21 55Z" fill="#FFE9C6" fill-opacity=".55" />
-                        <path d="M-20.5 52C-8 56 8 56 20.5 52" stroke="#C9A27E" stroke-opacity=".8" stroke-width="1" stroke-dasharray="2 2" />
-                        <path d="M-12 65.5H12Q20 64 21 55" stroke="#C9A27E" stroke-width="1.4" stroke-dasharray="2.5 2" />
-                        <path d="M-14 12C-17 26-17 42-14 54" stroke="#FFFFFF" stroke-width="2.4" />
-                      </g>
-                      <path d="M62 46C82 28 154 28 174 46C182 36 178 22 158 18Q118 10 78 18C58 22 54 36 62 46Z" fill={`url(#est-v-gum-${v.key})`} />
-                      <path d="M62 46C82 28 154 28 174 46" stroke="#F3E8DD" stroke-opacity=".7" stroke-width="1.4" />
-                      <g transform="rotate(-38 196 120)">
-                        <rect x="190" y="40" width="12" height="96" rx="6" fill="#F3E9DE" fill-opacity=".9" />
-                        <path d="M196 136v18" stroke="#E2C9AD" stroke-width="3" />
-                        <path d="M190 154h12l-3 14h-6Z" fill="#88664E" />
-                        <path d="M190 64h12M190 72h12M190 80h12" stroke="#7A5B43" stroke-opacity=".35" />
-                      </g>
-                      <path d="M52 150l2 5.6 5.6 2-5.6 2-2 5.6-2-5.6-5.6-2 5.6-2Z" fill="#E2C9AD" class="animate-twinkle" />
-                    </>
-                  )}
-                </svg>
+              <div class="relative h-60 overflow-hidden md:h-72">
+                <Picture src={v.photo.src} webp={v.photo.webp} sizes="(min-width: 768px) 560px, 100vw" alt={v.alt} width={1400} height={928} class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/10 to-transparent" aria-hidden="true"></div>
+                <span class="absolute bottom-5 left-6 rounded-full border border-white/20 bg-ink-900/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne-soft backdrop-blur-md md:left-8">{v.badge}</span>
+                <span class="font-display absolute bottom-3 right-6 text-4xl italic text-white/85 md:right-8">{String(i + 1).padStart(2, '0')}</span>
               </div>
 
               <div class="flex flex-1 flex-col p-7 md:p-10">
-                <div class="flex items-center justify-between gap-4">
-                  <span class="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne-soft">{v.badge}</span>
-                  <span class="font-display text-2xl italic text-bronze-soft">{String(i + 1).padStart(2, '0')}</span>
-                </div>
-                <h3 class="mt-6 text-3xl text-white">{v.title}</h3>
+                <h3 class="text-3xl text-white">{v.title}</h3>
                 <p class="mt-4 leading-relaxed text-white/70">{v.desc}</p>
                 <p class="mt-auto flex items-center gap-3 border-t border-white/10 pt-6 text-sm font-semibold text-white">
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-champagne-soft">
@@ -514,46 +732,126 @@ const pageSchema = JSON.stringify({
             </article>
           ))}
         </div>
+
+        <!-- Porcelain vs composite -->
+        <div class="mx-auto mt-10 max-w-4xl overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal>
+          <table class="w-full text-left text-[14px] md:text-[15px]">
+            <caption class="border-b border-white/10 px-6 py-5 text-left md:px-8">
+              <span class="font-display text-2xl text-white">{copy.veneers.tableTitle}</span>
+            </caption>
+            <thead>
+              <tr class="text-[11px] uppercase tracking-[0.18em] text-champagne-soft">
+                <td class="px-6 py-3 md:px-8"></td>
+                <th scope="col" class="px-3 py-3 font-semibold md:px-6">{copy.veneers.porcelain.title}</th>
+                <th scope="col" class="px-3 py-3 font-semibold md:px-6">{copy.veneers.composite.title}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {copy.veneers.table.map(([label, porcelain, composite]) => (
+                <tr class="border-t border-white/[0.07]">
+                  <th scope="row" class="px-6 py-4 font-medium text-white/55 md:px-8">{label}</th>
+                  <td class="px-3 py-4 text-white/90 md:px-6">{porcelain}</td>
+                  <td class="px-3 py-4 text-white/90 md:px-6">{composite}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Veneer cases -->
+        <div class="mt-20">
+          <p class="eyebrow eyebrow-light eyebrow-center justify-center" data-reveal>{copy.veneers.casesTitle}</p>
+          <div class="mt-10 grid gap-8 lg:grid-cols-2">
+            <figure data-reveal>
+              <BeforeAfter before={porcelainCase.comparisons[0].before} after={porcelainCase.comparisons[0].after} sizes="(min-width: 1280px) 590px, (min-width: 1024px) 48vw, 100vw" />
+              <figcaption class="mt-5">
+                <span class="block text-lg font-semibold text-white">{porcelainCase.title[lang]}</span>
+                <span class="mt-1 block text-[15px] text-white/65">{copy.veneers.porcelainCase}</span>
+                <a href={`${casesUrl}#${porcelainCase.id}`} class="link-u mt-3 inline-block text-sm font-semibold text-champagne-soft">{copy.veneers.seeCase} →</a>
+              </figcaption>
+            </figure>
+            <figure data-reveal style="--d:.1s">
+              <BeforeAfter before={compositeCase.comparisons[0].before} after={compositeCase.comparisons[0].after} mode="split" />
+              <figcaption class="mt-5">
+                <span class="block text-lg font-semibold text-white">{compositeCase.title[lang]}</span>
+                <span class="mt-1 block text-[15px] text-white/65">{copy.veneers.compositeCase}</span>
+                <a href={`${casesUrl}#${compositeCase.id}`} class="link-u mt-3 inline-block text-sm font-semibold text-champagne-soft">{copy.veneers.seeCase} →</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- What we solve -->
+    <!-- Gum aesthetics -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
-        <SectionHeading eyebrow={copy.solutions} title={t('estetica.problems.title')} align="center" />
-
-        <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {problems.map((p, i) => (
-            <li class="surface-card group flex items-center gap-5 p-5 lg:flex-col lg:items-start lg:gap-0 lg:p-6" data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
-                <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.icon} />
-              </span>
-              <p class="font-medium leading-snug text-ink-900 lg:mt-6">{p.text}</p>
-            </li>
-          ))}
-        </ul>
-
-        <div class="mt-16" data-reveal>
-          <p class="eyebrow">{copy.goodToKnow}</p>
-          <div class="mt-6 grid gap-4 md:grid-cols-3">
-            {tips.map((tip, i) => (
-              <a href={tip.href} class="group flex items-start gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/25 hover:bg-white hover:shadow-[var(--shadow-soft)]" data-reveal style={`--d:${i * 0.08}s`}>
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-accent ring-1 ring-accent/10">
-                  {tip.icon ? (
-                    <TreatmentIcon name={tip.icon} size={28} strokeWidth={1.8} />
-                  ) : (
-                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="18" /><path d="M30.5 16.6a9.5 9.5 0 1 0 0 14.8" /><path d="M13 21.5h12M13 26.5h12" stroke="#88664E" /></svg>
-                  )}
-                </span>
-                <span>
-                  <span class="block text-[15px] leading-relaxed text-slate-600">{tip.text}</span>
-                  <span class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-                    {tip.label}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+          <div class="lg:col-span-6 lg:order-2">
+            <SectionHeading eyebrow={copy.pink.eyebrow} title={copy.pink.title} accent={copy.pink.accent} description={copy.pink.desc} />
+            <ul class="mt-10 space-y-4">
+              {copy.pink.items.map((item, i) => (
+                <li class="flex gap-5 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-5 shadow-[var(--shadow-soft)]" data-reveal style={`--d:${i * 0.08}s`}>
+                  <span class="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-bronze-pale text-lg italic text-bronze-deep">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="block font-semibold text-ink-900">{item.title}</span>
+                    <span class="mt-1 block text-[15px] leading-relaxed text-slate-600">{item.desc}</span>
                   </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="lg:col-span-6 lg:order-1" data-reveal="left">
+            <div class="rounded-[2rem] bg-sand p-5 ring-1 ring-ink-900/5 md:p-8">
+              <div class="overflow-hidden rounded-[1.5rem] shadow-[var(--shadow-card)]">
+                <GumContour plan={copy.pink.plan} />
+              </div>
+              <ul class="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+                <li class="flex items-center gap-3 text-slate-600"><span class="h-3 w-3 shrink-0 rounded-full bg-[#D9A99A] ring-1 ring-ink-900/10"></span>{copy.pink.before}</li>
+                <li class="flex items-center gap-3 font-semibold text-ink-900"><span class="h-0.5 w-5 shrink-0 rounded-full bg-champagne"></span>{copy.pink.after}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- What we can improve -->
+        <div class="mt-24 md:mt-28">
+          <SectionHeading eyebrow={copy.problems.eyebrow} title={copy.problems.title} align="center" />
+
+          <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {problems.map((p, i) => (
+              <li class="surface-card group flex items-center gap-5 p-5 lg:flex-col lg:items-start lg:gap-0 lg:p-6" data-reveal style={`--d:${i * 0.06}s`}>
+                <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale/70 text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.icon} />
                 </span>
-              </a>
+                <p class="font-medium leading-snug text-ink-900 lg:mt-6">{p.text}</p>
+              </li>
             ))}
+          </ul>
+
+          <div class="mt-16" data-reveal>
+            <p class="eyebrow">{copy.problems.goodToKnow}</p>
+            <div class="mt-6 grid gap-4 md:grid-cols-3">
+              {tips.map((tip, i) => (
+                <a href={tip.href} class="group flex items-start gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand/70 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/25 hover:bg-white hover:shadow-[var(--shadow-soft)]" data-reveal style={`--d:${i * 0.08}s`}>
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-accent ring-1 ring-accent/10" style="--icon-accent:#88664E">
+                    {tip.icon ? (
+                      <TreatmentIcon name={tip.icon} size={28} strokeWidth={1.8} />
+                    ) : (
+                      <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h17l9 9v27a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" /><path d="M29 5v9h9" /><path d="M16 24h16M16 30h16M16 36h9" stroke="#88664E" /></svg>
+                    )}
+                  </span>
+                  <span>
+                    <span class="block text-[15px] leading-relaxed text-slate-600">{tip.text}</span>
+                    <span class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                      {tip.label}
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -563,7 +861,7 @@ const pageSchema = JSON.stringify({
       <CtaBand />
     </div>
 
-    <FaqSection eyebrow={t('estetica.faq.badge')} title={t('estetica.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="estetica" />
 

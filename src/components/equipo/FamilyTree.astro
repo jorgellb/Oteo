@@ -1,0 +1,157 @@
+---
+/**
+ * The Oteo family "tree", drawn with the straight lines and square corners of
+ * the monogram: the founder's mark at the root, a trunk that grows up into the
+ * three doctors working at the clinic today, and hollow squares for the rest of
+ * a family full of dentists. Lines draw themselves on reveal, nodes pop in and
+ * a glint of light keeps travelling up from the root.
+ * Decorative (aria-hidden): the section tells the same story in text.
+ */
+import type { TeamMember } from '../../data/team';
+
+interface Props {
+  doctors: TeamMember[];
+  founder: string;
+  founderNote: string;
+  /** Caption for the hollow squares, one string per line. */
+  more: string[];
+  class?: string;
+}
+
+const { doctors, founder, founderNote, more, class: className = '' } = Astro.props;
+
+const firstName = (m: TeamMember) => m.name.replace(/^Dra?\.\s*/, '').split(' ')[0];
+const webp = (src: string) => src.replace(/\.jpe?g$/i, '-480.webp');
+
+// Álvaro in the middle (higher), Marta left, Beatriz right.
+const order = [doctors[1], doctors[0], doctors[2]];
+const nodes = [
+  { cx: 70, top: 130 },
+  { cx: 200, top: 104 },
+  { cx: 330, top: 130 },
+].map((n, i) => ({ ...n, m: order[i], size: 80 }));
+// Centre of the bottom edge of each hollow square (where its dashed branch ends).
+const hollow = [
+  { x: 25, y: 246, d: 2.3 },
+  { x: 375, y: 246, d: 2.45 },
+  { x: 128, y: 328, d: 2.1 },
+  { x: 272, y: 328, d: 2.2 },
+];
+---
+
+<div class:list={['family-tree relative', className]} data-reveal="scale" aria-hidden="true">
+  <svg viewBox="0 0 400 470" class="block h-auto w-full overflow-visible" fill="none">
+    <defs>
+      {nodes.map((n, i) => (
+        <clipPath id={`ft-clip-${i}`}><rect x={n.cx - n.size / 2} y={n.top} width={n.size} height={n.size} rx="3" /></clipPath>
+      ))}
+      <radialGradient id="ft-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#C9A27E" stop-opacity=".35" />
+        <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <ellipse cx="200" cy="392" rx="120" ry="40" fill="url(#ft-glow)" />
+
+    <!-- Wider family: dashed side branches -->
+    <g stroke="#E2C9AD" stroke-opacity=".38" stroke-width="1.4" stroke-dasharray="3 5">
+      <path d="M70 262H25V246" />
+      <path d="M330 262H375V246" />
+      <path d="M200 340H128V328" />
+      <path d="M200 340H272V328" />
+    </g>
+
+    <!-- Trunk and branches -->
+    <g stroke="#C9A27E" stroke-width="3" stroke-linecap="square">
+      <path class="draw-me" pathLength="1" d="M200 370V190" style="--dd:.3s" />
+      <path class="draw-me" pathLength="1" d="M200 262H70V210" style="--dd:.95s" />
+      <path class="draw-me" pathLength="1" d="M200 262H330V210" style="--dd:.95s" />
+    </g>
+
+    <!-- Light travelling up from the root -->
+    <g stroke="#F3E9DE" stroke-width="4" stroke-linecap="round">
+      <path class="ft-glint" pathLength="1" d="M200 370V190" />
+      <path class="ft-glint" pathLength="1" d="M200 370V262H70V210" style="animation-delay:-2.4s" />
+      <path class="ft-glint" pathLength="1" d="M200 370V262H330V210" style="animation-delay:-4.8s" />
+    </g>
+
+    <!-- Branch joints -->
+    <g fill="#C9A27E">
+      <rect class="ft-pop" x="195" y="257" width="10" height="10" style="--pd:1.1s" />
+      <rect class="ft-pop" x="196" y="336" width="8" height="8" style="--pd:.8s" />
+    </g>
+
+    <!-- Hollow squares: more dentists in the family -->
+    {hollow.map((h) => (
+      <rect class="ft-pop ft-hollow" x={h.x - 7} y={h.y - 14} width="14" height="14" stroke="#E2C9AD" stroke-width="1.6" style={`--pd:${h.d}s`} />
+    ))}
+    <text font-family="Manrope, sans-serif" font-size="11.5" font-weight="600" letter-spacing=".4" fill="#E2C9AD" fill-opacity=".85" class="ft-pop" style="--pd:2.5s">
+      {more.map((line, i) => <tspan x="12" y={288 + i * 15}>{line}</tspan>)}
+    </text>
+
+    <!-- The doctors today -->
+    {nodes.map((n, i) => (
+      <g class="ft-pop" style={`--pd:${1.5 + i * 0.15}s`}>
+        <rect x={n.cx - n.size / 2 - 7} y={n.top - 7} width={n.size + 14} height={n.size + 14} stroke={i === 1 ? '#C9A27E' : '#B9BDC1'} stroke-width="3" />
+        <rect x={n.cx - n.size / 2} y={n.top} width={n.size} height={n.size} fill="#343A40" />
+        <image href={webp(n.m.image)} x={n.cx - n.size / 2} y={n.top} width={n.size} height={n.size} preserveAspectRatio="xMidYMin slice" clip-path={`url(#ft-clip-${i})`} />
+        <rect x={n.cx + n.size / 2 + 2} y={n.top + n.size + 2} width="9" height="9" fill={i === 1 ? '#C9A27E' : '#B9BDC1'} />
+        <text x={n.cx} y={n.top - 18} text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="700" letter-spacing=".6" fill="#FFFFFF">{firstName(n.m)}</text>
+      </g>
+    ))}
+
+    <!-- Root: the founder's monogram -->
+    <g class="ft-pop" style="--pd:.1s">
+      <g transform="translate(157 372) scale(.9)">
+        <g fill="#C9A27E">
+          <rect width="12" height="40" />
+          <rect width="55" height="8" />
+          <rect x="43" width="12" height="32" />
+          <rect y="32" width="32" height="8" />
+        </g>
+        <g fill="#B9BDC1">
+          <rect x="32" y="8" width="11" height="32" />
+          <rect x="32" y="32" width="64" height="8" />
+          <rect x="84" width="12" height="40" />
+          <rect x="55" y="8" width="29" height="7.5" />
+        </g>
+      </g>
+      <text x="200" y="434" text-anchor="middle" font-family="Manrope, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">{founder}</text>
+      <text x="200" y="454" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11.5" font-weight="600" letter-spacing=".5" fill="#E2C9AD">{founderNote}</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .ft-pop {
+    opacity: 0;
+    transform: scale(0.85);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.7s ease var(--pd, 0s), transform 0.9s var(--ease-spring) var(--pd, 0s);
+  }
+  .visible .ft-pop { opacity: 1; transform: none; }
+  .visible .ft-hollow { animation: ft-breathe 4.5s ease-in-out infinite; animation-delay: calc(var(--pd, 0s) + 1s); }
+
+  .ft-glint {
+    stroke-dasharray: 0.07 3;
+    stroke-dashoffset: 0.08;
+    opacity: 0;
+  }
+  .visible .ft-glint { animation: ft-glint 7.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+
+  @keyframes ft-glint {
+    0% { stroke-dashoffset: 0.08; opacity: 0; }
+    6% { opacity: 0.9; }
+    40% { opacity: 0.9; }
+    48%, 100% { stroke-dashoffset: -1; opacity: 0; }
+  }
+  @keyframes ft-breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ft-glint { display: none; }
+    .visible .ft-hollow { animation: none; }
+  }
+</style>

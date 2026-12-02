@@ -1,0 +1,120 @@
+---
+/**
+ * Pink aesthetics: six upper front teeth with a low, uneven gum line ("gummy"
+ * smile, short-looking teeth). A design line traces the new contour, then the
+ * gum recedes to it, as in a gingivectomy or crown lengthening.
+ * Plays once when it scrolls into view; reduced motion shows the end state.
+ */
+interface Props {
+  plan: string;
+  class?: string;
+}
+
+const { plan, class: className = '' } = Astro.props;
+
+const INCISOR = 'M-15 0Q0-5 15 0C21 14 23 36 21 55Q20 64 12 65.5H-12Q-20 64-21 55C-23 36-21 14-15 0Z';
+const CANINE = 'M-14 0Q0-5 14 0C20 16 22 36 18 50Q11 63 0 68Q-11 63-18 50C-22 36-20 16-14 0Z';
+const teeth = [
+  // first premolars, half in shadow at the edges
+  { d: INCISOR, x: 14, y: 46, sx: 0.95, sy: 1.75, back: true },
+  { d: INCISOR, x: 346, y: 46, sx: 0.95, sy: 1.75, back: true },
+  { d: CANINE, x: 58, y: 38, sx: 0.98, sy: 2.02 },
+  { d: CANINE, x: 302, y: 38, sx: 0.98, sy: 2.02 },
+  { d: INCISOR, x: 100, y: 44, sx: 1.0, sy: 1.86 },
+  { d: INCISOR, x: 260, y: 44, sx: 1.0, sy: 1.86 },
+  { d: INCISOR, x: 150.6, y: 36, sx: 1.4, sy: 2.18 },
+  { d: INCISOR, x: 209.4, y: 36, sx: 1.4, sy: 2.18 },
+];
+
+/**
+ * Gum margin, left to right: one arch over each tooth (its highest point is
+ * the zenith) and a pointed papilla between neighbours.
+ * `pap` = y of each papilla at BOUNDS, `zen` = y of each arch's zenith.
+ */
+const BOUNDS = [0, 37, 79, 121, 180, 239, 281, 323, 360];
+const margin = (pap: number[], zen: number[]) => {
+  let curve = '';
+  for (let i = 0; i < zen.length; i++) {
+    const [x1, x2] = [BOUNDS[i], BOUNDS[i + 1]];
+    const w = x2 - x1;
+    // Control height that puts the top of the cubic arch exactly at the zenith.
+    const c = ((8 * zen[i] - pap[i] - pap[i + 1]) / 6).toFixed(1);
+    curve += `C${x1 + 0.1 * w} ${c} ${x2 - 0.1 * w} ${c} ${x2} ${pap[i + 1]}`;
+  }
+  return { line: `M0 ${pap[0]}${curve}`, area: `M0 0V${pap[0]}${curve}V0Z` };
+};
+// Before: low and irregular, covering a third of each crown.
+const BEFORE = margin([118, 124, 130, 134, 138, 132, 128, 122, 116], [104, 98, 110, 100, 103, 108, 96, 102]);
+// After: canines and centrals highest, laterals slightly lower, even papillae.
+const AFTER = margin([90, 94, 99, 101, 104, 101, 99, 94, 90], [72, 62, 72, 58, 58, 72, 62, 72]);
+const zeniths: [number, number][] = [[58, 62], [100, 72], [150.6, 58], [209.4, 58], [260, 72], [302, 62]];
+---
+
+<figure class:list={['gum-contour', className]} data-reveal="fade">
+  <svg viewBox="0 0 360 230" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <linearGradient id="gc-enamel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F7F3EC" />
+        <stop offset=".45" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#F2EEE7" />
+      </linearGradient>
+      <linearGradient id="gc-gum" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C98F80" />
+        <stop offset="1" stop-color="#E7C0B2" />
+      </linearGradient>
+    </defs>
+    <rect width="360" height="230" fill="#2B2F34" />
+    <path d="M0 190C80 214 280 214 360 190V230H0Z" fill="#1D2125" />
+    {teeth.map((tt) => (
+      <path d={tt.d} transform={`translate(${tt.x} ${tt.y}) scale(${tt.sx} ${tt.sy})`} fill="url(#gc-enamel)" stroke="#1D2125" stroke-opacity=".2" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity={tt.back ? 0.55 : 1} />
+    ))}
+    <path d="M131 110C128 134 128 154 131 170M190 110C187 134 187 154 190 170" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="3.4" />
+
+    <g class="gc-before">
+      <path d={BEFORE.area} fill="url(#gc-gum)" />
+      <path d={BEFORE.line} stroke="#A9786A" stroke-opacity=".55" stroke-width="1.4" />
+    </g>
+    <g class="gc-after">
+      <path d={AFTER.area} fill="url(#gc-gum)" />
+      <path d={AFTER.line} stroke="#A9786A" stroke-opacity=".55" stroke-width="1.4" />
+    </g>
+
+    <path d={AFTER.line} class="draw-me" pathLength="1" stroke="#E2C9AD" stroke-width="2.2" style="--dd:.4s" />
+    <g class="gc-dots">
+      {zeniths.map(([x, y]) => <circle cx={x} cy={y} r="3.6" fill="#FFFFFF" stroke="#88664E" stroke-width="1.8" />)}
+    </g>
+    <text x="14" y="22" fill="#E2C9AD" font-family="Manrope, system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2" class="gc-label">{plan}</text>
+  </svg>
+</figure>
+
+<style>
+  .gc-after,
+  .gc-dots,
+  .gc-label {
+    opacity: 0;
+  }
+  .gum-contour.visible .gc-dots,
+  .gum-contour.visible .gc-label {
+    animation: gc-in 0.8s ease-out 1.6s both;
+  }
+  .gum-contour.visible .gc-before {
+    animation: gc-out 1.4s ease-in-out 2.6s both;
+  }
+  .gum-contour.visible .gc-after {
+    animation: gc-in 1.4s ease-in-out 2.6s both;
+  }
+  @keyframes gc-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes gc-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gum-contour .gc-after,
+    .gum-contour .gc-dots,
+    .gum-contour .gc-label { opacity: 1; animation: none !important; }
+    .gum-contour .gc-before { opacity: 0; animation: none !important; }
+  }
+</style>

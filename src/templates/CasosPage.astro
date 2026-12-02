@@ -1,8 +1,642 @@
 ---
-/* Placeholder: being rebuilt for Oteo Dental. */
+/**
+ * "Casos de éxito" / "Before & after": real cases treated at the clinic, each
+ * with its story and before/after comparisons (data in src/data/cases.ts).
+ * Visitors can filter the cases by treatment (`?t=<treatment>` preselects one).
+ */
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
-interface Props { town?: string }
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import { CASES, caseById, type CaseImage } from '../data/cases';
+import { useTranslations, getLangFromUrl, type TranslationKey } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, type TreatmentKey } from '../i18n/routes';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const copy = ({
+  es: {
+    metaTitle: 'Casos de éxito: antes y después | Oteo Dental Alcorcón',
+    metaDescription:
+      'Antes y después de pacientes reales de nuestra clínica en Alcorcón: blanqueamiento Zoom, carillas de porcelana y composite, coronas e injerto de encía.',
+    badge: 'Casos reales · San José de Valderas',
+    title: 'Casos de éxito',
+    accent: 'antes y después',
+    subtitle:
+      'Sonrisas de pacientes tratados en nuestra clínica de Alcorcón, fotografiadas antes y después del tratamiento. Desliza cada imagen para ver el cambio y descubre cómo lo conseguimos.',
+    cases: 'casos reales',
+    comparisons: 'comparativas',
+    treatedHere: 'Tratados en Oteo Dental',
+    heroCaption: 'Carillas de porcelana · caso real',
+    heroLink: 'Ver el caso',
+    introEyebrow: 'Galería de casos',
+    introTitle: 'Cada sonrisa,',
+    introAccent: 'una historia',
+    introDesc:
+      'Detrás de cada foto hay una persona que nos contó qué le preocupaba. Estos son algunos de los tratamientos que hemos hecho en la clínica, explicados paso a paso y con sus fotos de antes y después.',
+    disclaimerTitle: 'Los resultados varían según cada caso.',
+    disclaimerDesc:
+      'Cada boca es distinta: estas imágenes muestran el resultado de pacientes concretos y no garantizan el mismo resultado en otra persona. En la primera visita valoramos tu caso y te explicamos, con honestidad, qué puedes esperar.',
+    filterLabel: 'Filtrar casos por tratamiento',
+    filterTitle: 'Filtra por tratamiento',
+    all: 'Todos',
+    showing: 'Mostrando {n} de {total} casos',
+    keys: 'Claves del caso',
+    views: 'Vistas del caso',
+    seeTreatment: 'Ver tratamiento',
+    related: 'Relacionado',
+    moreResult: 'El resultado',
+    methodEyebrow: 'Nuestro método',
+    methodTitle: 'Así cuidamos',
+    methodAccent: 'cada resultado',
+    methodDesc:
+      'Un buen antes y después no es casualidad: es el resultado de escuchar, planificar con calma y comprobar lo conseguido.',
+    steps: [
+      { title: 'Escuchamos y fotografiamos', desc: 'Antes de empezar hacemos fotografías para saber exactamente de dónde partimos.' },
+      { title: 'Diseñamos tu sonrisa', desc: 'Con Digital Smile Design planificamos el resultado y puedes verlo antes de empezar.' },
+      { title: 'Materiales de primera', desc: 'Porcelana, disilicato de litio o composite, y laboratorios de primer nivel.' },
+      { title: 'Comparamos el resultado', desc: 'Volvemos a fotografiar para contrastar el resultado con el punto de partida.' },
+    ],
+    videoTitle: 'Mira un tratamiento completo',
+    videoDesc:
+      'Del diagnóstico al resultado final, en vídeo: fotografías, diseño digital de la sonrisa, prueba con mock-up y la sonrisa terminada.',
+    videoCta: 'Ver la galería de vídeos',
+    videoAlt: 'Fotograma del vídeo de un tratamiento estético completo en Oteo Dental, Alcorcón',
+    faqEyebrow: 'Preguntas frecuentes',
+    faqTitle: 'Sobre nuestros',
+    faqAccent: 'casos',
+    faqs: [
+      {
+        question: '¿Las fotos son de pacientes reales de la clínica?',
+        answer:
+          'Sí. Todos los casos de esta página son tratamientos realizados en Oteo Dental, en San José de Valderas (Alcorcón), fotografiados antes y después del tratamiento.',
+      },
+      {
+        question: '¿Conseguiré el mismo resultado?',
+        answer:
+          'Cada boca es distinta, así que los resultados varían según cada caso. En la primera visita revisamos tu boca, te explicamos qué resultado es realista y te entregamos un presupuesto detallado por escrito.',
+      },
+      {
+        question: '¿Puedo ver cómo quedará mi sonrisa antes de empezar?',
+        answer:
+          'En los tratamientos estéticos, sí. Con <strong>Digital Smile Design</strong> diseñamos tu nueva sonrisa en el ordenador para que veas el resultado final antes de empezar, y después trasladamos ese diseño a la boca. Más información en <a href="{estetica}">estética dental</a>.',
+      },
+      {
+        question: '¿Cuánto dura un blanqueamiento Zoom?',
+        answer:
+          'Una sesión de alrededor de una hora en la clínica, de la que unos 45 minutos son de gel activado con la lámpara. Si hace falta, se completa en casa con unas férulas a medida y un gel que solo se usa para dormir, durante 2 o 3 noches.',
+      },
+      {
+        question: '¿Qué diferencia hay entre las carillas de composite y las de porcelana?',
+        answer:
+          'Las de <strong>composite</strong> no obligan a tocar el diente, se pueden retirar con facilidad y necesitan un mantenimiento cada cierto tiempo. Las de <strong>porcelana</strong> son láminas muy finas elaboradas en laboratorio: apenas afectan al diente, porque solo cubren su cara visible, y están pensadas para durar muchos años.',
+      },
+    ],
+  },
+  en: {
+    metaTitle: 'Before & after: real cases | Oteo Dental, Alcorcón',
+    metaDescription:
+      'Real before-and-after photos from our dental clinic in Alcorcón, Madrid: Zoom whitening, porcelain and composite veneers, crowns and a gum graft.',
+    badge: 'Real cases · San José de Valderas',
+    title: 'Before & after',
+    accent: 'real smiles',
+    subtitle:
+      'Smiles of patients treated at our clinic in Alcorcón, photographed before and after their treatment. Drag each image to see the change and find out how we achieved it.',
+    cases: 'real cases',
+    comparisons: 'comparisons',
+    treatedHere: 'Treated at Oteo Dental',
+    heroCaption: 'Porcelain veneers · real case',
+    heroLink: 'See the case',
+    introEyebrow: 'Case gallery',
+    introTitle: 'Every smile,',
+    introAccent: 'its own story',
+    introDesc:
+      'Behind every photo is a person who told us what was bothering them. Here are some of the treatments we have carried out at the clinic, explained step by step with their before and after photos.',
+    disclaimerTitle: 'Results vary from case to case.',
+    disclaimerDesc:
+      'Every mouth is different: these images show the results achieved for specific patients and are not a guarantee of the same result for anyone else. At your first visit we assess your case and tell you honestly what you can expect.',
+    filterLabel: 'Filter cases by treatment',
+    filterTitle: 'Filter by treatment',
+    all: 'All',
+    showing: 'Showing {n} of {total} cases',
+    keys: 'Key points',
+    views: 'Views of the case',
+    seeTreatment: 'See treatment',
+    related: 'Related',
+    moreResult: 'The result',
+    methodEyebrow: 'Our approach',
+    methodTitle: 'How we look after',
+    methodAccent: 'every result',
+    methodDesc:
+      'A good before and after is no accident: it comes from listening, planning calmly and checking what has been achieved.',
+    steps: [
+      { title: 'We listen and take photos', desc: 'Before we start, we take photographs so we know exactly where we are starting from.' },
+      { title: 'We design your smile', desc: 'With Digital Smile Design we plan the result, and you can see it before treatment begins.' },
+      { title: 'First-rate materials', desc: 'Porcelain, lithium disilicate or composite, and top-tier dental laboratories.' },
+      { title: 'We compare the result', desc: 'We photograph your smile again to compare the result with the starting point.' },
+    ],
+    videoTitle: 'Watch a complete treatment',
+    videoDesc:
+      'From diagnosis to the final result, on video: photographs, digital smile design, a mock-up trial and the finished smile.',
+    videoCta: 'Go to the video gallery',
+    videoAlt: 'Still from the video of a complete cosmetic treatment at Oteo Dental, Alcorcón',
+    faqEyebrow: 'FAQ',
+    faqTitle: 'About our',
+    faqAccent: 'cases',
+    faqs: [
+      {
+        question: 'Are these photos of real patients from the clinic?',
+        answer:
+          'Yes. Every case on this page is a treatment carried out at Oteo Dental in San José de Valderas, Alcorcón, photographed before and after treatment.',
+      },
+      {
+        question: 'Will I get the same result?',
+        answer:
+          'Every mouth is different, so results vary from case to case. At your first visit we examine your mouth, explain what result is realistic for you and give you a detailed written quote.',
+      },
+      {
+        question: 'Can I see what my smile will look like before we start?',
+        answer:
+          'For cosmetic treatments, yes. With <strong>Digital Smile Design</strong> we design your new smile on screen so you can see the final result before we begin, and then transfer that design to your mouth. Find out more about <a href="{estetica}">cosmetic dentistry</a>.',
+      },
+      {
+        question: 'How long does Zoom whitening take?',
+        answer:
+          'One session of about an hour at the clinic, around 45 minutes of which is the gel being activated by the lamp. If needed, it is completed at home with custom-made trays and a gel worn only overnight, for 2 or 3 nights.',
+      },
+      {
+        question: 'What is the difference between composite and porcelain veneers?',
+        answer:
+          '<strong>Composite</strong> veneers do not require any work on the tooth, can be removed easily and need occasional maintenance. <strong>Porcelain</strong> veneers are very thin shells made in a laboratory: they barely affect the tooth, as they only cover its visible surface, and they are made to last for many years.',
+      },
+    ],
+  },
+} as const)[lang];
+
+const treatmentLabel = (key: TreatmentKey) => t(TREATMENTS.find((tr) => tr.key === key)!.label as TranslationKey);
+const caseTreatments = (c: (typeof CASES)[number]) => [c.treatment, ...(c.also ?? [])];
+
+// Filter chips: every treatment with at least one case, in menu order.
+const filters = TREATMENTS.map((tr) => ({
+  key: tr.key,
+  label: treatmentLabel(tr.key),
+  count: CASES.filter((c) => caseTreatments(c).includes(tr.key)).length,
+})).filter((f) => f.count > 0);
+
+const comparisonCount = CASES.reduce((n, c) => n + c.comparisons.length, 0);
+const pad = (n: number) => String(n).padStart(2, '0');
+const showing = (n: number) => copy.showing.replace('{n}', String(n)).replace('{total}', String(CASES.length));
+
+const heroCase = caseById('carillas-de-porcelana')!;
+const heroPair = heroCase.comparisons[0];
+
+const faqs = copy.faqs.map((f) => ({ question: f.question, answer: f.answer.replace('{estetica}', pathFor('estetica', lang)) }));
+
+// Structured data: the page as a collection of image galleries, one per case.
+const url = absoluteUrl(pathFor('cases', lang));
+const imageObject = (img: CaseImage) => ({
+  '@type': 'ImageObject',
+  contentUrl: absoluteUrl(img.src),
+  width: img.width,
+  height: img.height,
+  caption: img.alt[lang],
+});
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: copy.metaTitle,
+      description: copy.metaDescription,
+      inLanguage: HTML_LANG[lang],
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#dentist` },
+      publisher: { '@id': `${SITE_URL}/#dentist` },
+      primaryImageOfPage: imageObject(heroPair.after),
+      mainEntity: { '@id': `${url}#cases` },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${url}#cases`,
+      name: copy.title,
+      numberOfItems: CASES.length,
+      itemListElement: CASES.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'ImageGallery',
+          '@id': `${url}#${c.id}`,
+          url: `${url}#${c.id}`,
+          name: c.title[lang],
+          description: c.summary[lang],
+          inLanguage: HTML_LANG[lang],
+          creator: { '@id': `${SITE_URL}/#dentist` },
+          about: { '@type': 'MedicalProcedure', name: c.title[lang], bodyLocation: 'Mouth' },
+          image: [
+            ...c.comparisons.flatMap((p) => [imageObject(p.before), imageObject(p.after)]),
+            ...(c.extras ?? []).map((e) => imageObject(e.image)),
+          ],
+        },
+      })),
+    },
+  ],
+});
 ---
-<Layout title="Oteo Dental"><Navigation /><main id="main" class="py-40 container-k"><h1>CasosPage</h1></main><FooterInfo /></Layout>
+
+<Layout title={copy.metaTitle} description={copy.metaDescription} lang={lang} schema={pageSchema} ogImage={heroPair.after.src} ogImageAlt={heroPair.after.alt[lang]}>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.badge}
+      title={copy.title}
+      accent={copy.accent}
+      subtitle={copy.subtitle}
+      breadcrumbs={[{ label: t('nav.cases') }]}
+      highlights={[`${CASES.length} ${copy.cases}`, `${comparisonCount} ${copy.comparisons}`, copy.treatedHere]}
+    >
+      <div slot="visual" class="relative pb-2">
+        <div class="absolute -inset-3 rotate-[-3.5deg] rounded-[2.2rem] border border-white/10 bg-white/[0.03]" aria-hidden="true"></div>
+        <div class="absolute -inset-3 rotate-[2deg] rounded-[2.2rem] border border-champagne/20" aria-hidden="true"></div>
+        <BeforeAfter before={heroPair.before} after={heroPair.after} loading="eager" sizes="(min-width: 1024px) 460px, 92vw" class="ring-1 ring-white/15" />
+        <div class="relative mt-5 flex items-center justify-between gap-4 text-sm">
+          <span class="inline-flex items-center gap-2 text-white/70">
+            <span class="h-1.5 w-1.5 rounded-full bg-champagne"></span>
+            {copy.heroCaption}
+          </span>
+          <a href={`#${heroCase.id}`} class="link-u font-semibold text-champagne-soft">{copy.heroLink} →</a>
+        </div>
+      </div>
+    </PageHero>
+
+    <!-- Intro, honesty note and filters -->
+    <section class="relative overflow-clip bg-white pb-10 pt-20 md:pt-28">
+      <GeoFrames seed={57} color="bronze" class="pointer-events-none absolute -right-12 top-16 hidden h-[260px] w-auto opacity-[0.1] lg:block" />
+      <div class="container-k relative">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <SectionHeading eyebrow={copy.introEyebrow} title={copy.introTitle} accent={copy.introAccent} description={copy.introDesc} class="lg:col-span-7" />
+          <aside class="flex gap-4 rounded-[1.75rem] border border-accent/15 bg-champagne-pale/40 p-6 md:p-7 lg:col-span-5" data-reveal style="--d:.1s">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-accent shadow-[var(--shadow-soft)]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16.5v.01" /></svg>
+            </span>
+            <p class="text-[15px] leading-relaxed text-slate-700">
+              <strong class="font-semibold text-ink-900">{copy.disclaimerTitle}</strong>
+              {' '}{copy.disclaimerDesc}
+            </p>
+          </aside>
+        </div>
+
+        <div class="mt-14 border-t border-ink-900/[0.08] pt-8" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{copy.filterTitle}</p>
+            <p class="text-sm text-slate-500" aria-live="polite" data-case-count data-template={copy.showing} data-total={CASES.length}>{showing(CASES.length)}</p>
+          </div>
+          <div class="case-filters -mx-5 mt-4 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="toolbar" aria-label={copy.filterLabel} data-case-filters>
+            <button type="button" class="case-filter" data-filter="all" aria-pressed="true">
+              {copy.all}
+              <span class="case-filter-count">{CASES.length}</span>
+            </button>
+            {filters.map((f) => (
+              <button type="button" class="case-filter" data-filter={f.key} aria-pressed="false">
+                <TreatmentIcon name={f.key} size={18} strokeWidth={2} class="-ml-1" />
+                {f.label}
+                <span class="case-filter-count">{f.count}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section class="relative bg-white pb-20 md:pb-28" aria-label={copy.introEyebrow}>
+      <div class="container-k">
+        <div class="flex flex-col gap-8 md:gap-10" data-case-list>
+          {CASES.map((c, i) => {
+            const flip = i % 2 === 1;
+            const tabbed = c.comparisons.length > 1;
+            const tabBase = `case-${c.id}`;
+            return (
+              <article
+                id={c.id}
+                class="case-card relative isolate scroll-mt-28 overflow-clip rounded-[2rem] bg-sand p-5 sm:p-7 md:rounded-[2.5rem] md:p-10 lg:p-14"
+                data-case
+                data-treatments={caseTreatments(c).join(' ')}
+                aria-labelledby={`${tabBase}-title`}
+              >
+                <GeoFrames seed={70 + i * 3} depth={3} color={flip ? 'bronze' : 'duo'} class:list={['pointer-events-none absolute -z-10 hidden h-[200px] w-auto opacity-[0.12] md:block', flip ? '-left-8 -bottom-6' : '-right-8 -top-6']} />
+
+                <div class="grid gap-10 lg:grid-cols-12 lg:gap-14">
+                  <!-- Photos -->
+                  <div class:list={['lg:sticky lg:top-28 lg:col-span-7 lg:self-start', flip && 'lg:order-2']} data-reveal>
+                    {tabbed ? (
+                      <div data-tabs>
+                        <div class="mb-4 inline-flex rounded-full bg-white p-1 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" role="tablist" aria-label={`${copy.views}: ${c.title[lang]}`}>
+                          {c.comparisons.map((p, j) => (
+                            <button
+                              type="button"
+                              role="tab"
+                              id={`${tabBase}-tab-${j}`}
+                              aria-controls={`${tabBase}-panel-${j}`}
+                              aria-selected={j === 0 ? 'true' : 'false'}
+                              tabindex={j === 0 ? 0 : -1}
+                              class="case-tab"
+                            >
+                              {p.label[lang]}
+                            </button>
+                          ))}
+                        </div>
+                        {c.comparisons.map((p, j) => (
+                          <div role="tabpanel" id={`${tabBase}-panel-${j}`} aria-labelledby={`${tabBase}-tab-${j}`} hidden={j !== 0}>
+                            <BeforeAfter before={p.before} after={p.after} mode={p.aligned ? 'slider' : 'split'} label={`${t('cases.compare.label')}: ${c.title[lang]} (${p.label[lang]})`} />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      c.comparisons.map((p) => (
+                        <BeforeAfter before={p.before} after={p.after} mode={p.aligned ? 'slider' : 'split'} label={`${t('cases.compare.label')}: ${c.title[lang]}`} />
+                      ))
+                    )}
+
+                    {c.extras && (
+                      <div class:list={['mt-3 grid gap-3', c.extras.length > 1 && 'grid-cols-2']}>
+                        {c.extras.map((e) => (
+                          <figure class:list={['relative overflow-hidden rounded-[1.5rem] bg-ink-900', c.extras!.length > 1 ? 'aspect-[1400/928]' : 'aspect-[16/7]']}>
+                            <Picture src={e.image.src} webp={e.image.webp} sizes="(min-width: 1024px) 360px, 50vw" alt={e.image.alt[lang]} width={e.image.width} height={e.image.height} class="h-full w-full object-cover" />
+                            <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-900 backdrop-blur">
+                              {e.label[lang]}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <!-- Story -->
+                  <div class:list={['lg:col-span-5', flip && 'lg:order-1']}>
+                    <div data-reveal style="--d:.08s">
+                      <div class="flex items-center justify-between gap-4">
+                        <p class="flex items-baseline gap-2 leading-none">
+                          <span class="font-display text-5xl italic text-bronze md:text-6xl">{pad(i + 1)}</span>
+                          <span class="text-[13px] font-semibold tracking-[0.14em] text-slate-400">/ {pad(CASES.length)}</span>
+                        </p>
+                        <a href={pathFor(c.treatment, lang)} class="group inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white py-1.5 pl-2 pr-4 text-[13px] font-semibold text-ink-900 transition-colors hover:border-accent hover:text-accent">
+                          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-champagne-pale text-accent"><TreatmentIcon name={c.treatment} size={18} strokeWidth={2} /></span>
+                          {treatmentLabel(c.treatment)}
+                        </a>
+                      </div>
+
+                      <h2 id={`${tabBase}-title`} class="mt-7 text-[2.1rem] leading-[1.06] text-ink-900 md:text-[2.7rem]">{c.title[lang]}</h2>
+
+                      <ul class="mt-5 flex flex-wrap gap-2">
+                        {c.tags[lang].map((tag) => (
+                          <li class="rounded-full bg-white px-3 py-1 text-[12px] font-medium text-slate-600 ring-1 ring-ink-900/[0.06]">{tag}</li>
+                        ))}
+                      </ul>
+
+                      <div class="mt-7 space-y-4 text-[16px] leading-relaxed text-slate-600">
+                        {c.story[lang].map((p) => <p>{p}</p>)}
+                      </div>
+
+                      <div class="mt-8 rounded-[1.5rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/[0.04]">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{copy.keys}</p>
+                        <ul class="mt-4 space-y-3">
+                          {c.keys[lang].map((k) => (
+                            <li class="flex gap-3 text-[15px] text-ink-900">
+                              <svg class="mt-0.5 shrink-0 text-bronze" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="5" fill="currentColor" fill-opacity=".14" /><path d="m5.2 9.2 2.4 2.4 5-5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                              {k}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <a href={pathFor(c.treatment, lang)} class="btn btn-dark !px-6 !py-3.5 text-sm">
+                          {copy.seeTreatment}
+                          <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                        </a>
+                        {c.also && (
+                          <p class="text-sm text-slate-500">
+                            {copy.related}:{' '}
+                            {c.also.map((k, j) => (
+                              <>
+                                {j > 0 && ' · '}
+                                <a href={pathFor(k, lang)} class="prose-link font-semibold">{treatmentLabel(k)}</a>
+                              </>
+                            ))}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Method + video teaser -->
+    <section id="metodo" class="relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={12} seed={44} />
+        <GeoFrames seed={91} color="duo" class="absolute -left-10 bottom-24 h-[240px] w-auto opacity-20" />
+        <div class="absolute -right-40 top-1/3 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.16)_0%,transparent_65%)]"></div>
+      </div>
+
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.methodEyebrow} title={copy.methodTitle} accent={copy.methodAccent} description={copy.methodDesc} tone="dark" />
+            <ol class="relative mt-12 space-y-7">
+              <span class="absolute bottom-6 left-[1.45rem] top-6 w-px bg-gradient-to-b from-champagne/50 via-white/15 to-transparent" aria-hidden="true"></span>
+              {copy.steps.map((s, i) => (
+                <li class="relative flex gap-5" data-reveal style={`--d:${i * 0.08}s`}>
+                  <span class="font-display relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-ink-800 text-lg italic text-champagne-soft">{i + 1}</span>
+                  <div class="pt-1">
+                    <p class="font-semibold text-white">{s.title}</p>
+                    <p class="mt-1 text-[15px] leading-relaxed text-white/65">{s.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="lg:col-span-6" data-reveal="right">
+            <a href={`${pathFor('clinic', lang)}#videos`} class="group block overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.05] backdrop-blur-xl">
+              <div class="relative aspect-video overflow-hidden">
+                <Picture src="/video/tratamiento-completo.jpg" alt={copy.videoAlt} width={1280} height={720} class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent"></div>
+                <span class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-accent shadow-[var(--shadow-premium)] transition-transform duration-500 group-hover:scale-110" aria-hidden="true">
+                  <span class="absolute inset-0 animate-pulse-ring rounded-full bg-white/40"></span>
+                  <svg class="relative ml-1" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8Z" /></svg>
+                </span>
+                <span class="absolute bottom-4 left-4 rounded-full bg-ink-950/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur tabular">1:35</span>
+              </div>
+              <div class="p-7 md:p-9">
+                <p class="font-display text-3xl text-white">{copy.videoTitle}</p>
+                <p class="mt-3 text-white/65">{copy.videoDesc}</p>
+                <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
+                  {copy.videoCta}
+                  <svg class="transition-transform duration-300 group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-white py-10 md:py-14">
+      <CtaBand />
+    </div>
+
+    <FaqSection eyebrow={copy.faqEyebrow} title={copy.faqTitle} accent={copy.faqAccent} faqs={faqs} />
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>
+
+<style is:global>
+  .case-filters { scrollbar-width: none; }
+  .case-filters::-webkit-scrollbar { display: none; }
+  .case-filter {
+    flex-shrink: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid rgb(29 33 37 / 0.1);
+    background: #fff;
+    padding: 0.55rem 0.7rem 0.55rem 1rem;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink-900);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.4s var(--ease-out-expo);
+  }
+  .case-filter:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .case-filter[aria-pressed='true'] {
+    background: var(--color-ink-900);
+    border-color: var(--color-ink-900);
+    color: #fff;
+  }
+  .case-filter-count {
+    display: inline-flex;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--color-sand-200);
+    padding: 0 0.4rem;
+    font-size: 12px;
+    color: var(--color-slate-logo);
+  }
+  .case-filter[aria-pressed='true'] .case-filter-count { background: rgb(255 255 255 / 0.14); color: var(--color-champagne-soft); }
+  .case-filter[aria-pressed='true'] .treatment-icon { --icon-accent: var(--color-champagne); }
+
+  .case-tab {
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-slate-logo);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .case-tab:hover { color: var(--color-ink-900); }
+  .case-tab[aria-selected='true'] { background: var(--color-ink-900); color: #fff; }
+
+  [data-case].is-entering { animation: case-in 0.7s var(--ease-out-expo) both; }
+  @keyframes case-in {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-case].is-entering { animation: none; }
+  }
+</style>
+
+<script>
+  // Filter cases by treatment.
+  const bar = document.querySelector<HTMLElement>('[data-case-filters]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-case]'));
+  const counter = document.querySelector<HTMLElement>('[data-case-count]');
+
+  if (bar && cards.length) {
+    const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+
+    const apply = (filter: string, animate = true) => {
+      let shown = 0;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+      cards.forEach((card) => {
+        const match = filter === 'all' || (card.dataset.treatments || '').split(' ').includes(filter);
+        const wasHidden = card.hidden;
+        card.hidden = !match;
+        if (match) {
+          shown += 1;
+          // Cards that appear again skip the scroll reveal and slide in.
+          card.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('visible'));
+          if (animate && wasHidden) {
+            card.classList.remove('is-entering');
+            void card.offsetWidth;
+            card.classList.add('is-entering');
+          }
+        }
+      });
+      if (counter) {
+        counter.textContent = (counter.dataset.template || '')
+          .replace('{n}', String(shown))
+          .replace('{total}', counter.dataset.total || String(cards.length));
+      }
+    };
+
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter || 'all')));
+
+    const preset = new URLSearchParams(window.location.search).get('t');
+    if (preset && buttons.some((b) => b.dataset.filter === preset)) apply(preset, false);
+  }
+
+  // Tabs (close-up / smile, patient 1 / patient 2…).
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, true);
+      });
+    });
+  });
+</script>

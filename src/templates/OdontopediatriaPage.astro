@@ -8,66 +8,297 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
+import { CLINIC_INFO } from '../data/clinic';
+import { member } from '../data/team';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Short UI strings that only this page needs.
+const marta = member('marta');
+const family = (['alvaro', 'marta', 'beatriz'] as const).map(member);
+/** "Dra." is Spanish; British English uses "Dr" without a full stop. */
+const displayName = (name: string) => (lang === 'en' ? name.replace(/^Dra?\.\s*/, 'Dr ') : name);
+const phoneLink = `<a href="${CLINIC_INFO.phoneHref}">${CLINIC_INFO.phone}</a>`;
+
+// Everything this page says, in both languages. Facts come from oteodental.com.
 const copy = ({
   es: {
-    photoAlt: 'Niña aprendiendo a cepillarse los dientes con un modelo dental gigante en la consulta de odontopediatría de Clínica Dental Koral en Vera',
-    stage: 'Etapa',
-    healthy: 'Diente sano',
-    whiteSpot: 'Mancha blanca',
-    cavity: 'Caries',
-    reversible: 'Reversible',
-    orthoEyebrow: 'Ortodoncia infantil',
-    orthoLead: '¿Ha llegado el momento del tratamiento?',
+    meta: {
+      title: 'Dentista infantil en Alcorcón | Oteo Dental',
+      description:
+        'Odontopediatría en Alcorcón: primera visita desde bebé, prevención e higiene, tratamiento de la caries infantil y valoración de ortodoncia infantil.',
+      ogAlt: 'Niño en una revisión de odontopediatría en Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Para toda la familia, desde bebés',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Cuidar de los más pequeños nos asegura años de sonrisas sanas. Prevención, educación e higiene desde la primera visita, tratamiento de la caries infantil y un ojo puesto en su crecimiento para prevenir maloclusiones.',
+      highlights: ['Primera visita desde bebé', 'Prevención e higiene', 'Ortodoncia infantil'],
+      cta: 'Pedir primera visita',
+    },
+    intro: {
+      eyebrow: 'Prevención temprana',
+      title: 'La mejor revisión es la que llega',
+      accent: 'antes del problema',
+      family:
+        'Una familia de dentistas en San José de Valderas desde hace más de 35 años. Cuidamos la salud bucal de toda la familia, también la de los más pequeños.',
+      photoAlt: 'Niño sonriendo en el sillón dental durante una revisión de odontopediatría en Oteo Dental, Alcorcón',
+      quote: 'Una buena prevención, educación e higiene dental: así cuidamos los dientes de tus hijos.',
+      quoteBy: 'Odontopediatría · Oteo Dental',
+      pillars: [
+        { title: 'Prevención', desc: 'Revisiones periódicas para detectar a tiempo la caries y vigilar cómo crecen los dientes y los maxilares.' },
+        { title: 'Educación', desc: 'Explicamos a peques y mayores cómo cuidar la boca: alimentación, azúcares y hábitos como el chupete o el biberón.' },
+        { title: 'Higiene', desc: 'Enseñamos la técnica de cepillado adecuada a cada edad y comprobamos en cada revisión que llega a todos los rincones.' },
+      ],
+    },
+    calendar: {
+      eyebrow: 'Calendario de salud',
+      title: '¿Cuándo venir',
+      accent: 'y qué revisamos?',
+      desc: 'Cada etapa tiene sus cuidados. Estas son las visitas que puedes pedir y lo que revisamos en cada una.',
+      stage: 'Etapa',
+      book: 'Pedir esta visita',
+      stages: [
+        {
+          age: '0–3 años',
+          title: 'Primera visita del bebé',
+          subtitle: 'Los primeros dientes',
+          points: ['Revisamos la salida de los primeros dientes', 'Higiene desde el primer diente', 'Pautas sobre chupete, biberón y azúcares', 'Detección precoz de la caries del biberón'],
+        },
+        {
+          age: '4–5 años',
+          title: 'Desde los 4 años',
+          subtitle: 'Dentición de leche completa',
+          points: ['Valoramos su riesgo de caries', 'Hábitos: chupete o succión del dedo', 'Le enseñamos su técnica de cepillado', 'Revisiones periódicas según su riesgo'],
+        },
+        {
+          age: '6–9 años',
+          title: 'Llegan los definitivos',
+          subtitle: 'Dentición mixta',
+          points: ['Control del recambio de los dientes de leche', 'Vigilancia de las primeras muelas definitivas', 'Crecimiento de los maxilares y la mordida', 'Valoración de ortodoncia infantil, si hace falta'],
+        },
+        {
+          age: '10 años o más',
+          title: 'Hacia la autonomía',
+          subtitle: 'Preadolescencia y adolescencia',
+          points: ['Educación para el autocuidado', 'Alimentación y bebidas azucaradas', 'Higiene con brackets o férulas', 'Ortodoncia, si la necesita'],
+        },
+      ],
+    },
+    caries: {
+      eyebrow: 'Caries infantil',
+      title: 'Dientes de leche:',
+      accent: 'mucho más que masticar',
+      p1: 'Los dientes de leche sirven para masticar y para hablar, y además <strong>guardan el sitio</strong> a los definitivos. Si se pierden antes de tiempo, la mordida puede desordenarse.',
+      p2: 'La caries la producen bacterias que usan los <span>azúcares</span> de la dieta para fabricar ácidos que van desgastando el diente. Al llegar a la dentina avanza rápido: conviene tratarla antes de que alcance el nervio.',
+      stats: [
+        { val: '0–3', label: 'años: edad de la primera visita del bebé' },
+        { val: '2 min', label: 'de cepillado, dos veces al día' },
+      ],
+      healthy: 'Diente sano',
+      whiteSpot: 'Mancha blanca',
+      cavity: 'Caries',
+      filled: 'Composite',
+      reversible: 'Reversible',
+      treated: 'Tratada',
+      quote: 'Si la detectamos en la fase de mancha blanca, todavía se puede revertir.',
+      cards: [
+        { title: 'Azúcares', desc: 'Las bacterias los transforman en ácidos que desmineralizan el esmalte.' },
+        { title: 'Composite', desc: 'Eliminamos el tejido dañado y lo sustituimos por un material resistente y del color del diente.' },
+      ],
+    },
+    ortho: {
+      eyebrow: 'Ortodoncia infantil',
+      title: '¿Cuándo hace falta',
+      accent: 'ortodoncia en niños?',
+      desc: 'Mientras crecen, los huesos todavía se pueden guiar: es el mejor momento para prevenir maloclusiones. Fíjate en estas señales:',
+      indicators: [
+        'Se chupa el dedo',
+        'Uso prolongado del chupete o el biberón',
+        'Pierde los dientes de leche muy pronto o muy tarde',
+        'Dientes apiñados o que no encajan',
+        'Maxilares o dientes desproporcionados',
+        'Se muerde las mejillas o el paladar',
+      ],
+      noteTitle: 'Lo importante',
+      note: 'La clave vuelve a ser la <strong>prevención</strong>: con revisiones periódicas vigilamos su crecimiento y actuamos en el momento oportuno.',
+      marta: 'La valoración de ortodoncia infantil la realiza la Dra. Marta Oteo, Máster en Ortodoncia por la Universidad Complutense de Madrid.',
+      cta: 'Pedir valoración',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'su primera visita',
+      items: [
+        {
+          q: '¿A qué edad debe ir mi hijo al dentista por primera vez?',
+          a: 'Cuanto antes. Hacemos primeras visitas de bebés de 0 a 3 años, en las que revisamos cómo salen los dientes y damos a la familia pautas de higiene y alimentación. A partir de los 4 años, la primera visita incluye una revisión completa adaptada a su edad.',
+        },
+        {
+          q: '¿Por qué tratar los dientes de leche si se van a caer?',
+          a: 'Porque sirven para masticar y hablar bien y, sobre todo, guardan el espacio y guían la salida de los dientes definitivos. Una caries sin tratar puede doler, infectarse y afectar al diente que se está formando debajo.',
+        },
+        {
+          q: '¿Cuándo empiezo a cepillarle los dientes?',
+          a: 'Desde que sale el primer diente. Al principio basta con una gasa húmeda o un cepillo muy suave; después, cepillo infantil y pasta con flúor en la cantidad adecuada a su edad, que te indicaremos en la consulta. Hasta que tenga soltura, conviene que un adulto repase el cepillado.',
+        },
+        {
+          q: '¿El chupete o chuparse el dedo pueden deformar los dientes?',
+          a: 'Si se alargan en el tiempo, sí: pueden afectar al desarrollo del paladar y a la posición de los dientes. Lo ideal es ir retirándolos poco a poco; en las revisiones comprobamos si están dejando huella y te aconsejamos cómo hacerlo.',
+        },
+        {
+          q: '¿Cómo sé si mi hijo necesitará ortodoncia?',
+          a: 'Hay señales que conviene vigilar: dientes apiñados, una mordida que no encaja, la pérdida muy temprana o muy tardía de los dientes de leche o hábitos como chuparse el dedo. En la valoración de ortodoncia infantil, la Dra. Marta Oteo estudia su crecimiento y te dice si conviene actuar y cuándo.',
+        },
+        {
+          q: '¿Qué hago si se le rompe o se le sale un diente por un golpe?',
+          a: `Llámanos cuanto antes al ${phoneLink}. Si es un diente definitivo y se ha salido entero, cógelo por la corona sin tocar la raíz, guárdalo en un vaso de leche y ven a la clínica lo antes posible: el tiempo es clave para poder recolocarlo. Los dientes de leche no se recolocan, pero conviene revisar la zona.`,
+        },
+      ],
+    },
   },
   en: {
-    photoAlt: "Girl learning to brush her teeth on a giant tooth model during a children's dentistry visit at Koral Dental Clinic in Vera",
-    stage: 'Stage',
-    healthy: 'Healthy tooth',
-    whiteSpot: 'White spot',
-    cavity: 'Cavity',
-    reversible: 'Reversible',
-    orthoEyebrow: 'Early orthodontics',
-    orthoLead: 'Is it time for treatment?',
-  },
-  de: {
-    photoAlt: 'Mädchen lernt beim Kinderzahnarzt der Zahnklinik Koral in Vera an einem großen Zahnmodell das Zähneputzen',
-    stage: 'Phase',
-    healthy: 'Gesunder Zahn',
-    whiteSpot: 'Weißer Fleck',
-    cavity: 'Karies',
-    reversible: 'Umkehrbar',
-    orthoEyebrow: 'Frühe Kieferorthopädie',
-    orthoLead: 'Ist es Zeit für eine Behandlung?',
-  },
-  nl: {
-    photoAlt: 'Meisje leert tandenpoetsen op een groot tandmodel bij de kindertandarts van Tandkliniek Koral in Vera',
-    stage: 'Fase',
-    healthy: 'Gezonde tand',
-    whiteSpot: 'Witte vlek',
-    cavity: 'Gaatje',
-    reversible: 'Omkeerbaar',
-    orthoEyebrow: 'Vroege orthodontie',
-    orthoLead: 'Is het tijd voor behandeling?',
-  },
-  fr: {
-    photoAlt: 'Fillette apprenant à se brosser les dents sur une grande dent modèle chez le dentiste pour enfants de la Clinique Dentaire Koral à Vera',
-    stage: 'Étape',
-    healthy: 'Dent saine',
-    whiteSpot: 'Tache blanche',
-    cavity: 'Carie',
-    reversible: 'Réversible',
-    orthoEyebrow: 'Orthodontie précoce',
-    orthoLead: 'Le moment du traitement est-il venu ?',
+    meta: {
+      title: 'Children’s Dentist in Alcorcón | Oteo Dental',
+      description:
+        'Children’s dentistry in Alcorcón: first visits from babyhood, prevention and good brushing habits, treatment of tooth decay and early orthodontic checks.',
+      ogAlt: 'Child at a dental check-up at Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'For the whole family, from babyhood',
+      accent: 'in Alcorcón',
+      subtitle:
+        'Looking after the little ones means years of healthy smiles. Prevention, education and good hygiene from the very first visit, treatment for childhood tooth decay, and a close eye on growth to prevent bite problems.',
+      highlights: ['First visit from babyhood', 'Prevention and hygiene', 'Early orthodontics'],
+      cta: 'Book a first visit',
+    },
+    intro: {
+      eyebrow: 'Early prevention',
+      title: 'The best check-up is the one that comes',
+      accent: 'before the problem',
+      family:
+        'A family of dentists in San José de Valderas for more than 35 years. We look after the oral health of the whole family, the youngest included.',
+      photoAlt: 'Smiling child in the dental chair during a check-up at Oteo Dental, Alcorcón',
+      quote: 'Good prevention, education and oral hygiene: that’s how we look after your children’s teeth.',
+      quoteBy: 'Children’s dentistry · Oteo Dental',
+      pillars: [
+        { title: 'Prevention', desc: 'Regular check-ups to catch tooth decay early and keep an eye on how the teeth and jaws are growing.' },
+        { title: 'Education', desc: 'We show children and parents how to care for their mouths: diet, sugar, and habits such as dummies or bottles.' },
+        { title: 'Hygiene', desc: 'We teach the right brushing technique for each age and check at every visit that it reaches every corner.' },
+      ],
+    },
+    calendar: {
+      eyebrow: 'Dental health calendar',
+      title: 'When to come',
+      accent: 'and what we check',
+      desc: 'Each stage needs its own care. These are the visits you can book and what we look at in each one.',
+      stage: 'Stage',
+      book: 'Book this visit',
+      stages: [
+        {
+          age: '0–3 years',
+          title: 'Baby’s first visit',
+          subtitle: 'The first teeth',
+          points: ['We check the first teeth coming through', 'Cleaning from the very first tooth', 'Advice on dummies, bottles and sugar', 'Early detection of bottle-related decay'],
+        },
+        {
+          age: '4–5 years',
+          title: 'From age 4',
+          subtitle: 'A full set of milk teeth',
+          points: ['We assess their risk of decay', 'Habits: dummies or thumb-sucking', 'We teach them their own brushing technique', 'Regular check-ups based on their risk'],
+        },
+        {
+          age: '6–9 years',
+          title: 'Adult teeth arrive',
+          subtitle: 'Mixed dentition',
+          points: ['Monitoring as milk teeth are replaced', 'Keeping an eye on the first adult molars', 'Jaw growth and the bite', 'Early orthodontic check, if needed'],
+        },
+        {
+          age: '10+ years',
+          title: 'Towards independence',
+          subtitle: 'Pre-teens and teenagers',
+          points: ['Learning to look after their own teeth', 'Diet and sugary drinks', 'Cleaning around braces or aligners', 'Orthodontics, if they need it'],
+        },
+      ],
+    },
+    caries: {
+      eyebrow: 'Tooth decay in children',
+      title: 'Milk teeth:',
+      accent: 'far more than chewing',
+      p1: 'Milk teeth are for chewing and speaking, and they also <strong>hold the space</strong> for the adult teeth. If they’re lost too early, the bite can end up out of line.',
+      p2: 'Decay is caused by bacteria that feed on <span>sugar</span> in the diet and produce acids that wear the tooth away. Once it reaches the dentine it spreads quickly, so it’s best treated before it gets to the nerve.',
+      stats: [
+        { val: '0–3', label: 'years: the age for baby’s first visit' },
+        { val: '2 min', label: 'of brushing, twice a day' },
+      ],
+      healthy: 'Healthy tooth',
+      whiteSpot: 'White spot',
+      cavity: 'Cavity',
+      filled: 'Composite',
+      reversible: 'Reversible',
+      treated: 'Treated',
+      quote: 'Caught at the white-spot stage, decay can still be reversed.',
+      cards: [
+        { title: 'Sugar', desc: 'Bacteria turn it into acids that demineralise the enamel.' },
+        { title: 'Composite', desc: 'We remove the damaged tissue and replace it with a strong, tooth-coloured material.' },
+      ],
+    },
+    ortho: {
+      eyebrow: 'Early orthodontics',
+      title: 'When do children',
+      accent: 'need orthodontics?',
+      desc: 'While children are growing, their bones can still be guided: it’s the best time to prevent bite problems. Look out for these signs:',
+      indicators: [
+        'Thumb-sucking',
+        'Long-term use of a dummy or bottle',
+        'Milk teeth lost very early or very late',
+        'Crowded teeth, or teeth that don’t meet properly',
+        'Jaws or teeth out of proportion',
+        'Biting the cheeks or the roof of the mouth',
+      ],
+      noteTitle: 'What matters most',
+      note: 'Once again, the key is <strong>prevention</strong>: regular check-ups let us follow their growth and step in at the right moment.',
+      marta: 'Early orthodontic checks are carried out by Dr Marta Oteo, who holds a Master’s in Orthodontics from the Complutense University of Madrid.',
+      cta: 'Book a check',
+    },
+    faq: {
+      eyebrow: 'FAQ',
+      title: 'Questions about',
+      accent: 'their first visit',
+      items: [
+        {
+          q: 'At what age should my child first see the dentist?',
+          a: 'The sooner the better. We see babies from 0 to 3 years for a first visit, checking how the teeth are coming through and giving the family advice on cleaning and diet. From age 4, the first visit includes a full check-up suited to their age.',
+        },
+        {
+          q: 'Why treat milk teeth if they’re going to fall out?',
+          a: 'Because children need them to chew and speak properly and, above all, they hold the space for the adult teeth and guide them into place. Untreated decay can hurt, become infected and affect the adult tooth forming underneath.',
+        },
+        {
+          q: 'When should I start brushing my child’s teeth?',
+          a: 'As soon as the first tooth appears. At first a damp gauze or a very soft brush is enough; later, a children’s toothbrush and fluoride toothpaste in the right amount for their age, which we’ll explain at the appointment. Until they’re confident, it’s best for an adult to go over their brushing.',
+        },
+        {
+          q: 'Can a dummy or thumb-sucking push the teeth out of shape?',
+          a: 'If the habit goes on for a long time, yes: it can affect how the palate develops and where the teeth sit. It’s best to phase it out gradually; at check-ups we see whether it’s leaving a mark and advise you on how to go about it.',
+        },
+        {
+          q: 'How do I know if my child will need orthodontics?',
+          a: 'There are signs worth watching for: crowded teeth, a bite that doesn’t meet properly, milk teeth lost very early or very late, or habits such as thumb-sucking. At an early orthodontic check, Dr Marta Oteo looks at how they’re growing and tells you whether, and when, to step in.',
+        },
+        {
+          q: 'What should I do if my child breaks or knocks out a tooth?',
+          a: `Call us as soon as possible on ${phoneLink}. If it’s an adult tooth and it has come out whole, hold it by the crown without touching the root, keep it in a glass of milk and come to the practice straight away: time is critical to put it back. Milk teeth aren’t put back in, but the area should still be checked.`,
+        },
+      ],
+    },
   },
 } as const)[lang];
 
@@ -75,7 +306,7 @@ const copy = ({
    Icon geometry. Icons are drawn on a 48 (or 24) grid with `currentColor`
    strokes and one bronze detail, and injected with set:html.
    --------------------------------------------------------------------------- */
-const CORAL = '#88664E';
+const BRONZE = '#88664E';
 // Milk tooth, centred on (24, 23), 30 × 24 units.
 const BABY =
   'M16.5 11C12 11 9 14.6 9 19.4c0 4.2 2 6.6 2.8 10.2.7 3 1.6 5.4 4 5.4s3.2-2.6 4.2-4.8c.8-1.6 2.2-2.4 4-2.4s3.2.8 4 2.4c1 2.2 1.8 4.8 4.2 4.8s3.3-2.4 4-5.4c.8-3.6 2.8-6 2.8-10.2 0-4.8-3-8.4-7.5-8.4-2.9 0-4.7 1.6-7.5 1.6S19.4 11 16.5 11Z';
@@ -104,82 +335,76 @@ const heart = (cx: number, top: number, w: number) => {
   const k = w / 8.4;
   return `M${cx} ${top + 0.9 * k}c${r2(1.4 * k)}-${r2(1.6 * k)} ${r2(4.2 * k)}-${r2(0.9 * k)} ${r2(4.2 * k)} ${r2(1.4 * k)} 0 ${r2(2.2 * k)}-${r2(4.2 * k)} ${r2(4.6 * k)}-${r2(4.2 * k)} ${r2(4.6 * k)}s-${r2(4.2 * k)}-${r2(2.4 * k)}-${r2(4.2 * k)}-${r2(4.6 * k)}c0-${r2(2.3 * k)} ${r2(2.8 * k)}-${r2(3 * k)} ${r2(4.2 * k)}-${r2(1.4 * k)}Z`;
 };
-const coralFill = `stroke="${CORAL}" fill="${CORAL}" fill-opacity=".15"`;
+const bronzeFill = `stroke="${BRONZE}" fill="${BRONZE}" fill-opacity=".15"`;
 
 const icons = {
-  // Intro
-  firstVisit: `<rect x="7" y="10" width="34" height="31" rx="6"/><path d="M7 18.5h34M16 6.5v7M32 6.5v7"/>${baby(24, 29.6, 0.44, 2, `stroke="${CORAL}"`)}`,
-  calm: `<circle cx="22" cy="25" r="15"/><path d="M15.8 23.2q1.7-2.2 3.4 0M24.8 23.2q1.7-2.2 3.4 0M16.5 28.6q5.5 5 11 0"/><path d="${heart(39.5, 6.6, 8.4)}" ${coralFill}/>`,
-  trust: `${baby(18, 25, 0.8)}${baby(37.5, 32, 0.46)}<path d="${heart(36, 12.4, 6.8)}" ${coralFill}/>`,
+  // Pillars
+  prevention: `<rect x="7" y="10" width="34" height="31" rx="6"/><path d="M7 18.5h34M16 6.5v7M32 6.5v7"/>${baby(24, 29.6, 0.44, 2, `stroke="${BRONZE}"`)}`,
+  education: `<path d="M7 13a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H21l-8 7v-7h-1a5 5 0 0 1-5-5Z"/>${baby(24, 20.2, 0.42, 2, `stroke="${BRONZE}"`)}<path d="${heart(40.5, 3.5, 7)}" ${bronzeFill}/>`,
+  // The brush scrubs back and forth over the tooth (see .odp-brush below).
+  hygiene: `${baby(17, 28, 0.6)}<g class="odp-brush"><g transform="rotate(-38 33 17)"><rect x="24" y="15.2" width="20" height="4.6" rx="2.3"/><rect x="18" y="14.2" width="8" height="6.6" rx="1.6"/><path d="M19.5 14.2v-3.4M22 14.2v-3.4M24.5 14.2v-3.4" stroke="${BRONZE}"/></g></g><path d="${star4(39.5, 36, 4)}" ${bronzeFill}/>`,
   // Stages
-  pregnancy: `<path d="M24 41S7 31.5 7 19.2C7 13.6 11 9 16.2 9c3.4 0 6.2 1.9 7.8 4.7C25.6 10.9 28.4 9 31.8 9 37 9 41 13.6 41 19.2 41 31.5 24 41 24 41Z"/>${baby(24, 23.5, 0.42, 2, `stroke="${CORAL}"`)}`,
-  newborn: `<circle cx="24" cy="26" r="15"/><path d="M24 11c0-3 1.8-5 4.2-5 1.7 0 2.8 1.1 2.8 2.5S30 11 28.8 11" stroke="${CORAL}"/><path d="M16.8 24.5q1.8 1.8 3.6 0M27.6 24.5q1.8 1.8 3.6 0M20.5 31q3.5 3 7 0"/><circle cx="15.5" cy="30" r="1.8" fill="${CORAL}" fill-opacity=".4" stroke="none"/><circle cx="32.5" cy="30" r="1.8" fill="${CORAL}" fill-opacity=".4" stroke="none"/>`,
-  firstTeeth: `<path d="M5 33c0-7.5 7-12.5 19-12.5S43 25.5 43 33c0 3-2 5-5 5H10c-3 0-5-2-5-5Z"/><path d="M17.5 21v-4.5c0-2.1 1.3-3.6 3-3.6s3 1.5 3 3.6v4M24.5 20.5v-4c0-2.1 1.3-3.6 3-3.6s3 1.5 3 3.6V21"/><path d="M11 31.5c3-3 7.5-4.5 13-4.5" stroke-opacity=".4"/><path d="${star4(39, 10, 5)}" ${coralFill}/>`,
-  fullSet: `<path d="M9 9.5c0 17 6.5 29.5 15 29.5s15-12.5 15-29.5M16 9.5c0 12 3.6 21.5 8 21.5s8-9.5 8-21.5M9 9.5h7M32 9.5h7"/><path d="M10.2 21.7l6.5-3.4M13.3 30.9l5.2-5.9M18.1 36.9l3-7.5M24 39v-8M29.9 36.9l-3-7.5M34.7 30.9l-5.2-5.9M37.8 21.7l-6.5-3.4" stroke-opacity=".5"/><path d="M24 12.5c1.9 2.5 3 4.1 3 5.4a3 3 0 0 1-6 0c0-1.3 1.1-2.9 3-5.4Z" ${coralFill}/>`,
-  permanent: `${baby(24, 12.6, 0.46, 2, `stroke-dasharray="${r2(2.4 / 0.46)} ${r2(3 / 0.46)}" stroke-opacity=".6"`)}<path d="M21 23l3-3 3 3" stroke="${CORAL}"/>${adult(24, 34.2, 0.6)}`,
-  selfCare: `<g transform="rotate(-40 24 24)"><rect x="3" y="27" width="27" height="5.5" rx="2.75"/><rect x="30" y="26" width="13" height="7.5" rx="2.2"/><path d="M32.5 26v-5M36 26v-5M39.5 26v-5" stroke="${CORAL}"/></g><path d="${star5(13.5, 13, 7.5)}" ${coralFill}/>`,
-  // Caries
-  candy: `<circle cx="12" cy="12" r="4.8"/><path d="M7.4 10.6 3 7.5v9l4.4-3.1M16.6 10.6 21 7.5v9l-4.4-3.1"/><path d="M10.4 7.6c-1.2 2.8-1.2 6 0 8.8M13.6 7.6c1.2 2.8 1.2 6 0 8.8" stroke="${CORAL}"/>`,
-  lens: `<circle cx="10.5" cy="10.5" r="7.2"/><path d="m15.8 15.8 5.4 5.4"/>${baby(10.5, 10.7, 0.28, 1.6)}<circle cx="12.6" cy="8.9" r="1.3" fill="${CORAL}" stroke="none"/>`,
-  brush: `<rect x="2.5" y="13" width="12" height="3.4" rx="1.7"/><rect x="14.5" y="12.4" width="7" height="4.6" rx="1.2"/><path d="M16 12.4V9.2M18.2 12.4V9.2M20.4 12.4V9.2" stroke="${CORAL}"/>`,
-  shield: `<path d="M12 21.5s7.5-3.6 7.5-9.5V5.5L12 2.8 4.5 5.5V12c0 5.9 7.5 9.5 7.5 9.5Z"/><path d="m8.8 12 2.2 2.2 4.4-4.6" stroke="${CORAL}"/>`,
+  firstTeeth: `<path d="M5 33c0-7.5 7-12.5 19-12.5S43 25.5 43 33c0 3-2 5-5 5H10c-3 0-5-2-5-5Z"/><path d="M17.5 21v-4.5c0-2.1 1.3-3.6 3-3.6s3 1.5 3 3.6v4M24.5 20.5v-4c0-2.1 1.3-3.6 3-3.6s3 1.5 3 3.6V21"/><path d="M11 31.5c3-3 7.5-4.5 13-4.5" stroke-opacity=".4"/><path d="${star4(39, 10, 5)}" ${bronzeFill}/>`,
+  fullSet: `<path d="M9 9.5c0 17 6.5 29.5 15 29.5s15-12.5 15-29.5M16 9.5c0 12 3.6 21.5 8 21.5s8-9.5 8-21.5M9 9.5h7M32 9.5h7"/><path d="M10.2 21.7l6.5-3.4M13.3 30.9l5.2-5.9M18.1 36.9l3-7.5M24 39v-8M29.9 36.9l-3-7.5M34.7 30.9l-5.2-5.9M37.8 21.7l-6.5-3.4" stroke-opacity=".5"/><path d="M24 12.5c1.9 2.5 3 4.1 3 5.4a3 3 0 0 1-6 0c0-1.3 1.1-2.9 3-5.4Z" ${bronzeFill}/>`,
+  permanent: `${baby(24, 12.6, 0.46, 2, `stroke-dasharray="${r2(2.4 / 0.46)} ${r2(3 / 0.46)}" stroke-opacity=".6"`)}<path d="M21 23l3-3 3 3" stroke="${BRONZE}"/>${adult(24, 34.2, 0.6)}`,
+  selfCare: `<g transform="rotate(-40 24 24)"><rect x="3" y="27" width="27" height="5.5" rx="2.75"/><rect x="30" y="26" width="13" height="7.5" rx="2.2"/><path d="M32.5 26v-5M36 26v-5M39.5 26v-5" stroke="${BRONZE}"/></g><path d="${star5(13.5, 13, 7.5)}" ${bronzeFill}/>`,
+  // Caries (24 grid)
+  candy: `<circle cx="12" cy="12" r="4.8"/><path d="M7.4 10.6 3 7.5v9l4.4-3.1M16.6 10.6 21 7.5v9l-4.4-3.1"/><path d="M10.4 7.6c-1.2 2.8-1.2 6 0 8.8M13.6 7.6c1.2 2.8 1.2 6 0 8.8" stroke="${BRONZE}"/>`,
+  composite: `${baby(12, 12.5, 0.62, 1.7)}<path d="M14 7.6c1.3-.5 2.9-.2 3.5.9.6 1.1.2 2.6-.9 3.4-1.1.8-2.6.7-3.3-.3-.6-1-.5-2.3.7-4Z" fill="${BRONZE}" fill-opacity=".8" stroke="${BRONZE}" stroke-width="1"/>`,
+  calendar: `<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.6 2 2 4-4.2" stroke="${BRONZE}"/>`,
+  brush: `<rect x="2.5" y="13" width="12" height="3.4" rx="1.7"/><rect x="14.5" y="12.4" width="7" height="4.6" rx="1.2"/><path d="M16 12.4V9.2M18.2 12.4V9.2M20.4 12.4V9.2" stroke="${BRONZE}"/>`,
   // Orthodontic warning signs (24 grid)
-  thumb: `<path d="M8.5 21.5V10a3.5 3.5 0 0 1 7 0v11.5"/><path d="M10 9.4c0-1.7.9-2.7 2-2.7s2 1 2 2.7V11h-4Z" stroke="${CORAL}"/><path d="M8.5 15.5h7" stroke-opacity=".4"/>`,
-  pacifier: `<path d="M10 8V6.3a2 2 0 0 1 4 0V8" stroke="${CORAL}"/><path d="M4 11c0-2 2.7-3 8-3s8 1 8 3-3 4-8 4-8-2-8-4Z"/><circle cx="12" cy="18.5" r="3"/>`,
-  gap: `<path d="M3 10a2.5 2.5 0 0 1 5 0v6.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM16 10a2.5 2.5 0 0 1 5 0v6.5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z"/><path d="M9.5 10a2.5 2.5 0 0 1 5 0v6.5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z" stroke="${CORAL}" stroke-dasharray="1.6 2"/><path d="M2 20.5h20" stroke-opacity=".4"/>`,
-  crowded: `<rect x="3.5" y="6" width="6" height="12" rx="3" transform="rotate(-14 6.5 12)"/><rect x="14.5" y="6" width="6" height="12" rx="3" transform="rotate(14 17.5 12)"/><rect x="9" y="5" width="6" height="12.5" rx="3" stroke="${CORAL}"/>`,
-  jaws: `<path d="M3.5 10C5.8 6.2 8.8 4.5 12 4.5s6.2 1.7 8.5 5.5"/><path d="M7 14.5c1.6 3.3 3.2 5 5 5s3.4-1.7 5-5"/><path d="M2.5 12.2h19" stroke="${CORAL}" stroke-dasharray="1.6 2"/>`,
-  bite: `<path d="M3 8.5c3-3.4 15-3.4 18 0M3 15.5c3 3.4 15 3.4 18 0"/><path d="m5 11 2 2 2-2 2 2 2-2 2 2 2-2 2 2"/><circle cx="20.4" cy="12" r="1.6" fill="${CORAL}" stroke="none"/>`,
+  thumb: `<path d="M8.5 21.5V10a3.5 3.5 0 0 1 7 0v11.5"/><path d="M10 9.4c0-1.7.9-2.7 2-2.7s2 1 2 2.7V11h-4Z" stroke="${BRONZE}"/><path d="M8.5 15.5h7" stroke-opacity=".4"/>`,
+  pacifier: `<path d="M10 8V6.3a2 2 0 0 1 4 0V8" stroke="${BRONZE}"/><path d="M4 11c0-2 2.7-3 8-3s8 1 8 3-3 4-8 4-8-2-8-4Z"/><circle cx="12" cy="18.5" r="3"/>`,
+  gap: `<path d="M3 10a2.5 2.5 0 0 1 5 0v6.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM16 10a2.5 2.5 0 0 1 5 0v6.5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z"/><path d="M9.5 10a2.5 2.5 0 0 1 5 0v6.5a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1Z" stroke="${BRONZE}" stroke-dasharray="1.6 2"/><path d="M2 20.5h20" stroke-opacity=".4"/>`,
+  crowded: `<rect x="3.5" y="6" width="6" height="12" rx="3" transform="rotate(-14 6.5 12)"/><rect x="14.5" y="6" width="6" height="12" rx="3" transform="rotate(14 17.5 12)"/><rect x="9" y="5" width="6" height="12.5" rx="3" stroke="${BRONZE}"/>`,
+  jaws: `<path d="M3.5 10C5.8 6.2 8.8 4.5 12 4.5s6.2 1.7 8.5 5.5"/><path d="M7 14.5c1.6 3.3 3.2 5 5 5s3.4-1.7 5-5"/><path d="M2.5 12.2h19" stroke="${BRONZE}" stroke-dasharray="1.6 2"/>`,
+  bite: `<path d="M3 8.5c3-3.4 15-3.4 18 0M3 15.5c3 3.4 15 3.4 18 0"/><path d="m5 11 2 2 2-2 2 2 2-2 2 2 2-2 2 2"/><circle cx="20.4" cy="12" r="1.6" fill="${BRONZE}" stroke="none"/>`,
 };
 
-const intro = [
-  { title: t('odontopediatria.intro.visit.title'), desc: t('odontopediatria.intro.visit.desc'), icon: icons.firstVisit },
-  { title: t('odontopediatria.intro.sedation.title'), desc: t('odontopediatria.intro.sedation.desc'), icon: icons.calm },
-  { title: t('odontopediatria.intro.trust.title'), desc: t('odontopediatria.intro.trust.desc'), icon: icons.trust },
+const pillarIcons = [icons.prevention, icons.education, icons.hygiene];
+const pillars = copy.intro.pillars.map((p, i) => ({ ...p, icon: pillarIcons[i] }));
+
+const stageIcons = [icons.firstTeeth, icons.fullSet, icons.permanent, icons.selfCare];
+// Each stage links to the appointment form with its own reason, as in the clinic's form.
+const stageLinks = [
+  { href: '#appointment', label: copy.calendar.book, reason: t('form.reason.baby') },
+  { href: '#appointment', label: copy.calendar.book, reason: t('form.reason.kids') },
+  { href: '#appointment', label: copy.calendar.book, reason: t('form.reason.orthoKids') },
+  { href: pathFor('ortodoncia', lang), label: t('nav.treatments.ortodoncia'), reason: undefined },
 ];
+const stages = copy.calendar.stages.map((stage, i) => ({ ...stage, n: i + 1, icon: stageIcons[i], link: stageLinks[i] }));
 
-const stageIcons = [icons.pregnancy, icons.newborn, icons.firstTeeth, icons.fullSet, icons.permanent, icons.selfCare];
-const stages = stageIcons.map((icon, i) => {
-  const n = i + 1;
-  return {
-    n,
-    icon,
-    title: t(`odontopediatria.stages.${n}.title` as any),
-    subtitle: t(`odontopediatria.stages.${n}.subtitle` as any),
-    points: [1, 2, 3, 4].map((p) => t(`odontopediatria.stages.${n}.p${p}` as any)),
-  };
-});
-
-// Healthy → white spot (reversible) → cavity, drawn on the 48 grid.
+// Healthy → white spot (reversible) → cavity → composite filling, drawn on the 48 grid.
 const toothBase = `<path d="${BABY}" fill="rgba(255,255,255,0.07)" stroke="#E2C9AD" stroke-width="1.3"/><path d="M14.2 16.8c.8-2 2.3-3 4.3-3.2" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.3" stroke-linecap="round" fill="none"/>`;
+const CAVITY = 'M26.4 12.6c2-.8 4.6-.4 5.7 1.5 1 1.7.3 4.1-1.4 5.4-1.7 1.3-4.2 1.1-5.3-.5-1-1.5-.8-3.6.1-4.9Z';
 const cariesSteps = [
-  { label: copy.healthy, svg: toothBase },
+  { label: copy.caries.healthy, svg: toothBase },
   {
-    label: copy.whiteSpot,
-    tag: copy.reversible,
+    label: copy.caries.whiteSpot,
+    tag: copy.caries.reversible,
     svg: `${toothBase}<ellipse cx="29.5" cy="17.2" rx="3.4" ry="2.5" fill="#FFFFFF" fill-opacity=".92"/><circle cx="29.5" cy="17.2" r="6.4" fill="none" stroke="#E2C9AD" stroke-width=".9" stroke-dasharray="1.4 1.8"/>`,
   },
   {
-    label: copy.cavity,
-    svg: `${toothBase}<path d="M26.4 12.6c2-.8 4.6-.4 5.7 1.5 1 1.7.3 4.1-1.4 5.4-1.7 1.3-4.2 1.1-5.3-.5-1-1.5-.8-3.6.1-4.9Z" fill="#88664E"/><path d="M27.8 14.6c1-.3 2.2-.1 2.7.7.5.8.1 1.9-.7 2.5-.8.6-2 .5-2.5-.3-.4-.7-.3-1.6.5-2.9Z" fill="#6E5039"/>`,
+    label: copy.caries.cavity,
+    svg: `${toothBase}<path d="${CAVITY}" fill="#88664E"/><path d="M27.8 14.6c1-.3 2.2-.1 2.7.7.5.8.1 1.9-.7 2.5-.8.6-2 .5-2.5-.3-.4-.7-.3-1.6.5-2.9Z" fill="#6E5039"/>`,
+  },
+  {
+    label: copy.caries.filled,
+    tag: copy.caries.treated,
+    svg: `${toothBase}<path d="${CAVITY}" fill="#E2C9AD" stroke="#FFFFFF" stroke-opacity=".8" stroke-width=".8"/><path d="${star4(36.5, 9.5, 2.6)}" fill="#FFFFFF" fill-opacity=".85"/>`,
   },
 ];
 
-const indicators = [
-  { label: t('odontopediatria.ortho.ind1'), icon: icons.thumb },
-  { label: t('odontopediatria.ortho.ind2'), icon: icons.pacifier },
-  { label: t('odontopediatria.ortho.ind3'), icon: icons.gap },
-  { label: t('odontopediatria.ortho.ind4'), icon: icons.crowded },
-  { label: t('odontopediatria.ortho.ind5'), icon: icons.jaws },
-  { label: t('odontopediatria.ortho.ind6'), icon: icons.bite },
-];
+const statIcons = [icons.calendar, icons.brush];
+const stats = copy.caries.stats.map((s, i) => ({ ...s, icon: statIcons[i] }));
+const cariesCardIcons = [icons.candy, icons.composite];
+const cariesCards = copy.caries.cards.map((c, i) => ({ ...c, icon: cariesCardIcons[i], tone: i === 0 ? 'bg-bronze/15 text-bronze-soft' : 'bg-champagne/15 text-champagne-soft' }));
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`odontopediatria.faq.q${n}.q` as any),
-  answer: t(`odontopediatria.faq.q${n}.a` as any),
-}));
+const indicatorIcons = [icons.thumb, icons.pacifier, icons.gap, icons.crowded, icons.jaws, icons.bite];
+const indicators = copy.ortho.indicators.map((label, i) => ({ label, icon: indicatorIcons[i] }));
 
-const unquote = (s: string) => s.replace(/^\s*["“„«]\s*|\s*["”“»]\s*$/g, '');
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const url = absoluteUrl(pathFor('odontopediatria', lang));
@@ -188,8 +413,8 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('odontopediatria.meta.title'),
-  description: t('odontopediatria.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: {
@@ -200,24 +425,31 @@ const pageSchema = JSON.stringify({
   },
   audience: { '@type': 'PeopleAudience', suggestedMinAge: 0, suggestedMaxAge: 14 },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
 });
 ---
 
-<Layout title={t('odontopediatria.meta.title')} description={t('odontopediatria.meta.description')} lang={lang} schema={pageSchema}>
+<Layout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={lang}
+  schema={pageSchema}
+  ogImage="/img/tratamientos/odontopediatria.jpg"
+  ogImageAlt={copy.meta.ogAlt}
+>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('odontopediatria.hero.badge')}
+      badge={copy.hero.badge}
       title={t('nav.treatments.odontopediatria')}
-      accent={t('hero.in.vera')}
-      subtitle={t('odontopediatria.hero.subtitle')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       breadcrumbs={[{ label: t('nav.treatments.odontopediatria') }]}
       illustration="odontopediatria"
       illustrationTitle={t('nav.treatments.odontopediatria')}
-      highlights={[t('odontopediatria.intro.sedation.title'), t('odontopediatria.hero.protocol'), t('trust.6')]}
-      primaryCta={{ label: t('odontopediatria.hero.cta'), href: '#appointment' }}
+      highlights={[...copy.hero.highlights]}
+      primaryCta={{ label: copy.hero.cta, href: '#appointment' }}
     />
 
     <!-- Early prevention -->
@@ -226,60 +458,73 @@ const pageSchema = JSON.stringify({
         <path d={star4(30, 30, 11)} fill="#D4B08F" fill-opacity=".55" class="animate-twinkle" />
         <path d={star4(104, 18, 7)} fill="#E2C9AD" class="animate-twinkle" style="animation-delay:-1.2s" />
         <path d={star5(118, 80, 9)} fill="none" stroke="#88664E" stroke-opacity=".35" stroke-width="1.4" stroke-linejoin="round" />
-        <circle cx="62" cy="88" r="5" fill="none" stroke="#C9A27E" stroke-opacity=".45" />
+        <rect x="58" y="84" width="8" height="8" rx="1.2" fill="none" stroke="#C9A27E" stroke-opacity=".5" transform="rotate(45 62 88)" />
       </svg>
 
       <div class="container-k relative">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div class="lg:col-span-7">
-            <SectionHeading eyebrow={t('odontopediatria.intro.badge')} title={t('odontopediatria.intro.title')} />
+            <SectionHeading eyebrow={copy.intro.eyebrow} title={copy.intro.title} accent={copy.intro.accent} />
           </div>
 
           <div class="lg:col-span-5" data-reveal style="--d:.1s">
-            <div class="flex items-center gap-5 rounded-[1.75rem] border border-ink-900/[0.07] bg-sand p-5 pr-6">
-              <img src="/equipo/ana-soler.jpg" alt="" width="80" height="80" class="h-20 w-20 shrink-0 rounded-2xl object-cover ring-4 ring-white" loading="lazy" decoding="async" />
-              <div class="min-w-0">
-                <p class="font-semibold text-ink-900">Dra. Ana Soler</p>
-                <p class="text-sm text-slate-500">{t('role.ortho')}</p>
-                <p class="mt-2.5 flex items-start gap-2 text-sm font-medium leading-snug text-accent">
-                  <svg class="mt-px shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z" /><path d="M6.5 11v4.6c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11" /><path d="M21.5 9v5.5" stroke="#88664E" /></svg>
-                  {t('odontopediatria.hero.staff')}
-                </p>
-                <a href={pathFor('team', lang)} class="link-u mt-3 inline-block text-sm font-semibold text-ink-900 hover:text-accent">{t('team.cta')} →</a>
+            <div class="rounded-[1.75rem] border border-ink-900/[0.07] bg-sand p-6">
+              <div class="flex items-center gap-4">
+                <ul class="flex shrink-0 -space-x-3">
+                  {family.map((m) => (
+                    <li class="h-14 w-14 overflow-hidden rounded-full ring-4 ring-sand">
+                      <Picture
+                        src={m.image}
+                        webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }]}
+                        sizes="56px"
+                        alt={displayName(m.name)}
+                        width={56}
+                        height={56}
+                        class="h-full w-full object-cover object-top"
+                      />
+                    </li>
+                  ))}
+                </ul>
+                <p class="font-display text-2xl leading-tight text-ink-900">{t('trust.6')}</p>
               </div>
+              <p class="mt-4 text-[15px] leading-relaxed text-slate-600">{copy.intro.family}</p>
+              <a href={pathFor('team', lang)} class="link-u mt-3 inline-block text-sm font-semibold text-ink-900 hover:text-accent">{t('team.cta')} →</a>
             </div>
           </div>
         </div>
 
         <figure class="relative mt-14 md:mt-16" data-reveal="scale">
           <div class="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-elevated)] ring-1 ring-ink-900/5 md:rounded-[2.5rem]">
-            <img
-              src="/Slider%20imagen/clinica-koral-slider.jpg"
-              alt={copy.photoAlt}
-              width="1920"
-              height="777"
-              class="aspect-[4/3] w-full object-cover object-[58%_center] sm:aspect-[2/1] lg:aspect-[1920/777]"
-              loading="lazy"
-              decoding="async"
+            <Picture
+              src="/img/tratamientos/odontopediatria.jpg"
+              webp={[
+                { src: '/img/tratamientos/odontopediatria-640.webp', w: 640 },
+                { src: '/img/tratamientos/odontopediatria.webp', w: 1201 },
+              ]}
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              alt={copy.intro.photoAlt}
+              width={1201}
+              height={800}
+              class="aspect-[4/3] w-full object-cover object-[62%_30%] sm:aspect-[2/1] lg:aspect-[12/5]"
             />
-            <div class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(29,33,37,0.28)_0%,transparent_32%)] lg:block" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(29,33,37,0.30)_0%,transparent_34%)] lg:block" aria-hidden="true"></div>
           </div>
 
-          <figcaption class="relative mx-4 -mt-12 rounded-[1.5rem] border border-white/60 bg-white/90 p-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl sm:mx-8 sm:max-w-sm lg:absolute lg:left-6 lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[250px] lg:-translate-y-1/2 xl:left-8 xl:w-[280px]">
+          <figcaption class="relative mx-4 -mt-12 rounded-[1.5rem] border border-white/60 bg-white/90 p-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl sm:mx-8 sm:max-w-sm lg:absolute lg:left-6 lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[270px] lg:-translate-y-1/2 xl:left-8 xl:w-[300px]">
             <svg class="h-7 w-8 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-            <p class="font-display mt-4 text-2xl italic leading-snug text-ink-900">{unquote(t('odontopediatria.hero.quote'))}</p>
-            <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{t('odontopediatria.hero.protocol')}</p>
+            <p class="font-display mt-4 text-2xl italic leading-snug text-ink-900">{copy.intro.quote}</p>
+            <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{copy.intro.quoteBy}</p>
           </figcaption>
 
           <svg class="pointer-events-none absolute -bottom-7 right-8 hidden h-14 w-24 md:block" viewBox="0 0 96 56" aria-hidden="true">
             <path d={star4(20, 28, 10)} fill="#88664E" fill-opacity=".6" class="animate-twinkle" />
             <path d={star4(60, 16, 6)} fill="#C9A27E" fill-opacity=".7" class="animate-twinkle" style="animation-delay:-1.6s" />
-            <circle cx="82" cy="40" r="4" fill="none" stroke="#C9A27E" stroke-opacity=".5" />
+            <rect x="78" y="36" width="7" height="7" rx="1" fill="none" stroke="#C9A27E" stroke-opacity=".6" transform="rotate(45 81.5 39.5)" />
           </svg>
         </figure>
 
         <ol class="mt-16 grid gap-5 md:grid-cols-3">
-          {intro.map((item, i) => (
+          {pillars.map((item, i) => (
             <li class="surface-card group relative overflow-hidden p-8" data-reveal style={`--d:${i * 0.08}s`}>
               <span class="font-display pointer-events-none absolute right-6 top-5 select-none text-5xl italic text-ink-900/[0.06]" aria-hidden="true">{pad(i + 1)}</span>
               <span class="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
@@ -299,35 +544,37 @@ const pageSchema = JSON.stringify({
       <svg class="pointer-events-none absolute left-[6%] top-24 hidden h-24 w-28 lg:block" viewBox="0 0 112 96" aria-hidden="true">
         <path d={star4(24, 30, 9)} fill="#C9A27E" fill-opacity=".55" class="animate-twinkle" />
         <path d={star4(80, 64, 6)} fill="#88664E" fill-opacity=".5" class="animate-twinkle" style="animation-delay:-2s" />
-        <circle cx="86" cy="20" r="4.5" fill="none" stroke="#88664E" stroke-opacity=".35" />
+        <rect x="82" y="16" width="8" height="8" rx="1.2" fill="none" stroke="#88664E" stroke-opacity=".35" transform="rotate(45 86 20)" />
       </svg>
 
       <div class="container-k relative">
-        <SectionHeading eyebrow={t('odontopediatria.calendar.badge')} title={t('odontopediatria.calendar.title')} align="center" />
+        <SectionHeading eyebrow={copy.calendar.eyebrow} title={copy.calendar.title} accent={copy.calendar.accent} description={copy.calendar.desc} align="center" />
 
-        <ol class="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ol class="mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-4 lg:gap-6">
           {stages.map((stage, i) => (
-            <li class="surface-card group relative flex flex-col overflow-hidden p-7 md:p-8" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+            <li class="surface-card group relative flex flex-col overflow-hidden p-7 md:p-8" data-reveal style={`--d:${(i % 4) * 0.08}s`}>
               <div class="flex items-start justify-between gap-4">
                 <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
                   <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={stage.icon} />
                 </span>
                 <!-- growth chart: where this stage sits in the child's development -->
-                <svg class="mt-1 shrink-0" width="46" height="26" viewBox="0 0 46 26" aria-hidden="true">
+                <svg class="mt-1 shrink-0" width="38" height="30" viewBox="0 0 38 30" aria-hidden="true">
                   {stages.map((_, j) => (
                     <rect
-                      x={j * 8}
-                      y={26 - (7 + j * 3.8)}
-                      width="4.5"
-                      height={7 + j * 3.8}
-                      rx="2.25"
+                      class="odp-bar"
+                      style={`--i:${j}`}
+                      x={j * 10}
+                      y={30 - (9 + j * 6.5)}
+                      width="5.5"
+                      height={9 + j * 6.5}
+                      rx="2.75"
                       fill={j === i ? '#88664E' : j < i ? '#7A5B43' : '#1D2125'}
                       fill-opacity={j === i ? 1 : j < i ? 0.35 : 0.08}
                     />
                   ))}
                 </svg>
               </div>
-              <p class="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.stage} {pad(stage.n)}</p>
+              <p class="mt-7 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">{copy.calendar.stage} {pad(stage.n)} · <span class="text-accent">{stage.age}</span></p>
               <h3 class="mt-2 font-sans text-xl font-semibold tracking-tight">{stage.title}</h3>
               <p class="font-display mt-1 text-lg italic text-accent">{stage.subtitle}</p>
               <ul class="mt-6 space-y-3 border-t border-ink-900/[0.07] pt-6">
@@ -338,6 +585,10 @@ const pageSchema = JSON.stringify({
                   </li>
                 ))}
               </ul>
+              <a href={stage.link.href} class="link-u mt-auto inline-flex w-fit items-center gap-1.5 pt-7 text-sm font-semibold text-accent" data-reason={stage.link.reason}>
+                {stage.link.label}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
             </li>
           ))}
         </ol>
@@ -361,17 +612,14 @@ const pageSchema = JSON.stringify({
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('odontopediatria.caries.badge')} title={t('odontopediatria.caries.title')} tone="dark" />
+            <SectionHeading eyebrow={copy.caries.eyebrow} title={copy.caries.title} accent={copy.caries.accent} tone="dark" />
             <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/75 [&_span]:font-semibold [&_span]:text-bronze-soft [&_strong]:font-semibold [&_strong]:text-white" data-reveal style="--d:.1s">
-              <p set:html={t('odontopediatria.caries.p1')} />
-              <p set:html={t('odontopediatria.caries.p2')} />
+              <p set:html={copy.caries.p1} />
+              <p set:html={copy.caries.p2} />
             </div>
 
             <div class="mt-10 grid grid-cols-2 gap-4" data-reveal style="--d:.15s">
-              {[
-                { val: t('odontopediatria.caries.stat1.val'), label: t('odontopediatria.caries.stat1.label'), icon: icons.brush },
-                { val: t('odontopediatria.caries.stat2.val'), label: t('odontopediatria.caries.stat2.label'), icon: icons.shield },
-              ].map((stat) => (
+              {stats.map((stat) => (
                 <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-6">
                   <svg class="text-champagne" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={stat.icon} />
                   <p class="font-display tabular mt-4 text-4xl text-white md:text-5xl">{stat.val}</p>
@@ -382,34 +630,32 @@ const pageSchema = JSON.stringify({
           </div>
 
           <div class="lg:col-span-6" data-reveal="right">
-            <div class="rounded-[2rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-xl md:p-10">
+            <div class="rounded-[2rem] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-xl md:p-10">
               <div class="relative">
-                <svg class="draw absolute inset-x-[16%] top-[37px] h-0.5 w-[68%] md:top-[45px]" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><linearGradient id="odp-caries-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#C9A27E" /><stop offset="1" stop-color="#88664E" /></linearGradient></defs>
+                <svg class="draw absolute inset-x-[12.5%] top-[31px] h-0.5 w-[75%] md:top-[43px]" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="odp-caries-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop offset="0" stop-color="#C9A27E" /><stop offset=".66" stop-color="#88664E" /><stop offset="1" stop-color="#E2C9AD" /></linearGradient></defs>
                   <line x1="0" y1="1" x2="100" y2="1" stroke="url(#odp-caries-line)" stroke-opacity=".7" stroke-width="2" stroke-dasharray="1" pathLength="1" />
                 </svg>
-                <ol class="relative grid grid-cols-3 gap-2 text-center">
-                  {cariesSteps.map((step) => (
+                <ol class="relative grid grid-cols-4 gap-1.5 text-center md:gap-2">
+                  {cariesSteps.map((step, i) => (
                     <li class="flex flex-col items-center">
-                      <span class="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-ink-900 ring-1 ring-white/10 md:h-[92px] md:w-[92px]">
-                        <svg class="h-14 w-14 md:h-[68px] md:w-[68px]" viewBox="6 6 36 34" aria-hidden="true" set:html={step.svg} />
+                      <span class="relative flex h-16 w-16 items-center justify-center rounded-full bg-ink-900 ring-1 ring-white/10 md:h-[86px] md:w-[86px]">
+                        <span class="odp-step-ring absolute -inset-1 rounded-full border-2 border-champagne/70" style={`--i:${i}`} aria-hidden="true"></span>
+                        <svg class="h-12 w-12 md:h-16 md:w-16" viewBox="6 6 36 34" aria-hidden="true" set:html={step.svg} />
                       </span>
-                      <p class="mt-3 text-sm font-semibold leading-tight text-white">{step.label}</p>
-                      {step.tag && <p class="mt-2 rounded-full bg-champagne/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-champagne-soft">{step.tag}</p>}
+                      <p class="mt-3 min-h-[2.5em] text-xs font-semibold leading-tight text-white md:min-h-0 md:text-sm">{step.label}</p>
+                      {step.tag && <p class="mt-2 rounded-full bg-champagne/15 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-champagne-soft md:px-2.5 md:text-[10px]">{step.tag}</p>}
                     </li>
                   ))}
                 </ol>
               </div>
 
               <blockquote class="font-display mt-9 border-t border-white/10 pt-8 text-xl italic leading-relaxed text-white/90 md:text-2xl">
-                {unquote(t('odontopediatria.caries.quote'))}
+                {copy.caries.quote}
               </blockquote>
 
               <div class="mt-8 grid gap-4 sm:grid-cols-2">
-                {[
-                  { title: t('odontopediatria.caries.cause.title'), desc: t('odontopediatria.caries.cause.desc'), icon: icons.candy, tone: 'bg-bronze/15 text-bronze-soft' },
-                  { title: t('odontopediatria.caries.diag.title'), desc: t('odontopediatria.caries.diag.desc'), icon: icons.lens, tone: 'bg-champagne/15 text-champagne-soft' },
-                ].map((card) => (
+                {cariesCards.map((card) => (
                   <div class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
                     <span class:list={['flex h-11 w-11 shrink-0 items-center justify-center rounded-xl', card.tone]}>
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={card.icon} />
@@ -432,7 +678,7 @@ const pageSchema = JSON.stringify({
       <div class="container-k">
         <div class="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
           <div class="lg:col-span-7">
-            <SectionHeading eyebrow={copy.orthoEyebrow} title={t('odontopediatria.ortho.title')} description={t('odontopediatria.ortho.desc')} />
+            <SectionHeading eyebrow={copy.ortho.eyebrow} title={copy.ortho.title} accent={copy.ortho.accent} description={copy.ortho.desc} />
 
             <ul class="mt-10 grid gap-3 sm:grid-cols-2">
               {indicators.map((item, i) => (
@@ -447,29 +693,51 @@ const pageSchema = JSON.stringify({
           </div>
 
           <div class="lg:col-span-5">
-            <div class="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#0B7C86_0%,#08636B_100%)] p-8 pr-16 text-white shadow-[var(--shadow-elevated)] md:p-10 md:pr-20" data-reveal="right">
-              <!-- growth ruler -->
+            <div class="relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#88664E_0%,#5E4433_100%)] p-8 pr-16 text-white shadow-[var(--shadow-elevated)] md:p-10 md:pr-20" data-reveal="right">
+              <!-- growth ruler, with a milk tooth that keeps growing up it -->
               <svg class="pointer-events-none absolute bottom-8 right-5 top-8 -z-10 w-8 md:right-7" viewBox="0 0 32 300" preserveAspectRatio="none" aria-hidden="true">
                 <line x1="24" y1="0" x2="24" y2="300" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="1.5" />
                 {Array.from({ length: 16 }, (_, k) => (
                   <line x1={k % 5 === 0 ? 10 : 16} y1={10 + k * 18.6} x2="24" y2={10 + k * 18.6} stroke="#FFFFFF" stroke-opacity={k % 5 === 0 ? 0.5 : 0.25} stroke-width="1.5" />
                 ))}
               </svg>
-              <svg class="pointer-events-none absolute right-3 top-10 -z-10 h-10 w-10 md:right-5" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={`${baby(24, 26, 0.7, 2, 'stroke="#F3E8DD" fill="#F3E8DD" fill-opacity=".18"')}<path d="M18 9l6-5 6 5" stroke="#F3E8DD" stroke-width="2"/>`} />
+              <div class="pointer-events-none absolute bottom-8 right-2 top-8 -z-10 w-10 md:right-4" aria-hidden="true">
+                <div class="odp-rise absolute inset-0">
+                  <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" set:html={`${baby(24, 26, 0.7, 2, 'stroke="#F3E8DD" fill="#F3E8DD" fill-opacity=".18"')}<path d="M18 9l6-5 6 5" stroke="#F3E8DD" stroke-width="2"/>`} />
+                </div>
+              </div>
               <GeoFrames seed={74} color="white" class="pointer-events-none absolute -bottom-6 -left-6 -z-10 h-[160px] w-auto opacity-[0.08]" />
 
               <p class="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/90">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M12 7.5v5.5" /><circle cx="12" cy="16.5" r=".6" fill="#F3E8DD" stroke="#F3E8DD" /></svg>
-                {t('odontopediatria.ortho.note.title').replace(/\s*:\s*$/, '')}
+                {copy.ortho.noteTitle}
               </p>
-              <p class="font-display mt-6 text-2xl leading-snug md:text-[1.7rem] [&_strong]:font-normal [&_strong]:italic [&_strong]:text-bronze-pale" set:html={t('odontopediatria.ortho.note.desc')} />
+              <p class="font-display mt-6 text-2xl leading-snug md:text-[1.7rem] [&_strong]:font-normal [&_strong]:italic [&_strong]:text-bronze-pale" set:html={copy.ortho.note} />
 
               <div class="mt-8 border-t border-white/15 pt-6">
-                <p class="text-sm text-white/85">{copy.orthoLead}</p>
-                <a href={pathFor('ortodoncia', lang)} class="btn mt-4 bg-white text-accent-dark hover:-translate-y-0.5 hover:bg-champagne-pale">
-                  {t('nav.treatments.ortodoncia')}
-                  <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                </a>
+                <div class="flex items-center gap-4">
+                  <div class="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-white/40">
+                    <Picture
+                      src={marta.image}
+                      webp={[{ src: '/img/equipo/marta-oteo-zaccagnini-480.webp', w: 480 }]}
+                      sizes="48px"
+                      alt={displayName(marta.name)}
+                      width={48}
+                      height={48}
+                      class="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <p class="text-sm leading-snug text-white/85">{copy.ortho.marta}</p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <a href="#appointment" class="btn bg-white text-accent-dark hover:-translate-y-0.5 hover:bg-champagne-pale" data-reason={t('form.reason.orthoKids')}>
+                    {copy.ortho.cta}
+                    <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
+                  <a href={pathFor('ortodoncia', lang)} class="btn border border-white/30 text-white hover:-translate-y-0.5 hover:bg-white/10">
+                    {t('nav.treatments.ortodoncia')}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -481,7 +749,7 @@ const pageSchema = JSON.stringify({
       <CtaBand />
     </div>
 
-    <FaqSection eyebrow={t('odontopediatria.faq.badge')} title={t('odontopediatria.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="odontopediatria" />
 
@@ -490,3 +758,77 @@ const pageSchema = JSON.stringify({
 
   <FooterInfo />
 </Layout>
+
+<script>
+  // Links that point at the appointment form pre-select the matching reason, when the form offers it.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-reason]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const select = document.getElementById('apt-reason') as HTMLSelectElement | null;
+      const wanted = link.dataset.reason?.trim().toLowerCase();
+      if (!select || !wanted) return;
+      const option = Array.from(select.options).find((o) => o.text.trim().toLowerCase() === wanted);
+      if (!option) return;
+      select.value = option.value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+</script>
+
+<style>
+  /* Hygiene pillar: the brush scrubs over the milk tooth. Injected with set:html, hence :global. */
+  :global(.odp-brush) {
+    animation: odp-brush 1.6s ease-in-out infinite;
+  }
+  @keyframes odp-brush {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-3.5px, 2.5px); }
+  }
+
+  /* Calendar: the growth bars rise when the card scrolls into view. */
+  .odp-bar {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+  .visible .odp-bar {
+    animation: odp-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 0.35s);
+  }
+  @keyframes odp-grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  /* Caries steps light up one after another. */
+  .odp-step-ring {
+    opacity: 0;
+    animation: odp-step 6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 1.5s);
+  }
+  @keyframes odp-step {
+    0% { opacity: 0; transform: scale(0.92); }
+    8% { opacity: 1; transform: scale(1); }
+    22% { opacity: 0; transform: scale(1.12); }
+    100% { opacity: 0; transform: scale(1.12); }
+  }
+
+  /* Orthodontic note: a milk tooth climbs the growth ruler. */
+  .odp-rise {
+    animation: odp-rise 7s ease-in-out infinite;
+  }
+  @keyframes odp-rise {
+    0% { transform: translateY(calc(100% - 2.5rem)); opacity: 0; }
+    12% { opacity: 1; }
+    70% { transform: translateY(0); opacity: 1; }
+    85%, 100% { transform: translateY(0); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.odp-brush),
+    .odp-step-ring,
+    .odp-rise,
+    .visible .odp-bar {
+      animation: none !important;
+    }
+    .odp-step-ring { opacity: 0; }
+  }
+</style>

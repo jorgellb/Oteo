@@ -1,4 +1,123 @@
 ---
 import LegalPage from '../../templates/LegalPage.astro';
+import { CLINIC_INFO } from '../../data/clinic';
+import { SITE_URL, pathFor } from '../../i18n/routes';
+import { HOLDER, LEGAL_UPDATED } from '../../components/legal/legal-data';
 ---
-<LegalPage title="Legal notice" />
+
+<LegalPage
+  title="Legal notice"
+  description="Legal notice of oteodental.com: who owns the website (Clínica Oteo Dental, Alcorcón, Madrid), contact details and the terms of use of the site."
+  lead="Who is behind this website and the terms on which you can use it."
+  updated={LEGAL_UPDATED.en}
+>
+  <p>
+    In compliance with article 10 of Spanish Law 34/2002, of 11 July, on Information Society Services and Electronic Commerce
+    (LSSI-CE), we provide below the details of the owner of this website and the terms that govern its use.
+  </p>
+
+  <h2>1. Owner of the website</h2>
+  <p>The website <a href={SITE_URL}>www.oteodental.com</a> (the “website”) is owned by:</p>
+  <div class="legal-card">
+    <dl>
+      <dt>Owner</dt>
+      <dd>{HOLDER.name}, trading as {HOLDER.tradeName} (“Oteo Dental”)</dd>
+      <dt>Tax ID (NIF)</dt>
+      <dd>{HOLDER.nif}</dd>
+      <dt>Address</dt>
+      <dd>{CLINIC_INFO.street}, {CLINIC_INFO.postalCode} {CLINIC_INFO.city} ({CLINIC_INFO.region}), Spain</dd>
+      <dt>Phone</dt>
+      <dd><a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phone}</a></dd>
+      <dt>E-mail</dt>
+      <dd><a href={CLINIC_INFO.emailHref}>{CLINIC_INFO.email}</a></dd>
+    </dl>
+  </div>
+
+  <h3>Regulated profession</h3>
+  <p>
+    The clinic practises dentistry, a healthcare profession regulated in Spain by Law 10/1986, of 17 March, on dentists and
+    other dental health professionals, and by the Spanish Code of Dental Ethics and Deontology. The owner holds a degree in
+    Dentistry from the Universidad Europea de Madrid (Spain).
+  </p>
+
+  <h2>2. Purpose</h2>
+  <p>
+    This website provides information about Oteo Dental, its treatments and its team, and allows users to contact the clinic
+    and request an appointment. Accessing and browsing the website is at no cost to the user.
+  </p>
+
+  <h2>3. Terms of use</h2>
+  <p>
+    By accessing the website you become a user and accept this legal notice. If you do not agree with it, please do not use
+    the website. As a user, you undertake to:
+  </p>
+  <ul>
+    <li>Use the website in accordance with the law, this legal notice, generally accepted morals and good customs, and public order.</li>
+    <li>
+      Provide truthful information in the forms. You alone will be responsible for any false or inaccurate statements you make
+      and for any damage they cause to Oteo Dental or to third parties.
+    </li>
+    <li>If you provide another person’s details (for example, when booking for a relative), have their permission and inform them of the terms of our <a href={pathFor('privacy', 'en')}>privacy policy</a>.</li>
+    <li>Not damage, disable or overload the website, or introduce viruses or any other system that may cause harm.</li>
+  </ul>
+
+  <h2>4. Health information</h2>
+  <p>
+    The content of this website about dental treatments is general and for information only. It does not replace an
+    examination, diagnosis or advice from a professional: every case needs an individual assessment in the surgery. Photographs
+    of clinical cases show specific patients, and results may vary from one person to another.
+  </p>
+
+  <h2>5. Intellectual and industrial property</h2>
+  <p>
+    The trademarks, trade names, logos, images, texts, design and other content of the website belong to Oteo Dental or to
+    third parties who have authorised their use. Accessing the website does not give the user any rights over them.
+  </p>
+  <p>
+    The reproduction, distribution, public communication and transformation of all or part of the website’s content for
+    commercial purposes, in any medium and by any means, is prohibited without the prior written authorisation of Oteo Dental,
+    in accordance with the Spanish Intellectual Property Law.
+  </p>
+
+  <h2>6. Liability</h2>
+  <p>
+    We work to keep the information on the website accurate and up to date, and we apply reasonable technical measures to
+    protect it. Even so, we cannot guarantee that it is free from errors, that the website will always be available or that
+    its systems are completely invulnerable, so Oteo Dental accepts no liability for damage arising from these circumstances,
+    except where the law provides otherwise.
+  </p>
+  <p>
+    The user will be liable for any loss or damage that Oteo Dental may suffer, directly or indirectly, as a result of a
+    breach of the obligations in this legal notice. Please also bear in mind that if you voluntarily share personal
+    information in public areas of the internet, other people may collect and use it.
+  </p>
+
+  <h2>7. Links to other websites</h2>
+  <p>
+    The website may include links to third-party sites (for example, maps or social networks). Oteo Dental has no control over
+    those sites and is not responsible for their content, availability or privacy policies.
+  </p>
+
+  <h2>8. Data protection and cookies</h2>
+  <p>
+    How we process the personal data you give us through the website is explained in our <a href={pathFor('privacy', 'en')}>privacy policy</a>. Information about the cookies and similar technologies used by the
+    website is in the <a href={pathFor('cookies', 'en')}>cookie policy</a>.
+  </p>
+
+  <h2>9. Changes</h2>
+  <p>
+    Oteo Dental may change the content of the website and this legal notice at any time to reflect changes at the clinic or
+    in the law. The version published on the website when you access it will apply.
+  </p>
+
+  <h2>10. Governing law and jurisdiction</h2>
+  <p>
+    This legal notice is governed by Spanish law. Any dispute relating to the website will be submitted to the courts that
+    have jurisdiction under the applicable rules; if you are a consumer, to the courts of your place of residence.
+  </p>
+
+  <h2>11. Contact</h2>
+  <p>
+    If you have any questions about this legal notice, write to us at <a href={CLINIC_INFO.emailHref}>{CLINIC_INFO.email}</a> or call us on <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phone}</a>.
+  </p>
+</LegalPage>

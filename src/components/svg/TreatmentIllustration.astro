@@ -853,12 +853,12 @@ const COINS = [384, 371, 358];
             {i === 2 && <ellipse cx="142" cy={y} rx="24" ry="7" fill="none" stroke="#E3D8CB" stroke-width="1.5" />}
           </g>
         ))}
-        {/* 0% badge */}
+        {/* written-quote seal: a check mark */}
         <g class="ti-hover">
           <use href={ref('s')} fill="#1D2125" fill-opacity=".3" transform="translate(5 7)" />
           <use href={ref('s')} fill={url('bronze')} />
           <circle cx="336" cy="124" r="34" fill="none" stroke="#F3E8DD" stroke-opacity=".7" stroke-dasharray="2 3" />
-          <text x="336" y="136" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="32" fill="#FFFFFF">0%</text>
+          <path d="M321 125l10 10 20-22" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
         </g>
         <path class="ti-sparkle" d={star4(392, 196, 8)} fill="#F3E8DD" />
       </g>

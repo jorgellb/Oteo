@@ -2,6 +2,8 @@
 /**
  * 404 page. Cloudflare Pages serves the nearest 404.html with a real 404
  * status, so there is one per language folder.
+ * The "0" of the 404 is the bronze "O" of the monogram, which has lost its "D":
+ * the D drifts off on its own while a little tooth searches for it.
  */
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -9,8 +11,9 @@ import FooterInfo from '../components/FooterInfo.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import { CLINIC_INFO } from '../data/clinic';
 import { useTranslations } from '../i18n/utils';
-import { pathFor, TREATMENTS, type Lang } from '../i18n/routes';
+import { pathFor, TREATMENTS, type Lang, type TreatmentKey } from '../i18n/routes';
 
 interface Props {
   lang: Lang;
@@ -20,49 +23,264 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const copy = ({
-  es: { title: 'Página no encontrada', lead: 'Esta página no existe', desc: 'Puede que el enlace esté mal escrito o que la página se haya movido. Estos enlaces te llevan a lo más buscado:', home: 'Volver al inicio' },
-  en: { title: 'Page not found', lead: 'This page does not exist', desc: 'The link may be mistyped or the page may have moved. These links take you to what people look for most:', home: 'Back to home' },
-  de: { title: 'Seite nicht gefunden', lead: 'Diese Seite gibt es nicht', desc: 'Vielleicht ist der Link falsch geschrieben oder die Seite wurde verschoben. Hier finden Sie das Wichtigste:', home: 'Zur Startseite' },
-  nl: { title: 'Pagina niet gevonden', lead: 'Deze pagina bestaat niet', desc: 'Misschien is de link verkeerd getypt of is de pagina verplaatst. Deze links brengen u naar wat het meest gezocht wordt:', home: 'Terug naar home' },
-  fr: { title: 'Page introuvable', lead: "Cette page n'existe pas", desc: 'Le lien est peut-être mal saisi ou la page a été déplacée. Ces liens vous mènent à l’essentiel :', home: "Retour à l'accueil" },
+  es: {
+    meta: 'Página no encontrada',
+    metaDescription: 'La página que buscas no existe o ha cambiado de dirección. Vuelve al inicio de Oteo Dental, clínica dental en Alcorcón, o pide cita.',
+    eyebrow: 'Error 404',
+    title: 'Esta página',
+    accent: 'se nos ha perdido',
+    desc: 'Hasta a nuestro logo le falta una pieza. Puede que el enlace esté mal escrito o que la página haya cambiado de sitio con la nueva web.',
+    home: 'Volver al inicio',
+    popular: 'Lo más buscado',
+  },
+  en: {
+    meta: 'Page not found',
+    metaDescription: 'The page you are looking for does not exist or has moved. Go back to the Oteo Dental home page, our dental clinic in Alcorcón, or book a visit.',
+    eyebrow: 'Error 404',
+    title: 'This page',
+    accent: 'has gone missing',
+    desc: 'Even our logo is missing a piece. The link may be mistyped, or the page may have moved with our new website.',
+    home: 'Back to home',
+    popular: 'Popular pages',
+  },
 } as const)[lang];
+
+const treatmentLabel = (key: TreatmentKey) => t(`nav.treatments.${key}` as const);
+const pages = [
+  { href: pathFor('team', lang), label: t('nav.team') },
+  { href: pathFor('clinic', lang), label: t('nav.clinic') },
+  { href: pathFor('cases', lang), label: t('nav.cases') },
+  { href: pathFor('pricing', lang), label: t('nav.pricing') },
+];
+
+// Squared "4" built from monogram bars (x, y = top-left corner).
+const four = (x: number, y: number) => [
+  { x, y, w: 22, h: 86 },
+  { x, y: y + 64, w: 100, h: 22 },
+  { x: x + 78, y, w: 22, h: 150 },
+];
+// The monogram "D" (140 × 120 frame of 22-unit bars), in local coordinates.
+const D_BARS = [
+  { x: 0, y: 0, w: 22, h: 120 },
+  { x: 0, y: 98, w: 140, h: 22 },
+  { x: 118, y: 0, w: 22, h: 120 },
+  { x: 0, y: 0, w: 140, h: 20 },
+];
+// Molar from the treatment icons (48-unit grid).
+const TOOTH =
+  'M10 14.5A6.5 6.5 0 0 1 16.5 8c3 0 4.6 1.6 7.5 1.6S28.5 8 31.5 8A6.5 6.5 0 0 1 38 14.5c0 4.8-1.6 7.6-2.6 11.6l-2.1 13.4c-.3 1.9-2.9 2-3.4.2l-2.3-8c-.6-2-2-3.1-3.6-3.1s-3 1.1-3.6 3.1l-2.3 8c-.5 1.8-3.1 1.7-3.4-.2l-2.1-13.4C11.6 22.1 10 19.3 10 14.5Z';
 ---
 
-<Layout title={`${copy.title} | Clínica Dental Koral`} description={t('meta.default.description')} lang={lang} noindex>
+<Layout title={`${copy.meta} | Oteo Dental`} description={copy.metaDescription} lang={lang} noindex>
   <Navigation />
   <main id="main">
     <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-white noise-overlay">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Particles count={16} seed={404} />
-        <GeoFrames seed={404} color="duo" class="absolute -bottom-4 right-[-40px] h-[380px] w-auto opacity-30" />
         <GeoFrames seed={44} color="white" class="absolute -left-10 -top-10 h-[300px] w-auto rotate-180 opacity-[0.06]" />
+        <div class="absolute -right-40 top-1/4 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.18)_0%,transparent_65%)]"></div>
       </div>
 
-      <div class="container-k relative py-40">
-        <p class="font-display text-[7rem] leading-none text-champagne-soft/30 md:text-[11rem]" aria-hidden="true">404</p>
-        <h1 class="mt-2 text-5xl text-white md:text-6xl">
-          {copy.title}
-          <span class="accent-italic block text-bronze-soft">{copy.lead}</span>
-        </h1>
-        <p class="mt-6 max-w-xl text-lg text-white/70">{copy.desc}</p>
+      <div class="container-k relative pb-32 pt-36 md:pb-40 md:pt-44">
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <p class="eyebrow eyebrow-light mb-6" data-reveal>{copy.eyebrow}</p>
+            <h1 class="text-[2.9rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.4rem]" data-reveal style="--d:.08s">
+              {copy.title}
+              <span class="accent-italic block text-bronze-soft">{copy.accent}</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/70" data-reveal style="--d:.16s">{copy.desc}</p>
 
-        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a href={pathFor('home', lang)} class="btn btn-bronze">{copy.home}</a>
-          <a href={pathFor('contact', lang)} class="btn btn-ghost-light">{t('nav.contact')}</a>
-        </div>
-
-        <ul class="mt-14 grid max-w-3xl gap-2 sm:grid-cols-3">
-          {TREATMENTS.map((tr) => (
-            <li>
-              <a href={pathFor(tr.key, lang)} class="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-sm transition-colors hover:bg-white/10">
-                <span class="shrink-0 text-champagne"><TreatmentIcon name={tr.key} size={24} strokeWidth={1.7} /></span>
-                {t(tr.label as any)}
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:.24s">
+              <a href={pathFor('home', lang)} class="btn btn-bronze shine-effect">
+                {copy.home}
+                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
-            </li>
-          ))}
-        </ul>
+              <a href={pathFor('contact', lang)} class="btn btn-ghost-light">{t('nav.contact')}</a>
+              <a href={CLINIC_INFO.phoneHref} class="btn btn-ghost-light tabular">{CLINIC_INFO.phone}</a>
+            </div>
+
+            <nav class="mt-12" aria-label={copy.popular} data-reveal style="--d:.32s">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft/80">{copy.popular}</p>
+              <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                {TREATMENTS.map((tr) => (
+                  <li>
+                    <a href={pathFor(tr.key, lang)} class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-2.5 text-[14px] text-white/85 transition-colors hover:border-champagne/40 hover:bg-white/10 hover:text-white">
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-champagne" style="--icon-accent:#D4B08F"><TreatmentIcon name={tr.key} size={22} strokeWidth={1.7} /></span>
+                      {treatmentLabel(tr.key)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <ul class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-semibold">
+                {pages.map((p) => (
+                  <li><a href={p.href} class="link-u text-champagne-soft hover:text-white">{p.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <!-- 4 [O] 4, the lost D and the little tooth looking for it -->
+          <div class="order-first lg:order-last lg:col-span-6" data-reveal="scale">
+            <svg class="nf-art mx-auto block h-auto w-full max-w-[560px] overflow-visible" viewBox="0 0 560 440" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="nf-bronze" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#D4B08F" />
+                  <stop offset="1" stop-color="#88664E" />
+                </linearGradient>
+                <linearGradient id="nf-steel" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#E4E6E8" />
+                  <stop offset="1" stop-color="#8A9196" />
+                </linearGradient>
+                <linearGradient id="nf-enamel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" />
+                  <stop offset="1" stop-color="#EFE7DD" />
+                </linearGradient>
+              </defs>
+
+              <!-- 4 -->
+              <g fill="#F3E9DE" fill-opacity=".92">
+                {four(20, 60).map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} />)}
+              </g>
+
+              <!-- 0 = the monogram "O", open at the corner where its "D" should hook in -->
+              <g fill="url(#nf-bronze)">
+                <rect x="150" y="60" width="22" height="150" />
+                <rect x="150" y="60" width="130" height="22" />
+                <rect x="258" y="60" width="22" height="118" />
+                <rect x="150" y="188" width="80" height="22" />
+              </g>
+
+              <!-- Where the D should be -->
+              <g class="nf-ghost" stroke="#E2C9AD" stroke-opacity=".6" stroke-width="1.6" stroke-dasharray="6 6">
+                <path d="M216 92H356V212H216Z" />
+                <path d="M238 112H334V190H238Z" />
+              </g>
+
+              <!-- 4 -->
+              <g fill="#F3E9DE" fill-opacity=".92">
+                {four(400, 60).map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} />)}
+              </g>
+
+              <!-- Trail to the runaway D -->
+              <path class="nf-trail" d="M356 214C376 246 336 262 372 290" stroke="#C9A27E" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 9" />
+
+              <!-- The lost D -->
+              <g transform="translate(352 284)">
+                <g class="nf-lost">
+                  {D_BARS.map((r) => <rect x={r.x} y={r.y} width={r.w} height={r.h} fill="url(#nf-steel)" />)}
+                  <rect x="146" y="-8" width="10" height="10" fill="#C9A27E" />
+                </g>
+              </g>
+
+              <!-- The tooth, magnifying glass in hand -->
+              <ellipse class="nf-shadow" cx="132" cy="398" rx="44" ry="7" fill="#000" fill-opacity=".35" />
+              <g class="nf-tooth">
+                <g transform="translate(66 262) scale(2.75)">
+                  <path d={TOOTH} fill="url(#nf-enamel)" stroke="#C9A27E" stroke-width=".7" />
+                </g>
+                <ellipse cx="108" cy="318" rx="7" ry="4" fill="#D4B08F" fill-opacity=".45" />
+                <ellipse cx="160" cy="318" rx="7" ry="4" fill="#D4B08F" fill-opacity=".45" />
+                <g class="nf-eyes">
+                  <g class="nf-blink">
+                    <ellipse cx="121" cy="306" rx="4.6" ry="6.2" fill="#1D2125" />
+                    <ellipse cx="148" cy="306" rx="4.6" ry="6.2" fill="#1D2125" />
+                    <circle cx="122.6" cy="303.6" r="1.6" fill="#FFFFFF" />
+                    <circle cx="149.6" cy="303.6" r="1.6" fill="#FFFFFF" />
+                  </g>
+                </g>
+                <path d="M128 324q6.5 5 13 0" stroke="#1D2125" stroke-width="2.4" stroke-linecap="round" />
+                <g class="nf-lens">
+                  <path d="M184 330 204 306" stroke="#88664E" stroke-width="8" stroke-linecap="round" />
+                  <circle cx="218" cy="290" r="22" fill="#FFFFFF" fill-opacity=".08" stroke="#E2C9AD" stroke-width="6" />
+                  <path d="M206 282a14 14 0 0 1 10-8" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" />
+                </g>
+              </g>
+              <text class="nf-q" x="184" y="250" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="44" fill="#E2C9AD">?</text>
+
+              <rect x="40" y="24" width="10" height="10" fill="#C9A27E" class="nf-pixel" />
+              <rect x="500" y="250" width="8" height="8" fill="none" stroke="#B9BDC1" class="nf-pixel" style="animation-delay:-2.5s" />
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
   </main>
   <FooterInfo above="#1D2125" />
 </Layout>
+
+<style>
+  /* Only the animated parts measure transforms from their own box (the tooth's
+     translate/scale attribute must keep using the SVG origin). */
+  .nf-lost, .nf-tooth, .nf-shadow, .nf-eyes, .nf-blink, .nf-lens, .nf-q, .nf-pixel { transform-box: fill-box; }
+  .nf-ghost path { animation: nf-march 1.4s linear infinite; }
+  .nf-trail { animation: nf-march 2.2s linear infinite; }
+  .nf-lost {
+    transform-origin: center;
+    animation: nf-drift 9s ease-in-out infinite;
+  }
+  .nf-tooth {
+    transform-origin: 50% 100%;
+    animation: nf-bob 2.6s ease-in-out infinite;
+  }
+  .nf-shadow {
+    transform-origin: center;
+    animation: nf-shadow 2.6s ease-in-out infinite;
+  }
+  .nf-eyes { animation: nf-look 7s ease-in-out infinite; }
+  .nf-blink {
+    transform-origin: center;
+    animation: nf-blink 4.8s ease-in-out infinite;
+  }
+  .nf-lens {
+    transform-origin: 0% 100%;
+    animation: nf-sway 3.2s ease-in-out infinite;
+  }
+  .nf-q { animation: nf-q 3.6s ease-in-out infinite; }
+  .nf-pixel {
+    transform-origin: center;
+    animation: nf-spin 7s ease-in-out infinite;
+  }
+
+  @keyframes nf-march { to { stroke-dashoffset: -24; } }
+  @keyframes nf-drift {
+    0%, 100% { transform: translate(0, 0) rotate(14deg); }
+    35% { transform: translate(-18px, 10px) rotate(6deg); }
+    70% { transform: translate(10px, -6px) rotate(20deg); }
+  }
+  @keyframes nf-bob {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes nf-shadow {
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(0.82); opacity: 0.7; }
+  }
+  @keyframes nf-look {
+    0%, 30% { transform: translateX(0); }
+    40%, 60% { transform: translateX(4px); }
+    70%, 85% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes nf-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+  }
+  @keyframes nf-sway {
+    0%, 100% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+  }
+  @keyframes nf-q {
+    0%, 100% { opacity: 0.35; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-6px); }
+  }
+  @keyframes nf-spin {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    50% { transform: rotate(45deg) translateY(-8px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nf-art * { animation: none !important; }
+    .nf-lost { transform: rotate(14deg); }
+  }
+</style>

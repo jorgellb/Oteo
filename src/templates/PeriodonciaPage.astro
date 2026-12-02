@@ -8,78 +8,285 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import PerioChart from '../components/clinical/PerioChart.astro';
+import UltrasonicClean from '../components/clinical/UltrasonicClean.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
+import { member } from '../data/team';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-// Page-only UI strings (diagram labels, link sentence).
+const alvaro = member('alvaro');
+/** "Dr." is Spanish; British English uses "Dr" without a full stop. */
+const alvaroName = lang === 'en' ? alvaro.name.replace(/^Dra?\.\s*/, 'Dr ') : alvaro.name;
+
+// Everything this page says, in both languages. Facts come from oteodental.com.
 const copy = ({
   es: {
-    eyebrow: 'Encías y hueso',
-    lead: 'Así evoluciona la enfermedad de las encías cuando no se trata a tiempo: de una encía sana a la pérdida del hueso que sostiene el diente.',
-    healthy: 'Encía sana',
-    notes: ['Firme, rosada y sin sangrado', 'Inflamada, pero reversible', 'Bolsa profunda y pérdida de hueso'],
-    legend: ['Encía', 'Hueso', 'Sarro', 'Sonda periodontal'],
-    stat: 'de la población sufre gingivitis',
-    links: ['Unas encías sanas son imprescindibles antes de colocar ', ' o de cualquier ', '.'],
+    meta: {
+      title: 'Periodoncia y encías en Alcorcón | Oteo Dental',
+      description:
+        '¿Te sangran las encías? Limpieza dental, tratamiento de la periodontitis con curetaje, sondaje digital y reevaluación a los 30 días en Alcorcón.',
+      ogAlt: 'Sondaje periodontal para medir la salud de las encías en Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Dr. Álvaro Oteo · Máster en Periodoncia (Univ. de León)',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Cuidamos tus encías y el hueso que sostiene tus dientes: limpiezas profesionales, tratamiento de la periodontitis con curetaje y revisiones periódicas para que tu boca se mantenga sana.',
+      highlights: ['Sondaje periodontal digital', 'Estudio microbiológico', 'Reevaluación a los 30 días'],
+    },
+    stages: {
+      eyebrow: 'Encías y hueso',
+      title: 'Encías sanas,',
+      accent: 'dientes para toda la vida',
+      lead: 'Así avanza la enfermedad de las encías cuando no se trata a tiempo: de una encía sana a la pérdida del hueso que sostiene el diente.',
+      quote: 'Nos preocupamos por la salud de tus encías y del hueso que soporta tus dientes.',
+      doctorAlt: 'Dr. Álvaro Oteo Zaccagnini, responsable de periodoncia de Oteo Dental en Alcorcón',
+      labels: ['Encía sana', 'Gingivitis', 'Periodontitis'],
+      notes: ['Firme, rosada y sin sangrado', 'Inflamada, pero reversible', 'Bolsa profunda y pérdida de hueso'],
+      legend: ['Encía', 'Hueso', 'Sarro', 'Sonda periodontal'],
+    },
+    cleaning: {
+      eyebrow: 'Gingivitis y limpieza dental',
+      title: '¿Te sangran las encías?',
+      accent: 'No es normal.',
+      p1: 'La suciedad de los dientes es una acumulación de bacterias, saliva y restos de comida: la <strong>placa dental</strong>. El cepillo la elimina con facilidad, pero en las zonas a las que cuesta llegar se queda, se mineraliza y se convierte en <strong>sarro</strong>, que ya no sale con el cepillo.',
+      p2: 'Ese sarro irrita la encía: se inflama, enrojece y sangra al cepillarte. Es la gingivitis y, en esta fase, todavía es reversible con una limpieza profesional.',
+      signsTitle: 'Señales de alerta',
+      signs: ['Encía hinchada o enrojecida', 'Sangrado al cepillarte o al usar la seda dental', 'Mal sabor de boca o mal aliento'],
+      title2: 'Limpieza dental profesional',
+      desc2: 'Eliminamos el sarro con ultrasonidos y pulimos los dientes para que la superficie quede lisa y al sarro le cueste volver.',
+      steps: [
+        { title: 'Ultrasonidos', desc: 'Hacen vibrar el sarro hasta que se despega del diente.' },
+        { title: 'Pulido', desc: 'Una pasta suavemente abrasiva alisa las irregularidades.' },
+      ],
+      painless: 'Sin anestesia y sin dolor: solo limpiamos la parte del diente que queda por encima de la encía. Si en alguna zona notas sensibilidad, podemos anestesiarla a petición tuya.',
+      photoAlt: 'Revisión con espejo dental durante una limpieza dental en Oteo Dental, Alcorcón',
+    },
+    perio: {
+      eyebrow: 'Periodontitis',
+      title: 'Cuando el sarro',
+      accent: 'baja de la encía',
+      p1: 'Si el sarro avanza por debajo de la encía y se deposita sobre la raíz, se forman <strong>bolsas</strong> entre la encía y el diente donde se instalan las bacterias. Ahí el cepillo ya no llega.',
+      p2: 'Esas bacterias mantienen la encía inflamada y, poco a poco, el hueso se reabsorbe y el diente pierde soporte. Con el tiempo aparece la movilidad y, si no se trata, el diente acaba perdiéndose.',
+      photoAlt: 'Sonda periodontal midiendo la profundidad de la bolsa entre la encía y un diente',
+      photoCaption: 'La sonda mide la profundidad de cada bolsa.',
+      chartTitle: 'Sondaje periodontal digital',
+      chart: {
+        day1: 'Día 1 · Sondaje inicial',
+        day30: 'Día 30 · Reevaluación',
+        mean: 'Profundidad media',
+        deep: 'Bolsas de 5 mm o más',
+        legend: ['Hasta 3 mm', '4 mm', '5 mm o más'],
+        note: 'Ejemplo ilustrativo de un sondaje digital: cuadrante inferior derecho, tres puntos por diente.',
+        toggle: 'Comparar sondajes',
+      },
+      planEyebrow: 'Nuestro plan de tratamiento integral',
+      phases: [
+        { title: 'Estudio diagnóstico', desc: 'Radiografías de todos los dientes, radiografía panorámica, fotografías y sondaje periodontal digital: medimos la profundidad de cada bolsa.' },
+        { title: 'Estudio microbiológico', desc: 'En los casos más agresivos analizamos las bacterias de la encía para recomendar un antibiótico específico.' },
+        { title: 'Curetaje', desc: 'Limpiamos por debajo de la encía con puntas de ultrasonidos especiales y alisamos la raíz con curetas, insistiendo en las zonas más problemáticas.' },
+        { title: 'Reevaluación a los 30 días', desc: 'Volvemos a medir las bolsas. Si la respuesta es favorable, pasamos a la fase de mantenimiento.' },
+      ],
+    },
+    care: {
+      eyebrow: 'Mantenimiento',
+      title: 'Después del tratamiento,',
+      accent: 'constancia',
+      desc: 'La periodontitis se puede controlar, pero necesita seguimiento. En la fase de mantenimiento revisamos y limpiamos tu boca con la frecuencia que tu encía necesite y vigilamos que las bolsas sigan estables.',
+      links: [
+        'Unas encías sanas son imprescindibles antes de colocar ',
+        ' o de cualquier ',
+        '. Y si la encía se ha retraído, un injerto de encía puede volver a cubrir la raíz: ',
+        '.',
+      ],
+      caseLink: 'mira un caso real',
+      cardTitle: '¿Cuándo pedir cita?',
+      symptoms: ['Sangrado de encías', 'Dientes que se mueven', 'Mal aliento persistente', 'Encía hinchada o retraída'],
+      note: 'Cuanto antes lo veamos, más sencillo es el tratamiento.',
+    },
+    cta: {
+      title: '¿Te sangran las encías?',
+      desc: 'Pide cita y revisamos a fondo tus encías. Cuanto antes lo veamos, más sencillo es el tratamiento.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'tus encías',
+      items: [
+        {
+          q: '¿Es normal que me sangren las encías al cepillarme?',
+          a: 'No. El sangrado es una señal de inflamación de la encía (gingivitis), normalmente por la placa y el sarro acumulados. En esta fase es reversible con una limpieza profesional y una buena higiene en casa, así que conviene revisarlo cuanto antes.',
+        },
+        {
+          q: '¿Duele una limpieza dental?',
+          a: 'No. Una limpieza dental no necesita anestesia, porque solo se limpia la superficie del diente que está por encima de la encía, así que es indolora. Si en alguna zona notas sensibilidad, podemos anestesiarla a petición tuya.',
+        },
+        {
+          q: '¿Qué es un curetaje?',
+          a: 'Es la limpieza profunda por debajo de la encía con la que se trata la periodontitis. Usamos puntas de ultrasonidos especiales para eliminar el sarro de la raíz y, después, unos instrumentos llamados curetas, que dan nombre al tratamiento, para alisarla y que a las bacterias les cueste volver a adherirse.',
+        },
+        {
+          q: '¿La periodontitis se cura?',
+          a: 'Se puede detener y mantener controlada. El hueso que ya se ha perdido no vuelve por sí solo, por eso el objetivo es frenar la enfermedad y conservar los dientes, con un buen tratamiento y un mantenimiento constante.',
+        },
+        {
+          q: '¿Para qué sirve el estudio microbiológico?',
+          a: 'En las periodontitis más agresivas analizamos las bacterias presentes en la encía. Así podemos recomendar un antibiótico específico que ayude a combatirlas junto con el curetaje.',
+        },
+        {
+          q: '¿Qué pasa en la reevaluación a los 30 días?',
+          a: 'Volvemos a medir la profundidad de las bolsas con el sondaje digital y la comparamos con el estudio inicial. Si la encía ha respondido bien, pasamos a la fase de mantenimiento; si alguna zona lo necesita, te explicamos cómo seguir.',
+        },
+        {
+          q: '¿Cada cuánto debo hacerme una limpieza o un mantenimiento?',
+          a: 'Depende de cada boca. A la mayoría le basta con una revisión e higiene al año; si has tenido periodontitis, fijamos la frecuencia del mantenimiento tras la reevaluación, según cómo responda tu encía.',
+        },
+      ],
+    },
   },
   en: {
-    eyebrow: 'Gums and bone',
-    lead: 'This is how gum disease progresses when it is not treated in time: from healthy gums to the loss of the bone that holds the tooth.',
-    healthy: 'Healthy gums',
-    notes: ['Firm, pink and no bleeding', 'Inflamed, but reversible', 'Deep pocket and bone loss'],
-    legend: ['Gum', 'Bone', 'Tartar', 'Periodontal probe'],
-    stat: 'of people are affected by gingivitis',
-    links: ['Healthy gums are essential before placing ', ' or undergoing any ', '.'],
-  },
-  de: {
-    eyebrow: 'Zahnfleisch und Knochen',
-    lead: 'So entwickelt sich eine Zahnfleischerkrankung, wenn sie nicht rechtzeitig behandelt wird: vom gesunden Zahnfleisch bis zum Verlust des Knochens, der den Zahn hält.',
-    healthy: 'Gesundes Zahnfleisch',
-    notes: ['Fest, rosa und ohne Bluten', 'Entzündet, aber umkehrbar', 'Tiefe Tasche und Knochenabbau'],
-    legend: ['Zahnfleisch', 'Knochen', 'Zahnstein', 'Parodontalsonde'],
-    stat: 'der Bevölkerung sind von Gingivitis betroffen',
-    links: ['Gesundes Zahnfleisch ist die Voraussetzung für ', ' und für jeden Eingriff der ', '.'],
-  },
-  nl: {
-    eyebrow: 'Tandvlees en bot',
-    lead: 'Zo verloopt een tandvleesaandoening als die niet op tijd wordt behandeld: van gezond tandvlees tot het verlies van het bot dat de tand draagt.',
-    healthy: 'Gezond tandvlees',
-    notes: ['Stevig, roze en bloedt niet', 'Ontstoken, maar omkeerbaar', 'Diepe pocket en botverlies'],
-    legend: ['Tandvlees', 'Bot', 'Tandsteen', 'Parodontale sonde'],
-    stat: 'van de bevolking heeft last van gingivitis',
-    links: ['Gezond tandvlees is onmisbaar voordat we ', ' plaatsen of ', ' uitvoeren.'],
-  },
-  fr: {
-    eyebrow: 'Gencives et os',
-    lead: 'Voici comment évolue la maladie des gencives lorsqu’elle n’est pas traitée à temps : d’une gencive saine à la perte de l’os qui soutient la dent.',
-    healthy: 'Gencive saine',
-    notes: ['Ferme, rose et sans saignement', 'Enflammée, mais réversible', 'Poche profonde et perte osseuse'],
-    legend: ['Gencive', 'Os', 'Tartre', 'Sonde parodontale'],
-    stat: 'de la population est touchée par la gingivite',
-    links: ['Des gencives saines sont indispensables avant de poser des ', ' ou de réaliser toute ', '.'],
+    meta: {
+      title: 'Periodontics & Gum Treatment in Alcorcón | Oteo Dental',
+      description:
+        'Bleeding gums? Professional cleaning, periodontitis treatment with deep cleaning, digital probing and a 30-day re-evaluation in Alcorcón, Madrid.',
+      ogAlt: 'Periodontal probing to check gum health at Oteo Dental, Alcorcón',
+    },
+    hero: {
+      badge: 'Dr Álvaro Oteo · Master’s in Periodontics (University of León)',
+      accent: 'in Alcorcón',
+      subtitle:
+        'We look after your gums and the bone that holds your teeth: professional cleaning, periodontitis treatment with deep cleaning and regular check-ups to keep your mouth healthy.',
+      highlights: ['Digital periodontal probing', 'Microbiological testing', 'Re-evaluation at 30 days'],
+    },
+    stages: {
+      eyebrow: 'Gums and bone',
+      title: 'Healthy gums,',
+      accent: 'teeth for life',
+      lead: 'This is how gum disease progresses when it is not treated in time: from healthy gums to the loss of the bone that holds the tooth.',
+      quote: 'We care about the health of your gums and the bone that supports your teeth.',
+      doctorAlt: 'Dr Álvaro Oteo Zaccagnini, head of periodontics at Oteo Dental in Alcorcón',
+      labels: ['Healthy gums', 'Gingivitis', 'Periodontitis'],
+      notes: ['Firm, pink and no bleeding', 'Inflamed, but reversible', 'Deep pocket and bone loss'],
+      legend: ['Gum', 'Bone', 'Tartar', 'Periodontal probe'],
+    },
+    cleaning: {
+      eyebrow: 'Gingivitis and dental cleaning',
+      title: 'Bleeding gums?',
+      accent: 'That isn’t normal.',
+      p1: 'The film on your teeth is a build-up of bacteria, saliva and food: <strong>dental plaque</strong>. Brushing removes it easily, but in hard-to-reach spots it lingers, hardens and turns into <strong>tartar</strong>, which a toothbrush can no longer shift.',
+      p2: 'That tartar irritates the gum: it becomes swollen and red and bleeds when you brush. This is gingivitis and, at this stage, it can still be reversed with a professional clean.',
+      signsTitle: 'Warning signs',
+      signs: ['Swollen or red gums', 'Bleeding when you brush or floss', 'A bad taste or bad breath'],
+      title2: 'Professional dental cleaning',
+      desc2: 'We remove the tartar with ultrasound and polish your teeth so the surface is smooth and tartar finds it harder to return.',
+      steps: [
+        { title: 'Ultrasound', desc: 'It vibrates the tartar until it comes away from the tooth.' },
+        { title: 'Polishing', desc: 'A gently abrasive paste smooths out any roughness.' },
+      ],
+      painless: 'No anaesthetic, no pain: we only clean the part of the tooth above the gum. If any area feels sensitive, we can numb it at your request.',
+      photoAlt: 'Check-up with a dental mirror during a dental cleaning at Oteo Dental, Alcorcón',
+    },
+    perio: {
+      eyebrow: 'Periodontitis',
+      title: 'When tartar gets',
+      accent: 'below the gum',
+      p1: 'If tartar works its way below the gum and settles on the root, <strong>pockets</strong> form between the gum and the tooth, and bacteria settle in them. A toothbrush cannot reach that far.',
+      p2: 'Those bacteria keep the gum inflamed and, little by little, the bone is reabsorbed and the tooth loses its support. In time the tooth becomes loose and, if left untreated, it is eventually lost.',
+      photoAlt: 'Periodontal probe measuring the depth of the pocket between the gum and a tooth',
+      photoCaption: 'The probe measures how deep each pocket is.',
+      chartTitle: 'Digital periodontal probing',
+      chart: {
+        day1: 'Day 1 · Initial probing',
+        day30: 'Day 30 · Re-evaluation',
+        mean: 'Average depth',
+        deep: 'Pockets of 5 mm or more',
+        legend: ['Up to 3 mm', '4 mm', '5 mm or more'],
+        note: 'Illustrative example of a digital periodontal chart: lower right quadrant, three sites per tooth.',
+        toggle: 'Compare probings',
+      },
+      planEyebrow: 'Our comprehensive treatment plan',
+      phases: [
+        { title: 'Diagnostic study', desc: 'X-rays of every tooth, a panoramic X-ray, photographs and digital periodontal probing: we measure how deep each pocket is.' },
+        { title: 'Microbiological testing', desc: 'In more aggressive cases we analyse the bacteria in the gum so we can recommend a specific antibiotic.' },
+        { title: 'Deep cleaning (curettage)', desc: 'We clean below the gum with special ultrasonic tips and smooth the root with curettes, focusing on the most problematic areas.' },
+        { title: 'Re-evaluation at 30 days', desc: 'We measure the pockets again. If the response is good, we move on to the maintenance phase.' },
+      ],
+    },
+    care: {
+      eyebrow: 'Maintenance',
+      title: 'After treatment,',
+      accent: 'consistency',
+      desc: 'Periodontitis can be kept under control, but it needs follow-up. In the maintenance phase we check and clean your mouth as often as your gums need and make sure the pockets stay stable.',
+      links: [
+        'Healthy gums are essential before placing ',
+        ' or having any ',
+        '. And if your gum has receded, a gum graft can cover the root again: ',
+        '.',
+      ],
+      caseLink: 'see a real case',
+      cardTitle: 'When should you book?',
+      symptoms: ['Bleeding gums', 'Loose teeth', 'Persistent bad breath', 'Swollen or receding gums'],
+      note: 'The sooner we see it, the simpler the treatment.',
+    },
+    cta: {
+      title: 'Bleeding gums?',
+      desc: 'Book a visit and we will give your gums a thorough check. The sooner we see it, the simpler the treatment.',
+    },
+    faq: {
+      eyebrow: 'FAQs',
+      title: 'Your questions about',
+      accent: 'your gums',
+      items: [
+        {
+          q: 'Is it normal for my gums to bleed when I brush?',
+          a: 'No. Bleeding is a sign of gum inflammation (gingivitis), usually caused by built-up plaque and tartar. At this stage it can be reversed with a professional clean and good brushing at home, so it is worth having it checked soon.',
+        },
+        {
+          q: 'Does a dental cleaning hurt?',
+          a: 'No. A dental cleaning does not need anaesthetic, because we only clean the part of the tooth above the gum, so it is painless. If any area feels sensitive, we can numb it at your request.',
+        },
+        {
+          q: 'What is curettage?',
+          a: 'It is the deep cleaning below the gum used to treat periodontitis. We use special ultrasonic tips to remove tartar from the root, then instruments called curettes, which give the treatment its name, to smooth it so bacteria find it harder to stick again.',
+        },
+        {
+          q: 'Can periodontitis be cured?',
+          a: 'It can be stopped and kept under control. Bone that has already been lost does not grow back on its own, so the aim is to halt the disease and keep your teeth, with good treatment and consistent maintenance.',
+        },
+        {
+          q: 'What is microbiological testing for?',
+          a: 'In more aggressive periodontitis we analyse the bacteria present in the gum. This lets us recommend a specific antibiotic to help fight them alongside the deep cleaning.',
+        },
+        {
+          q: 'What happens at the 30-day re-evaluation?',
+          a: 'We measure the pockets again with digital probing and compare them with the initial study. If your gums have responded well, we move on to maintenance; if any area needs more work, we explain the next steps.',
+        },
+        {
+          q: 'How often should I have a cleaning or maintenance visit?',
+          a: 'It depends on each mouth. For most people a yearly check-up and clean is enough; if you have had periodontitis, we set how often you need maintenance after the re-evaluation, depending on how your gums respond.',
+        },
+      ],
+    },
   },
 } as const)[lang];
 
-/** Treatment names used mid-sentence (German nouns keep their capital). */
-const inline = (s: string) => (lang === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1));
-const plain = (html: string) => html.replace(/\s*<br\s*\/?>\s*/g, ' ');
-const unquote = (s: string) => s.replace(/^["“]|["”]$/g, '');
-
-const [gingivitisTitle, gingivitisAccent] = t('periodoncia.gingivitis.title').split(/\s*<br\s*\/?>\s*/);
+/** Treatment names used mid-sentence. */
+const inline = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 // ---------------------------------------------------------------------------
 // Line icons (48×48 grid). `bronze` strokes carry the accent, `fill` paints it,
 // `tf` scales a shape without thickening its stroke.
 // ---------------------------------------------------------------------------
 type Glyph = { d: string; bronze?: boolean; fill?: boolean; faint?: boolean; tf?: string };
-const CORAL = '#88664E';
-const glyph = (g: Glyph, accent = CORAL) => ({
+const BRONZE = '#88664E';
+const glyph = (g: Glyph, accent = BRONZE) => ({
   stroke: g.bronze ? accent : undefined,
   fill: g.fill ? (g.bronze ? accent : 'currentColor') : undefined,
   'stroke-opacity': g.faint ? 0.35 : undefined,
@@ -89,10 +296,11 @@ const glyph = (g: Glyph, accent = CORAL) => ({
 const TOOTH =
   'M16 7c-4.4 0-8 3.4-8 8.6 0 5 2.6 7.9 3.6 13.4.9 5 1.5 11 5 11 3.2 0 3.3-5.6 4.6-9.6.6-1.9 1.6-2.9 2.8-2.9s2.2 1 2.8 2.9c1.3 4 1.4 9.6 4.6 9.6 3.5 0 4.1-6 5-11 1-5.5 3.6-8.4 3.6-13.4C40 10.4 36.4 7 32 7c-3.4 0-5 1.8-8 1.8S19.4 7 16 7Z';
 const CROWN = 'M16 24c-2-6-2.4-11-.6-14.2C17 7 19.6 6 22 6.8c.8.3 1.4.5 2 .5s1.2-.2 2-.5c2.4-.8 5 .2 6.6 3 1.8 3.2 1.4 8.2-.6 14.2';
+const GUM = 'M5 25c3.6-2.6 7-3 11-1 2.6 1.3 5.3 2 8 2s5.4-.7 8-2c4-2 7.4-1.6 11 1';
 const DROP = 'M24 31c2.6 3.4 4 5.6 4 7.6a4 4 0 0 1-8 0c0-2 1.4-4.2 4-7.6Z';
 
 const ICON = {
-  bleeding: [{ d: CROWN }, { d: 'M5 25c3.6-2.6 7-3 11-1 2.6 1.3 5.3 2 8 2s5.4-.7 8-2c4-2 7.4-1.6 11 1' }, { d: DROP, bronze: true, fill: true }],
+  bleeding: [{ d: CROWN }, { d: GUM }, { d: DROP, bronze: true, fill: true }],
   mobility: [
     { d: TOOTH, tf: 'translate(6 5) scale(.75)' },
     { d: 'M7 14c-2.4 4-2.4 9 0 13M41 14c2.4 4 2.4 9 0 13', bronze: true },
@@ -116,16 +324,12 @@ const ICON = {
     { d: 'M28 12.5l-3-3M32 9l-3-3M35.5 5.5l-3-3', faint: true },
     { d: 'M14 9c2.2 2.9 3.4 4.8 3.4 6.5a3.4 3.4 0 0 1-6.8 0c0-1.7 1.2-3.6 3.4-6.5Z', bronze: true, fill: true },
   ],
-  hardFood: [
-    { d: 'M22 15c-6-4-14-1-14 8 0 8 5 17 10 17 2 0 2.6-1 4-1s2 1 4 1c5 0 10-9 10-17 0-9-8-12-14-8Z' },
-    { d: 'M22 15c0-3 1-6 4-8' },
-    { d: 'M40 6l-4 7h5l-4 7', bronze: true },
-  ],
-  cleaning: [
-    { d: 'M8 41 27 22' },
-    { d: 'M11.5 34.5l2 2M15 31l2 2M18.5 27.5l2 2', faint: true },
-    { d: 'M27 22c2.6-3 6.4-4.6 8.4-2.6s.6 5.4-2.4 6' },
-    { d: 'M38 26v8M34 30h8M41 9v5M38.5 11.5h5', bronze: true },
+  probe: [{ d: CROWN }, { d: GUM }, { d: 'M40 4 30.4 30', bronze: true, }, { d: 'M33.6 21.4l2.4.9M35.4 16.6l2.4.9', bronze: true }],
+  lab: [
+    { d: 'M6 28a18 8 0 1 0 36 0 18 8 0 1 0-36 0' },
+    { d: 'M6 28v4a18 8 0 0 0 36 0v-4', faint: true },
+    { d: 'M17 27a2 2 0 1 0 4 0 2 2 0 1 0-4 0M26 30.5a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0M29.6 25.4a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0', bronze: true, fill: true },
+    { d: 'M24 3v12M18 9h12', bronze: true },
   ],
   scaling: [
     { d: 'M17 2v14c0 10 2.4 18 4.6 24 .6 1.6 1.4 2 2.4 2s1.8-.4 2.4-2c2.2-6 4.6-14 4.6-24V2' },
@@ -133,20 +337,20 @@ const ICON = {
     { d: 'M15.6 22.6a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0M16 28.6a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0', bronze: true, fill: true },
     { d: 'M5 45 11.6 25c.6-1.8 2.4-2.4 3.6-1.2', bronze: true },
   ],
+  calendar: [
+    { d: 'M9 9h30a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z' },
+    { d: 'M5 19h38M15 4v9M33 4v9' },
+    { d: 'm16 31 6 6 10-11', bronze: true },
+  ],
   care: [
     { d: 'M24 41S7 31 7 18.5C7 12.7 11.3 9 16 9c3.4 0 6.4 2 8 5 1.6-3 4.6-5 8-5 4.7 0 9 3.7 9 9.5C41 31 24 41 24 41Z' },
     { d: 'M11 24h7l3-5 4 10 3-5h9', bronze: true },
   ],
 } satisfies Record<string, Glyph[]>;
 
-const symptoms = [ICON.bleeding, ICON.mobility, ICON.breath, ICON.swelling].map((icon, i) => ({
-  text: t(`periodoncia.symptoms.${i + 1}` as any),
-  icon,
-}));
-const gingivitisSigns = [ICON.swelling, ICON.brushing, ICON.hardFood].map((icon, i) => ({
-  text: t(`periodoncia.gingivitis.symptoms.list.${i + 1}` as any),
-  icon,
-}));
+const signs = copy.cleaning.signs.map((text, i) => ({ text, icon: [ICON.swelling, ICON.bleeding, ICON.breath][i] }));
+const symptoms = copy.care.symptoms.map((text, i) => ({ text, icon: [ICON.bleeding, ICON.mobility, ICON.breath, ICON.swelling][i] }));
+const phases = copy.perio.phases.map((p, i) => ({ ...p, icon: [ICON.probe, ICON.lab, ICON.scaling, ICON.calendar][i] }));
 
 // ---------------------------------------------------------------------------
 // Three-stage cross-section (healthy → gingivitis → periodontitis), 160×220.
@@ -155,14 +359,14 @@ const PREMOLAR =
   'M54 28C54 16 66 10 80 10s26 6 26 18c0 24-2 46-6 64-2 38-10 86-16 110-1.2 4-2.8 6-4 6s-2.8-2-4-6c-6-24-14-72-16-110-4-18-6-40-6-64Z';
 const PULP_P = 'M76 40c0-5 8-5 8 0v40c0 40-2 76-4 104-2-28-4-64-4-104Z';
 const TARTAR = '#A88A5C';
+const BONE = '#E3D8CB';
 const bone = (c: number) => `M0 ${c + 12}C30 ${c + 7} 50 ${c} 80 ${c}S130 ${c + 7} 160 ${c + 12}V220H0Z`;
+const PROBE_TOP = [36, 0];
 
-const stages = [
+const stageShapes = [
   {
-    label: copy.healthy,
-    note: copy.notes[0],
     gum: 'M0 104C22 102 40 92 52 88C55 87 57 86 60 86H100C103 86 105 87 108 88C120 92 138 102 160 104V170H0Z',
-    gumFill: '#F3E8DD',
+    gumFill: '#E9C6B8',
     crest: 106,
     from: [58.6, 86],
     tip: [59.4, 92],
@@ -171,10 +375,8 @@ const stages = [
     bleed: false,
   },
   {
-    label: t('periodoncia.gingivitis.badge'),
-    note: copy.notes[1],
     gum: 'M0 96C18 92 30 70 46 72C54 73 58 76 60 80H100C102 76 106 73 114 72C130 70 142 92 160 96V170H0Z',
-    gumFill: '#E5CFB8',
+    gumFill: '#D99C8C',
     crest: 106,
     from: [56, 80],
     tip: [59.4, 96],
@@ -183,10 +385,8 @@ const stages = [
     bleed: true,
   },
   {
-    label: t('periodoncia.periodontitis.badge'),
-    note: copy.notes[2],
     gum: 'M0 120C22 118 40 108 52 104C56 102 58 101 61 100H99C102 101 104 102 108 104C120 108 138 118 160 120V200H0Z',
-    gumFill: '#ECDCCB',
+    gumFill: '#E2B9AB',
     crest: 156,
     from: [55.9, 100],
     tip: [64.5, 150],
@@ -195,21 +395,36 @@ const stages = [
     bleed: false,
   },
 ];
+const stages = stageShapes.map((s, i) => {
+  // The probe slides in along its own axis.
+  const [dx, dy] = [s.tip[0] - PROBE_TOP[0], s.tip[1] - PROBE_TOP[1]];
+  const len = Math.hypot(dx, dy);
+  return {
+    ...s,
+    label: copy.stages.labels[i],
+    note: copy.stages.notes[i],
+    back: `translate(${((-dx / len) * 34).toFixed(1)}px, ${((-dy / len) * 34).toFixed(1)}px)`,
+  };
+});
 const legend = [
-  { label: copy.legend[0], swatch: 'bg-[#E5CFB8]' },
-  { label: copy.legend[1], swatch: 'bg-[#E3D8CB]' },
-  { label: copy.legend[2], swatch: 'bg-[#A88A5C]' },
+  { label: copy.stages.legend[0], color: '#D99C8C' },
+  { label: copy.stages.legend[1], color: BONE },
+  { label: copy.stages.legend[2], color: TARTAR },
 ];
 
-const hygienists = [
-  { name: 'Blaneirys Peña', image: '/equipo/blaneirys.jpg' },
-  { name: 'Minerva Aznar', image: '/equipo/minerva.jpg' },
-];
+const photo = (name: string, full: number) => ({
+  src: `/img/tratamientos/${name}.jpg`,
+  webp: [
+    { src: `/img/tratamientos/${name}-640.webp`, w: 640 },
+    { src: `/img/tratamientos/${name}.webp`, w: full },
+  ],
+});
+const photos = {
+  cleaning: photo('limpieza-dental', 1280),
+  probing: photo('periodontitis-sondaje', 1024),
+};
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`periodoncia.faq.q${n}.q` as any),
-  answer: t(`periodoncia.faq.q${n}.a` as any),
-}));
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
 
 const url = absoluteUrl(pathFor('periodoncia', lang));
 const pageSchema = JSON.stringify({
@@ -217,58 +432,54 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('periodoncia.meta.title'),
-  description: t('periodoncia.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
+  primaryImageOfPage: absoluteUrl(photos.probing.src),
   about: {
     // Scaling and root planing is non-surgical periodontal therapy: no MedicalProcedureType value fits.
     '@type': 'TherapeuticProcedure',
     name: t('nav.treatments.periodoncia'),
-    bodyLocation: 'Gums and alveolar bone',
+    bodyLocation: lang === 'es' ? 'Encías y hueso alveolar' : 'Gums and alveolar bone',
   },
+  reviewedBy: { '@type': 'Person', name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro') },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
 });
 ---
 
-<Layout title={t('periodoncia.meta.title')} description={t('periodoncia.meta.description')} lang={lang} schema={pageSchema}>
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} schema={pageSchema} ogImage={photos.probing.src} ogImageAlt={copy.meta.ogAlt}>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('periodoncia.hero.badge')}
+      badge={copy.hero.badge}
       title={t('nav.treatments.periodoncia')}
-      accent={t('hero.in.vera')}
-      subtitle={t('periodoncia.hero.desc')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       breadcrumbs={[{ label: t('nav.treatments.periodoncia') }]}
       illustration="periodoncia"
-      illustrationTitle={t('periodoncia.hero.image.alt')}
-      highlights={[plain(t('periodoncia.hero.analysis')), plain(t('periodoncia.hero.methods')), t('periodoncia.hero.image.badge')]}
+      illustrationTitle={t('nav.treatments.periodoncia')}
+      highlights={[...copy.hero.highlights]}
     />
 
-    <!-- Healthy gums, stable smile: stages of gum disease -->
+    <!-- Healthy gums, stable teeth: stages of gum disease -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
         <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
             <div class="lg:sticky lg:top-32">
-              <SectionHeading eyebrow={copy.eyebrow} title={t('periodoncia.hero.title')} accent={t('periodoncia.hero.title.span')} description={copy.lead} />
+              <SectionHeading eyebrow={copy.stages.eyebrow} title={copy.stages.title} accent={copy.stages.accent} description={copy.stages.lead} />
 
               <figure class="relative mt-10 rounded-[2rem] bg-sand p-8 md:p-9" data-reveal style="--d:.1s">
                 <svg class="absolute -top-5 left-8 h-10 w-12 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-                <blockquote class="font-display text-xl italic leading-relaxed text-ink-900 md:text-[1.4rem]">
-                  {unquote(t('periodoncia.hero.image.quote'))}
-                </blockquote>
+                <blockquote class="font-display text-xl leading-relaxed text-ink-900 md:text-[1.45rem]">{copy.stages.quote}</blockquote>
                 <figcaption class="mt-6 flex items-center gap-4 text-sm">
-                  <span class="flex -space-x-3">
-                    {hygienists.map((h) => (
-                      <img src={h.image} alt={`${h.name}, ${t('role.hygienist')}`} width="52" height="52" class="h-13 w-13 rounded-full object-cover ring-[3px] ring-sand" loading="lazy" decoding="async" />
-                    ))}
-                  </span>
+                  <Picture src={alvaro.image} webp={[{ src: '/img/equipo/alvaro-oteo-zaccagnini-480.webp', w: 480 }]} sizes="56px" alt={copy.stages.doctorAlt} width={56} height={56} class="h-14 w-14 shrink-0 rounded-full object-cover ring-[3px] ring-white" />
                   <span>
-                    <span class="block font-semibold text-ink-900">{hygienists.map((h) => h.name).join(' · ')}</span>
-                    <span class="block text-slate-500">{t('periodoncia.hero.image.badge')}</span>
+                    <span class="block font-semibold text-ink-900">{alvaroName}</span>
+                    <span class="block leading-snug text-slate-500">{t('cred.alvaro.3')}</span>
                   </span>
                 </figcaption>
               </figure>
@@ -276,14 +487,14 @@ const pageSchema = JSON.stringify({
           </div>
 
           <div class="lg:col-span-7" data-reveal="right">
-            <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-champagne-pale/50 to-sand p-5 ring-1 ring-ink-900/5 sm:p-8 md:p-10">
+            <div class="perio-stages relative overflow-hidden rounded-[2rem] bg-gradient-to-b from-champagne-pale/50 to-sand p-5 ring-1 ring-ink-900/5 sm:p-8 md:p-10" data-reveal="fade">
               <ol class="relative grid grid-cols-3 gap-3 sm:gap-6">
                 {stages.map((s, i) => (
                   <li class="relative text-center">
                     <div class="overflow-hidden rounded-2xl bg-white shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5">
                       <svg viewBox="0 0 160 220" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d={s.gum} fill={s.gumFill} />
-                        <path d={bone(s.crest)} fill="#E3D8CB" />
+                        <path d={bone(s.crest)} fill={BONE} />
                         {[[18, 32, 4], [42, 54, 3], [120, 36, 3.5], [142, 60, 4], [24, 76, 2.6]].map(([x, dy, r]) => (
                           <ellipse cx={x} cy={s.crest + dy} rx={r} ry={r * 0.72} fill="#F2EDE6" />
                         ))}
@@ -294,14 +505,16 @@ const pageSchema = JSON.stringify({
                         {s.pockets.map((d) => <path d={d} fill="#1D2125" fill-opacity=".55" />)}
                         {s.tartar.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill={TARTAR} />)}
                         {s.bleed && (
-                          <>
-                            <path d="M44 56c2.4 3 3.6 5 3.6 6.6a3.6 3.6 0 0 1-7.2 0c0-1.6 1.2-3.6 3.6-6.6Z" fill="#88664E" />
-                            <circle cx="52" cy="72" r="2" fill="#88664E" />
-                            <circle cx="110" cy="68" r="2.4" fill="#88664E" />
-                          </>
+                          <g class="perio-bleed">
+                            <path d="M44 56c2.4 3 3.6 5 3.6 6.6a3.6 3.6 0 0 1-7.2 0c0-1.6 1.2-3.6 3.6-6.6Z" fill="#A5523F" />
+                            <circle cx="52" cy="72" r="2" fill="#A5523F" />
+                            <circle cx="110" cy="68" r="2.4" fill="#A5523F" />
+                          </g>
                         )}
-                        <path d={`M36 0L${s.tip[0]} ${s.tip[1]}`} stroke="#343A40" stroke-width="2.4" />
-                        <path d={`M${s.from[0]} ${s.from[1]}L${s.tip[0]} ${s.tip[1]}`} stroke="#88664E" stroke-width="3.2" />
+                        <g class="perio-probe" style={`--probe-from:${s.back};--probe-d:${0.3 + i * 0.25}s`}>
+                          <path d={`M${PROBE_TOP[0]} ${PROBE_TOP[1]}L${s.tip[0]} ${s.tip[1]}`} stroke="#343A40" stroke-width="2.4" />
+                          <path d={`M${s.from[0]} ${s.from[1]}L${s.tip[0]} ${s.tip[1]}`} stroke="#88664E" stroke-width="3.2" />
+                        </g>
                       </svg>
                     </div>
                     <p class="mt-4 text-[13px] font-semibold leading-snug text-ink-900 sm:text-[15px]">{s.label}</p>
@@ -316,11 +529,11 @@ const pageSchema = JSON.stringify({
               </ol>
               <ul class="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-ink-900/[0.07] pt-6 text-[13px] text-slate-600">
                 {legend.map((l) => (
-                  <li class="flex items-center gap-2"><span class:list={['h-3 w-3 rounded-full ring-1 ring-ink-900/10', l.swatch]}></span>{l.label}</li>
+                  <li class="flex items-center gap-2"><span class="h-3 w-3 rounded-full ring-1 ring-ink-900/10" style={`background:${l.color}`}></span>{l.label}</li>
                 ))}
                 <li class="flex items-center gap-2">
                   <svg width="22" height="8" viewBox="0 0 22 8" aria-hidden="true"><path d="M1 4h12" stroke="#343A40" stroke-width="2.2" stroke-linecap="round" /><path d="M13 4h8" stroke="#88664E" stroke-width="2.8" stroke-linecap="round" /></svg>
-                  {copy.legend[3]}
+                  {copy.stages.legend[3]}
                 </li>
               </ul>
             </div>
@@ -329,32 +542,22 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <!-- Phase 1: gingivitis -->
+    <!-- Gingivitis and professional cleaning -->
     <section class="section-y relative overflow-hidden bg-sand">
       <GeoFrames seed={92} color="bronze" class="pointer-events-none absolute -left-16 -bottom-4 h-[190px] w-auto opacity-[0.09]" />
       <div class="container-k relative">
-        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+        <div class="grid items-start gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('periodoncia.gingivitis.badge')} title={gingivitisTitle} accent={gingivitisAccent} />
-            <p class="mt-6 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.1s" set:html={t('periodoncia.gingivitis.desc')} />
-
-            <div class="mt-10 flex items-center gap-6" data-reveal style="--d:.15s">
-              <div class="relative h-32 w-32 shrink-0">
-                <svg viewBox="0 0 120 120" class="draw h-full w-full" fill="none" aria-hidden="true">
-                  <circle cx="60" cy="60" r="50" stroke="#1D2125" stroke-opacity=".08" stroke-width="10" />
-                  <path pathLength="1" d="M60 10A50 50 0 1 1 30.61 100.45" stroke="#88664E" stroke-width="10" stroke-linecap="round" />
-                </svg>
-                <span class="font-display tabular absolute inset-0 flex items-center justify-center text-[2rem] text-ink-900" data-count="60" data-suffix="%">60%</span>
-              </div>
-              <p class="max-w-[16rem] text-[15px] leading-relaxed text-slate-600">{copy.stat}</p>
+            <SectionHeading eyebrow={copy.cleaning.eyebrow} title={copy.cleaning.title} accent={copy.cleaning.accent} />
+            <div class="mt-6 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.1s">
+              <p set:html={copy.cleaning.p1} />
+              <p>{copy.cleaning.p2}</p>
             </div>
-          </div>
 
-          <div class="space-y-5 lg:col-span-6">
-            <div class="rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-card)] md:p-9" data-reveal>
-              <h3 class="font-sans text-xl font-semibold tracking-tight">{t('periodoncia.gingivitis.symptoms.title')}</h3>
+            <div class="mt-10 rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-card)] md:p-9" data-reveal style="--d:.15s">
+              <h3 class="font-sans text-xl font-semibold tracking-tight">{copy.cleaning.signsTitle}</h3>
               <ul class="mt-6 space-y-4">
-                {gingivitisSigns.map((s) => (
+                {signs.map((s) => (
                   <li class="flex items-center gap-4">
                     <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-bronze-pale text-ink-900">
                       <svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -366,24 +569,54 @@ const pageSchema = JSON.stringify({
                 ))}
               </ul>
             </div>
-            <div class="relative isolate flex flex-col gap-5 overflow-hidden rounded-[1.75rem] bg-accent p-7 sm:flex-row text-white shadow-[0_24px_50px_-20px_rgba(122,91,67,0.6)] md:p-9" data-reveal style="--d:.1s">
+          </div>
+
+          <div class="space-y-5 lg:col-span-6">
+            <figure class="relative overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-elevated)]" data-reveal="right">
+              <Picture src={photos.cleaning.src} webp={photos.cleaning.webp} sizes="(min-width: 1024px) 560px, 100vw" alt={copy.cleaning.photoAlt} width={1280} height={853} class="block aspect-[3/2] h-auto w-full object-cover" />
+              <div class="absolute bottom-4 left-4 h-28 w-28 rounded-[1.4rem] bg-white/95 p-1.5 shadow-[var(--shadow-elevated)] backdrop-blur-md sm:h-36 sm:w-36" aria-hidden="true">
+                <UltrasonicClean />
+              </div>
+            </figure>
+
+            <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-accent p-7 text-white shadow-[0_24px_50px_-20px_rgba(122,91,67,0.6)] md:p-9" data-reveal style="--d:.1s">
               <GeoFrames seed={97} depth={4} color="white" class="pointer-events-none absolute -bottom-4 right-2 -z-10 h-[140px] w-auto opacity-[0.12]" />
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
-                <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {ICON.cleaning.map((g) => <path d={g.d} {...glyph(g, '#F3E8DD')} />)}
+              <div class="flex items-start gap-5">
+                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25">
+                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    {ICON.brushing.map((g) => <path d={g.d} {...glyph(g, '#F3E8DD')} />)}
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="font-display text-2xl text-white">{copy.cleaning.title2}</h3>
+                  <p class="mt-2 leading-relaxed text-white/85">{copy.cleaning.desc2}</p>
+                </div>
+              </div>
+              <ol class="mt-7 grid gap-3 sm:grid-cols-2">
+                {copy.cleaning.steps.map((step, i) => (
+                  <li class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                    <span class="font-display text-lg italic text-champagne-soft">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="mt-1 block font-semibold">{step.title}</span>
+                    <span class="mt-1 block text-[14px] leading-snug text-white/80">{step.desc}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <p class="flex items-start gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-5 text-[15px] leading-relaxed text-slate-600 shadow-[var(--shadow-soft)]" data-reveal style="--d:.15s">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bronze-pale text-bronze-deep">
+                <svg width="22" height="22" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {ICON.care.map((g) => <path d={g.d} {...glyph(g, '#7A5B43')} />)}
                 </svg>
               </span>
-              <div>
-                <h3 class="font-display text-2xl text-white">{t('periodoncia.gingivitis.solution.title')}</h3>
-                <p class="mt-2 leading-relaxed text-white/85">{t('periodoncia.gingivitis.solution.desc')}</p>
-              </div>
-            </div>
+              {copy.cleaning.painless}
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Phase 2: periodontitis -->
+    <!-- Periodontitis: comprehensive plan (dark) -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
       <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
       <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
@@ -394,46 +627,81 @@ const pageSchema = JSON.stringify({
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <SectionHeading eyebrow={copy.perio.eyebrow} title={copy.perio.title} accent={copy.perio.accent} tone="dark" />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/70 [&_strong]:font-semibold [&_strong]:text-white" data-reveal style="--d:.1s">
+              <p set:html={copy.perio.p1} />
+              <p>{copy.perio.p2}</p>
+            </div>
+            <figure class="mt-10 overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.05] backdrop-blur-md" data-reveal style="--d:.15s">
+              <Picture src={photos.probing.src} webp={photos.probing.webp} sizes="(min-width: 1024px) 460px, 100vw" alt={copy.perio.photoAlt} width={1024} height={684} class="block aspect-[16/9] h-auto w-full object-cover" />
+              <figcaption class="px-5 py-4 text-[15px] text-white/75">{copy.perio.photoCaption}</figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-7" data-reveal="right">
+            <div class="rounded-[2rem] bg-white p-4 text-ink-900 shadow-[var(--shadow-premium)] sm:p-6 md:p-9">
+              <div class="mb-5 flex items-center gap-4">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white">
+                  <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    {ICON.probe.map((g) => <path d={g.d} {...glyph(g, '#E5CFB8')} />)}
+                  </svg>
+                </span>
+                <h3 class="text-2xl md:text-3xl">{copy.perio.chartTitle}</h3>
+              </div>
+              <PerioChart labels={copy.perio.chart} lang={lang} />
+            </div>
+          </div>
+        </div>
+
+        <!-- The plan, phase by phase -->
+        <div class="mt-20 md:mt-24">
+          <p class="eyebrow eyebrow-light" data-reveal>{copy.perio.planEyebrow}</p>
+          <ol class="relative mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <span class="absolute left-0 right-0 top-[38px] hidden h-px bg-gradient-to-r from-champagne/0 via-champagne/35 to-champagne/0 lg:block" aria-hidden="true"></span>
+            {phases.map((p, i) => (
+              <li class="relative flex flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-xl md:p-7" data-reveal style={`--d:${i * 0.1}s`}>
+                <div class="flex items-center justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-accent">
+                    <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      {p.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
+                    </svg>
+                  </span>
+                  <span class="font-display text-3xl italic text-champagne/80">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <h3 class="mt-6 font-sans text-lg font-semibold tracking-tight text-white">{p.title}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-white/70">{p.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Maintenance and when to book -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('periodoncia.periodontitis.badge')} title={t('periodoncia.periodontitis.title')} tone="dark" />
-            <div class="mt-8 space-y-5 text-lg leading-relaxed text-white/70 [&_strong]:font-semibold [&_strong]:text-white" data-reveal style="--d:.1s">
-              <p set:html={t('periodoncia.periodontitis.desc.1')} />
-              <p>{t('periodoncia.periodontitis.desc.2')}</p>
-            </div>
-
-            <div class="mt-10 flex gap-5 rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-md md:p-7" data-reveal style="--d:.15s">
-              <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-accent">
-                <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {ICON.scaling.map((g) => <path d={g.d} {...glyph(g)} />)}
-                </svg>
-              </span>
-              <div>
-                <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{t('periodoncia.periodontitis.treatment.title').replace(/\s*:\s*$/, '')}</h3>
-                <p class="mt-1.5 text-[15px] leading-relaxed text-white/70 [&_strong]:font-semibold [&_strong]:text-white" set:html={t('periodoncia.periodontitis.treatment.desc')} />
-              </div>
-            </div>
-
-            <p class="mt-8 text-[15px] leading-relaxed text-white/65" data-reveal style="--d:.2s">
-              {copy.links[0]}<a href={pathFor('implantes', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{inline(t('nav.treatments.implantes'))}</a>{copy.links[1]}<a href={pathFor('cirugia', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{inline(t('nav.treatments.cirugia'))}</a>{copy.links[2]}
+            <SectionHeading eyebrow={copy.care.eyebrow} title={copy.care.title} accent={copy.care.accent} description={copy.care.desc} />
+            <p class="mt-8 text-[15px] leading-relaxed text-slate-600" data-reveal style="--d:.1s">
+              {copy.care.links[0]}<a href={pathFor('implantes', lang)} class="prose-link">{inline(t('nav.treatments.implantes'))}</a>{copy.care.links[1]}<a href={pathFor('cirugia', lang)} class="prose-link">{inline(t('nav.treatments.cirugia'))}</a>{copy.care.links[2]}<a href={`${pathFor('cases', lang)}#injerto-de-encia`} class="prose-link">{copy.care.caseLink}</a>{copy.care.links[3]}
             </p>
           </div>
 
           <div class="lg:col-span-6" data-reveal="right">
-            <div class="relative rounded-[2rem] bg-white p-8 pt-14 text-ink-900 shadow-[var(--shadow-premium)] md:p-10 md:pt-16">
+            <div class="relative rounded-[2rem] bg-sand p-8 pt-14 ring-1 ring-ink-900/5 md:p-10 md:pt-16">
               <span class="absolute -top-8 left-8 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-white shadow-[0_18px_40px_-14px_rgba(122,91,67,0.7)] md:left-10">
                 <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d={CROWN} />
-                  <path d="M5 25c3.6-2.6 7-3 11-1 2.6 1.3 5.3 2 8 2s5.4-.7 8-2c4-2 7.4-1.6 11 1" />
-                  <path d="M40 4 30.4 30" stroke="#E5CFB8" stroke-width="2.4" />
-                  <path d="M33.6 21.4l2.4.9M35.4 16.6l2.4.9" stroke="#E5CFB8" />
+                  {ICON.calendar.map((g) => <path d={g.d} {...glyph(g, '#E5CFB8')} />)}
                 </svg>
               </span>
-              <h3 class="text-2xl md:text-3xl">{t('periodoncia.periodontitis.special_attention.title')}</h3>
+              <h3 class="text-2xl md:text-3xl">{copy.care.cardTitle}</h3>
               <ul class="mt-8 grid gap-4 sm:grid-cols-2">
                 {symptoms.map((s) => (
-                  <li class="flex items-center gap-4 rounded-2xl bg-sand p-4">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-accent ring-1 ring-ink-900/5">
+                  <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-soft)]">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-accent">
                       <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         {s.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
                       </svg>
@@ -448,7 +716,7 @@ const pageSchema = JSON.stringify({
                     {ICON.care.map((g) => <path d={g.d} {...glyph(g, '#7A5B43')} />)}
                   </svg>
                 </span>
-                <p class="font-semibold text-ink-900">{t('periodoncia.periodontitis.special_attention.note')}</p>
+                <p class="font-semibold text-ink-900">{copy.care.note}</p>
               </div>
             </div>
           </div>
@@ -456,11 +724,11 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <div class="bg-white py-10 md:py-14">
-      <CtaBand />
+    <div class="bg-white pb-10 md:pb-14">
+      <CtaBand title={copy.cta.title} description={copy.cta.desc} />
     </div>
 
-    <FaqSection eyebrow={t('periodoncia.faq.badge')} title={t('periodoncia.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="periodoncia" />
 
@@ -469,3 +737,28 @@ const pageSchema = JSON.stringify({
 
   <FooterInfo />
 </Layout>
+
+<style>
+  .perio-probe {
+    transform: var(--probe-from);
+    opacity: 0;
+  }
+  .perio-stages.visible .perio-probe {
+    animation: perio-probe 1.3s var(--ease-out-expo) var(--probe-d, 0.3s) both;
+  }
+  .perio-stages.visible .perio-bleed {
+    animation: perio-bleed 2.6s ease-in-out 1.4s infinite;
+  }
+  @keyframes perio-probe {
+    from { transform: var(--probe-from); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes perio-bleed {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .perio-probe { transform: none; opacity: 1; animation: none !important; }
+    .perio-stages .perio-bleed { animation: none !important; }
+  }
+</style>

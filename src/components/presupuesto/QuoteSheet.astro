@@ -1,0 +1,121 @@
+---
+/**
+ * Hero visual of the quotes & payment page: a written treatment quote on clinic
+ * paper. Its rows fill in one by one, each gets ticked, the quote is signed and
+ * a bronze seal with the Oteo monogram ("in writing · no surprises") turns
+ * slowly in the corner. No figures on purpose: the clinic does not publish prices.
+ * Decorative (aria-hidden): the page says all of this in text.
+ */
+interface Props {
+  heading: string;
+  rows: string[];
+  total: string;
+  seal: string;
+}
+
+const { heading, rows, total, seal } = Astro.props;
+const rowY = (i: number) => 176 + i * 44;
+const sealText = `${seal} · ${seal} · `;
+---
+
+<div class="quote-sheet relative mx-auto w-full max-w-[460px]" data-reveal="fade" aria-hidden="true">
+  <svg viewBox="0 0 440 480" class="block h-auto w-full overflow-visible" fill="none">
+    <defs>
+      <linearGradient id="qs-paper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#F6F1EB" />
+      </linearGradient>
+      <linearGradient id="qs-seal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#D4B08F" />
+        <stop offset="1" stop-color="#6E5039" />
+      </linearGradient>
+      <path id="qs-seal-path" d="M0 0m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
+    </defs>
+
+    <ellipse cx="220" cy="452" rx="150" ry="10" fill="#000" fill-opacity=".28" />
+
+    <!-- Sheet underneath -->
+    <rect x="98" y="46" width="252" height="380" rx="14" fill="#F3E9DE" fill-opacity=".22" transform="rotate(5 224 236)" />
+
+    <g transform="rotate(-3 220 240)">
+      <rect x="92" y="38" width="256" height="392" rx="14" fill="#000" fill-opacity=".3" transform="translate(6 9)" />
+      <rect x="92" y="38" width="256" height="392" rx="14" fill="url(#qs-paper)" />
+
+      <!-- Letterhead: monogram + title -->
+      <g transform="translate(116 66) scale(.36)">
+        <g fill="#88664E"><rect width="12" height="40" /><rect width="55" height="8" /><rect x="43" width="12" height="32" /><rect y="32" width="32" height="8" /></g>
+        <g fill="#575E63"><rect x="32" y="8" width="11" height="32" /><rect x="32" y="32" width="64" height="8" /><rect x="84" width="12" height="40" /><rect x="55" y="8" width="29" height="7.5" /></g>
+      </g>
+      <text x="324" y="80" text-anchor="end" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#7A5B43">{heading.toUpperCase()}</text>
+      <rect x="116" y="104" width="120" height="7" rx="3.5" fill="#343A40" fill-opacity=".5" />
+      <rect x="116" y="119" width="84" height="5" rx="2.5" fill="#343A40" fill-opacity=".18" />
+      <rect x="252" y="104" width="72" height="5" rx="2.5" fill="#343A40" fill-opacity=".18" />
+      <path d="M116 146H324" stroke="#343A40" stroke-opacity=".14" />
+
+      <!-- Itemised rows -->
+      {rows.map((label, i) => (
+        <g class="qs-row" style={`--rd:${0.5 + i * 0.35}s`}>
+          <rect x="116" y={rowY(i) - 13} width="18" height="18" rx="4" fill="#F3E9DE" stroke="#C9A27E" stroke-width="1.4" />
+          <path class="draw-me" pathLength="1" d={`M120 ${rowY(i) - 4}l4 4 7-8`} stroke="#7A5B43" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style={`--dd:${0.8 + i * 0.35}s`} />
+          <text x="144" y={rowY(i)} font-family="Manrope, sans-serif" font-size="12.5" font-weight="600" fill="#1D2125">{label}</text>
+          <rect class="qs-bar" x="144" y={rowY(i) + 9} width={96 - i * 10} height="4" rx="2" fill="#343A40" fill-opacity=".14" />
+          <rect class="qs-bar" x={300 - (i % 2) * 8} y={rowY(i) - 9} width={24 + (i % 2) * 8} height="6" rx="3" fill="#88664E" fill-opacity=".45" />
+        </g>
+      ))}
+
+      <path d={`M116 ${rowY(rows.length) - 8}H324`} stroke="#343A40" stroke-opacity=".3" stroke-dasharray="3 4" />
+      <g class="qs-row" style={`--rd:${0.6 + rows.length * 0.35}s`}>
+        <text x="116" y={rowY(rows.length) + 18} font-family="Manrope, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#1D2125">{total.toUpperCase()}</text>
+        <rect x="262" y={rowY(rows.length) + 6} width="62" height="14" rx="7" fill="url(#qs-seal)" />
+      </g>
+
+      <!-- Signature -->
+      <path class="draw-me" pathLength="1" d="M118 398c10-18 18-24 21-14s-2 20 6 10 12-20 16-12-2 14 6 8 10-10 16-6 6 6 14 2" stroke="#7A5B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style={`--dd:${1.3 + rows.length * 0.35}s`} />
+      <path d="M116 408H208" stroke="#343A40" stroke-opacity=".22" />
+    </g>
+
+    <!-- Seal -->
+    <g class="qs-seal" transform="translate(338 372)">
+      <circle r="54" fill="#000" fill-opacity=".25" transform="translate(4 6)" />
+      <circle r="54" fill="url(#qs-seal)" />
+      <circle r="47" stroke="#F3E8DD" stroke-opacity=".55" stroke-dasharray="2 3" />
+      <g class="qs-seal-ring">
+        <text font-family="Manrope, sans-serif" font-size="8.6" font-weight="700" letter-spacing="1.6" fill="#FFFFFF">
+          <textPath href="#qs-seal-path" textLength="236" lengthAdjust="spacingAndGlyphs">{sealText.toUpperCase()}</textPath>
+        </text>
+      </g>
+      <g transform="translate(-19 -8) scale(.4)">
+        <g fill="#FFFFFF"><rect width="12" height="40" /><rect width="55" height="8" /><rect x="43" width="12" height="32" /><rect y="32" width="32" height="8" /></g>
+        <g fill="#F3E8DD" fill-opacity=".7"><rect x="32" y="8" width="11" height="32" /><rect x="32" y="32" width="64" height="8" /><rect x="84" width="12" height="40" /><rect x="55" y="8" width="29" height="7.5" /></g>
+      </g>
+    </g>
+
+    <!-- Monogram "pixels" -->
+    <rect x="62" y="132" width="10" height="10" fill="#C9A27E" class="qs-pixel" />
+    <rect x="378" y="96" width="7" height="7" fill="#B9BDC1" class="qs-pixel" style="animation-delay:-2s" />
+    <rect x="52" y="330" width="6" height="6" fill="none" stroke="#E2C9AD" class="qs-pixel" style="animation-delay:-4s" />
+  </svg>
+</div>
+
+<style>
+  .qs-row {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.6s ease var(--rd, 0s), transform 0.8s var(--ease-out-expo) var(--rd, 0s);
+  }
+  .visible .qs-row { opacity: 1; transform: none; }
+  .qs-seal-ring { animation: qs-spin 36s linear infinite; }
+  .qs-pixel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: qs-bob 6s ease-in-out infinite;
+  }
+  @keyframes qs-spin { to { transform: rotate(360deg); } }
+  @keyframes qs-bob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(45deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qs-seal-ring, .qs-pixel { animation: none; }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+/**
+ * Illustration for the digital scanner: an occlusal view of a dental arch
+ * drawn as a wireframe, with a scanning beam sweeping across it and a
+ * "< 1 min" read-out. Inline SVG + CSS animation (static with reduced motion).
+ */
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = '', class: className = '' } = Astro.props;
+
+// Teeth placed along the lower half of an ellipse (a "U" arch), molars at the ends.
+const cx = 200;
+const cy = 58;
+const rx = 138;
+const ry = 178;
+const sizes = [
+  [30, 32], [30, 32], [26, 28], [23, 25], [23, 25], [19, 21], [16, 15],
+  [16, 15], [19, 21], [23, 25], [23, 25], [26, 28], [30, 32], [30, 32],
+];
+const n = sizes.length;
+const teeth = sizes.map(([w, h], i) => {
+  const theta = Math.PI - (i + 0.5) * (Math.PI / n);
+  const x = cx + rx * Math.cos(theta);
+  const y = cy + ry * Math.sin(theta);
+  // Tangent angle of the ellipse, so each tooth follows the curve.
+  const angle = (Math.atan2(ry * Math.cos(theta), -rx * Math.sin(theta)) * 180) / Math.PI;
+  return { x, y, w, h, angle };
+});
+const arch = (k: number) => {
+  const pts = Array.from({ length: 41 }, (_, i) => {
+    const theta = Math.PI - (i / 40) * Math.PI;
+    return `${(cx + (rx + k) * Math.cos(theta)).toFixed(1)} ${(cy + (ry + k) * Math.sin(theta)).toFixed(1)}`;
+  });
+  return `M${pts.join('L')}`;
+};
+---
+
+<svg class:list={['scanner-art', className]} viewBox="28 14 344 240" fill="none" role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  <defs>
+    <linearGradient id="sa-beam" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#E2C9AD" stop-opacity="0" />
+      <stop offset=".85" stop-color="#E2C9AD" stop-opacity=".28" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".9" />
+    </linearGradient>
+    <linearGradient id="sa-tooth" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".22" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity=".08" />
+    </linearGradient>
+    <pattern id="sa-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" stroke="#E2C9AD" stroke-opacity=".08" stroke-width=".6" />
+    </pattern>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#sa-grid)" />
+
+  <!-- Arch wireframe -->
+  <path d={arch(26)} stroke="#E2C9AD" stroke-opacity=".22" stroke-dasharray="2 5" />
+  <path d={arch(0)} stroke="#E2C9AD" stroke-opacity=".35" />
+  <path d={arch(-26)} stroke="#E2C9AD" stroke-opacity=".22" stroke-dasharray="2 5" />
+  {teeth.map((tooth) => (
+    <g transform={`translate(${tooth.x.toFixed(1)} ${tooth.y.toFixed(1)}) rotate(${tooth.angle.toFixed(1)})`}>
+      <rect x={-tooth.w / 2} y={-tooth.h / 2} width={tooth.w} height={tooth.h} rx={Math.min(tooth.w, tooth.h) / 2.6} fill="url(#sa-tooth)" stroke="#E2C9AD" stroke-opacity=".8" stroke-width="1.2" />
+      <path d={`M${-tooth.w / 2 + 4} 0H${tooth.w / 2 - 4}M0 ${-tooth.h / 2 + 4}V${tooth.h / 2 - 4}`} stroke="#E2C9AD" stroke-opacity=".3" stroke-width=".8" />
+    </g>
+  ))}
+
+  <!-- Scanning beam -->
+  <g class="scanner-beam">
+    <rect x="30" y="-60" width="340" height="60" fill="url(#sa-beam)" />
+    <path d="M30 0H370" stroke="#fff" stroke-width="1.5" stroke-opacity=".9" />
+    <circle cx="30" cy="0" r="3" fill="#fff" />
+    <circle cx="370" cy="0" r="3" fill="#fff" />
+  </g>
+
+  <!-- Read-out -->
+  <g transform="translate(268 24)">
+    <rect width="96" height="30" rx="15" fill="#121518" fill-opacity=".7" stroke="#E2C9AD" stroke-opacity=".35" />
+    <circle class="scanner-dot" cx="17" cy="15" r="4" fill="#C9A27E" />
+    <text x="30" y="20" fill="#fff" font-size="13" font-weight="700" letter-spacing=".5">&lt; 1 min</text>
+  </g>
+</svg>
+
+<style is:global>
+  .scanner-beam {
+    animation: scanner-sweep 3.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .scanner-dot { animation: scanner-blink 1.2s ease-in-out infinite; }
+  @keyframes scanner-sweep {
+    0% { transform: translateY(40px); opacity: 0; }
+    12% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(265px); opacity: 0; }
+  }
+  @keyframes scanner-blink {
+    50% { opacity: 0.25; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scanner-beam { animation: none; transform: translateY(170px); }
+    .scanner-dot { animation: none; }
+  }
+</style>

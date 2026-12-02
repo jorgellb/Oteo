@@ -1,0 +1,87 @@
+---
+/**
+ * "One plan, several specialists": the four members of the team in the corners,
+ * joined by square elbow lines (the monogram's geometry) that merge into the
+ * patient's single treatment plan in the centre. Small squares keep flowing
+ * from each person into the plan. Decorative; the page explains it in text.
+ */
+import Picture from '../ui/Picture.astro';
+import TreatmentIcon from '../svg/TreatmentIcon.astro';
+
+interface Props {
+  nodes: { image: string; name: string; role: string }[];
+  plan: string;
+  class?: string;
+}
+
+const { nodes, plan, class: className = '' } = Astro.props;
+
+const corners = [
+  { x: 18, y: 18, path: 'M29 18H50V35', labelBelow: true },
+  { x: 82, y: 18, path: 'M71 18H50V35', labelBelow: true },
+  { x: 18, y: 82, path: 'M29 82H50V65', labelBelow: false },
+  { x: 82, y: 82, path: 'M71 82H50V65', labelBelow: false },
+];
+const webp = (src: string) => {
+  const base = src.replace(/\.jpe?g$/i, '');
+  return [{ src: `${base}-480.webp`, w: 480 }, { src: `${base}.webp`, w: 1000 }];
+};
+---
+
+<div class:list={['care-hub relative mx-auto aspect-square w-full max-w-[540px]', className]} data-reveal="scale" aria-hidden="true">
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
+    <rect x="7" y="7" width="86" height="86" stroke="#88664E" stroke-opacity=".18" stroke-width=".3" stroke-dasharray="1 1.6" />
+    <circle cx="50" cy="50" r="22" stroke="#88664E" stroke-opacity=".16" stroke-width=".3" />
+  </svg>
+
+  <svg class="draw absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none" stroke-linecap="square">
+    {corners.map((c, i) => (
+      <path d={c.path} stroke={i % 2 ? '#575E63' : '#88664E'} stroke-width=".7" pathLength="1" style={`--dd:${0.3 + i * 0.15}s`} />
+    ))}
+  </svg>
+
+  <svg class="hub-flow absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none">
+    {corners.map((c, i) => (
+      <rect x="-1" y="-1" width="2" height="2" fill={i % 2 ? '#575E63' : '#C9A27E'}>
+        <animateMotion dur="3.6s" begin={`${1.6 + i * 0.9}s`} repeatCount="indefinite" path={c.path} keyPoints="0;1" keyTimes="0;1" calcMode="linear" />
+      </rect>
+    ))}
+  </svg>
+
+  <!-- The plan, with a slate "D" frame hooked behind it -->
+  <span class="hub-d absolute left-[51%] top-[51%] h-[16.5%] w-[16.5%] border-[3px] border-slate-logo"></span>
+  <div class="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center bg-gradient-to-br from-champagne to-bronze-deep text-center shadow-[var(--shadow-glow)]">
+    <span class="absolute -left-1.5 -top-1.5 h-3 w-3 bg-bronze"></span>
+    <TreatmentIcon name="tooth" size={34} strokeWidth={1.6} class="text-white" />
+    <span class="font-display mt-1 text-lg italic leading-tight text-white sm:text-xl">{plan}</span>
+  </div>
+
+  {nodes.slice(0, 4).map((n, i) => {
+    const c = corners[i];
+    return (
+      <div class="absolute w-[22%] -translate-x-1/2 -translate-y-1/2" style={`left:${c.x}%;top:${c.y}%`}>
+        <div class:list={['relative border-[3px] p-1', i % 2 ? 'border-slate-logo' : 'border-bronze']}>
+          <div class="aspect-square overflow-hidden bg-sand-200">
+            <Picture src={n.image} alt="" width={1000} height={1000} sizes="120px" webp={webp(n.image)} class="h-full w-full object-cover object-[50%_25%]" />
+          </div>
+        </div>
+        <div class:list={['absolute w-[130%] text-[11px] leading-snug sm:text-[12.5px]', c.labelBelow ? 'top-full mt-2.5' : 'bottom-full mb-2.5', c.x < 50 ? 'left-0 text-left' : 'right-0 text-right']}>
+          <p class="font-semibold text-ink-900">{n.name}</p>
+          <p class="hidden text-slate-500 sm:block">{n.role}</p>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .hub-d {
+    opacity: 0;
+    transform: translate(10px, 10px);
+    transition: opacity 0.8s ease 0.6s, transform 1s var(--ease-out-expo) 0.6s;
+  }
+  .visible .hub-d { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .hub-flow { display: none; }
+  }
+</style>

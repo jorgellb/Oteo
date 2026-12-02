@@ -1,0 +1,128 @@
+---
+/**
+ * Hero emblem for the legal pages, in the monogram's square geometry:
+ *  - legal:   a clinic document with numbered clauses and the bronze OD seal
+ *  - privacy: a shield with a padlock that closes on reveal
+ *  - cookies: a settings panel where only the technical switch is on
+ * Lines draw themselves on reveal. Decorative (aria-hidden).
+ */
+interface Props {
+  kind: 'legal' | 'privacy' | 'cookies';
+  /** Cookies only: the three switch labels (first one is on). */
+  switches?: string[];
+}
+
+const { kind, switches = [] } = Astro.props;
+---
+
+<div class="legal-emblem relative mx-auto w-full max-w-[380px]" data-reveal="fade" aria-hidden="true">
+  <svg viewBox="0 0 400 400" class="block h-auto w-full overflow-visible" fill="none">
+    <defs>
+      <linearGradient id="le-paper" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#F3EDE6" />
+      </linearGradient>
+      <linearGradient id="le-bronze" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#D4B08F" />
+        <stop offset="1" stop-color="#6E5039" />
+      </linearGradient>
+      <g id="le-mono">
+        <rect width="12" height="40" /><rect width="55" height="8" /><rect x="43" width="12" height="32" /><rect y="32" width="32" height="8" />
+      </g>
+      <g id="le-mono-d">
+        <rect x="32" y="8" width="11" height="32" /><rect x="32" y="32" width="64" height="8" /><rect x="84" width="12" height="40" /><rect x="55" y="8" width="29" height="7.5" />
+      </g>
+    </defs>
+
+    <ellipse cx="200" cy="376" rx="130" ry="9" fill="#000" fill-opacity=".3" />
+
+    <!-- Frames of the monogram behind the emblem -->
+    <g stroke-linecap="square">
+      <path class="draw-me" pathLength="1" d="M34 40H214V250H34Z" stroke="#C9A27E" stroke-opacity=".45" stroke-width="5" style="--dd:.1s" />
+      <path class="draw-me" pathLength="1" d="M186 150H370V352H186Z" stroke="#B9BDC1" stroke-opacity=".35" stroke-width="5" style="--dd:.4s" />
+    </g>
+
+    {kind === 'legal' && (
+      <g>
+        <g transform="rotate(-4 200 200)">
+          <rect x="112" y="62" width="184" height="252" rx="12" fill="#000" fill-opacity=".3" transform="translate(6 8)" />
+          <rect x="112" y="62" width="184" height="252" rx="12" fill="url(#le-paper)" />
+          <g transform="translate(132 84) scale(.3)"><use href="#le-mono" fill="#88664E" /><use href="#le-mono-d" fill="#575E63" /></g>
+          <rect x="190" y="86" width="86" height="6" rx="3" fill="#343A40" fill-opacity=".45" />
+          {[0, 1, 2, 3].map((i) => (
+            <g class="le-line" style={`--ld:${0.5 + i * 0.18}s`}>
+              <text x="132" y={136 + i * 40} font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="15" fill="#88664E">{`0${i + 1}`}</text>
+              <rect x="156" y={127 + i * 40} width={110 - (i % 2) * 24} height="5" rx="2.5" fill="#343A40" fill-opacity=".38" />
+              <rect x="156" y={138 + i * 40} width={88 - (i % 3) * 14} height="4" rx="2" fill="#343A40" fill-opacity=".16" />
+            </g>
+          ))}
+        </g>
+        <g class="le-pop" transform="translate(290 282)" style="--pd:1.3s">
+          <circle r="46" fill="#000" fill-opacity=".28" transform="translate(4 6)" />
+          <circle r="46" fill="url(#le-bronze)" />
+          <circle r="39" stroke="#F3E8DD" stroke-opacity=".6" stroke-dasharray="2 3" />
+          <g transform="translate(-24 -10) scale(.5)"><use href="#le-mono" fill="#FFFFFF" /><use href="#le-mono-d" fill="#F3E8DD" fill-opacity=".7" /></g>
+        </g>
+      </g>
+    )}
+
+    {kind === 'privacy' && (
+      <g>
+        <path d="M200 70C238 92 276 100 312 100V196C312 270 262 318 200 340C138 318 88 270 88 196V100C124 100 162 92 200 70Z" fill="#000" fill-opacity=".3" transform="translate(6 8)" />
+        <path d="M200 70C238 92 276 100 312 100V196C312 270 262 318 200 340C138 318 88 270 88 196V100C124 100 162 92 200 70Z" fill="url(#le-paper)" />
+        <path class="draw-me" pathLength="1" d="M200 88C232 106 264 114 294 115V196C294 258 252 300 200 320C148 300 106 258 106 196V115C136 114 168 106 200 88Z" stroke="#C9A27E" stroke-width="2" style="--dd:.4s" />
+        <!-- padlock -->
+        <path class="le-shackle" d="M176 196V176C176 160 186 150 200 150S224 160 224 176V196" stroke="#575E63" stroke-width="9" stroke-linecap="round" />
+        <rect x="160" y="192" width="80" height="66" rx="10" fill="url(#le-bronze)" />
+        <rect x="194" y="214" width="12" height="12" fill="#FFFFFF" />
+        <path d="M200 226V240" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square" />
+      </g>
+    )}
+
+    {kind === 'cookies' && (
+      <g>
+        <rect x="92" y="78" width="228" height="236" rx="18" fill="#000" fill-opacity=".3" transform="translate(6 8)" />
+        <rect x="92" y="78" width="228" height="236" rx="18" fill="url(#le-paper)" />
+        <g transform="translate(114 100) scale(.3)"><use href="#le-mono" fill="#88664E" /><use href="#le-mono-d" fill="#575E63" /></g>
+        <rect x="186" y="104" width="112" height="6" rx="3" fill="#343A40" fill-opacity=".4" />
+        <path d="M114 134H298" stroke="#343A40" stroke-opacity=".12" />
+        {switches.slice(0, 3).map((label, i) => (
+          <g class="le-line" style={`--ld:${0.5 + i * 0.2}s`}>
+            <text x="114" y={176 + i * 52} font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#1D2125">{label}</text>
+            <rect x="114" y={186 + i * 52} width={74 - i * 10} height="4" rx="2" fill="#343A40" fill-opacity=".16" />
+            <rect x="248" y={162 + i * 52} width="50" height="28" rx="14" fill={i === 0 ? 'url(#le-bronze)' : '#E2E5E8'} />
+            <circle class:list={[i === 0 && 'le-knob']} cx={i === 0 ? 284 : 262} cy={176 + i * 52} r="10" fill="#FFFFFF" stroke="#1D2125" stroke-opacity=".08" />
+          </g>
+        ))}
+      </g>
+    )}
+
+    <rect x="28" y="34" width="12" height="12" fill="#C9A27E" class="le-pop" style="--pd:1.6s" />
+    <rect x="364" y="346" width="12" height="12" fill="#B9BDC1" class="le-pop" style="--pd:1.8s" />
+  </svg>
+</div>
+
+<style>
+  .le-line {
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.6s ease var(--ld, 0s), transform 0.8s var(--ease-out-expo) var(--ld, 0s);
+  }
+  .le-pop {
+    opacity: 0;
+    transition: opacity 0.6s ease var(--pd, 0s);
+  }
+  .le-shackle {
+    transform: translateY(-14px);
+    transition: transform 0.9s var(--ease-spring) 1.1s;
+  }
+  .le-knob {
+    transform: translateX(-22px);
+    transition: transform 0.8s var(--ease-spring) 1.3s;
+  }
+  /* .le-pop only fades: some carry an SVG transform attribute a CSS transform would override. */
+  .visible .le-line { opacity: 1; transform: none; }
+  .visible .le-pop { opacity: 1; }
+  .visible .le-shackle,
+  .visible .le-knob { transform: none; }
+</style>

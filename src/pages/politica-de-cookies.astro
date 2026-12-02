@@ -1,31 +1,114 @@
 ---
 import LegalPage from '../templates/LegalPage.astro';
+import { CLINIC_INFO } from '../data/clinic';
+import { pathFor } from '../i18n/routes';
+import { LEGAL_UPDATED, LINKS } from '../components/legal/legal-data';
 ---
 
-<LegalPage title="Política de Cookies">
+<LegalPage
+  title="Política de cookies"
+  description="La web de Oteo Dental no usa cookies de analítica ni de publicidad: solo guarda tu elección de cookies y carga el mapa si lo aceptas. Te lo explicamos aquí."
+  lead="Sin analítica, sin publicidad y sin rastreo: qué guardamos en tu navegador y por qué."
+  updated={LEGAL_UPDATED.es}
+>
   <p>
-    Esta web utiliza cookies para mejorar la experiencia del usuario. Las cookies son pequeños archivos de texto que se almacenan en su navegador cuando visita nuestra web.
+    Esta política explica qué son las cookies y qué cookies o tecnologías similares utiliza la web de Oteo Dental, de acuerdo
+    con el artículo 22.2 de la Ley 34/2002, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE),
+    y la guía sobre el uso de las cookies de la Agencia Española de Protección de Datos.
+  </p>
+  <p class="legal-summary">
+    <strong>En resumen:</strong> no usamos cookies de analítica, de publicidad ni de redes sociales. Solo guardamos en tu
+    navegador tu elección sobre las cookies, y el mapa de OpenStreetMap únicamente se carga si lo aceptas o haces clic para
+    verlo.
   </p>
 
-  <h2>1. ¿Qué tipo de cookies utilizamos?</h2>
-  <ul>
-    <li><strong>Cookies técnicas:</strong> Necesarias para el funcionamiento básico del sitio web.</li>
-    <li><strong>Cookies de análisis:</strong> Nos permiten entender cómo los usuarios interactúan con la web para mejorar la navegación y el contenido.</li>
-  </ul>
-
-  <h2>2. Gestión de cookies</h2>
+  <h2>1. Qué son las cookies</h2>
   <p>
-    Usted puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador.
+    Una cookie es un pequeño archivo que una web guarda en tu navegador cuando la visitas. Las cookies y otras tecnologías
+    similares, como el almacenamiento local del navegador, permiten a la web recordar información sobre tu visita; según su
+    finalidad, pueden servir para que la web funcione, para medir su uso o para mostrar publicidad.
+  </p>
+  <p>
+    Las cookies técnicas, que son estrictamente necesarias para prestar el servicio que solicitas, no necesitan tu
+    consentimiento. El resto solo pueden usarse si las aceptas.
+  </p>
+
+  <h2>2. Qué utiliza esta web</h2>
+  <p>Esta web no instala cookies propias ni de terceros al cargar sus páginas. Solo utiliza el siguiente elemento técnico:</p>
+  <div class="legal-table">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nombre</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Finalidad</th>
+          <th scope="col">Duración</th>
+          <th scope="col">Titular</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>cookie-consent</code></td>
+          <td>Almacenamiento local del navegador. Técnica.</td>
+          <td>Recordar si has aceptado las cookies opcionales o solo las necesarias, para no volver a preguntarte en cada página.</td>
+          <td>Hasta que borres los datos del sitio en tu navegador.</td>
+          <td>Oteo Dental (propia)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Este dato se queda en tu dispositivo: no se envía a nuestros servidores ni a terceros, y no sirve para identificarte.
+  </p>
+
+  <h2>3. Contenido de terceros: el mapa</h2>
+  <p>
+    En algunas páginas te mostramos un mapa de OpenStreetMap para que veas cómo llegar a la clínica. El mapa se carga desde los
+    servidores de la Fundación OpenStreetMap, que recibe datos técnicos de tu conexión, como tu dirección IP, y puede usar sus
+    propias cookies. Para proteger tu
+    privacidad, <strong>el mapa no se carga hasta que aceptas las cookies opcionales o haces clic para verlo</strong>. Puedes
+    consultar cómo trata esos datos en su <a href={LINKS.osmPrivacy} target="_blank" rel="noopener">política de privacidad</a>.
+  </p>
+  <p>
+    Los enlaces «Cómo llegar» abren Google Maps en una pestaña nueva. A partir de ese momento estás en un sitio de Google, que
+    aplica su propia política de cookies; desde nuestra web no se carga ningún contenido de Google.
+  </p>
+
+  <h2>4. Lo que no usamos</h2>
+  <ul>
+    <li>Cookies de análisis o medición de audiencia.</li>
+    <li>Cookies publicitarias o de publicidad comportamental.</li>
+    <li>Botones, píxeles o widgets de redes sociales que rastreen tu navegación.</li>
+    <li>Cookies de personalización o de elaboración de perfiles.</li>
+  </ul>
+  <p>
+    Si en el futuro incorporamos alguna de ellas, actualizaremos esta política y te pediremos tu consentimiento antes de
+    utilizarlas.
+  </p>
+
+  <h2>5. Cómo cambiar tu elección</h2>
+  <p>
+    Cuando entras por primera vez te preguntamos si aceptas las cookies opcionales o solo las necesarias. Puedes cambiar tu
+    elección cuando quieras con este botón: volveremos a mostrarte el aviso.
+  </p>
+  <button type="button" class="legal-button" data-cookie-reset>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>
+    Cambiar mi elección de cookies
+  </button>
+  <p>
+    También puedes permitir, bloquear o eliminar las cookies y los datos de los sitios web desde la configuración de tu
+    navegador:
   </p>
   <ul>
-    <li>Para más información sobre Microsoft Edge, <a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">pulse aquí</a>.</li>
-    <li>Para más información sobre Google Chrome, <a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener">pulse aquí</a>.</li>
-    <li>Para más información sobre Mozilla Firefox, <a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener">pulse aquí</a>.</li>
-    <li>Para más información sobre Safari, <a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">pulse aquí</a>.</li>
+    <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener">Google Chrome</a></li>
+    <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+    <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a></li>
+    <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener">Microsoft Edge</a></li>
   </ul>
 
-  <h2>3. Aceptación de la política de cookies</h2>
+  <h2>6. Más información</h2>
   <p>
-    Al navegar por nuestra web, usted acepta el uso de cookies en los términos establecidos en esta Política de Cookies.
+    Para saber cómo tratamos los datos personales que nos envías, consulta nuestra <a href={pathFor('privacy', 'es')}>política de privacidad</a>. Si tienes cualquier duda sobre esta política de cookies,
+    escríbenos a <a href={CLINIC_INFO.emailHref}>{CLINIC_INFO.email}</a>.
   </p>
 </LegalPage>

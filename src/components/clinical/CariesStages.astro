@@ -1,0 +1,99 @@
+---
+/**
+ * How a cavity advances, in three molar cross-sections: enamel → dentine →
+ * pulp. The decay grows in each tooth one after the other when the figure
+ * scrolls into view; in the last one the inflamed nerve throbs.
+ */
+interface Props {
+  stages: { title: string; desc: string }[];
+  class?: string;
+}
+
+const { stages, class: className = '' } = Astro.props;
+
+// Lower molar section on a 120×172 grid.
+const MOLAR =
+  'M30 18C18 18 10 28 10 42c0 14 6 22 10 34 4 14 4 36 8 56 2 12 6 18 12 18 7 0 9-10 11-22s4-24 9-24 7 12 9 24 4 22 11 22c6 0 10-6 12-18 4-20 4-42 8-56 4-12 10-20 10-34 0-14-8-24-20-24-10 0-18 5-30 5S40 18 30 18Z';
+const ENAMEL =
+  'M20 76C16 64 10 56 10 42 10 28 18 18 30 18c10 0 18 5 30 5s20-5 30-5c12 0 20 10 20 24 0 14-6 22-10 34l-2-2c3-10 5-18 5-30 0-11-7-18-15-18-10 0-18 4-28 4s-18-4-28-4c-8 0-15 7-15 18 0 12 2 20 5 30Z';
+const PULP =
+  'M42 52c0-6 8-8 18-6 10-2 18 0 18 6v16c0 6-2 9-3 14-2 12-1 36 5 64h-3c-6-26-9-46-9-56 0-8-3-12-8-12s-8 4-8 12c0 10-3 30-9 56h-3c6-28 7-52 5-64-1-5-3-8-3-14Z';
+// Decay, deeper at each stage. All start at the central fissure (60, 23).
+const LESIONS = [
+  'M53 21.5Q60 25 67 21.5L63.5 30.5Q60 32 56.5 30.5Z',
+  'M52 21.5Q60 25 68 21.5L65 29C72 31 74 35 71 39 67 42 53 42 49 39 46 35 48 31 55 29Z',
+  'M51 21.5Q60 25 69 21.5L66 29C77 31 80 39 76 47 72 52 66 50 60 47 54 50 48 52 44 47 40 39 43 31 54 29Z',
+];
+---
+
+<figure class:list={['caries-stages', className]} data-reveal="fade">
+  <div class="grid grid-cols-3 gap-3 sm:gap-6">
+    {stages.map((stage, i) => (
+      <div class="relative text-center">
+        <div class="relative mx-auto flex aspect-[4/5] items-center justify-center rounded-[1.5rem] bg-white shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5">
+          <span class="font-display absolute left-4 top-3 hidden text-lg italic text-accent sm:block">{String(i + 1).padStart(2, '0')}</span>
+          <svg viewBox="-8 4 136 172" class="h-[82%] w-auto" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d={MOLAR} fill="#F2EDE6" />
+            <path d={ENAMEL} fill="#FFFFFF" />
+            <path d={PULP} fill="#ECD3C2" />
+            {i === 2 && <path d={PULP} fill="#B7735F" class="cs-inflamed" />}
+            <path d={PULP} stroke="#88664E" stroke-opacity=".55" stroke-width="1.2" />
+            <path d="M22 74C19 64 17 56 17 44c0-11 7-18 15-18 10 0 18 4 28 4s18-4 28-4c8 0 15 7 15 18 0 12-2 20-5 30" stroke="#7A5B43" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 3" />
+            <path d={LESIONS[i]} fill="#5B4130" class="cs-lesion" style={`--cs-d:${0.3 + i * 0.55}s`} />
+            <path d={MOLAR} stroke="#1D2125" stroke-width="2" />
+            {i === 2 && (
+              <g class="cs-pain" stroke="#88664E" stroke-width="2.2">
+                <path d="M104 46c5 5 6 13 2 19" />
+                <path d="M112 40c8 8 10 20 4 30" stroke-opacity=".5" />
+              </g>
+            )}
+          </svg>
+        </div>
+        {i < stages.length - 1 && (
+          <span class="absolute right-[-17px] top-[38%] z-10 hidden h-8 w-8 items-center justify-center rounded-full bg-white text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20 sm:flex sm:right-[-28px]" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </span>
+        )}
+        <figcaption class="mt-4">
+          <span class="block text-[13px] font-semibold leading-snug text-ink-900 sm:text-[15px]">{stage.title}</span>
+          <span class="mt-1 block text-xs leading-snug text-slate-500 sm:text-sm">{stage.desc}</span>
+        </figcaption>
+      </div>
+    ))}
+  </div>
+</figure>
+
+<style>
+  .cs-lesion {
+    transform: scale(0.2);
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    opacity: 0;
+  }
+  .cs-inflamed,
+  .cs-pain {
+    opacity: 0;
+  }
+  .caries-stages.visible .cs-lesion {
+    animation: cs-grow 1.4s var(--ease-out-expo) var(--cs-d, 0.3s) both;
+  }
+  .caries-stages.visible .cs-inflamed {
+    animation: cs-throb 2.4s ease-in-out 2.2s infinite;
+  }
+  .caries-stages.visible .cs-pain {
+    animation: cs-throb 2.4s ease-in-out 2.2s infinite;
+  }
+  @keyframes cs-grow {
+    from { transform: scale(0.2); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes cs-throb {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.95; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caries-stages .cs-lesion { transform: none; opacity: 1; animation: none !important; }
+    .caries-stages .cs-inflamed,
+    .caries-stages .cs-pain { opacity: 0.8; animation: none !important; }
+  }
+</style>

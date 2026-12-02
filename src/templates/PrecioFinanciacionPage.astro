@@ -7,264 +7,218 @@ import PageHero from '../components/ui/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import ProcessSteps from '../components/ui/ProcessSteps.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
+import Picture from '../components/ui/Picture.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import QuoteSheet from '../components/presupuesto/QuoteSheet.astro';
+import ImplantLayers from '../components/presupuesto/ImplantLayers.astro';
+import { member } from '../data/team';
+import { CLINIC_INFO } from '../data/clinic';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, type TreatmentKey } from '../i18n/routes';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const contactHref = pathFor('contact', lang);
+const contactHref = `${pathFor('contact', lang)}#appointment`;
 
 const copy = ({
   es: {
-    title: 'Financiación dental',
-    accent: 'sin intereses en Vera',
-    calendarCaption: 'Pagas tu tratamiento en cómodos plazos, directamente con la clínica.',
-    optionsEyebrow: 'Cómo pagar',
-    optionsTitle: 'Opciones de pago',
-    optionsAccent: 'pensadas para ti',
-    optionsDesc: 'Tú eliges cómo pagar. Te explicamos cada opción con calma y sin letra pequeña.',
-    options: [
-      { title: 'Financiación directa al 0 %', desc: 'Sin intereses en la mayoría de tratamientos y sin pasar por bancos ni entidades financieras.' },
-      { title: 'Cuotas a tu medida', desc: 'Ajustamos el plan de pago a tus posibilidades para que empieces tu tratamiento cuanto antes.' },
-      { title: 'Tarjeta o efectivo', desc: 'Si lo prefieres, también puedes pagar con tarjeta o en efectivo en la clínica.' },
-    ],
-    stepsLabel: 'Cómo funciona',
+    metaTitle: 'Presupuesto y formas de pago | Oteo Dental, Alcorcón',
+    metaDescription:
+      'Primera visita, diagnóstico y presupuesto detallado por escrito en Oteo Dental (Alcorcón): un único plan aunque intervengan varios especialistas.',
+    title: 'Presupuesto claro,',
+    accent: 'por escrito y sin sorpresas',
+    subtitle:
+      'Antes de empezar sabrás qué necesitas, por qué y cuánto cuesta. Te lo explicamos con calma y te entregamos un presupuesto detallado por escrito.',
+    highlights: ['Presupuesto detallado por escrito', 'Un único presupuesto para todo tu tratamiento', 'Pregúntanos por el pago a plazos'],
+    sheet: { heading: 'Presupuesto', rows: ['Diagnóstico', 'Plan por fases', 'Materiales y laboratorio'], total: 'Total', seal: 'Por escrito · sin sorpresas' },
+
+    visitEyebrow: 'Tu primera visita',
+    visitTitle: 'Así funciona',
+    visitAccent: 'paso a paso',
+    visitDesc: 'Sin prisas y sin compromiso. Antes de proponerte nada, queremos entender qué te pasa y qué esperas de tu tratamiento.',
     steps: [
-      { title: 'Primera visita gratuita', desc: 'Valoramos tu caso y te explicamos las opciones de tratamiento, sin compromiso.' },
-      { title: 'Presupuesto claro', desc: 'Recibes un presupuesto detallado que abarca todo tu tratamiento.' },
-      { title: 'Tu plan de pago', desc: 'Diseñamos contigo las cuotas, directamente con la clínica y sin bancos.' },
-      { title: 'Empiezas tu tratamiento', desc: 'Comienzas cuanto antes y vas pagando poco a poco.' },
+      { title: 'Te escuchamos', desc: 'Nos cuentas qué te preocupa y qué te gustaría mejorar. Después revisamos tu boca a fondo.' },
+      { title: 'Diagnóstico completo', desc: 'Con las pruebas que tu caso necesite: radiografías, fotografías y escáner intraoral 3D, que se hace en menos de un minuto.' },
+      { title: 'Plan y presupuesto', desc: 'Te explicamos las opciones con calma y te entregamos un presupuesto detallado por escrito.' },
+      { title: 'Tú decides', desc: 'Te lo llevas a casa, lo piensas y nos preguntas lo que necesites. Empezamos cuando lo tengas claro.' },
     ],
-    budgetEyebrow: 'Un solo presupuesto',
+    visitNoteTitle: '¿Cuánto cuesta la primera visita?',
+    visitNote: 'Depende del motivo de tu consulta. Cuando pidas cita te lo decimos por teléfono, antes de venir.',
+
+    includesEyebrow: 'Tu presupuesto',
+    includesTitle: 'Qué incluye',
+    includesAccent: 'tu presupuesto',
+    includesDesc: 'Un documento que puedes leer en casa con calma y entender sin ser dentista.',
+    includes: [
+      { title: 'Tu diagnóstico, explicado', desc: 'Qué hemos visto en tu boca y por qué te proponemos cada tratamiento.' },
+      { title: 'Cada tratamiento, desglosado', desc: 'Pieza a pieza y fase a fase, para que sepas qué vamos a hacer y en qué orden.' },
+      { title: 'Los materiales', desc: 'Qué vamos a usar en tu caso: coronas de disilicato de litio o de zirconio, carillas de porcelana o de composite, implantes de titanio…' },
+      { title: 'El importe total', desc: 'Por escrito y antes de empezar, para que decidas con toda la información.' },
+    ],
+
+    teamEyebrow: 'Un solo presupuesto',
+    teamTitle: 'Varios especialistas,',
+    teamAccent: 'un único presupuesto',
+    teamDesc:
+      'Nos especializamos en casos de complejidad media y alta. Cuando el tuyo necesita a más de un especialista, cada uno estudia su parte y lo ponemos en común: recibes un único presupuesto con el tratamiento completo y el orden de cada fase.',
     oneQuote: 'Un único presupuesto',
-    allInOne: 'Todo tu tratamiento',
+    allInOne: 'Todo tu tratamiento, en un solo documento',
+    teamLink: 'Conoce al equipo',
+
     qualityEyebrow: 'Calidad que dura',
-    chartLow: 'Soluciones «low-cost»',
-    chartQuality: 'Tratamiento de calidad',
-    chartCost: 'Coste acumulado',
-    chartTime: 'Años',
-    faqEyebrow: 'Preguntas frecuentes',
-    faqTitle: 'Dudas sobre la financiación',
-    faqs: [
-      { q: '¿Tengo que pedir un préstamo al banco?', a: 'No. La financiación se gestiona directamente con la clínica, sin bancos ni entidades financieras. Nuestra asesora dental diseña contigo un plan de pago a tu medida.' },
-      { q: '¿La financiación tiene intereses?', a: 'En la mayoría de tratamientos ofrecemos financiación al 0 %, sin intereses. Te confirmamos las condiciones de tu plan en el presupuesto, antes de empezar.' },
-      { q: '¿Qué formas de pago aceptáis?', a: 'Puedes pagar con tarjeta, en efectivo o mediante un plan de financiación directa con la clínica.' },
-      { q: '¿Cuánto cuesta la primera visita?', a: 'Nada: la primera visita es gratuita y sin compromiso. Valoramos tu caso, te explicamos las opciones y te damos un presupuesto detallado. <a href="{contact}">Pide tu cita aquí</a>.' },
-      { q: '¿Y si mi tratamiento necesita varios especialistas?', a: 'Cada especialista hace su diagnóstico y planifica su parte, y todo queda reflejado en un único presupuesto que abarca el tratamiento completo.' },
+    qualityTitle: 'Lo barato,',
+    qualityAccent: 'a veces sale caro',
+    qualityP1:
+      'Un tratamiento dental bien planificado y bien hecho no se tiene que repetir. Por eso trabajamos con los mejores materiales del mercado, con primeras marcas y con laboratorios de primera.',
+    qualityP2:
+      'Es lo que te proponemos en cada presupuesto: la solución que va a durar, explicada con claridad para que sepas en qué inviertes.',
+    implantLabels: {
+      crown: ['Corona', 'disilicato de litio', 'o zirconio'],
+      abutment: ['Pilar', 'une corona e implante'],
+      implant: ['Implante de titanio', 'de primera marca'],
+      bone: 'Hueso',
+    },
+    qualityCards: [
+      { title: 'Materiales de primera', desc: 'Coronas sin metal de disilicato de litio o zirconio e implantes de titanio de primera marca, con un 99 % de éxito en nuestra clínica.' },
+      { title: 'Laboratorios de confianza', desc: 'Cada prótesis y cada carilla se hace a medida. Para las carillas de porcelana trabajamos con el que consideramos el mejor laboratorio de España.' },
+      { title: 'Revisiones y mantenimiento', desc: 'Después del tratamiento seguimos tu caso con revisiones, para cuidar el resultado y detectar a tiempo cualquier problema.' },
     ],
+
+    payEyebrow: 'Formas de pago',
+    payTitle: 'Pregúntanos por',
+    payAccent: 'el pago a plazos',
+    payP1:
+      'Si tu tratamiento es largo o prefieres repartir el pago, coméntanoslo. Según el tratamiento, vemos contigo qué opciones hay disponibles.',
+    payP2: 'Te lo explicamos junto con tu presupuesto, antes de empezar y sin letra pequeña.',
+    payCall: 'Llámanos y pregúntanos',
+
+    faqEyebrow: 'Preguntas frecuentes',
+    faqTitle: 'Dudas sobre presupuestos',
+    faqAccent: 'y pagos',
+    faqs: [
+      { q: '¿Cuánto cuesta la primera visita?', a: 'Depende del motivo de tu consulta. Cuando pidas cita te lo indicamos por teléfono, antes de venir, para que no haya sorpresas. <a href="{contact}">Pide tu cita aquí</a>.' },
+      { q: '¿Por qué no publicáis precios en la web?', a: 'Porque no hay dos bocas iguales. El precio de un tratamiento depende de tu diagnóstico, de las piezas que haya que tratar y de los materiales más adecuados para ti. Preferimos darte un presupuesto real, por escrito, después de verte, y no una cifra orientativa que luego no se cumpla.' },
+      { q: '¿El presupuesto es por escrito?', a: 'Sí. Te entregamos un presupuesto detallado por escrito, con cada tratamiento desglosado, para que lo revises con calma antes de empezar.' },
+      { q: '¿Tengo que decidirme en el momento?', a: 'No. Puedes llevarte el presupuesto a casa, pensarlo y consultarnos cualquier duda por teléfono o por email antes de decidir.' },
+      { q: '¿Y si mi tratamiento necesita varios especialistas?', a: 'Lo estudiamos en equipo y todo queda reflejado en un único presupuesto, que abarca el tratamiento completo y el orden de cada fase.' },
+      { q: '¿Puedo pagar el tratamiento a plazos?', a: 'Pregúntanos. Según el tratamiento, vemos contigo qué opciones de pago hay disponibles y te lo explicamos con el presupuesto, antes de empezar.' },
+      { q: '¿Por qué no elegir siempre la opción más barata?', a: 'Porque en odontología lo barato puede salir caro: un material de peor calidad o un tratamiento mal planificado suele acabar repitiéndose. Trabajamos con los mejores materiales y laboratorios para que tu tratamiento dure.' },
+    ],
+
     treatEyebrow: 'Tratamientos',
-    treatTitle: 'Financia tu tratamiento',
-    treatAccent: 'sin intereses',
-    treatDesc: 'Implantes, ortodoncia, estética… Pide tu presupuesto sin compromiso y te proponemos un plan de pago a tu medida.',
+    treatTitle: 'Pide presupuesto',
+    treatAccent: 'para tu tratamiento',
+    treatDesc: 'Implantes, ortodoncia, estética… Cuéntanos qué necesitas y, tras la primera visita, te entregamos un presupuesto detallado por escrito.',
   },
   en: {
-    title: 'Dental financing',
-    accent: 'interest-free in Vera',
-    calendarCaption: 'Pay for your treatment in easy instalments, arranged directly with the clinic.',
-    optionsEyebrow: 'How to pay',
-    optionsTitle: 'Payment options',
-    optionsAccent: 'designed around you',
-    optionsDesc: 'You choose how to pay. We explain every option calmly, with no small print.',
-    options: [
-      { title: 'Direct 0% financing', desc: 'Interest-free for most treatments, with no banks or finance companies involved.' },
-      { title: 'Instalments that suit you', desc: 'We adapt the payment plan to your budget so you can start your treatment as soon as possible.' },
-      { title: 'Card or cash', desc: 'If you prefer, you can also pay by card or in cash at the clinic.' },
-    ],
-    stepsLabel: 'How it works',
+    metaTitle: 'Treatment quotes and payment | Oteo Dental, Alcorcón',
+    metaDescription:
+      'Your first visit at Oteo Dental in Alcorcón: a full diagnosis, a detailed written quote and one single plan, even when several specialists are involved.',
+    title: 'Clear quotes,',
+    accent: 'in writing, with no surprises',
+    subtitle:
+      'Before we start you will know what you need, why, and how much it costs. We explain it calmly and give you a detailed written quote.',
+    highlights: ['A detailed written quote', 'One single quote for your whole treatment', 'Ask us about paying in instalments'],
+    sheet: { heading: 'Treatment quote', rows: ['Diagnosis', 'Phased plan', 'Materials and laboratory'], total: 'Total', seal: 'In writing · no surprises' },
+
+    visitEyebrow: 'Your first visit',
+    visitTitle: 'How it works,',
+    visitAccent: 'step by step',
+    visitDesc: 'No rush and no obligation. Before we suggest anything, we want to understand what is wrong and what you expect from your treatment.',
     steps: [
-      { title: 'Free first visit', desc: 'We assess your case and explain your treatment options, with no obligation.' },
-      { title: 'A clear quote', desc: 'You receive a detailed quote covering your whole treatment.' },
-      { title: 'Your payment plan', desc: 'We set your instalments together, directly with the clinic and without banks.' },
-      { title: 'Start your treatment', desc: 'You start as soon as possible and pay little by little.' },
+      { title: 'We listen', desc: 'You tell us what worries you and what you would like to improve. Then we examine your mouth thoroughly.' },
+      { title: 'A full diagnosis', desc: 'With whatever tests your case needs: X-rays, photographs and a 3D intraoral scan, which takes less than a minute.' },
+      { title: 'Plan and quote', desc: 'We calmly explain your options and give you a detailed written quote.' },
+      { title: 'You decide', desc: 'Take it home, think it over and ask us anything you need. We start when you are ready.' },
     ],
-    budgetEyebrow: 'One single quote',
+    visitNoteTitle: 'How much is the first visit?',
+    visitNote: 'It depends on the reason for your visit. When you book, we will tell you over the phone, before you come in.',
+
+    includesEyebrow: 'Your quote',
+    includesTitle: 'What your quote',
+    includesAccent: 'includes',
+    includesDesc: 'A document you can read calmly at home and understand without being a dentist.',
+    includes: [
+      { title: 'Your diagnosis, explained', desc: 'What we have found in your mouth and why we recommend each treatment.' },
+      { title: 'Every treatment, itemised', desc: 'Tooth by tooth and phase by phase, so you know what we will do and in what order.' },
+      { title: 'The materials', desc: 'What we will use in your case: lithium disilicate or zirconia crowns, porcelain or composite veneers, titanium implants…' },
+      { title: 'The total cost', desc: 'In writing and before we start, so you can decide with all the information.' },
+    ],
+
+    teamEyebrow: 'One single quote',
+    teamTitle: 'Several specialists,',
+    teamAccent: 'one single quote',
+    teamDesc:
+      'We focus on moderately and highly complex cases. When yours needs more than one specialist, each of them studies their part and we bring it all together: you receive one single quote covering your complete treatment and the order of each phase.',
     oneQuote: 'One single quote',
-    allInOne: 'Your whole treatment',
+    allInOne: 'Your whole treatment, in one document',
+    teamLink: 'Meet the team',
+
     qualityEyebrow: 'Quality that lasts',
-    chartLow: '“Low-cost” solutions',
-    chartQuality: 'Quality treatment',
-    chartCost: 'Total cost',
-    chartTime: 'Years',
+    qualityTitle: 'Cheap can',
+    qualityAccent: 'end up costing more',
+    qualityP1:
+      'Dental treatment that is well planned and well done does not need redoing. That is why we work with the best materials on the market, leading brands and first-class laboratories.',
+    qualityP2:
+      'That is what we propose in every quote: the solution that will last, clearly explained so you know what you are investing in.',
+    implantLabels: {
+      crown: ['Crown', 'lithium disilicate', 'or zirconia'],
+      abutment: ['Abutment', 'joins crown and implant'],
+      implant: ['Titanium implant', 'from a leading brand'],
+      bone: 'Bone',
+    },
+    qualityCards: [
+      { title: 'First-class materials', desc: 'Metal-free lithium disilicate or zirconia crowns and titanium implants from a leading brand, with a 99% success rate at our clinic.' },
+      { title: 'Laboratories we trust', desc: 'Every prosthesis and every veneer is made to measure. For porcelain veneers we work with what we consider the best laboratory in Spain.' },
+      { title: 'Check-ups and maintenance', desc: 'After your treatment we keep following your case with check-ups, to look after the result and catch any problem early.' },
+    ],
+
+    payEyebrow: 'Payment',
+    payTitle: 'Ask us about',
+    payAccent: 'paying in instalments',
+    payP1:
+      'If your treatment is long or you would rather spread the cost, just let us know. Depending on the treatment, we will go through the options available with you.',
+    payP2: 'We explain them together with your quote, before we start and with no small print.',
+    payCall: 'Call us and ask',
+
     faqEyebrow: 'FAQ',
-    faqTitle: 'Questions about financing',
+    faqTitle: 'Questions about quotes',
+    faqAccent: 'and payment',
     faqs: [
-      { q: 'Do I need to take out a bank loan?', a: 'No. Financing is arranged directly with the clinic, without banks or finance companies. Our patient advisor will design a payment plan that suits you.' },
-      { q: 'Is there any interest?', a: 'For most treatments we offer 0% financing, with no interest. We confirm the terms of your plan in your quote, before you start.' },
-      { q: 'Which payment methods do you accept?', a: 'You can pay by card, in cash or through a direct financing plan with the clinic.' },
-      { q: 'How much does the first visit cost?', a: 'Nothing: your first visit is free and without obligation. We assess your case, explain your options and give you a detailed quote. <a href="{contact}">Book your visit here</a>.' },
-      { q: 'What if my treatment needs several specialists?', a: 'Each specialist makes their diagnosis and plans their part, and everything is set out in a single quote covering your complete treatment.' },
+      { q: 'How much is the first visit?', a: 'It depends on the reason for your visit. When you book, we will tell you over the phone, before you come in, so there are no surprises. <a href="{contact}">Book your visit here</a>.' },
+      { q: 'Why don’t you publish prices on the website?', a: 'Because no two mouths are the same. The cost of a treatment depends on your diagnosis, on how many teeth need treating and on the materials that suit you best. We would rather give you a real quote, in writing, after seeing you, than a ballpark figure that turns out to be wrong.' },
+      { q: 'Is the quote in writing?', a: 'Yes. We give you a detailed written quote, with every treatment itemised, so you can review it calmly before you start.' },
+      { q: 'Do I have to decide on the spot?', a: 'No. You can take the quote home, think it over and ask us any questions by phone or e-mail before you decide.' },
+      { q: 'What if my treatment needs several specialists?', a: 'We study your case as a team and everything goes into one single quote, covering your complete treatment and the order of each phase.' },
+      { q: 'Can I pay for my treatment in instalments?', a: 'Ask us. Depending on the treatment, we will go through the payment options available with you and explain them with your quote, before you start.' },
+      { q: 'Why not always choose the cheapest option?', a: 'Because in dentistry cheap can end up costing more: a lower-quality material or a poorly planned treatment often has to be redone. We work with the best materials and laboratories so that your treatment lasts.' },
     ],
+
     treatEyebrow: 'Treatments',
-    treatTitle: 'Finance your treatment',
-    treatAccent: 'interest-free',
-    treatDesc: 'Implants, orthodontics, cosmetic dentistry… Ask for a no-obligation quote and we will suggest a payment plan that suits you.',
-  },
-  de: {
-    title: 'Zahnfinanzierung',
-    accent: 'zinsfrei in Vera',
-    calendarCaption: 'Sie zahlen Ihre Behandlung in bequemen Raten – direkt mit der Klinik.',
-    optionsEyebrow: 'So zahlen Sie',
-    optionsTitle: 'Zahlungsmöglichkeiten',
-    optionsAccent: 'ganz nach Ihnen',
-    optionsDesc: 'Sie entscheiden, wie Sie zahlen. Wir erklären jede Option in Ruhe – ohne Kleingedrucktes.',
-    options: [
-      { title: 'Direkte 0 % Finanzierung', desc: 'Zinsfrei bei den meisten Behandlungen, ohne Banken oder Finanzinstitute.' },
-      { title: 'Raten nach Maß', desc: 'Wir passen den Zahlungsplan an Ihre Möglichkeiten an, damit Sie so bald wie möglich beginnen können.' },
-      { title: 'Karte oder bar', desc: 'Wenn Sie möchten, können Sie in der Klinik auch mit Karte oder bar bezahlen.' },
-    ],
-    stepsLabel: 'So funktioniert es',
-    steps: [
-      { title: 'Kostenloser Ersttermin', desc: 'Wir beurteilen Ihren Fall und erklären Ihnen unverbindlich die Behandlungsmöglichkeiten.' },
-      { title: 'Klarer Kostenvoranschlag', desc: 'Sie erhalten einen detaillierten Kostenvoranschlag für Ihre gesamte Behandlung.' },
-      { title: 'Ihr Zahlungsplan', desc: 'Wir legen die Raten gemeinsam fest – direkt mit der Klinik, ohne Bank.' },
-      { title: 'Behandlungsbeginn', desc: 'Sie beginnen so bald wie möglich und zahlen nach und nach.' },
-    ],
-    budgetEyebrow: 'Ein einziger Kostenvoranschlag',
-    oneQuote: 'Ein Kostenvoranschlag',
-    allInOne: 'Ihre gesamte Behandlung',
-    qualityEyebrow: 'Qualität, die bleibt',
-    chartLow: '„Low-Cost“-Lösungen',
-    chartQuality: 'Qualitätsbehandlung',
-    chartCost: 'Gesamtkosten',
-    chartTime: 'Jahre',
-    faqEyebrow: 'Häufige Fragen',
-    faqTitle: 'Fragen zur Finanzierung',
-    faqs: [
-      { q: 'Muss ich einen Bankkredit aufnehmen?', a: 'Nein. Die Finanzierung erfolgt direkt mit der Klinik, ohne Banken oder Finanzinstitute. Unsere Patientenberaterin erstellt mit Ihnen einen passenden Zahlungsplan.' },
-      { q: 'Fallen Zinsen an?', a: 'Bei den meisten Behandlungen bieten wir eine Finanzierung zu 0 % ohne Zinsen an. Die Bedingungen Ihres Plans bestätigen wir Ihnen vor Behandlungsbeginn im Kostenvoranschlag.' },
-      { q: 'Welche Zahlungsarten akzeptieren Sie?', a: 'Sie können mit Karte, bar oder über einen direkten Finanzierungsplan mit der Klinik bezahlen.' },
-      { q: 'Was kostet der erste Termin?', a: 'Nichts: Der Ersttermin ist kostenlos und unverbindlich. Wir beurteilen Ihren Fall, erklären Ihnen die Möglichkeiten und erstellen einen detaillierten Kostenvoranschlag. <a href="{contact}">Hier Termin anfragen</a>.' },
-      { q: 'Und wenn meine Behandlung mehrere Spezialisten erfordert?', a: 'Jede Spezialistin stellt ihre Diagnose und plant ihren Teil – alles wird in einem einzigen Kostenvoranschlag für die gesamte Behandlung zusammengefasst.' },
-    ],
-    treatEyebrow: 'Behandlungen',
-    treatTitle: 'Finanzieren Sie Ihre Behandlung',
-    treatAccent: 'zinsfrei',
-    treatDesc: 'Implantate, Kieferorthopädie, Ästhetik … Fordern Sie einen unverbindlichen Kostenvoranschlag an – wir schlagen Ihnen einen passenden Zahlungsplan vor.',
-  },
-  nl: {
-    title: 'Tandheelkundige financiering',
-    accent: 'renteloos in Vera',
-    calendarCaption: 'U betaalt uw behandeling in gemakkelijke termijnen, rechtstreeks met de kliniek.',
-    optionsEyebrow: 'Hoe betalen',
-    optionsTitle: 'Betaalmogelijkheden',
-    optionsAccent: 'op maat',
-    optionsDesc: 'U kiest hoe u betaalt. We leggen elke optie rustig uit, zonder kleine lettertjes.',
-    options: [
-      { title: 'Directe 0% financiering', desc: 'Renteloos voor de meeste behandelingen, zonder banken of financiële instellingen.' },
-      { title: 'Termijnen op maat', desc: 'We stemmen het betaalplan af op uw mogelijkheden, zodat u zo snel mogelijk kunt beginnen.' },
-      { title: 'Pin, creditcard of contant', desc: 'Als u dat liever heeft, kunt u in de kliniek ook met kaart of contant betalen.' },
-    ],
-    stepsLabel: 'Zo werkt het',
-    steps: [
-      { title: 'Gratis eerste bezoek', desc: 'We beoordelen uw situatie en leggen vrijblijvend de behandelopties uit.' },
-      { title: 'Een duidelijke offerte', desc: 'U ontvangt een gedetailleerde offerte voor uw volledige behandeling.' },
-      { title: 'Uw betaalplan', desc: 'We spreken samen de termijnen af, rechtstreeks met de kliniek en zonder bank.' },
-      { title: 'Start van uw behandeling', desc: 'U begint zo snel mogelijk en betaalt beetje bij beetje.' },
-    ],
-    budgetEyebrow: 'Eén offerte',
-    oneQuote: 'Eén offerte',
-    allInOne: 'Uw volledige behandeling',
-    qualityEyebrow: 'Kwaliteit die blijft',
-    chartLow: '‘Low-cost’-oplossingen',
-    chartQuality: 'Kwaliteitsbehandeling',
-    chartCost: 'Totale kosten',
-    chartTime: 'Jaren',
-    faqEyebrow: 'Veelgestelde vragen',
-    faqTitle: 'Vragen over financiering',
-    faqs: [
-      { q: 'Moet ik een lening bij de bank afsluiten?', a: 'Nee. De financiering wordt rechtstreeks met de kliniek geregeld, zonder banken of financiële instellingen. Onze patiëntadviseur stelt samen met u een betaalplan op maat op.' },
-      { q: 'Betaal ik rente?', a: 'Voor de meeste behandelingen bieden we 0% financiering, zonder rente. De voorwaarden van uw plan bevestigen we in de offerte, voordat u begint.' },
-      { q: 'Welke betaalmethoden accepteren jullie?', a: 'U kunt betalen met kaart, contant of via een direct financieringsplan met de kliniek.' },
-      { q: 'Wat kost het eerste bezoek?', a: 'Niets: het eerste bezoek is gratis en vrijblijvend. We beoordelen uw situatie, leggen de mogelijkheden uit en geven u een gedetailleerde offerte. <a href="{contact}">Maak hier een afspraak</a>.' },
-      { q: 'En als mijn behandeling meerdere specialisten nodig heeft?', a: 'Elke specialist stelt een diagnose en plant haar deel; alles wordt opgenomen in één offerte voor de volledige behandeling.' },
-    ],
-    treatEyebrow: 'Behandelingen',
-    treatTitle: 'Financier uw behandeling',
-    treatAccent: 'zonder rente',
-    treatDesc: 'Implantaten, orthodontie, esthetiek… Vraag een vrijblijvende offerte aan en wij stellen een betaalplan op maat voor.',
-  },
-  fr: {
-    title: 'Financement dentaire',
-    accent: 'sans intérêts à Vera',
-    calendarCaption: 'Vous réglez votre traitement en plusieurs fois, directement avec la clinique.',
-    optionsEyebrow: 'Comment payer',
-    optionsTitle: 'Modes de paiement',
-    optionsAccent: 'pensés pour vous',
-    optionsDesc: 'Vous choisissez comment payer. Nous vous expliquons chaque option avec calme, sans petits caractères.',
-    options: [
-      { title: 'Financement direct à 0 %', desc: 'Sans intérêts pour la plupart des traitements, sans passer par une banque ni un organisme de crédit.' },
-      { title: 'Mensualités sur mesure', desc: 'Nous adaptons le plan de paiement à vos possibilités pour que vous commenciez votre traitement au plus vite.' },
-      { title: 'Carte ou espèces', desc: 'Si vous le préférez, vous pouvez aussi régler par carte ou en espèces à la clinique.' },
-    ],
-    stepsLabel: 'Comment ça marche',
-    steps: [
-      { title: 'Première visite gratuite', desc: 'Nous évaluons votre cas et vous expliquons les options de traitement, sans engagement.' },
-      { title: 'Un devis clair', desc: 'Vous recevez un devis détaillé couvrant l’ensemble de votre traitement.' },
-      { title: 'Votre plan de paiement', desc: 'Nous fixons ensemble les mensualités, directement avec la clinique et sans banque.' },
-      { title: 'Début du traitement', desc: 'Vous commencez au plus vite et réglez petit à petit.' },
-    ],
-    budgetEyebrow: 'Un seul devis',
-    oneQuote: 'Un devis unique',
-    allInOne: 'Tout votre traitement',
-    qualityEyebrow: 'Une qualité qui dure',
-    chartLow: 'Solutions « low-cost »',
-    chartQuality: 'Traitement de qualité',
-    chartCost: 'Coût cumulé',
-    chartTime: 'Années',
-    faqEyebrow: 'Questions fréquentes',
-    faqTitle: 'Vos questions sur le financement',
-    faqs: [
-      { q: 'Dois-je demander un prêt à ma banque ?', a: 'Non. Le financement se fait directement avec la clinique, sans banque ni organisme de crédit. Notre conseillère dentaire établit avec vous un plan de paiement sur mesure.' },
-      { q: 'Le financement comporte-t-il des intérêts ?', a: 'Pour la plupart des traitements, nous proposons un financement à 0 %, sans intérêts. Nous vous confirmons les conditions de votre plan dans le devis, avant de commencer.' },
-      { q: 'Quels moyens de paiement acceptez-vous ?', a: 'Vous pouvez payer par carte, en espèces ou grâce à un plan de financement direct avec la clinique.' },
-      { q: 'Combien coûte la première visite ?', a: 'Rien : la première visite est gratuite et sans engagement. Nous évaluons votre cas, vous expliquons les options et vous remettons un devis détaillé. <a href="{contact}">Prenez rendez-vous ici</a>.' },
-      { q: 'Et si mon traitement nécessite plusieurs spécialistes ?', a: 'Chaque spécialiste établit son diagnostic et planifie sa partie, et l’ensemble figure dans un devis unique couvrant tout le traitement.' },
-    ],
-    treatEyebrow: 'Traitements',
-    treatTitle: 'Financez votre traitement',
-    treatAccent: 'sans intérêts',
-    treatDesc: 'Implants, orthodontie, esthétique… Demandez un devis sans engagement et nous vous proposerons un plan de paiement adapté.',
+    treatTitle: 'Ask for a quote',
+    treatAccent: 'for your treatment',
+    treatDesc: 'Implants, orthodontics, cosmetic dentistry… Tell us what you need and, after your first visit, we will give you a detailed written quote.',
   },
 } as const)[lang];
 
-const keywords = t('financiacion.hero.keywords').split('|').map((k) => k.trim());
 const faqs = copy.faqs.map((f) => ({ question: f.q, answer: f.a.replace('{contact}', contactHref) }));
-const optionIcons = ['calendar', 'sliders', 'card'] as const;
+const includeIcons = ['diagnosis', 'phases', 'materials', 'total'] as const;
+const qualityIcons = ['materials', 'lab', 'checkups'] as const;
+const treatmentLabel = (key: TreatmentKey) => t(`nav.treatments.${key}` as const);
 
-// The specialists that usually share one multidisciplinary quote.
-const specialists: TreatmentKey[] = ['implantes', 'periodoncia', 'ortodoncia'];
-
-// Instalment calendar: 12 months, the first ones already paid.
-const PAID = 7;
-const months = Array.from({ length: 12 }, (_, i) => ({
-  n: i + 1,
-  x: 40 + (i % 4) * 72,
-  y: 112 + Math.floor(i / 4) * 54,
-  paid: i < PAID,
-  current: i === PAID,
-}));
-
-// Cumulative cost over ten years (x: years, y: cost). Low-cost work needs redoing.
-const chartX = (year: number) => 44 + year * 33.6;
-const chartY = (cost: number) => 206 - cost * 1.7;
-const steps = (points: [number, number][]) =>
-  points.reduce((d, [year, cost], i) => d + (i === 0 ? `M${chartX(year)} ${chartY(0)}V${chartY(cost)}` : `H${chartX(year)}V${chartY(cost)}`), '') + `H${chartX(10)}`;
-const lowCostPath = steps([[0, 30], [2.2, 52], [4.4, 74], [6.6, 96], [8.6, 112]]);
-const qualityPath = `M${chartX(0)} ${chartY(0)}V${chartY(58)}C${chartX(3)} ${chartY(59)} ${chartX(7)} ${chartY(61)} ${chartX(10)} ${chartY(62)}`;
-
-// Original strings: some are in capitals, one ends with an emoji and one misspells a name.
-// Capitalised strings are shown in sentence case; German keeps its capitalised nouns.
-const DE_CASE: Record<string, string> = {
-  'EINE KOSTSPIELIGE ZAHNBEHANDLUNG IST KEINE TEURE BEHANDLUNG': 'Eine kostspielige Zahnbehandlung ist keine teure Behandlung',
+// Who usually shares one multidisciplinary quote, and for what.
+const specialists: { id: 'alvaro' | 'marta' | 'beatriz'; treatment: TreatmentKey }[] = [
+  { id: 'marta', treatment: 'ortodoncia' },
+  { id: 'alvaro', treatment: 'implantes' },
+  { id: 'beatriz', treatment: 'endodoncia' },
+];
+const webp = (src: string) => {
+  const base = src.replace(/\.jpe?g$/i, '');
+  return [{ src: `${base}-480.webp`, w: 480 }, { src: `${base}.webp`, w: 1000 }];
 };
-const sentence = (s: string) =>
-  s !== s.toUpperCase() ? s : DE_CASE[s] ?? s.toLowerCase().replace(/\p{L}/u, (c) => c.toUpperCase());
-const planTitle = t('financiacion.hero.title').replace(/\s*\p{Extended_Pictographic}/gu, '');
-const allyText = t('financiacion.ally.p1').replace(/Ell[ée]\s*–\s*Louise Warneres/, 'Ellé-Louise Warner');
 
 const url = absoluteUrl(pathFor('pricing', lang));
 const pageSchema = JSON.stringify({
@@ -272,8 +226,8 @@ const pageSchema = JSON.stringify({
   '@type': 'WebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('financiacion.meta.title'),
-  description: t('financiacion.meta.description'),
+  name: copy.metaTitle,
+  description: copy.metaDescription,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: { '@id': `${SITE_URL}/#dentist` },
@@ -281,302 +235,209 @@ const pageSchema = JSON.stringify({
 });
 ---
 
-<Layout title={t('financiacion.meta.title')} description={t('financiacion.meta.description')} lang={lang} schema={pageSchema}>
+<Layout title={copy.metaTitle} description={copy.metaDescription} lang={lang} schema={pageSchema}>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('financiacion.hero.badge')}
+      badge={t('nav.pricing')}
       title={copy.title}
       accent={copy.accent}
-      subtitle={t('appointment.desc.main')}
+      subtitle={copy.subtitle}
       breadcrumbs={[{ label: t('nav.pricing') }]}
-      illustration="pricing"
-      illustrationTitle={t('financiacion.image.alt')}
-      highlights={[t('trust.5'), t('financiacion.quality.card3.title'), t('trust.7')]}
-    />
+      highlights={[...copy.highlights]}
+    >
+      <QuoteSheet slot="visual" heading={copy.sheet.heading} rows={[...copy.sheet.rows]} total={copy.sheet.total} seal={copy.sheet.seal} />
+    </PageHero>
 
-    <!-- Your financial plan -->
+    <!-- First visit -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
-        <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
-          <div class="lg:col-span-6" data-reveal>
-            <p class="eyebrow mb-6">{t('nav.pricing')}</p>
-            <h2 class="text-[2.35rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]">{planTitle}</h2>
-            <p class="mt-8 border-l-2 border-bronze pl-6 text-lg leading-relaxed text-slate-700 md:text-xl">{t('financiacion.hero.p1')}</p>
-            <ul class="mt-9 flex flex-wrap gap-2">
-              {keywords.map((k) => (
-                <li class="rounded-full border border-ink-900/10 bg-sand px-3.5 py-1.5 text-[13px] text-slate-600">{k}</li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- Instalment calendar -->
-          <figure class="relative mx-auto w-full max-w-[520px] lg:col-span-6" data-reveal="right">
-            <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.18)_0%,transparent_70%)] blur-2xl" aria-hidden="true"></div>
-            <svg class="draw relative w-full" viewBox="0 0 380 304" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="cal-head" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#7A5B43" />
-                  <stop offset="1" stop-color="#343A40" />
-                </linearGradient>
-                <linearGradient id="cal-seal" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#D4B08F" />
-                  <stop offset="1" stop-color="#6E5039" />
-                </linearGradient>
-                <clipPath id="cal-card"><rect x="20" y="40" width="320" height="246" rx="26" /></clipPath>
-              </defs>
-              <rect x="26" y="50" width="320" height="246" rx="26" fill="#1D2125" fill-opacity=".08" />
-              <rect x="20" y="40" width="320" height="246" rx="26" fill="#fff" stroke="#1D2125" stroke-opacity=".08" />
-              <g clip-path="url(#cal-card)">
-                <rect x="20" y="40" width="320" height="56" fill="url(#cal-head)" />
-                <rect x="40" y="72" width="200" height="6" rx="3" fill="#fff" fill-opacity=".18" />
-                <rect x="40" y="72" width={(200 * PAID) / 12} height="6" rx="3" fill="#E2C9AD" />
-              </g>
-              {[96, 180, 264].map((x) => (
-                <g>
-                  <rect x={x - 6} y="26" width="12" height="30" rx="6" fill="#343A40" />
-                  <circle cx={x} cy="51" r="2.5" fill="#fff" fill-opacity=".6" />
-                </g>
-              ))}
-              {months.map(({ paid, current, ...m }) => (
-                  <g>
-                    <rect
-                      x={m.x}
-                      y={m.y}
-                      width="62"
-                      height="44"
-                      rx="11"
-                      fill={paid ? '#F3E9DE' : '#FAF8F5'}
-                      stroke={current ? '#88664E' : '#1D2125'}
-                      stroke-opacity={current ? 1 : 0.07}
-                      stroke-width={current ? 1.6 : 1}
-                    />
-                    <text x={m.x + 10} y={m.y + 17} font-family="Inter, sans-serif" font-size="10" font-weight="600" fill={paid ? '#7A5B43' : '#94A3B8'}>{String(m.n).padStart(2, '0')}</text>
-                    {paid && (
-                      <path d={`M${m.x + 33} ${m.y + 27}l5 5 10-11`} stroke="#7A5B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style={`--dd:${0.4 + m.n * 0.12}s`} />
-                    )}
-                    {current && <circle cx={m.x + 46} cy={m.y + 26} r="5" fill="#88664E" class="animate-pulse" />}
-                    {!paid && !current && <circle cx={m.x + 46} cy={m.y + 26} r="5" stroke="#CBD5E1" stroke-dasharray="2 2" />}
-                  </g>
-              ))}
-              <g class="animate-float">
-                <circle cx="330" cy="62" r="44" fill="#1D2125" fill-opacity=".12" transform="translate(4 6)" />
-                <circle cx="330" cy="62" r="44" fill="url(#cal-seal)" />
-                <circle cx="330" cy="62" r="36" stroke="#F3E8DD" stroke-opacity=".7" stroke-dasharray="2 3" />
-                <text x="330" y="72" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600" fill="#fff">0%</text>
-              </g>
-            </svg>
-            <figcaption class="mx-auto mt-4 max-w-sm text-center text-[15px] text-slate-600">
-              <span class="mr-2 inline-block h-2 w-2 rounded-full bg-bronze align-middle" aria-hidden="true"></span>{copy.calendarCaption}
-            </figcaption>
-          </figure>
+        <SectionHeading eyebrow={copy.visitEyebrow} title={copy.visitTitle} accent={copy.visitAccent} description={copy.visitDesc} split />
+        <div class="mt-16">
+          <ProcessSteps steps={copy.steps.map((s) => ({ title: s.title, desc: s.desc }))} />
         </div>
+
+        <aside class="mt-16 flex flex-col gap-5 rounded-[1.75rem] border border-ink-900/[0.07] bg-sand p-6 sm:flex-row sm:items-center md:p-8" data-reveal>
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-accent shadow-[var(--shadow-soft)]">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" /><rect x="15" y="3" width="3" height="3" fill="#88664E" stroke="none" /></svg>
+          </span>
+          <div class="flex-1">
+            <p class="font-display text-2xl text-ink-900">{copy.visitNoteTitle}</p>
+            <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{copy.visitNote}</p>
+          </div>
+          <a href={CLINIC_INFO.phoneHref} class="btn btn-dark tabular shrink-0">{CLINIC_INFO.phone}</a>
+        </aside>
       </div>
     </section>
 
-    <!-- Payment options + how it works -->
+    <!-- What the quote includes -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <GeoFrames seed={44} color="teal" class="pointer-events-none absolute -right-12 top-12 h-[300px] w-auto opacity-[0.08]" />
+      <GeoFrames seed={44} color="bronze" class="pointer-events-none absolute -right-12 top-12 h-[300px] w-auto opacity-[0.1]" />
       <div class="container-k relative">
-        <SectionHeading eyebrow={copy.optionsEyebrow} title={copy.optionsTitle} accent={copy.optionsAccent} description={copy.optionsDesc} split />
+        <SectionHeading eyebrow={copy.includesEyebrow} title={copy.includesTitle} accent={copy.includesAccent} description={copy.includesDesc} split />
 
-        <div class="mt-16 grid gap-5 md:grid-cols-3">
-          {copy.options.map((o, i) => (
-            <article class:list={['group relative overflow-hidden rounded-[2rem] p-8 md:p-9', i === 0 ? 'bg-ink text-white shadow-[var(--shadow-premium)]' : 'surface-card']} data-reveal style={`--d:${i * 0.08}s`}>
-              {i === 0 && <GeoFrames seed={8} depth={4} color="duo" class="pointer-events-none absolute right-5 top-5 h-24 w-auto opacity-40" />}
-              <span class:list={['relative mb-8 flex h-16 w-16 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-champagne ring-1 ring-white/15' : 'bg-champagne-pale text-accent']}>
-                <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {optionIcons[i] === 'calendar' && (
+        <ol class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {copy.includes.map((item, i) => (
+            <li class="surface-card group relative overflow-hidden p-7 md:p-8" data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="font-display absolute right-6 top-5 text-5xl italic leading-none text-bronze/20" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {includeIcons[i] === 'diagnosis' && (
                     <>
-                      <rect x="6" y="9" width="36" height="33" rx="6" />
-                      <path d="M6 18h36M15 5v8M33 5v8" />
-                      <path d="M14 26h.01M21 26h.01M28 26h.01M14 33h.01M21 33h.01" stroke-width="3" />
-                      <path d="m28.5 33.5 2.5 2.5 5-5.5" stroke="#88664E" stroke-width="2.4" />
+                      <rect x="6" y="8" width="30" height="24" rx="3" />
+                      <path d="M14 16c1.5-2 3.5-2 4.5-1s2.5 1 4 0 3.5-1 4 1c.6 2.4-.6 5-1.4 7l-1 3c-.3.8-1.4.8-1.6 0l-1-3.5-1 3.5c-.2.8-1.3.8-1.6 0l-1-3c-.8-2-2-4.6-1.4-7Z" />
+                      <circle cx="35" cy="33" r="6" />
+                      <path d="m39.5 37.5 4 4" />
                     </>
                   )}
-                  {optionIcons[i] === 'sliders' && (
+                  {includeIcons[i] === 'phases' && (
                     <>
-                      <path d="M12 6v36M24 6v36M36 6v36" stroke-opacity=".35" />
-                      <rect x="7" y="25" width="10" height="7" rx="3.5" fill="currentColor" fill-opacity=".15" />
-                      <rect x="19" y="12" width="10" height="7" rx="3.5" fill="#88664E" stroke="#88664E" fill-opacity=".25" />
-                      <rect x="31" y="30" width="10" height="7" rx="3.5" fill="currentColor" fill-opacity=".15" />
+                      <path d="M6 38h10V28h10V18h10V8h6" />
+                      <rect x="13" y="35" width="6" height="6" fill="currentColor" fill-opacity=".2" />
+                      <rect x="23" y="25" width="6" height="6" fill="currentColor" fill-opacity=".2" />
+                      <rect x="33" y="15" width="6" height="6" fill="#88664E" stroke="#88664E" />
                     </>
                   )}
-                  {optionIcons[i] === 'card' && (
+                  {includeIcons[i] === 'materials' && (
                     <>
-                      <rect x="4" y="11" width="32" height="22" rx="4.5" />
-                      <path d="M4 18h32" />
-                      <rect x="9" y="23" width="7" height="5" rx="1.5" />
-                      <circle cx="35" cy="34" r="9" fill="#F3E8DD" stroke="#88664E" />
-                      <path d="M37.6 31a3.6 3.6 0 1 0 0 6M31.5 33.2h4.2M31.5 35.4h4.2" stroke="#88664E" stroke-width="1.6" />
+                      <path d="M12 14c0-4 3-6 6-6 2.5 0 3.5 1.2 6 1.2S28.5 8 31 8c3 0 6 2 6 6 0 4-1.2 6.4-2 9.6H13.9C13.1 20.4 12 18 12 14Z" />
+                      <path d="M14 28h20M16 33h16M19 38h10" />
+                      <rect x="22" y="41" width="4" height="4" fill="#88664E" stroke="none" />
+                    </>
+                  )}
+                  {includeIcons[i] === 'total' && (
+                    <>
+                      <path d="M10 5h22l6 6v32H10Z" />
+                      <path d="M32 5v6h6" />
+                      <path d="M16 17h16M16 23h16M16 29h8" />
+                      <path d="M16 36h16" stroke-width="3" stroke="#88664E" />
                     </>
                   )}
                 </svg>
               </span>
-              <h3 class:list={['relative font-sans text-xl font-semibold tracking-tight', i === 0 ? 'text-white' : 'text-ink-900']}>{o.title}</h3>
-              <p class:list={['relative mt-3 text-[15px] leading-relaxed', i === 0 ? 'text-white/70' : 'text-slate-600']}>{o.desc}</p>
-            </article>
+              <h3 class="font-sans text-xl font-semibold tracking-tight text-ink-900">{item.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{item.desc}</p>
+            </li>
           ))}
-        </div>
-
-        <div class="mt-24 border-t border-ink-900/[0.08] pt-16">
-          <p class="eyebrow mb-12" data-reveal>{copy.stepsLabel}</p>
-          <ProcessSteps steps={copy.steps.map((s) => ({ title: s.title, desc: s.desc }))} />
-        </div>
+        </ol>
       </div>
     </section>
 
-    <!-- Multidisciplinary quote + financial advisor -->
+    <!-- Several specialists, one quote -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
       <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
       <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <Particles count={12} seed={21} />
-        <svg class="absolute inset-0 h-full w-full opacity-[0.06]"><defs><pattern id="fin-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#fin-grid)" /></svg>
+        <GeoFrames seed={135} color="duo" class="absolute -left-8 bottom-24 hidden h-[220px] w-auto opacity-20 lg:block" />
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
-        <div class="grid gap-16 lg:grid-cols-12 lg:gap-20">
-          <div class="lg:col-span-6">
-            <SectionHeading eyebrow={copy.budgetEyebrow} title={t('financiacion.multidisciplinary.title')} description={t('financiacion.multidisciplinary.p1')} tone="dark" />
-
-            <!-- Several specialists → one quote (stacked on phones, side by side from sm) -->
-            <div class="relative mt-12 flex flex-col items-stretch sm:grid sm:grid-cols-[minmax(0,1fr)_4.5rem_minmax(0,0.9fr)] sm:items-center" data-reveal style="--d:.1s">
-              <ul class="grid gap-2 sm:gap-3">
-                {specialists.map((key) => (
-                  <li>
-                    <a href={pathFor(key, lang)} class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 pr-3 transition-colors hover:border-champagne/50 hover:bg-white/10">
-                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10 text-champagne" style="--icon-accent:#D4B08F"><TreatmentIcon name={key} size={22} /></span>
-                      <span class="min-w-0 text-sm font-semibold leading-tight text-white/90 [overflow-wrap:anywhere]">{t(`nav.treatments.${key}` as any)}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <svg class="draw mx-auto my-1 h-12 w-6 sm:hidden" viewBox="0 0 24 48" fill="none" aria-hidden="true">
-                <path d="M12 2v40" stroke="#C9A27E" stroke-opacity=".75" stroke-width="1.4" stroke-dasharray="1" pathLength="1" />
-                <path d="m6 36 6 7 6-7" stroke="#88664E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.8s" />
-              </svg>
-              <svg class="draw hidden h-full w-full sm:block" viewBox="0 0 80 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                {[30, 90, 150].map((y, i) => (
-                  <path d={`M0 ${y}C40 ${y} 40 90 80 90`} stroke={i === 1 ? '#88664E' : '#C9A27E'} stroke-opacity=".75" stroke-width="1.4" vector-effect="non-scaling-stroke" pathLength="1" style={`--dd:${0.3 + i * 0.15}s`} />
-                ))}
-              </svg>
-              <div class="relative mx-auto w-full max-w-[18rem] rounded-2xl bg-white p-5 text-ink-900 shadow-2xl sm:max-w-none">
-                <span class="absolute -right-3 -top-3 flex h-11 w-11 items-center justify-center rounded-full bg-bronze-deep text-[13px] font-bold text-white shadow-[var(--shadow-bronze)]">0%</span>
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7A5B43" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>
-                <p class="font-display mt-3 text-lg leading-tight [overflow-wrap:anywhere]">{copy.oneQuote}</p>
-                <p class="mt-1 text-[12px] leading-snug text-slate-500">{copy.allInOne}</p>
-                <div class="mt-3 space-y-1.5" aria-hidden="true">
-                  <span class="block h-1.5 w-full rounded-full bg-champagne-pale"></span>
-                  <span class="block h-1.5 w-4/5 rounded-full bg-champagne-pale"></span>
-                  <span class="block h-1.5 w-3/5 rounded-full bg-bronze-pale"></span>
-                </div>
-              </div>
-            </div>
+        <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
+          <div class="lg:col-span-5">
+            <SectionHeading eyebrow={copy.teamEyebrow} title={copy.teamTitle} accent={copy.teamAccent} description={copy.teamDesc} tone="dark" />
+            <a href={pathFor('team', lang)} class="link-u mt-8 inline-block text-sm font-semibold text-champagne-soft" data-reveal style="--d:.15s">{copy.teamLink} →</a>
           </div>
 
-          <!-- Advisor -->
-          <div class="lg:col-span-6" data-reveal="right">
-            <div class="relative rounded-[2rem] border border-white/10 bg-white/[0.05] p-8 backdrop-blur-xl md:p-10">
-              <div class="flex flex-col gap-6 sm:flex-row sm:items-end">
-                <div class="relative w-40 shrink-0">
-                  <span class="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.5rem] bg-gradient-to-br from-champagne/50 to-bronze/50" aria-hidden="true"></span>
-                  <img
-                    src="/precio-financiacion/precio-financiacion-dental-vera-almeria.jpg"
-                    alt={`Ellé-Louise Warner – ${t('role.advisor')} · ${t('financiacion.image.alt')}`}
-                    width="577"
-                    height="456"
-                    class="relative aspect-[4/5] w-full rounded-[1.5rem] object-cover object-[60%_center]"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div>
-                  <p class="eyebrow eyebrow-light">{t('role.advisor')}</p>
-                  <h3 class="mt-3 text-3xl text-white md:text-4xl">{t('financiacion.ally.title')}</h3>
-                  <p class="mt-2 font-semibold text-white/85">Ellé-Louise Warner</p>
+          <!-- Specialists → one quote (stacked on phones, side by side from sm) -->
+          <div class="lg:col-span-7" data-reveal style="--d:.1s">
+            <div class="relative flex flex-col items-stretch sm:grid sm:grid-cols-[minmax(0,1fr)_5rem_minmax(0,0.85fr)] sm:items-center">
+              <ul class="grid gap-3">
+                {specialists.map((s) => {
+                  const m = member(s.id);
+                  return (
+                    <li>
+                      <a href={pathFor(s.treatment, lang)} class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 pr-4 transition-colors hover:border-champagne/50 hover:bg-white/10">
+                        <span class="relative h-14 w-14 shrink-0">
+                          <Picture src={m.image} alt="" width={1000} height={1000} sizes="56px" webp={webp(m.image)} class="h-14 w-14 rounded-xl object-cover object-[50%_25%]" />
+                          <span class="absolute -bottom-1.5 -right-1.5 flex h-7 w-7 items-center justify-center rounded-lg bg-ink-800 text-champagne ring-1 ring-white/15" style="--icon-accent:#D4B08F"><TreatmentIcon name={s.treatment} size={18} /></span>
+                        </span>
+                        <span class="min-w-0">
+                          <span class="block text-[15px] font-semibold leading-tight text-white">{lang === 'en' ? m.name.replace(/^Dra?\.\s*/, 'Dr ') : m.name}</span>
+                          <span class="mt-1 block text-[13px] leading-tight text-white/60 [overflow-wrap:anywhere]">{treatmentLabel(s.treatment)}</span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <svg class="draw mx-auto my-2 h-12 w-6 sm:hidden" viewBox="0 0 24 48" fill="none" aria-hidden="true">
+                <path d="M12 2v40" stroke="#C9A27E" stroke-opacity=".75" stroke-width="1.4" pathLength="1" />
+                <path d="m6 36 6 7 6-7" stroke="#C9A27E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.8s" />
+              </svg>
+              <svg class="draw hidden h-full w-full sm:block" viewBox="0 0 80 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                {[40, 120, 200].map((y, i) => (
+                  <path d={`M0 ${y}H34V120H80`} stroke={i === 1 ? '#C9A27E' : '#8A9196'} stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="miter" pathLength="1" style={`--dd:${0.3 + i * 0.15}s`} />
+                ))}
+              </svg>
+
+              <div class="relative mx-auto w-full max-w-[19rem] sm:max-w-none">
+                <span class="absolute -bottom-3 -right-3 h-[70%] w-[70%] border-[3px] border-steel/70" aria-hidden="true"></span>
+                <div class="relative bg-white p-6 text-ink-900 shadow-2xl">
+                  <span class="absolute -left-1.5 -top-1.5 h-3 w-3 bg-bronze" aria-hidden="true"></span>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A5B43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>
+                  <p class="font-display mt-3 text-2xl leading-tight [overflow-wrap:anywhere]">{copy.oneQuote}</p>
+                  <p class="mt-1.5 text-[13px] leading-snug text-slate-500">{copy.allInOne}</p>
+                  <div class="mt-4 space-y-1.5" aria-hidden="true">
+                    <span class="block h-1.5 w-full rounded-full bg-champagne-pale"></span>
+                    <span class="block h-1.5 w-4/5 rounded-full bg-champagne-pale"></span>
+                    <span class="block h-1.5 w-3/5 rounded-full bg-bronze-pale"></span>
+                  </div>
                 </div>
               </div>
-              <p class="mt-8 leading-relaxed text-white/70">{allyText}</p>
-              <figure class="mt-8 border-t border-white/10 pt-8">
-                <svg class="h-6 w-8 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-                <blockquote class="font-display mt-4 text-2xl italic leading-snug text-white md:text-[1.75rem]">{t('financiacion.quote')}</blockquote>
-              </figure>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Quality is an investment -->
+    <!-- Quality that lasts -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-          <div class="lg:col-span-6" data-reveal>
-            <p class="eyebrow mb-6">{copy.qualityEyebrow}</p>
-            <h2 class="text-[2.35rem] leading-[1.06] sm:text-5xl lg:text-[3.4rem]">{sentence(t('financiacion.quality.title'))}</h2>
-            <p class="mt-8 text-lg leading-relaxed text-slate-600">{t('financiacion.quality.p1')}</p>
-            <p class="mt-5 text-lg leading-relaxed text-slate-600">{t('financiacion.quality.p2')}</p>
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.qualityEyebrow} title={copy.qualityTitle} accent={copy.qualityAccent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600" data-reveal style="--d:.1s">
+              <p>{copy.qualityP1}</p>
+              <p>{copy.qualityP2}</p>
+            </div>
           </div>
-
-          <figure class="rounded-[2rem] bg-sand p-6 ring-1 ring-ink-900/5 md:p-9 lg:col-span-6" data-reveal="right">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{copy.chartCost} (€)</p>
-            <svg class="draw mt-3 w-full" viewBox="0 0 400 230" fill="none" aria-hidden="true">
-              {[0, 40, 80, 120].map((c) => (
-                <path d={`M${chartX(0)} ${chartY(c)}H${chartX(10)}`} stroke="#1D2125" stroke-opacity=".07" stroke-dasharray="3 4" />
-              ))}
-              <path d={`M${chartX(0)} ${chartY(0)}H${chartX(10)}`} stroke="#1D2125" stroke-opacity=".25" />
-              {[0, 2, 4, 6, 8, 10].map((y) => (
-                <text x={chartX(y)} y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#64748B">{y}</text>
-              ))}
-              <path d={`${qualityPath}V${chartY(0)}H${chartX(0)}Z`} fill="#C9A27E" fill-opacity=".08" />
-              <path d={lowCostPath} stroke="#88664E" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="1" pathLength="1" style="--dd:.3s" />
-              <path d={qualityPath} stroke="#7A5B43" stroke-width="3" stroke-linecap="round" pathLength="1" style="--dd:.5s" />
-              {[2.2, 4.4, 6.6, 8.6].map((y, i) => (
-                <circle cx={chartX(y)} cy={chartY([52, 74, 96, 112][i])} r="4" fill="#fff" stroke="#88664E" stroke-width="2" />
-              ))}
-              <circle cx={chartX(10)} cy={chartY(62)} r="6" fill="#7A5B43" stroke="#fff" stroke-width="2.5" />
-              <circle cx={chartX(10)} cy={chartY(112)} r="6" fill="#88664E" stroke="#fff" stroke-width="2.5" />
-            </svg>
-            <figcaption class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-ink-900">
-              <span class="inline-flex items-center gap-2"><span class="h-[3px] w-6 rounded-full bg-accent"></span>{copy.chartQuality}</span>
-              <span class="inline-flex items-center gap-2"><span class="h-[3px] w-6 rounded-full bg-bronze"></span>{copy.chartLow}</span>
-              <span class="ml-auto text-[12px] uppercase tracking-[0.14em] text-slate-500">{copy.chartTime} →</span>
-            </figcaption>
-          </figure>
+          <div class="lg:col-span-6">
+            <ImplantLayers labels={copy.implantLabels} />
+          </div>
         </div>
 
         <div class="mt-16 grid gap-5 md:grid-cols-3">
-          {[
-            { title: t('financiacion.quality.card1.title'), desc: t('financiacion.quality.card1.desc'), icon: 'lasting' },
-            { title: t('financiacion.quality.card2.title'), desc: t('financiacion.quality.p3'), icon: 'health' },
-            { title: t('financiacion.quality.card3.title'), desc: t('financiacion.quality.card3.desc'), icon: 'nobank' },
-          ].map((card, i) => (
+          {copy.qualityCards.map((card, i) => (
             <div class="surface-card group p-8" data-reveal style={`--d:${i * 0.08}s`}>
               <span class:list={['mb-6 flex h-14 w-14 items-center justify-center rounded-2xl transition-colors duration-500', i === 1 ? 'bg-bronze-pale text-bronze-deep group-hover:bg-bronze-deep group-hover:text-white' : 'bg-champagne-pale text-accent group-hover:bg-accent group-hover:text-white']}>
                 <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {card.icon === 'lasting' && (
+                  {qualityIcons[i] === 'materials' && (
                     <>
-                      <path d="M24 24c-4.5-6-8-9-12-9a9 9 0 0 0 0 18c4 0 7.5-3 12-9Zm0 0c4.5 6 8 9 12 9a9 9 0 0 0 0-18c-4 0-7.5 3-12 9Z" />
-                      <circle cx="12" cy="24" r="2.2" fill="currentColor" stroke="none" />
+                      <path d="M24 5 40 14v20L24 43 8 34V14Z" />
+                      <path d="M8 14l16 9 16-9M24 23v20" />
+                      <rect x="21.5" y="20.5" width="5" height="5" fill="#88664E" stroke="none" />
                     </>
                   )}
-                  {card.icon === 'health' && (
+                  {qualityIcons[i] === 'lab' && (
                     <>
-                      <path d="M24 41S6 30.5 6 18.5A9.5 9.5 0 0 1 24 13a9.5 9.5 0 0 1 18 5.5C42 30.5 24 41 24 41Z" />
-                      <path d="M11 24h7l3-6 4 11 3-5h9" />
+                      <path d="M18 5h12M20 5v12L9 37a4 4 0 0 0 3.5 6h23a4 4 0 0 0 3.5-6L28 17V5" />
+                      <path d="M13 30h22" />
+                      <rect x="22" y="34" width="4" height="4" fill="currentColor" stroke="none" />
                     </>
                   )}
-                  {card.icon === 'nobank' && (
+                  {qualityIcons[i] === 'checkups' && (
                     <>
-                      <path d="M6 18 24 8l18 10H6ZM10 22v12M18 22v12M30 22v12M38 22v12M5 38h38" stroke-opacity=".7" />
-                      <path d="M8 42 40 10" stroke-width="2.6" />
+                      <rect x="6" y="9" width="36" height="33" rx="5" />
+                      <path d="M6 18h36M15 5v8M33 5v8" />
+                      <path d="m17 30 5 5 10-11" stroke="#88664E" stroke-width="2.4" />
                     </>
                   )}
                 </svg>
               </span>
-              <h3 class="font-sans text-xl font-semibold tracking-tight">{card.title}</h3>
+              <h3 class="font-sans text-xl font-semibold tracking-tight text-ink-900">{card.title}</h3>
               <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{card.desc}</p>
             </div>
           ))}
@@ -584,21 +445,65 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <FaqSection eyebrow={copy.faqEyebrow} title={copy.faqTitle} faqs={faqs} />
+    <!-- Paying in instalments -->
+    <section class="relative bg-white pb-20 md:pb-28">
+      <div class="container-k">
+        <div class="relative isolate overflow-hidden rounded-[2.25rem] bg-bronze-pale px-7 py-12 ring-1 ring-bronze/15 md:px-14 md:py-16" data-reveal="scale">
+          <GeoFrames seed={52} color="bronze" draw class="pointer-events-none absolute -right-6 -top-6 -z-10 h-[220px] w-auto opacity-30" />
+          <div class="grid items-center gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p class="eyebrow mb-5">{copy.payEyebrow}</p>
+              <h2 class="text-[2.35rem] leading-[1.06] text-ink-900 sm:text-5xl">
+                {copy.payTitle}
+                <span class="accent-italic block">{copy.payAccent}</span>
+              </h2>
+              <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">{copy.payP1}</p>
+              <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-600">{copy.payP2}</p>
+            </div>
 
-    <!-- Treatments you can finance -->
+            <div class="lg:col-span-5">
+              <!-- Calendar with the payment spread over several months: no figures -->
+              <svg class="draw mx-auto w-full max-w-[320px]" viewBox="0 0 320 210" fill="none" aria-hidden="true">
+                <rect x="10" y="22" width="300" height="180" rx="20" fill="#FFFFFF" stroke="#88664E" stroke-opacity=".2" />
+                <path d="M10 64H310" stroke="#88664E" stroke-opacity=".2" pathLength="1" />
+                {[80, 160, 240].map((x) => <rect x={x - 5} y="10" width="10" height="26" rx="5" fill="#575E63" />)}
+                {Array.from({ length: 8 }, (_, i) => ({ x: 30 + (i % 4) * 70, y: 84 + Math.floor(i / 4) * 56, done: i < 3, now: i === 3 })).map((c, i) => (
+                  <g>
+                    <rect x={c.x} y={c.y} width="56" height="42" rx="9" fill={c.done ? '#F3E8DD' : '#FAF8F5'} stroke={c.now ? '#88664E' : '#1D2125'} stroke-opacity={c.now ? 1 : 0.08} stroke-width={c.now ? 1.6 : 1} />
+                    {c.done && <path d={`M${c.x + 18} ${c.y + 21}l6 6 12-12`} stroke="#7A5B43" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style={`--dd:${0.4 + i * 0.2}s`} />}
+                    {c.now && <rect x={c.x + 23} y={c.y + 16} width="10" height="10" fill="#88664E" class="animate-pulse" />}
+                    {!c.done && !c.now && <rect x={c.x + 24} y={c.y + 17} width="8" height="8" stroke="#CBD5E1" stroke-dasharray="2 2" />}
+                  </g>
+                ))}
+              </svg>
+              <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <a href={CLINIC_INFO.phoneHref} class="btn btn-bronze shine-effect tabular">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" /></svg>
+                  {copy.payCall}
+                </a>
+                <a href="#appointment" class="btn btn-outline">{t('nav.appointment')}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <FaqSection eyebrow={copy.faqEyebrow} title={copy.faqTitle} accent={copy.faqAccent} faqs={faqs} />
+
+    <!-- Treatments -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
         <SectionHeading eyebrow={copy.treatEyebrow} title={copy.treatTitle} accent={copy.treatAccent} description={copy.treatDesc} split />
-        <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TREATMENTS.map((tr, i) => (
-            <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
-              <a href={pathFor(tr.key, lang)} class="group glow-border flex items-center gap-5 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-5 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)]">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white" style="--icon-accent:#88664E">
-                  <TreatmentIcon name={tr.key} size={30} />
+            <li data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+              <a href={pathFor(tr.key, lang)} class="group glow-border flex items-center gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-4 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)]">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white" style="--icon-accent:#88664E">
+                  <TreatmentIcon name={tr.key} size={28} />
                 </span>
-                <span class="flex-1 text-lg font-semibold tracking-tight text-ink-900">{t(tr.label as any)}</span>
-                <svg class="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                <span class="flex-1 text-[16px] font-semibold leading-tight tracking-tight text-ink-900">{treatmentLabel(tr.key)}</span>
+                <svg class="shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>
             </li>
           ))}

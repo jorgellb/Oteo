@@ -18,6 +18,19 @@
   --color-primary: #1d2125;
   --color-primary-light: #343a40;
 
+  /* Neutral greys for body copy, tuned to the logo's slate (Tailwind's own
+     slate leans blue and clashes with the bronze). */
+  --color-slate-50: #f6f7f7;
+  --color-slate-100: #eceeef;
+  --color-slate-200: #dcdfe1;
+  --color-slate-300: #c3c7ca;
+  --color-slate-400: #9ba1a6;
+  --color-slate-500: #6e757b;
+  --color-slate-600: #545b61;
+  --color-slate-700: #41474c;
+  --color-slate-800: #2d3236;
+  --color-slate-900: #1f2326;
+
   /* Logo slate grey, for secondary marks and the monogram "D". */
   --color-slate-logo: #575e63;
   --color-steel: #b9bdc1;

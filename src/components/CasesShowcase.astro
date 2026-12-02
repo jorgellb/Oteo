@@ -1,0 +1,153 @@
+---
+/**
+ * Home showcase of real before/after cases. A list of cases works as tabs;
+ * the selected one shows its first same-framing comparison in a large slider.
+ * Without JavaScript, every case stays visible one after another.
+ */
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor } from '../i18n/routes';
+import { CASES } from '../data/cases';
+import SectionHeading from './ui/SectionHeading.astro';
+import BeforeAfter from './cases/BeforeAfter.astro';
+import TreatmentIcon from './svg/TreatmentIcon.astro';
+import GeoFrames from './svg/GeoFrames.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Cases with at least one comparison taken with the same framing.
+const items = CASES.map((c) => ({ c, cmp: c.comparisons.find((x) => x.aligned) }))
+  .filter((x) => x.cmp)
+  .slice(0, 5);
+
+const note = {
+  es: 'Fotografías de pacientes de la clínica. Cada caso es único y los resultados varían de una persona a otra.',
+  en: 'Photographs of the clinic’s own patients. Every case is different and results vary from person to person.',
+}[lang];
+---
+
+<section class="section-y relative overflow-hidden bg-white" aria-labelledby="cases-title">
+  <GeoFrames seed={88} color="duo" depth={3} class="pointer-events-none absolute -right-14 top-20 h-[260px] w-auto opacity-[0.12]" />
+
+  <div class="container-k relative">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-5">
+        <SectionHeading eyebrow={t('cases.eyebrow')} title={t('cases.title')} accent={t('cases.accent')} description={t('cases.desc')} />
+
+        <div class="cases-tabs mt-10 space-y-2" role="tablist" aria-label={t('cases.eyebrow')} data-reveal style="--d:.1s">
+          {items.map(({ c }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`case-tab-${c.id}`}
+              aria-controls={`case-panel-${c.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class="case-tab group flex w-full items-center gap-4 rounded-xl border border-transparent p-3.5 text-left transition-all duration-300"
+            >
+              <span class="case-tab-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sand text-accent transition-colors duration-300">
+                <TreatmentIcon name={c.treatment} size={26} strokeWidth={1.7} />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-sans text-[15.5px] font-semibold leading-tight text-ink-900">{c.title[lang]}</span>
+                <span class="case-tab-sum mt-1 block text-[13px] leading-snug text-slate-500">{c.summary[lang]}</span>
+              </span>
+              <span class="case-tab-num font-display text-lg italic text-bronze/60">{String(i + 1).padStart(2, '0')}</span>
+            </button>
+          ))}
+        </div>
+
+        <a href={pathFor('cases', lang)} class="btn btn-dark mt-8" data-reveal style="--d:.15s">
+          {t('cases.cta')}
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal="scale" style="--d:.1s">
+        <div class="relative lg:sticky lg:top-28">
+          {items.map(({ c, cmp }, i) => (
+            <div
+              class="case-panel relative"
+              role="tabpanel"
+              id={`case-panel-${c.id}`}
+              aria-labelledby={`case-tab-${c.id}`}
+              data-case-panel
+              data-first={i === 0 ? '' : undefined}
+            >
+              <div class="relative">
+                <!-- Monogram frames behind the slider -->
+                <span class="pointer-events-none absolute -left-4 -top-4 h-[55%] w-[60%] border-[6px] border-bronze" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute -bottom-4 -right-4 h-[50%] w-[55%] border-[6px] border-slate-logo" aria-hidden="true"></span>
+                <BeforeAfter before={cmp!.before} after={cmp!.after} label={`${t('cases.compare.label')}: ${c.title[lang]}`} sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw" />
+              </div>
+              <div class="mt-8 flex flex-wrap items-center justify-between gap-3 px-1">
+                <p class="flex flex-wrap gap-2">
+                  {c.tags[lang].map((tag) => <span class="rounded-md bg-sand px-2.5 py-1 text-[12px] font-semibold text-accent">{tag}</span>)}
+                </p>
+                <a href={`${pathFor('cases', lang)}#${c.id}`} class="link-u text-sm font-semibold text-accent">{c.title[lang]} →</a>
+              </div>
+            </div>
+          ))}
+          <p class="mt-6 px-1 text-[12.5px] leading-relaxed text-slate-500">{note}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .case-tab:hover { background: var(--color-sand); }
+  .case-tab[aria-selected='true'] {
+    background: #fff;
+    border-color: rgba(29, 33, 37, 0.08);
+    box-shadow: var(--shadow-card);
+  }
+  .case-tab[aria-selected='true'] .case-tab-icon { background: var(--color-accent); color: #fff; --icon-accent: #e2c9ad; }
+  .case-tab[aria-selected='true'] .case-tab-num { color: var(--color-bronze); }
+  .case-tab:not([aria-selected='true']) .case-tab-sum { display: none; }
+  @media (min-width: 1024px) {
+    .case-tab:not([aria-selected='true']) .case-tab-sum { display: block; opacity: 0.75; }
+  }
+  /* Panels: all visible without JS; once enhanced only the selected one shows. */
+  .cases-enhanced .case-panel:not(.is-active) { display: none; }
+  .cases-enhanced .case-panel.is-active { animation: case-in 0.6s var(--ease-out-expo); }
+  .case-panel + .case-panel { margin-top: 2rem; }
+  .cases-enhanced .case-panel + .case-panel { margin-top: 0; }
+  @keyframes case-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cases-enhanced .case-panel.is-active { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[aria-labelledby="cases-title"]').forEach((section) => {
+    const tabs = [...section.querySelectorAll<HTMLButtonElement>('.case-tab')];
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-case-panel]')];
+    if (!tabs.length) return;
+    section.classList.add('cases-enhanced');
+
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i]?.classList.toggle('is-active', on);
+        if (on && focus) tab.focus();
+      });
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        select((keys[e.key] + tabs.length) % tabs.length, true);
+      });
+    });
+    select(0);
+  });
+</script>

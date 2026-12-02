@@ -14,7 +14,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<section class="section-y relative overflow-hidden bg-white">
+<section class="section-y relative overflow-hidden bg-sand">
   <div class="container-k">
     <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
       <SectionHeading eyebrow={t('team.factor')} title={t('team.title')} />
@@ -26,7 +26,7 @@ const t = useTranslations(lang);
         <li data-reveal style={`--d:${i * 0.08}s`}>
           <article class="team-card group relative" tabindex="0">
             <div class="team-frame relative">
-              <div class="relative overflow-hidden bg-sand [border-radius:0.4rem]">
+              <div class="relative overflow-hidden bg-white [border-radius:0.4rem]">
                 <Picture
                   src={m.image}
                   webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }, { src: m.image.replace('.jpg', '.webp'), w: 1000 }]}

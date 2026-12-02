@@ -1,0 +1,359 @@
+---
+/**
+ * Before/after comparison of two photos of the same case.
+ *
+ * - `slider` (default): the "after" photo sits underneath and the "before"
+ *   photo is revealed up to a draggable divider. Drag it with the mouse or a
+ *   finger, click anywhere to jump, or focus the handle (`role="slider"`) and
+ *   use the arrow keys, Page Up/Down, Home and End. When it first scrolls into
+ *   view it gives a short "invitation" nudge (skipped with reduced motion or
+ *   once the visitor has touched it).
+ * - `split`: both photos side by side, for pairs that were not taken with the
+ *   same framing (a slider would only confuse).
+ *
+ * No dependencies; the script initialises every `[data-ba]` on the page once.
+ */
+import Picture from '../ui/Picture.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import type { CaseImage } from '../../data/cases';
+
+interface Props {
+  before: CaseImage;
+  after: CaseImage;
+  mode?: 'slider' | 'split';
+  /** Initial divider position, 0–100 (share of the "before" photo shown). */
+  start?: number;
+  /** Nudge the divider when it first scrolls into view. */
+  invite?: boolean;
+  /** Accessible name of the slider (defaults to the shared "compare" label). */
+  label?: string;
+  loading?: 'lazy' | 'eager';
+  sizes?: string;
+  class?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const {
+  before,
+  after,
+  mode = 'slider',
+  start = 50,
+  invite = true,
+  label = t('cases.compare.label'),
+  loading = 'lazy',
+  sizes = '(min-width: 1280px) 720px, (min-width: 1024px) 58vw, 100vw',
+  class: className = '',
+} = Astro.props;
+
+const pos = Math.max(0, Math.min(100, Math.round(start)));
+const beforeLabel = t('cases.before');
+const afterLabel = t('cases.after');
+const percent = (n: number) => (n / 100).toLocaleString(lang === 'en' ? 'en-GB' : 'es-ES', { style: 'percent' });
+const valueText = `${beforeLabel} ${percent(pos)} · ${afterLabel} ${percent(100 - pos)}`;
+const ratio = `${after.width} / ${after.height}`;
+---
+
+{mode === 'split' ? (
+  <div class:list={['ba-split grid gap-2 sm:grid-cols-2', className]}>
+    {[{ img: before, tag: beforeLabel, key: 'before' }, { img: after, tag: afterLabel, key: 'after' }].map((p) => (
+      <figure class="relative isolate overflow-hidden rounded-[1.5rem] bg-ink-900" style={`aspect-ratio:${ratio}`}>
+        <Picture src={p.img.src} webp={p.img.webp} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" alt={p.img.alt[lang]} width={p.img.width} height={p.img.height} loading={loading} class="h-full w-full object-cover" />
+        <figcaption class:list={['ba-tag', p.key === 'before' ? 'left-3 md:left-4' : 'right-3 md:right-4 ba-tag--after']}>{p.tag}</figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <div
+    class:list={['ba relative isolate overflow-hidden rounded-[1.75rem] bg-ink-900 shadow-[var(--shadow-elevated)]', className]}
+    style={`--p:${pos};aspect-ratio:${ratio}`}
+    data-ba
+    data-invite={invite ? '' : undefined}
+    data-before={beforeLabel}
+    data-after={afterLabel}
+    data-lang={lang === 'en' ? 'en-GB' : 'es-ES'}
+  >
+    <div class="ba-layer">
+      <Picture src={after.src} webp={after.webp} sizes={sizes} alt={after.alt[lang]} width={after.width} height={after.height} loading={loading} fetchpriority={loading === 'eager' ? 'high' : undefined} class="h-full w-full object-cover" />
+    </div>
+    <div class="ba-layer ba-before">
+      <Picture src={before.src} webp={before.webp} sizes={sizes} alt={before.alt[lang]} width={before.width} height={before.height} loading={loading} class="h-full w-full object-cover" />
+    </div>
+
+    <span class="ba-tag ba-tag-before left-3 md:left-4" aria-hidden="true">{beforeLabel}</span>
+    <span class="ba-tag ba-tag-after ba-tag--after right-3 md:right-4" aria-hidden="true">{afterLabel}</span>
+
+    <div
+      class="ba-handle"
+      role="slider"
+      tabindex="0"
+      aria-label={label}
+      aria-orientation="horizontal"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow={pos}
+      aria-valuetext={valueText}
+    >
+      <span class="ba-line" aria-hidden="true"></span>
+      <span class="ba-knob" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6" /></svg>
+      </span>
+    </div>
+
+    <span class="ba-hint" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M3 12h18" /></svg>
+      {t('cases.drag')}
+    </span>
+  </div>
+)}
+
+<style is:global>
+  .ba {
+    --pos: calc(var(--p) * 1%);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+  }
+  .ba-layer {
+    position: absolute;
+    inset: 0;
+  }
+  .ba-layer img,
+  .ba-split img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .ba-before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ba-tag {
+    position: absolute;
+    top: 0.75rem;
+    z-index: 2;
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    background: rgba(18, 21, 24, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .ba-tag--after {
+    color: var(--color-ink-900);
+    background: rgba(255, 255, 255, 0.86);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  @media (min-width: 768px) {
+    .ba-tag { top: 1rem; }
+  }
+  .ba-tag-before { opacity: clamp(0, calc((var(--p) - 12) / 10), 1); }
+  .ba-tag-after { opacity: clamp(0, calc((88 - var(--p)) / 10), 1); }
+
+  .ba-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    z-index: 3;
+    width: 48px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    cursor: ew-resize;
+  }
+  .ba-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 14%, #fff 86%, rgba(255, 255, 255, 0) 100%);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+  }
+  .ba-knob {
+    position: relative;
+    display: flex;
+    height: 52px;
+    width: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-accent);
+    box-shadow: 0 10px 30px -6px rgba(18, 21, 24, 0.55), 0 0 0 6px rgba(255, 255, 255, 0.22);
+    transition: transform 0.4s var(--ease-spring), box-shadow 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+  }
+  .ba-knob::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    animation: ba-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .ba.is-touched .ba-knob::after { animation: none; opacity: 0; }
+  .ba:hover .ba-knob,
+  .ba.is-dragging .ba-knob { transform: scale(1.08); }
+  .ba.is-dragging .ba-knob { background: var(--color-accent); color: #fff; }
+  .ba-handle:focus-visible .ba-knob {
+    box-shadow: 0 10px 30px -6px rgba(18, 21, 24, 0.55), 0 0 0 4px var(--color-champagne), 0 0 0 7px rgba(255, 255, 255, 0.9);
+  }
+  .ba-hint {
+    position: absolute;
+    bottom: 0.85rem;
+    left: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border-radius: 999px;
+    padding: 0.45rem 0.9rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(18, 21, 24, 0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.5s ease, transform 0.5s var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .ba.is-touched .ba-hint {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  @keyframes ba-ring {
+    0% { transform: scale(0.9); opacity: 0.9; }
+    80%, 100% { transform: scale(1.45); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ba-knob::after { animation: none; opacity: 0; }
+    .ba-knob { transition: none; }
+  }
+</style>
+
+<script>
+  const clamp = (n: number) => Math.min(100, Math.max(0, n));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const setup = (root: HTMLElement) => {
+    root.dataset.baReady = '';
+    const handle = root.querySelector<HTMLElement>('[role="slider"]');
+    if (!handle) return;
+
+    const locale = root.dataset.lang || document.documentElement.lang || 'es-ES';
+    const fmt = (n: number) => (n / 100).toLocaleString(locale, { style: 'percent' });
+    let pos = parseFloat(getComputedStyle(root).getPropertyValue('--p')) || 50;
+    let animation = 0;
+
+    const render = (value: number) => {
+      pos = clamp(value);
+      root.style.setProperty('--p', pos.toFixed(2));
+      const n = Math.round(pos);
+      handle.setAttribute('aria-valuenow', String(n));
+      handle.setAttribute('aria-valuetext', `${root.dataset.before} ${fmt(n)} · ${root.dataset.after} ${fmt(100 - n)}`);
+    };
+
+    const touch = () => {
+      if (animation) cancelAnimationFrame(animation);
+      animation = 0;
+      root.classList.add('is-touched');
+    };
+
+    const fromEvent = (e: PointerEvent) => {
+      const rect = root.getBoundingClientRect();
+      return ((e.clientX - rect.left) / rect.width) * 100;
+    };
+
+    // Pointer: mouse jumps on press; touch and pen follow the drag, so a
+    // vertical swipe that starts on the photo still scrolls the page.
+    let dragging = false;
+    root.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true;
+      touch();
+      root.classList.add('is-dragging');
+      try {
+        root.setPointerCapture(e.pointerId);
+      } catch {
+        /* synthetic or already released pointer: dragging still works without capture */
+      }
+      if (e.pointerType === 'mouse') {
+        e.preventDefault();
+        render(fromEvent(e));
+        handle.focus({ preventScroll: true });
+      }
+    });
+    root.addEventListener('pointermove', (e) => {
+      if (dragging) render(fromEvent(e));
+    });
+    const stop = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      root.classList.remove('is-dragging');
+      if (root.hasPointerCapture(e.pointerId)) root.releasePointerCapture(e.pointerId);
+    };
+    root.addEventListener('pointerup', stop);
+    root.addEventListener('pointercancel', stop);
+
+    handle.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? 10 : 2;
+      const next: Record<string, number> = {
+        ArrowLeft: pos - step,
+        ArrowDown: pos - step,
+        ArrowRight: pos + step,
+        ArrowUp: pos + step,
+        PageDown: pos - 10,
+        PageUp: pos + 10,
+        Home: 0,
+        End: 100,
+      };
+      if (!(e.key in next)) return;
+      e.preventDefault();
+      touch();
+      render(next[e.key]);
+    });
+
+    // "Invitation": a short nudge the first time the photo is well in view.
+    if (root.hasAttribute('data-invite') && !reduceMotion && 'IntersectionObserver' in window) {
+      const keyframes = [pos, pos + 16, pos - 14, pos];
+      const segment = 620;
+      const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((en) => en.isIntersecting)) return;
+          observer.disconnect();
+          if (root.classList.contains('is-touched')) return;
+          const t0 = performance.now() + 250;
+          const tick = (now: number) => {
+            const elapsed = Math.max(0, now - t0);
+            const i = Math.min(keyframes.length - 2, Math.floor(elapsed / segment));
+            const local = Math.min(1, (elapsed - i * segment) / segment);
+            render(keyframes[i] + (keyframes[i + 1] - keyframes[i]) * ease(local));
+            if (elapsed < segment * (keyframes.length - 1)) animation = requestAnimationFrame(tick);
+            else animation = 0;
+          };
+          animation = requestAnimationFrame(tick);
+        },
+        { threshold: 0.6 },
+      );
+      observer.observe(root);
+    }
+  };
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-ba]:not([data-ba-ready])').forEach(setup);
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

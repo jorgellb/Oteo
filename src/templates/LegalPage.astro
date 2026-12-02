@@ -3,28 +3,50 @@ import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
 import PageHero from '../components/ui/PageHero.astro';
+import LegalEmblem from '../components/legal/LegalEmblem.astro';
+import { CLINIC_INFO } from '../data/clinic';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { pathFor, routeKeyFromPath } from '../i18n/routes';
 
 interface Props {
   title: string;
+  /** Meta description (≤ 160 characters). */
+  description?: string;
+  /** Short lead under the title in the hero. */
+  lead?: string;
+  /** Date of the last review, already formatted (e.g. "diciembre de 2026"). */
+  updated?: string;
 }
 
-const { title } = Astro.props;
+const { title, description, lead, updated } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
+const routeKey = routeKeyFromPath(Astro.url.pathname);
+const kind = routeKey === 'privacy' || routeKey === 'cookies' ? routeKey : 'legal';
+
 const copy = ({
-  es: { toc: 'En esta página' },
-  en: { toc: 'On this page' },
-  de: { toc: 'Auf dieser Seite' },
-  nl: { toc: 'Op deze pagina' },
-  fr: { toc: 'Sur cette page' },
+  es: {
+    toc: 'En esta página',
+    updated: 'Última actualización',
+    switches: ['Técnicas', 'Analítica', 'Publicidad'],
+    translation: '',
+    translationLink: '',
+  },
+  en: {
+    toc: 'On this page',
+    updated: 'Last updated',
+    switches: ['Technical', 'Analytics', 'Advertising'],
+    translation:
+      'This English version is a translation provided for your convenience. In the event of any discrepancy, the Spanish version shall prevail.',
+    translationLink: 'Read the Spanish version',
+  },
 } as const)[lang];
 
+const spanishVersion = routeKey ? pathFor(routeKey, 'es') : undefined;
+
 // Build the in-page table of contents from the h2s of the slotted legal text:
-// each heading gets a stable id, its leading number ("1.") becomes a numeral,
-// and headings written in capitals are shown in sentence case (German keeps
-// its capitals, since nouns must stay capitalised, and gets a tracked style).
+// each heading gets a stable id and its leading number ("1.") becomes a numeral.
 const slugify = (s: string) =>
   s
     .normalize('NFD')
@@ -33,28 +55,25 @@ const slugify = (s: string) =>
     .replace(/&[a-z0-9#]+;/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-const isCaps = (s: string) => /\p{Lu}/u.test(s) && s === s.toUpperCase();
 
-const toc: { id: string; num?: string; label: string; caps: boolean }[] = [];
+const toc: { id: string; num?: string; label: string }[] = [];
 const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_, attrs: string, inner: string) => {
   const text = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const match = text.match(/^(\d+)\.\s*(.+)$/);
   const num = match ? match[1].padStart(2, '0') : undefined;
-  let label = match ? match[2] : text;
-  const caps = isCaps(label) && lang === 'de';
-  if (isCaps(label) && lang !== 'de') label = label.charAt(0) + label.slice(1).toLowerCase();
+  const label = match ? match[2] : text;
 
   let id = slugify(label) || `section-${toc.length + 1}`;
   while (toc.some((item) => item.id === id)) id += '-2';
-  toc.push({ id, num, label, caps });
+  toc.push({ id, num, label });
 
   const numeral = num ? `<span class="legal-num" aria-hidden="true">${num}</span>` : '';
-  return `<h2 id="${id}"${attrs}${caps ? ' class="is-caps"' : ''}>${numeral}<span>${label}</span></h2>`;
+  return `<h2 id="${id}"${attrs}>${numeral}<span>${label}</span></h2>`;
 });
 const hasToc = toc.length >= 3;
 ---
 
-<Layout title={`${title} | Clínica Dental Koral`} description={t('legal.meta.description')} lang={lang}>
+<Layout title={`${title} | Oteo Dental`} description={description ?? t('legal.meta.description')} lang={lang}>
   <Navigation />
 
   <main id="main">
@@ -62,13 +81,19 @@ const hasToc = toc.length >= 3;
       compact
       badge={t('legal.header')}
       title={title}
-      subtitle={t('legal.meta.description')}
+      subtitle={lead ?? t('legal.meta.description')}
       breadcrumbs={[{ label: title }]}
-      illustration="legal"
-      illustrationTitle={title}
       primaryCta={false}
       secondaryCta={false}
-    />
+    >
+      {updated && (
+        <p class="mt-6 inline-flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.16em] text-champagne-soft/80" data-reveal style="--d:.3s">
+          <span class="h-2 w-2 bg-champagne" aria-hidden="true"></span>
+          {copy.updated}: {updated}
+        </p>
+      )}
+      <LegalEmblem slot="visual" kind={kind} switches={[...copy.switches]} />
+    </PageHero>
 
     <section class="relative bg-white pb-24 pt-8 md:pb-32 md:pt-14">
       <div class="container-k">
@@ -81,7 +106,7 @@ const hasToc = toc.length >= 3;
                   <ol class="legal-toc space-y-0.5">
                     {toc.map((item) => (
                       <li>
-                        <a href={`#${item.id}`} class:list={['toc-link flex gap-3 rounded-xl px-3 py-2 text-[14px] leading-snug text-slate-600 transition-colors hover:bg-white hover:text-ink-900', item.caps && 'text-[12px] uppercase tracking-[0.04em] [overflow-wrap:break-word]']}>
+                        <a href={`#${item.id}`} class="toc-link flex gap-3 rounded-xl px-3 py-2 text-[14px] leading-snug text-slate-600 transition-colors hover:bg-white hover:text-ink-900">
                           {item.num && <span class="font-display w-5 shrink-0 italic text-bronze-deep">{item.num}</span>}
                           <span class="min-w-0" set:html={item.label} />
                         </a>
@@ -91,16 +116,17 @@ const hasToc = toc.length >= 3;
                 </nav>
 
                 <div class="relative overflow-hidden rounded-[1.75rem] bg-ink p-6 text-white">
+                  <span class="absolute right-5 top-5 h-2.5 w-2.5 bg-champagne" aria-hidden="true"></span>
                   <p class="font-display relative text-xl text-white">{t('faq.more.title')}</p>
                   <p class="relative mt-2 text-[14px] leading-relaxed text-white/65">{t('faq.more.desc')}</p>
                   <div class="relative mt-5 space-y-2 text-[14px] font-semibold">
-                    <a href="mailto:koraldentalclinic@gmail.com" class="flex items-center gap-2.5 text-champagne-soft hover:text-white">
+                    <a href={CLINIC_INFO.emailHref} class="flex items-center gap-2.5 text-champagne-soft hover:text-white">
                       <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" /><path d="m3 6 9 7 9-7" /></svg>
-                      <span>koraldentalclinic<wbr />@gmail.com</span>
+                      <span>{CLINIC_INFO.email}</span>
                     </a>
-                    <a href="tel:+34950395319" class="tabular flex items-center gap-2.5 text-champagne-soft hover:text-white">
+                    <a href={CLINIC_INFO.phoneHref} class="tabular flex items-center gap-2.5 text-champagne-soft hover:text-white">
                       <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" /></svg>
-                      +34 950 39 53 19
+                      {CLINIC_INFO.phone}
                     </a>
                   </div>
                 </div>
@@ -109,6 +135,16 @@ const hasToc = toc.length >= 3;
           )}
 
           <div class:list={['order-1 min-w-0 lg:order-2', hasToc ? 'lg:col-span-8' : 'mx-auto w-full max-w-[760px]']}>
+            {copy.translation && spanishVersion && (
+              <p class="mb-10 flex gap-4 rounded-[1.5rem] border border-bronze/20 bg-bronze-pale/60 p-5 text-[15px] leading-relaxed text-ink-900 md:p-6">
+                <svg class="mt-0.5 shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5Z" /></svg>
+                <span>
+                  {copy.translation}{' '}
+                  <a href={spanishVersion} hreflang="es" lang="es" class="font-semibold text-accent underline underline-offset-[3px]">{copy.translationLink}</a>.
+                </span>
+              </p>
+            )}
+
             {hasToc && (
               <details class="group mb-10 rounded-[1.5rem] bg-sand ring-1 ring-ink-900/5 lg:hidden">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4">
@@ -118,7 +154,7 @@ const hasToc = toc.length >= 3;
                 <ol class="space-y-0.5 px-3 pb-4">
                   {toc.map((item) => (
                     <li>
-                      <a href={`#${item.id}`} class:list={['flex gap-3 rounded-xl px-3 py-2 text-[14px] leading-snug text-slate-600 hover:bg-white hover:text-ink-900', item.caps && 'text-[12px] uppercase tracking-[0.04em] [overflow-wrap:break-word]']}>
+                      <a href={`#${item.id}`} class="flex gap-3 rounded-xl px-3 py-2 text-[14px] leading-snug text-slate-600 hover:bg-white hover:text-ink-900">
                         {item.num && <span class="font-display w-5 shrink-0 italic text-bronze-deep">{item.num}</span>}
                         <span class="min-w-0" set:html={item.label} />
                       </a>
@@ -161,6 +197,18 @@ const hasToc = toc.length >= 3;
     );
     headings.forEach((h) => observer.observe(h));
   }
+
+  // Cookie policy: "change my choice" forgets the stored decision and shows the banner again.
+  document.querySelectorAll<HTMLButtonElement>('[data-cookie-reset]').forEach((button) =>
+    button.addEventListener('click', () => {
+      try {
+        localStorage.removeItem('cookie-consent');
+      } catch {
+        /* storage unavailable: nothing stored to forget */
+      }
+      window.location.reload();
+    }),
+  );
 </script>
 
 <style is:global>
@@ -190,13 +238,6 @@ const hasToc = toc.length >= 3;
     font-size: 0.8em;
     color: var(--color-bronze);
   }
-  .legal-prose h2.is-caps {
-    font-family: var(--font-sans);
-    font-size: 1.1rem;
-    font-weight: 650;
-    letter-spacing: 0.07em;
-  }
-  .legal-prose h2.is-caps .legal-num { font-family: var(--font-serif); font-size: 1.4rem; letter-spacing: 0; }
   .legal-prose h3 {
     margin-top: 2.25rem;
     font-family: var(--font-sans);
@@ -223,8 +264,7 @@ const hasToc = toc.length >= 3;
     top: 0.68em;
     width: 0.45rem;
     height: 0.45rem;
-    border-radius: 999px;
-    background: linear-gradient(135deg, var(--color-champagne), var(--color-bronze));
+    background: var(--color-bronze);
   }
   .legal-prose strong { font-weight: 600; color: var(--color-ink-900); }
   .legal-prose a {
@@ -237,6 +277,97 @@ const hasToc = toc.length >= 3;
     transition: text-decoration-color 0.3s ease;
   }
   .legal-prose a:hover { text-decoration-color: currentColor; }
+
+  /* Identification card (legal notice / data controller) */
+  .legal-prose .legal-card {
+    margin-top: 1.5rem;
+    padding: 1.5rem 1.6rem;
+    border-radius: 1.5rem;
+    background: var(--color-sand);
+    border: 1px solid rgba(29, 33, 37, 0.06);
+  }
+  .legal-prose .legal-card dl {
+    display: grid;
+    gap: 0.55rem 1.5rem;
+    margin: 0;
+  }
+  @media (min-width: 640px) {
+    .legal-prose .legal-card dl { grid-template-columns: max-content 1fr; }
+  }
+  .legal-prose .legal-card dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #64748b;
+    padding-top: 0.2em;
+  }
+  .legal-prose .legal-card dd { margin: 0 0 0.4rem; color: var(--color-ink-900); }
+  @media (min-width: 640px) {
+    .legal-prose .legal-card dd { margin: 0; }
+  }
+
+  /* Summary box */
+  .legal-prose .legal-summary {
+    margin-top: 1.5rem;
+    padding: 1.4rem 1.6rem;
+    border-left: 3px solid var(--color-bronze);
+    background: linear-gradient(90deg, var(--color-bronze-pale), transparent);
+    border-radius: 0 1.25rem 1.25rem 0;
+    color: var(--color-ink-900);
+  }
+
+  /* Tables (cookies): scroll sideways on small screens */
+  .legal-prose .legal-table {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(29, 33, 37, 0.08);
+  }
+  .legal-prose table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .legal-prose th,
+  .legal-prose td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(29, 33, 37, 0.06);
+  }
+  .legal-prose th {
+    background: var(--color-sand);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .legal-prose tr:last-child td { border-bottom: 0; }
+  .legal-prose code {
+    font-size: 0.88em;
+    padding: 0.1em 0.4em;
+    border-radius: 0.4em;
+    background: var(--color-champagne-pale);
+    color: var(--color-accent-dark);
+  }
+  .legal-prose .legal-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    background: var(--color-ink-900);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+  .legal-prose .legal-button:hover { background: var(--color-ink-700); transform: translateY(-2px); }
 
   .legal-toc .toc-link.is-active {
     background: #fff;

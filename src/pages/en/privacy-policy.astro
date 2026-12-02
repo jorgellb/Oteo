@@ -1,4 +1,184 @@
 ---
 import LegalPage from '../../templates/LegalPage.astro';
+import { CLINIC_INFO } from '../../data/clinic';
+import { pathFor } from '../../i18n/routes';
+import { HOLDER, LEGAL_UPDATED, LINKS } from '../../components/legal/legal-data';
 ---
-<LegalPage title="Privacy policy" />
+
+<LegalPage
+  title="Privacy policy"
+  description="How Oteo Dental in Alcorcón handles the data you send through the website: controller, purposes, processors such as Resend, retention and your rights."
+  lead="What data we process when you write to us or book a visit, what for, and how to exercise your rights."
+  updated={LEGAL_UPDATED.en}
+>
+  <p>
+    At Oteo Dental we take your privacy seriously. This policy explains what personal data we process through this website,
+    what for, for how long and how you can exercise your rights, in accordance with Regulation (EU) 2016/679, the General Data
+    Protection Regulation (GDPR), and Spanish Organic Law 3/2018 on the Protection of Personal Data and the Guarantee of Digital
+    Rights (LOPDGDD).
+  </p>
+  <p class="legal-summary">
+    <strong>In short:</strong> we only use the data in the form to deal with your appointment request or enquiry. We do not
+    share it with third parties unless required by law, and it reaches the clinic by e-mail through a provider (Resend) that
+    acts on our instructions.
+  </p>
+
+  <h2>1. Data controller</h2>
+  <div class="legal-card">
+    <dl>
+      <dt>Identity</dt>
+      <dd>{HOLDER.tradeName} ({HOLDER.name})</dd>
+      <dt>Tax ID (NIF)</dt>
+      <dd>{HOLDER.nif}</dd>
+      <dt>Address</dt>
+      <dd>{CLINIC_INFO.street}, {CLINIC_INFO.postalCode} {CLINIC_INFO.city} ({CLINIC_INFO.region}), Spain</dd>
+      <dt>Phone</dt>
+      <dd><a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phone}</a></dd>
+      <dt>E-mail</dt>
+      <dd><a href={CLINIC_INFO.emailHref}>{CLINIC_INFO.email}</a> (also for exercising your rights and for data protection enquiries)</dd>
+    </dl>
+  </div>
+
+  <h2>2. What data we process</h2>
+  <ul>
+    <li>
+      <strong>Booking and contact form:</strong> name, phone number, e-mail, reason for your visit, preferred time and, if you
+      choose to write one, your message. Fields marked with an asterisk are required to deal with your request.
+    </li>
+    <li>
+      <strong>Health data:</strong> the reason for your visit (for example, “I am in pain” or “My gums bleed”) and anything you
+      tell us in your message may reveal information about your health. We only use it to deal with your request; please do not
+      include more information in the form than necessary.
+    </li>
+    <li>
+      <strong>Technical connection data:</strong> as with any website, the server that hosts it receives data such as your IP
+      address or browser, which is needed to show you the pages and protect them against attacks. We do not use it to identify
+      you or to build profiles.
+    </li>
+    <li>
+      <strong>Your cookie choice</strong>, which is stored in your own browser (see the <a href={pathFor('cookies', 'en')}>cookie policy</a>).
+    </li>
+  </ul>
+
+  <h2>3. What we use your data for</h2>
+  <ul>
+    <li>To manage your appointment request or enquiry and contact you, by phone or e-mail, to respond to it.</li>
+    <li>
+      If you become a patient of the clinic, to provide you with healthcare, manage your clinical record and handle the
+      administration of your treatment (quotes, appointments and invoicing).
+    </li>
+  </ul>
+  <p>
+    Data from the form is not used to send you marketing communications unless you give us your express consent to do so. We do
+    not make automated decisions or build profiles from it.
+  </p>
+
+  <h2>4. Legal basis</h2>
+  <ul>
+    <li>
+      <strong>Appointment requests and enquiries:</strong> your consent, which you give by sending the form after accepting this
+      policy (art. 6(1)(a) GDPR) and, for any health data you choose to provide, your explicit consent (art. 9(2)(a) GDPR). Also
+      taking steps at your request prior to entering into a contract (art. 6(1)(b) GDPR).
+    </li>
+    <li>
+      <strong>Healthcare:</strong> the services relationship with you as a patient (art. 6(1)(b) GDPR), the provision of
+      healthcare (art. 9(2)(h) GDPR) and compliance with legal obligations regarding clinical records (art. 6(1)(c) GDPR and
+      Spanish Law 41/2002 on patient autonomy).
+    </li>
+  </ul>
+  <p>
+    You can withdraw your consent at any time, without affecting the lawfulness of processing carried out before. If you do not
+    provide the required data, we will not be able to deal with your request.
+  </p>
+
+  <h2>5. How long we keep your data</h2>
+  <ul>
+    <li>
+      <strong>Form data:</strong> for as long as needed to deal with your request. If you do not become a patient, we delete it
+      once it is no longer needed, unless we must keep it blocked to address possible legal liabilities.
+    </li>
+    <li>
+      <strong>Clinical records:</strong> while you are a patient and, afterwards, for the periods required by healthcare law (at
+      least five years from discharge for each episode of care, under Spanish Law 41/2002).
+    </li>
+  </ul>
+  <p>
+    We regularly review the data we hold and delete any that has become obsolete or out of date. As a general rule, the maximum
+    retention period is 15 years from the last time you interacted with the clinic.
+  </p>
+
+  <h2>6. Recipients and data processors</h2>
+  <p>
+    We do not share your data with third parties unless required by law. Only with your prior consent, and if you ask us to, we
+    may share information with other healthcare professionals who treat you (for example, the doctor who referred you to the
+    clinic).
+  </p>
+  <p>
+    To run the website we rely on providers who act as <strong>data processors</strong>: they only access the data to provide
+    their service, following our instructions, under confidentiality commitments and without being able to use it for any
+    other purpose (art. 28 GDPR):
+  </p>
+  <ul>
+    <li>
+      <strong>Resend</strong> (Resend, Inc.): e-mail delivery service. When you send the booking or contact form, your data is
+      transmitted through Resend so that it reaches the clinic by e-mail. <a href={LINKS.resendPrivacy} target="_blank" rel="noopener">Resend’s privacy policy</a>.
+    </li>
+    <li>
+      <strong>Cloudflare</strong> (Cloudflare, Inc.): website hosting and protection against attacks; technical connection data
+      and form data pass through its servers. <a href={LINKS.cloudflarePrivacy} target="_blank" rel="noopener">Cloudflare’s privacy policy</a>.
+    </li>
+    <li>The clinic’s e-mail provider, where we receive and manage your messages.</li>
+  </ul>
+
+  <h2>7. International transfers</h2>
+  <p>
+    Resend and Cloudflare are based in the United States, so using their services may involve an international transfer of
+    data. These transfers take place with the safeguards required by the GDPR, such as the EU-U.S. Data Privacy Framework or the
+    standard contractual clauses approved by the European Commission.
+  </p>
+
+  <h2>8. Your rights</h2>
+  <p>At any time you can exercise your rights of:</p>
+  <ul>
+    <li><strong>Access:</strong> to know whether we process your data and obtain a copy.</li>
+    <li><strong>Rectification:</strong> to correct inaccurate or incomplete data.</li>
+    <li><strong>Erasure:</strong> to ask us to delete it when, among other reasons, it is no longer needed.</li>
+    <li><strong>Restriction:</strong> to have us keep it only for the establishment or defence of legal claims.</li>
+    <li><strong>Objection:</strong> to object to the processing on grounds relating to your particular situation.</li>
+    <li><strong>Portability:</strong> to receive the data you have given us, or have it transmitted to another controller.</li>
+    <li><strong>Withdrawal of consent</strong>, at any time.</li>
+  </ul>
+  <p>
+    To exercise them, write to us at <a href={CLINIC_INFO.emailHref}>{CLINIC_INFO.email}</a> or by post to {HOLDER.tradeName}, {CLINIC_INFO.street}, {CLINIC_INFO.postalCode} {CLINIC_INFO.city} ({CLINIC_INFO.region}), Spain, stating the right you wish
+    to exercise and enclosing a copy of your ID card, passport or another document that identifies you. You can also call us on <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phone}</a> and we will tell you how to do it.
+  </p>
+  <p>
+    If you believe we have not handled your rights properly, you can lodge a complaint with the Spanish Data Protection Agency
+    (<a href={LINKS.aepd} target="_blank" rel="noopener">www.aepd.es</a>).
+  </p>
+
+  <h2>9. Children</h2>
+  <p>
+    If you are under 14, you need the consent of your mother, father or guardian to send us your data. When booking a visit for
+    a child, the form must be filled in by their mother, father or legal guardian.
+  </p>
+
+  <h2>10. Security</h2>
+  <p>
+    We treat your data in the strictest confidence and apply appropriate technical and organisational measures to prevent its
+    loss, alteration or unauthorised access, taking into account the state of the art and the nature of the data. The website
+    uses an encrypted connection (HTTPS).
+  </p>
+
+  <h2>11. Your help</h2>
+  <p>
+    So that the data we hold is accurate, please let us know of any changes to it. And if you know or suspect that your personal
+    information is being misused, tell us as soon as possible so that we can put it right.
+  </p>
+
+  <h2>12. Changes to this policy</h2>
+  <p>
+    We may update this policy to reflect changes to the website, the clinic or the law. We will always publish the current
+    version on this page, with the date of its last update.
+  </p>
+</LegalPage>

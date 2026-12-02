@@ -1,0 +1,232 @@
+---
+/**
+ * Full-bleed horizontal strip for very wide photos (panoramas). Native
+ * scroll-snap on touch, drag-to-scroll with the mouse, previous/next buttons,
+ * a counter and a progress bar. Each photo opens the lightbox
+ * (`data-lightbox` group) for a full-screen view.
+ */
+import Picture from '../ui/Picture.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import type { PanoramaItem } from './types';
+
+interface Props {
+  items: PanoramaItem[];
+  group: string;
+  label: string;
+  /** Prefix for the zoom button label, e.g. "Ver en grande". */
+  zoomLabel: string;
+}
+
+const { items, group, label, zoomLabel } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<div class="pano overflow-x-clip" data-pano>
+  <div class="container-k mb-6 flex items-center justify-between gap-6">
+    <p class="font-display text-2xl italic text-champagne-soft tabular" aria-hidden="true">
+      <span data-pano-current>01</span><span class="mx-2 text-white/30">/</span><span class="text-white/50">{pad(items.length)}</span>
+    </p>
+    <div class="flex items-center gap-3">
+      <button type="button" class="pano-btn" data-pano-prev aria-label={t('slider.prev')} disabled>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="pano-btn" data-pano-next aria-label={t('slider.next')}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="relative">
+    <ul class="pano-track" data-pano-track role="list" aria-label={label} tabindex="0">
+      {items.map((item, i) => (
+        <li class="pano-item" style={`aspect-ratio:${item.width}/${item.height}`}>
+          <button
+            type="button"
+            class="pano-card group"
+            data-lightbox={group}
+            data-lb-src={item.large}
+            data-lb-alt={item.alt}
+            data-lb-caption={item.caption}
+            data-lb-w={item.width}
+            data-lb-h={item.height}
+            aria-label={`${zoomLabel}: ${item.caption}`}
+          >
+            <Picture src={item.src} webp={item.webp} sizes="(min-width: 1024px) 1300px, 900px" alt={item.alt} width={item.width} height={item.height} class="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.035]" />
+            <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/70 via-ink-950/0 to-transparent"></span>
+            <span class="pointer-events-none absolute bottom-4 left-4 right-16 flex items-center gap-3 text-left md:bottom-6 md:left-6">
+              <span class="font-display text-xl italic text-champagne-soft md:text-2xl">{pad(i + 1)}</span>
+              <span class="text-sm font-semibold text-white md:text-base">{item.caption}</span>
+            </span>
+            <span class="pointer-events-none absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white opacity-80 backdrop-blur transition-all duration-500 group-hover:bg-white group-hover:text-accent group-hover:opacity-100 md:bottom-6 md:right-6">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="container-k mt-7">
+    <div class="h-px w-full overflow-hidden rounded-full bg-white/10">
+      <div class="pano-progress h-full bg-gradient-to-r from-bronze to-champagne-soft" data-pano-progress></div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .pano-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pano-gutter);
+    padding-inline: var(--pano-gutter);
+    padding-block: 0.25rem;
+    scrollbar-width: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    --pano-gutter: 1.25rem;
+  }
+  .pano-track::-webkit-scrollbar { display: none; }
+  .pano-track:focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 4px; }
+  .pano-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+  .pano-track.is-dragging .pano-card { pointer-events: none; }
+  @media (min-width: 768px) { .pano-track { gap: 1.5rem; --pano-gutter: 2rem; } }
+  @media (min-width: 1280px) { .pano-track { --pano-gutter: calc((100vw - 1280px) / 2 + 2rem); } }
+  .pano-item {
+    position: relative;
+    flex-shrink: 0;
+    height: 240px;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) { .pano-item { height: 340px; } }
+  @media (min-width: 1024px) { .pano-item { height: 460px; } }
+  .pano-card {
+    position: relative;
+    display: block;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--color-ink-800);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+    outline: none;
+  }
+  .pano-card:focus-visible { box-shadow: 0 0 0 3px var(--color-champagne); }
+  .pano-card img { -webkit-user-drag: none; user-select: none; }
+  .pano-btn {
+    display: inline-flex;
+    height: 3rem;
+    width: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+  }
+  .pano-btn:hover { background: #fff; color: var(--color-accent); }
+  .pano-btn:disabled { opacity: 0.3; pointer-events: none; }
+  .pano-progress { width: 0; transition: width 0.25s ease-out; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pano]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-pano-track]')!;
+    const items = Array.from(track.children) as HTMLElement[];
+    const prev = root.querySelector<HTMLButtonElement>('[data-pano-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-pano-next]')!;
+    const current = root.querySelector<HTMLElement>('[data-pano-current]')!;
+    const progress = root.querySelector<HTMLElement>('[data-pano-progress]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth';
+
+    const gutter = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const activeIndex = () => {
+      const x = track.scrollLeft + gutter() + 4;
+      let idx = 0;
+      items.forEach((item, i) => {
+        if (item.offsetLeft <= x) idx = i;
+      });
+      // At the very end, the last photo is the active one.
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) idx = items.length - 1;
+      return idx;
+    };
+    const goTo = (i: number) => {
+      const item = items[Math.max(0, Math.min(items.length - 1, i))];
+      track.scrollTo({ left: item.offsetLeft - gutter(), behavior });
+    };
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = track.scrollWidth - track.clientWidth;
+      const ratio = max > 0 ? track.scrollLeft / max : 1;
+      progress.style.width = `${Math.max(6, ratio * 100)}%`;
+      current.textContent = String(activeIndex() + 1).padStart(2, '0');
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+    };
+    track.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    prev.addEventListener('click', () => goTo(activeIndex() - 1));
+    next.addEventListener('click', () => goTo(activeIndex() + 1));
+    track.addEventListener('keydown', (e) => {
+      if (e.target !== track) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activeIndex() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(activeIndex() - 1); }
+    });
+
+    // Drag to scroll with the mouse (touch already scrolls natively).
+    let startX = 0;
+    let startLeft = 0;
+    let down = false;
+    let moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.preventDefault(); // no text selection (it would scroll clipped ancestors)
+      down = true;
+      moved = false;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) {
+        moved = true;
+        track.classList.add('is-dragging');
+      }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      // Settle on the nearest photo, then give clicks back to the cards.
+      const target = activeIndex();
+      track.classList.remove('is-dragging');
+      const item = items[target];
+      const nextItem = items[target + 1];
+      const pastHalf = nextItem && track.scrollLeft + gutter() > item.offsetLeft + item.offsetWidth / 2;
+      goTo(pastHalf ? target + 1 : target);
+    });
+    // A drag must not open the lightbox.
+    track.addEventListener('click', (e) => {
+      if (moved) {
+        e.stopPropagation();
+        e.preventDefault();
+        moved = false;
+      }
+    }, true);
+  });
+</script>

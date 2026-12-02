@@ -1,0 +1,116 @@
+---
+/**
+ * Small animated vignette of a professional clean: an ultrasonic tip sweeps
+ * along the gum line of a tooth and the tartar comes away; then the polished
+ * enamel shines. Plays once when it scrolls into view.
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+
+const INCISOR = 'M-15 0Q0-5 15 0C21 14 23 36 21 55Q20 64 12 65.5H-12Q-20 64-21 55C-23 36-21 14-15 0Z';
+const tartar = [
+  [74, 137, 6], [86, 143, 7], [100, 146, 6.5], [114, 143, 7], [126, 137, 5.5], [92, 133, 4], [109, 134, 4],
+];
+---
+
+<figure class:list={['ultra-clean', className]} data-reveal="fade">
+  <svg viewBox="0 0 200 200" class="block h-full w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <linearGradient id="uc-enamel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="1" stop-color="#F1ECE4" />
+      </linearGradient>
+      <linearGradient id="uc-gum" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#E3B4A5" />
+        <stop offset="1" stop-color="#F0D3C8" />
+      </linearGradient>
+    </defs>
+    <!-- lower tooth: crown up, neck into the gum -->
+    <path d={INCISOR} transform="translate(100 166) scale(2.1 -2.1)" fill="url(#uc-enamel)" stroke="#1D2125" stroke-opacity=".3" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+    <path d="M68 56C66 74 66 94 68 110" stroke="#FFFFFF" stroke-width="4" />
+    <g class="uc-tartar">
+      {tartar.map(([x, y, r], i) => <ellipse cx={x} cy={y} rx={r} ry={r * 0.75} fill={i % 2 ? '#B99A63' : '#CDB27C'} style={`--uc-d:${(0.45 + ((132 - x) / 58) * 1.6).toFixed(2)}s`} />)}
+    </g>
+    <path d="M0 150C30 146 48 158 62 150 80 140 120 140 138 150 152 158 170 146 200 150V200H0Z" fill="url(#uc-gum)" />
+    <path d="M0 150C30 146 48 158 62 150 80 140 120 140 138 150 152 158 170 146 200 150" stroke="#B07C6C" stroke-opacity=".5" stroke-width="1.4" />
+
+    <!-- ultrasonic scaler -->
+    <g class="uc-sweep">
+      <g class="uc-jitter">
+        <circle cx="132" cy="136" r="7" stroke="#88664E" stroke-width="1.4" class="uc-ripple" />
+        <circle cx="132" cy="136" r="7" stroke="#88664E" stroke-width="1.4" class="uc-ripple" style="animation-delay:.45s" />
+        <path d="M132 136C138 128 146 124 156 122" stroke="#B9BDC1" stroke-width="3" />
+        <path d="M156 122 198 96" stroke="#474E55" stroke-width="11" />
+        <path d="M162 118 198 96" stroke="#6B7279" stroke-width="5" />
+        <circle cx="128" cy="126" r="1.6" fill="#B9BDC1" class="uc-drop" />
+        <circle cx="122" cy="132" r="1.2" fill="#B9BDC1" class="uc-drop" style="animation-delay:.3s" />
+      </g>
+    </g>
+
+    <path class="uc-shine" d="M150 46l2.4 6.8 6.8 2.4-6.8 2.4-2.4 6.8-2.4-6.8-6.8-2.4 6.8-2.4Z" fill="#C9A27E" />
+  </svg>
+</figure>
+
+<style>
+  .uc-shine {
+    opacity: 0;
+  }
+  .ultra-clean.visible .uc-tartar ellipse {
+    animation: uc-off 0.7s ease-in var(--uc-d, 1s) both;
+  }
+  .ultra-clean.visible .uc-sweep {
+    animation: uc-sweep 1.6s ease-in-out 0.3s 2 alternate both;
+  }
+  .ultra-clean.visible .uc-jitter {
+    animation: uc-jitter 0.09s linear infinite alternate;
+  }
+  .ultra-clean.visible .uc-ripple {
+    animation: uc-ripple 0.9s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .ultra-clean.visible .uc-drop {
+    animation: uc-drop 0.8s ease-in infinite;
+  }
+  .ultra-clean.visible .uc-shine {
+    animation: uc-shine 2.4s ease-in-out 3.6s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes uc-off {
+    to { opacity: 0; transform: translateY(6px); }
+  }
+  @keyframes uc-sweep {
+    from { transform: translateX(0); }
+    to { transform: translateX(-58px); }
+  }
+  @keyframes uc-jitter {
+    from { transform: translate(0, 0); }
+    to { transform: translate(0.8px, -0.6px); }
+  }
+  @keyframes uc-ripple {
+    from { transform: scale(0.6); opacity: 0.8; }
+    to { transform: scale(2); opacity: 0; }
+  }
+  @keyframes uc-drop {
+    from { transform: translate(0, 0); opacity: 0.9; }
+    to { transform: translate(-6px, 10px); opacity: 0; }
+  }
+  @keyframes uc-shine {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ultra-clean .uc-tartar ellipse { opacity: 0; animation: none !important; }
+    .ultra-clean .uc-sweep,
+    .ultra-clean .uc-jitter,
+    .ultra-clean .uc-ripple,
+    .ultra-clean .uc-drop { animation: none !important; }
+    .ultra-clean .uc-ripple,
+    .ultra-clean .uc-drop { opacity: 0; }
+    .ultra-clean .uc-shine { opacity: 1; animation: none !important; }
+  }
+</style>

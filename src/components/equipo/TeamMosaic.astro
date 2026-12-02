@@ -1,0 +1,131 @@
+---
+/**
+ * Hero visual of the team page: the four portraits in a 2×2 mosaic held by the
+ * Oteo Dental monogram drawn at a large scale. The bronze "O" frames the first
+ * portrait, the steel "D" the last one, and both hook into each other in the
+ * gutter between the four photos, exactly as the two letters do in the logo.
+ * A slowly turning seal recalls the clinic's 35+ years in San José de Valderas.
+ * Decorative: the page describes every person in text.
+ */
+import Picture from '../ui/Picture.astro';
+import type { TeamMember } from '../../data/team';
+
+interface Props {
+  members: TeamMember[];
+  /** Text running around the seal, e.g. "Más de 35 años · San José de Valderas". */
+  seal: string;
+  sealValue: string;
+}
+
+const { members, seal, sealValue } = Astro.props;
+
+// Quadrants (percent of the square): photos leave an 8% gutter in the middle.
+const cells = [
+  { x: 6, y: 6 },
+  { x: 54, y: 6 },
+  { x: 6, y: 54 },
+  { x: 54, y: 54 },
+];
+const firstName = (m: TeamMember) => m.name.replace(/^Dra?\.\s*/, '').split(' ')[0];
+const webp = (src: string) => {
+  const base = src.replace(/\.jpe?g$/i, '');
+  return [{ src: `${base}-480.webp`, w: 480 }, { src: `${base}.webp`, w: 1000 }];
+};
+const sealText = `${seal} · ${seal} · `;
+---
+
+<div class="team-mosaic relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden="true">
+  {members.slice(0, 4).map((m, i) => (
+    <div class="tm-cell absolute overflow-hidden rounded-[4px] bg-ink-700 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.7)]" style={`left:${cells[i].x}%;top:${cells[i].y}%;width:40%;height:40%;--i:${i}`}>
+      <Picture
+        src={m.image}
+        alt=""
+        width={1000}
+        height={1000}
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : undefined}
+        sizes="(min-width: 1024px) 190px, 40vw"
+        webp={webp(m.image)}
+        class="h-full w-full object-cover object-[50%_28%]"
+      />
+      <span class="absolute bottom-2 left-2 rounded-full bg-ink-900/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md sm:text-[11px]">{firstName(m)}</span>
+    </div>
+  ))}
+
+  <!-- Drafting guides -->
+  <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+    <g stroke="#E2C9AD" stroke-opacity=".3" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="3 6">
+      <path d="M52 2H100" vector-effect="non-scaling-stroke" />
+      <path d="M98 48V0" vector-effect="non-scaling-stroke" />
+      <path d="M2 52V100" vector-effect="non-scaling-stroke" />
+      <path d="M48 98H0" vector-effect="non-scaling-stroke" />
+    </g>
+  </svg>
+
+  <!-- The monogram: "D" first, "O" over it, then the D crossing back over the O.
+       The box is square, so strokes are set in viewBox units (no non-scaling-stroke,
+       which would break the pathLength-based drawing). -->
+  <svg class="draw pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none" stroke-linecap="square">
+    <path d="M48 48H98V98H48Z" stroke="#B9BDC1" stroke-width="1.15" pathLength="1" style="--dd:.7s" />
+    <path d="M2 2H52V52H2Z" stroke="#C9A27E" stroke-width="1.15" pathLength="1" style="--dd:.35s" />
+    <path d="M50.4 48H54.2" stroke="#B9BDC1" stroke-width="1.15" pathLength="1" style="--dd:1.6s" />
+  </svg>
+
+  <span class="tm-tip absolute left-[2%] top-[2%] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 bg-champagne"></span>
+  <span class="tm-tip absolute left-[98%] top-[98%] h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 bg-steel" style="--tip-d:2.1s"></span>
+
+  <!-- Seal: 35+ years -->
+  <div class="tm-seal absolute right-[-4%] top-[-4%] w-[23%]">
+    <svg viewBox="0 0 120 120" class="block w-full">
+      <defs>
+        <path id="tm-seal-path" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0" />
+      </defs>
+      <circle cx="60" cy="60" r="58" fill="#1D2125" />
+      <circle cx="60" cy="60" r="58" fill="none" stroke="#C9A27E" stroke-opacity=".6" />
+      <circle cx="60" cy="60" r="33" fill="none" stroke="#C9A27E" stroke-opacity=".35" stroke-dasharray="2 3" />
+      <g class="tm-seal-ring">
+        <text font-family="Manrope, sans-serif" font-size="9.4" font-weight="700" letter-spacing="2.2" fill="#E2C9AD">
+          <textPath href="#tm-seal-path" textLength="279" lengthAdjust="spacingAndGlyphs">{sealText.toUpperCase()}</textPath>
+        </text>
+      </g>
+      <text x="60" y="70" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="30" fill="#fff">{sealValue}</text>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .tm-cell {
+    opacity: 0;
+    transform: scale(0.92);
+    animation: tm-in 1.1s var(--ease-out-expo) both;
+    animation-delay: calc(0.15s + var(--i) * 0.12s);
+  }
+  @keyframes tm-in {
+    to { opacity: 1; transform: none; }
+  }
+  .tm-tip {
+    transform: translate(-50%, -50%) scale(0);
+    animation: tm-tip 0.7s var(--ease-spring) both;
+    animation-delay: var(--tip-d, 1.7s);
+  }
+  @keyframes tm-tip {
+    to { transform: translate(-50%, -50%) scale(1); }
+  }
+  .tm-seal {
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+    animation: tm-in 1s var(--ease-out-expo) 0.9s both;
+  }
+  .tm-seal-ring {
+    transform-origin: 60px 60px;
+    animation: tm-spin 40s linear infinite;
+  }
+  @keyframes tm-spin {
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-cell, .tm-seal, .tm-tip { animation: none; opacity: 1; }
+    .tm-cell { transform: none; }
+    .tm-tip { transform: translate(-50%, -50%); }
+    .tm-seal-ring { animation: none; }
+  }
+</style>

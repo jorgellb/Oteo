@@ -1,0 +1,151 @@
+---
+/**
+ * A root canal treatment seen as an X-ray: a file reaches the end of the
+ * canal, then the gutta-percha fills both canals from the pulp chamber to the
+ * tip of the root and the crown is sealed. Plays once when it scrolls into
+ * view; with reduced motion it simply shows the sealed tooth.
+ */
+interface Props {
+  labels: { chamber: string; canals: string; apex: string; sealed: string };
+  class?: string;
+}
+
+const { labels, class: className = '' } = Astro.props;
+
+// Lower molar section on a 120×172 grid (same drawing as the rest of the page).
+const MOLAR =
+  'M30 18C18 18 10 28 10 42c0 14 6 22 10 34 4 14 4 36 8 56 2 12 6 18 12 18 7 0 9-10 11-22s4-24 9-24 7 12 9 24 4 22 11 22c6 0 10-6 12-18 4-20 4-42 8-56 4-12 10-20 10-34 0-14-8-24-20-24-10 0-18 5-30 5S40 18 30 18Z';
+const ENAMEL =
+  'M20 76C16 64 10 56 10 42 10 28 18 18 30 18c10 0 18 5 30 5s20-5 30-5c12 0 20 10 20 24 0 14-6 22-10 34l-2-2c3-10 5-18 5-30 0-11-7-18-15-18-10 0-18 4-28 4s-18-4-28-4c-8 0-15 7-15 18 0 12 2 20 5 30Z';
+const PULP =
+  'M42 52c0-6 8-8 18-6 10-2 18 0 18 6v16c0 6-2 9-3 14-2 12-1 36 5 64h-3c-6-26-9-46-9-56 0-8-3-12-8-12s-8 4-8 12c0 10-3 30-9 56h-3c6-28 7-52 5-64-1-5-3-8-3-14Z';
+const CANALS = ['M47 70C46 96 45 120 41.5 147', 'M73 70C74 96 75 120 78.5 147'];
+const CHAMBER = 'M42.5 52c0-6 8-7.5 17.5-5.5 9.5-2 17.5-.5 17.5 5.5v14c0 4-1.5 7-2.5 9H45c-1-2-2.5-5-2.5-9Z';
+const ACCESS = 'M45.5 19.5 50 47h20l4.5-27.5C69 22 64.5 22.5 60 22.5s-9-.5-14.5-3Z';
+
+const TX = 128;
+const TY = 24;
+const S = 1.75;
+const at = (x: number, y: number) => [TX + x * S, TY + y * S] as const;
+const callouts = [
+  { label: labels.chamber, y: 112, target: at(60, 58) },
+  { label: labels.canals, y: 196, target: at(46.4, 104) },
+  { label: labels.apex, y: 280, target: at(41.8, 145) },
+];
+const font = 'Manrope, system-ui, sans-serif';
+// Trabecular bone: a few fixed specks.
+const specks = [
+  [20, 318, 7], [52, 362, 5], [88, 318, 6], [118, 380, 4], [26, 384, 5], [150, 352, 6], [196, 384, 5], [232, 336, 4],
+  [262, 372, 7], [300, 330, 5], [330, 380, 6], [344, 300, 4], [12, 262, 4], [70, 284, 5], [300, 262, 5], [338, 236, 4],
+  [216, 300, 3.5], [196, 248, 3], [86, 236, 4], [42, 214, 3.5],
+];
+---
+
+<figure class:list={['canal-fill', className]} data-reveal="fade">
+  <svg viewBox="0 0 360 400" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <radialGradient id="cf-film" cx=".62" cy=".42" r=".75">
+        <stop offset="0" stop-color="#2E3338" />
+        <stop offset="1" stop-color="#131619" />
+      </radialGradient>
+      <linearGradient id="cf-bone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5B6268" />
+        <stop offset="1" stop-color="#3B4146" />
+      </linearGradient>
+      <linearGradient id="cf-dentin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C3C7CB" />
+        <stop offset="1" stop-color="#A2A8AD" />
+      </linearGradient>
+      <filter id="cf-glow" x="-50%" y="-20%" width="200%" height="140%">
+        <feGaussianBlur stdDeviation="2.2" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+    </defs>
+
+    <rect width="360" height="400" rx="22" fill="url(#cf-film)" />
+    <!-- bone -->
+    <path d="M0 176C60 170 110 156 160 150H312C330 154 346 160 360 164V378Q360 400 338 400H22Q0 400 0 378Z" fill="url(#cf-bone)" />
+    {specks.map(([x, y, r]) => <ellipse cx={x} cy={y} rx={r} ry={r * 0.66} fill="#7C848B" fill-opacity=".22" />)}
+
+    <!-- tooth -->
+    <g transform={`translate(${TX} ${TY}) scale(${S})`}>
+      <path d={MOLAR} stroke="#7C848B" stroke-opacity=".7" stroke-width="5" vector-effect="non-scaling-stroke" />
+      <path d={MOLAR} fill="url(#cf-dentin)" />
+      <path d={ENAMEL} fill="#E7E9EB" />
+      <path d={PULP} fill="#30353A" />
+
+      <!-- file, in and out -->
+      <g class="cf-file">
+        <path d="M76.5 -4 78.4 144" stroke="#F2F3F4" stroke-width="1.4" vector-effect="non-scaling-stroke" />
+        <path d="M77 8 78 130" stroke="#F2F3F4" stroke-width="2.6" stroke-dasharray="2 2.4" vector-effect="non-scaling-stroke" />
+        <rect x="70.5" y="-17" width="12" height="14" rx="3" fill="#88664E" />
+      </g>
+
+      <!-- gutta-percha -->
+      <g filter="url(#cf-glow)">
+        {CANALS.map((d, i) => (
+          <path d={d} class="draw-me" pathLength="1" stroke="#F6EFE6" stroke-width="3.6" style={`--dd:${2.5 + i * 0.25}s`} />
+        ))}
+      </g>
+      <g class="cf-seal">
+        <path d={CHAMBER} fill="#F6EFE6" />
+        <path d={ACCESS} fill="#FFFFFF" />
+        <path d={ACCESS} stroke="#C9CDD1" stroke-width="1" vector-effect="non-scaling-stroke" />
+      </g>
+    </g>
+
+    <!-- call-outs -->
+    {callouts.map((c, i) => (
+      <g>
+        <text x="16" y={c.y - 9} fill="#E2C9AD" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="17">{String(i + 1).padStart(2, '0')}</text>
+        <text x="16" y={c.y + 11} fill="#FFFFFF" fill-opacity=".9" font-family={font} font-size="14" font-weight="600">{c.label}</text>
+        <path d={`M16 ${c.y + 21}H118L${c.target[0]} ${c.target[1]}`} stroke="#E2C9AD" stroke-opacity=".45" stroke-width="1" />
+        <circle cx={c.target[0]} cy={c.target[1]} r="3" fill="#E2C9AD" />
+      </g>
+    ))}
+
+    <!-- sealed badge -->
+    <g class="cf-badge">
+      <rect x="16" y="340" width="204" height="36" rx="18" fill="#88664E" />
+      <circle cx="36" cy="358" r="9" fill="#FFFFFF" fill-opacity=".18" />
+      <path d="m31.5 358.4 3.2 3.2 5.8-6.4" stroke="#FFFFFF" stroke-width="2" />
+      <text x="54" y="363" fill="#FFFFFF" font-family={font} font-size="13.5" font-weight="700">{labels.sealed}</text>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .cf-file {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+  .cf-seal,
+  .cf-badge {
+    opacity: 0;
+  }
+  .canal-fill.visible .cf-file {
+    animation: cf-file 2.6s var(--ease-out-expo) 0.2s both;
+  }
+  .canal-fill.visible .cf-seal {
+    animation: cf-in 0.9s ease-out 4.6s both;
+  }
+  .canal-fill.visible .cf-badge {
+    animation: cf-in 0.9s ease-out 5.1s both;
+  }
+  @keyframes cf-file {
+    0% { opacity: 0; transform: translateY(-90px); }
+    12% { opacity: 1; }
+    45% { transform: none; }
+    72% { opacity: 1; transform: none; }
+    100% { opacity: 0; transform: translateY(-90px); }
+  }
+  @keyframes cf-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .canal-fill .cf-file { opacity: 0; animation: none !important; }
+    .canal-fill .cf-seal,
+    .canal-fill .cf-badge { opacity: 1; animation: none !important; }
+  }
+</style>
