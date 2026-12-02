@@ -1,88 +1,94 @@
 ---
+/**
+ * Home team section: the four people of the clinic as portrait cards. On hover
+ * (or focus) each card frames the portrait with the "O" and "D" bronze/slate
+ * borders of the monogram and reveals the member's own motto.
+ */
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor } from '../i18n/routes';
 import { TEAM } from '../data/team';
 import SectionHeading from './ui/SectionHeading.astro';
-import GeoFrames from './svg/GeoFrames.astro';
 import Picture from './ui/Picture.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<section class="relative overflow-hidden bg-white">
-  <div class="pb-14 pt-10 md:pb-16 md:pt-14">
-    <div class="container-k">
-      <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-        <SectionHeading eyebrow={t('team.factor')} title={t('team.title')} />
-        <div class="flex items-center gap-3" data-reveal>
-          <button type="button" class="team-prev flex h-14 w-14 items-center justify-center rounded-full border border-ink-900/15 text-ink-900 transition-all hover:border-ink-900 hover:bg-ink-900 hover:text-white disabled:opacity-30" aria-label={t('slider.prev')}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>
-          </button>
-          <button type="button" class="team-next flex h-14 w-14 items-center justify-center rounded-full border border-ink-900/15 text-ink-900 transition-all hover:border-ink-900 hover:bg-ink-900 hover:text-white disabled:opacity-30" aria-label={t('slider.next')}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
-        </div>
-      </div>
+<section class="section-y relative overflow-hidden bg-white">
+  <div class="container-k">
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading eyebrow={t('team.factor')} title={t('team.title')} />
+      <p class="max-w-md text-lg leading-relaxed text-slate-600 lg:pb-2" data-reveal style="--d:.1s">{t('team.desc')}</p>
     </div>
 
-    <div data-reveal><div class="team-track mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-6 [scrollbar-width:none] md:gap-7" tabindex="0" aria-label={t('team.title')}>
+    <ul class="mt-16 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-7">
       {TEAM.map((m, i) => (
-        <article class="team-card group w-[78vw] max-w-[320px] shrink-0 snap-start sm:w-[300px]">
-          <div class="relative overflow-hidden rounded-[2rem] bg-sand ring-1 ring-ink-900/5">
-            <Picture
-              src={m.image}
-              alt={`${m.name} – ${t(m.role)}`}
-              width={600}
-              height={600}
-              class="aspect-[4/5] w-full object-cover saturate-[0.85] transition-all duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:saturate-100"
-            />
-            <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-900/70 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" aria-hidden="true"></div>
-            <GeoFrames seed={90 + i} depth={4} color="white" class="pointer-events-none absolute -bottom-2 right-3 h-24 w-auto translate-y-4 opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-70" />
-          </div>
-          <h3 class="mt-5 font-sans text-xl font-semibold tracking-tight">{m.name}</h3>
-          <p class="mt-1 text-[13px] font-medium uppercase tracking-[0.14em] text-accent">{t(m.role)}</p>
-        </article>
+        <li data-reveal style={`--d:${i * 0.08}s`}>
+          <article class="team-card group relative" tabindex="0">
+            <div class="team-frame relative">
+              <div class="relative overflow-hidden bg-sand [border-radius:0.4rem]">
+                <Picture
+                  src={m.image}
+                  webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }, { src: m.image.replace('.jpg', '.webp'), w: 1000 }]}
+                  sizes="(min-width: 1024px) 290px, 45vw"
+                  alt={`${m.name}, ${t(m.role)} – Oteo Dental, Alcorcón`}
+                  width={1000}
+                  height={1000}
+                  class="aspect-[4/5] w-full object-cover object-[50%_25%] saturate-[0.85] transition-all duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:saturate-100 group-focus-visible:scale-[1.04]"
+                />
+                {m.quote && (
+                  <div class="team-quote absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-transparent p-5 pt-16 text-white">
+                    <p class="font-display text-[1.15rem] italic leading-snug sm:text-xl">“{t(m.quote)}”</p>
+                  </div>
+                )}
+              </div>
+              <!-- Monogram borders -->
+              <span class="team-o pointer-events-none absolute -left-2.5 -top-2.5 h-[62%] w-[70%] border-[5px] border-bronze" aria-hidden="true"></span>
+              <span class="team-d pointer-events-none absolute -bottom-2.5 -right-2.5 h-[55%] w-[62%] border-[5px] border-slate-logo" aria-hidden="true"></span>
+            </div>
+            <h3 class="mt-6 font-sans text-lg font-semibold leading-snug tracking-tight sm:text-xl">{m.name}</h3>
+            <p class="mt-1.5 text-[12.5px] font-medium uppercase leading-snug tracking-[0.12em] text-accent">{t(m.role)}</p>
+          </article>
+        </li>
       ))}
-      <div class="w-px shrink-0" aria-hidden="true"></div>
-    </div></div>
+    </ul>
 
-    <div class="container-k mt-8 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-      <div class="h-[3px] w-full max-w-sm overflow-hidden rounded-full bg-ink-900/10">
-        <div class="team-progress h-full w-1/4 rounded-full bg-gradient-to-r from-champagne to-bronze transition-[width] duration-300"></div>
-      </div>
-      <a href={pathFor('team', lang)} class="link-u text-sm font-semibold text-accent">{t('team.cta')} →</a>
+    <div class="mt-14 flex justify-center" data-reveal>
+      <a href={pathFor('team', lang)} class="btn btn-outline">
+        {t('team.cta')}
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
     </div>
   </div>
 </section>
 
 <style is:global>
-  .team-track {
-    padding-inline: max(1.25rem, calc((100vw - 1280px) / 2 + 2rem));
-    scroll-padding-inline: max(1.25rem, calc((100vw - 1280px) / 2 + 2rem));
+  .team-card { outline: none; }
+  .team-o,
+  .team-d {
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.8s var(--ease-out-expo);
   }
-  .team-track::-webkit-scrollbar { display: none; }
+  .team-o { transform: translate(-10px, -10px); }
+  .team-d { transform: translate(10px, 10px); }
+  .team-card:hover .team-o,
+  .team-card:hover .team-d,
+  .team-card:focus-visible .team-o,
+  .team-card:focus-visible .team-d {
+    opacity: 1;
+    transform: none;
+  }
+  .team-quote {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.8s var(--ease-out-expo);
+  }
+  .team-card:hover .team-quote,
+  .team-card:focus-visible .team-quote {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .team-quote { opacity: 1; transform: none; }
+  }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('.team-track').forEach((track) => {
-    const section = track.closest('section')!;
-    const prev = section.querySelector<HTMLButtonElement>('.team-prev');
-    const next = section.querySelector<HTMLButtonElement>('.team-next');
-    const progress = section.querySelector<HTMLElement>('.team-progress');
-    const step = () => (track.querySelector<HTMLElement>('.team-card')?.offsetWidth ?? 300) + 28;
-
-    const update = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      const ratio = max > 0 ? track.scrollLeft / max : 1;
-      if (progress) progress.style.width = `${Math.max(12, ratio * 100)}%`;
-      if (prev) prev.disabled = track.scrollLeft < 8;
-      if (next) next.disabled = track.scrollLeft > max - 8;
-    };
-    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  });
-</script>

@@ -3,6 +3,7 @@ import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor } from '../i18n/routes';
 import { consentHtml } from '../i18n/consent';
 import GeoFrames from './svg/GeoFrames.astro';
+import { CLINIC_INFO } from '../data/clinic';
 import Particles from './svg/Particles.astro';
 
 const lang = getLangFromUrl(Astro.url);
@@ -12,17 +13,19 @@ const sendingMsg = t('form.status.sending');
 const successMsg = t('form.status.success');
 const errorMsg = t('form.status.error');
 
-const reasons = Array.from({ length: 14 }, (_, i) => t(`form.reason.opt${i + 1}` as any));
+const reasons = (
+  ['ortho', 'orthoKids', 'orthoSecond', 'checkup', 'implant', 'veneers', 'whitening', 'aesthetic', 'baby', 'kids', 'hygiene', 'gums', 'pain'] as const
+).map((k) => t(`form.reason.${k}`));
 
 const field =
-  'w-full rounded-2xl border border-ink-900/10 bg-sand px-5 py-3.5 text-[15px] text-ink-900 outline-none transition-all placeholder:text-slate-400 hover:border-ink-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-champagne/15';
+  'w-full rounded-xl border border-ink-900/10 bg-sand px-5 py-3.5 text-[15px] text-ink-900 outline-none transition-all placeholder:text-slate-400 hover:border-ink-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-champagne/15';
 const label = 'mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500';
 const chevron = 'select-chevron';
 ---
 
-<section id="appointment" class="section-y relative overflow-hidden bg-[linear-gradient(180deg,#FBF8F4_0%,#ffffff_100%)]">
+<section id="appointment" class="section-y relative overflow-hidden bg-[linear-gradient(180deg,#FAF8F5_0%,#ffffff_100%)]">
   <div class="container-k">
-    <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-ink shadow-[var(--shadow-premium)] lg:rounded-[3rem]" data-reveal="scale">
+    <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-ink shadow-[var(--shadow-premium)] lg:rounded-[2.25rem]" data-reveal="scale">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
         <GeoFrames seed={12} color="duo" class="absolute -bottom-6 -left-16 h-[200px] w-auto opacity-20" />
         <Particles count={10} seed={14} />
@@ -40,51 +43,53 @@ const chevron = 'select-chevron';
           <p class="mt-6 leading-relaxed text-white/70">{t('appointment.desc.main')}</p>
 
           <ul class="mt-10 space-y-4">
-            <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
-              <span class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bronze/20 text-lg text-bronze-soft ring-1 ring-bronze/30">0%</span>
-              <span>
-                <span class="block font-semibold">{t('appointment.financing.title')}</span>
-                <span class="mt-1 block text-sm leading-relaxed text-white/65">{t('appointment.financing.desc')}</span>
-              </span>
-            </li>
-            <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-champagne/15 text-champagne ring-1 ring-champagne/30">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="m9 15 2 2 4-4" /></svg>
+            <li class="flex gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-champagne/15 text-champagne ring-1 ring-champagne/30">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="m9 15 2 2 4-4" /></svg>
               </span>
               <span>
                 <span class="block font-semibold">{t('appointment.free.title')}</span>
                 <span class="mt-1 block text-sm leading-relaxed text-white/65">{t('appointment.free.desc')}</span>
               </span>
             </li>
+            <li class="flex gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-bronze/20 text-bronze-soft ring-1 ring-bronze/30">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><circle cx="12" cy="12" r="5" /><path d="M12 9.5V12l1.5 1.2" /></svg>
+              </span>
+              <span>
+                <span class="block font-semibold">{t('appointment.urgent.title')}</span>
+                <span class="mt-1 block text-sm leading-relaxed text-white/65">{t('appointment.urgent.desc')}</span>
+              </span>
+            </li>
           </ul>
 
           <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
-            <a href="tel:+34950395319" class="tabular font-semibold text-white hover:text-champagne-soft">+34 950 39 53 19</a>
-            <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="font-semibold text-white hover:text-champagne-soft">WhatsApp</a>
+            <a href={CLINIC_INFO.phoneHref} class="tabular font-semibold text-white hover:text-champagne-soft">{CLINIC_INFO.phone}</a>
+            <a href={CLINIC_INFO.emailHref} class="font-semibold text-white hover:text-champagne-soft">{CLINIC_INFO.email}</a>
             <a href={pathFor('pricing', lang)} class="link-u text-champagne-soft">{t('nav.pricing')} →</a>
           </div>
         </div>
 
         <!-- Form -->
         <div class="p-3 md:p-5 lg:col-span-7 lg:p-6">
-          <div class="flex h-full flex-col rounded-[2rem] bg-white p-7 shadow-2xl md:p-10 lg:rounded-[2.4rem]">
+          <div class="flex h-full flex-col rounded-[1.25rem] bg-white p-7 shadow-2xl md:p-10 lg:rounded-[1.6rem]">
             <h3 class="text-3xl text-ink-900">{t('appointment.request.title')}</h3>
             <p class="mt-2 text-[15px] text-slate-500">{t('appointment.request.desc')}</p>
 
-            <form id="contactForm" class="mt-8 space-y-5" novalidate={false}>
+            <form id="contactForm" class="relative mt-8 space-y-5" novalidate={false}>
               <div class="grid gap-5 md:grid-cols-2">
                 <div>
                   <label for="apt-name" class={label}>{t('form.name')}</label>
-                  <input id="apt-name" type="text" name="name" autocomplete="name" class={field} required />
+                  <input id="apt-name" type="text" name="name" autocomplete="name" maxlength="120" class={field} required />
                 </div>
                 <div>
                   <label for="apt-phone" class={label}>{t('form.phone')}</label>
-                  <input id="apt-phone" type="tel" name="phone" autocomplete="tel" class={field} required />
+                  <input id="apt-phone" type="tel" name="phone" autocomplete="tel" maxlength="30" class={field} required />
                 </div>
               </div>
               <div>
                 <label for="apt-email" class={label}>{t('form.email')}</label>
-                <input id="apt-email" type="email" name="email" autocomplete="email" class={field} required />
+                <input id="apt-email" type="email" name="email" autocomplete="email" maxlength="160" class={field} required />
               </div>
               <div class="grid gap-5 md:grid-cols-2">
                 <div>
@@ -99,11 +104,22 @@ const chevron = 'select-chevron';
                   <label for="apt-time" class={label}>{t('form.time')}</label>
                   <select id="apt-time" name="time" class:list={[field, chevron]} required>
                     <option value="" disabled selected>{t('form.time.default')}</option>
-                    <option value="Mañana">{t('form.time.morning')}</option>
-                    <option value="Tarde">{t('form.time.afternoon')}</option>
+                    <option value="morning">{t('form.time.morning')}</option>
+                    <option value="afternoon">{t('form.time.afternoon')}</option>
+                    <option value="urgent">{t('form.time.urgent')}</option>
                   </select>
                 </div>
               </div>
+
+              <div>
+                <label for="apt-message" class={label}>{t('contact.form.message')} <span class="normal-case tracking-normal text-slate-400">({t('form.optional')})</span></label>
+                <textarea id="apt-message" name="message" rows="3" maxlength="1500" class:list={[field, 'resize-y']} placeholder={t('form.placeholder.message')}></textarea>
+              </div>
+              <!-- Honeypot: invisible to people, filled in by bots -->
+              <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <input type="hidden" name="lang" value={lang} />
 
               <label class="flex cursor-pointer items-start gap-3 pt-1 text-[13px] leading-relaxed text-slate-500">
                 <input type="checkbox" name="consent" class="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-900/20 accent-[#7A5B43]" required />
@@ -115,7 +131,7 @@ const chevron = 'select-chevron';
                 <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </button>
 
-              <div id="formStatus" class="hidden rounded-2xl p-4 text-center text-sm font-semibold" role="status" aria-live="polite"></div>
+              <div id="formStatus" class="hidden rounded-xl p-4 text-center text-sm font-semibold" role="status" aria-live="polite"></div>
 
               <p class="flex items-center justify-center gap-2 text-center text-[11.5px] text-slate-400">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
@@ -126,14 +142,14 @@ const chevron = 'select-chevron';
             <ul class="mt-auto grid gap-3 border-t border-ink-900/[0.07] pt-6 text-[13px] text-slate-600 sm:grid-cols-3">
               <li class="flex items-center gap-2.5">
                 <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="m9 15 2 2 4-4" stroke="#88664E" /></svg>
-                {t('trust.7')}
+                {t('trust.1')}
               </li>
               <li class="flex items-center gap-2.5">
                 <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="#88664E" /></svg>
                 {t('trust.6')}
               </li>
               <li class="flex items-center gap-2.5">
-                <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M2.5 10h19" /><path d="M6.5 15h4" stroke="#88664E" /></svg>
+                <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2" /><path d="M8 12h8" stroke="#88664E" /></svg>
                 {t('trust.5')}
               </li>
             </ul>
@@ -156,7 +172,7 @@ const chevron = 'select-chevron';
       if (!status) return;
       status.textContent = text;
       status.className =
-        'rounded-2xl p-4 text-center text-sm font-semibold block ' +
+        'rounded-xl p-4 text-center text-sm font-semibold block ' +
         (tone === 'ok' ? 'bg-emerald-50 text-emerald-800' : tone === 'error' ? 'bg-rose-50 text-rose-800' : 'bg-sand text-ink-900');
     };
 
@@ -175,15 +191,13 @@ const chevron = 'select-chevron';
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
         });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.error || errorMsg);
+        if (!response.ok) throw new Error(errorMsg);
         show(successMsg, 'ok');
         window.showToast?.(successMsg);
         form.reset();
       } catch (err) {
-        const msg = (err && err.message) || errorMsg;
-        show(msg, 'error');
-        window.showToast?.(msg, 'error');
+        show(errorMsg, 'error');
+        window.showToast?.(errorMsg, 'error');
       } finally {
         if (button) {
           button.disabled = false;
@@ -199,7 +213,7 @@ const chevron = 'select-chevron';
     appearance: none;
     cursor: pointer;
     padding-right: 3rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%230B7C86' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%237A5B43' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1.25rem center;
     background-size: 12px;

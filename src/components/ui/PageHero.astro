@@ -1,4 +1,5 @@
 ---
+import { CLINIC_INFO } from '../../data/clinic';
 /**
  * Dark ink hero for inner pages: breadcrumbs, badge, serif H1 with italic
  * accent, subtitle, CTAs and an illustration on the right. Ends in waves that
@@ -49,7 +50,7 @@ const {
   illustrationTitle,
   highlights = [],
   primaryCta = { label: t('nav.appointment'), href: '#appointment' },
-  secondaryCta = { label: '+34 950 39 53 19', href: 'tel:+34950395319' },
+  secondaryCta = { label: CLINIC_INFO.phone, href: CLINIC_INFO.phoneHref },
   waveFill = '#ffffff',
   compact = false,
 } = Astro.props;

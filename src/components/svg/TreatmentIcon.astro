@@ -1,7 +1,10 @@
 ---
 /**
- * Line icons for each treatment (48×48 grid). Strokes use `currentColor`;
- * the highlighted detail uses `--icon-accent` (bronze by default).
+ * Oteo Dental line icons (48×48 grid), drawn for this site. Geometric teeth
+ * with slightly squared crowns, echoing the monogram, and a small solid
+ * "pixel" square as a signature. Strokes use `currentColor`; highlighted
+ * details use `--icon-accent` (bronze by default). Inside a `.group`, the
+ * accent detail animates on hover.
  */
 import type { TreatmentKey } from '../../i18n/routes';
 
@@ -14,9 +17,12 @@ interface Props {
 
 const { name, size = 48, strokeWidth = 1.6, class: className = '' } = Astro.props;
 
+// Molar with a squared crown and two roots.
 const TOOTH =
-  'M16 7c-4.4 0-8 3.4-8 8.6 0 5 2.6 7.9 3.6 13.4.9 5 1.5 11 5 11 3.2 0 3.3-5.6 4.6-9.6.6-1.9 1.6-2.9 2.8-2.9s2.2 1 2.8 2.9c1.3 4 1.4 9.6 4.6 9.6 3.5 0 4.1-6 5-11 1-5.5 3.6-8.4 3.6-13.4C40 10.4 36.4 7 32 7c-3.4 0-5 1.8-8 1.8S19.4 7 16 7Z';
-const SPARK = 'M0-5l1.3 3.7L5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z';
+  'M10 14.5A6.5 6.5 0 0 1 16.5 8c3 0 4.6 1.6 7.5 1.6S28.5 8 31.5 8A6.5 6.5 0 0 1 38 14.5c0 4.8-1.6 7.6-2.6 11.6l-2.1 13.4c-.3 1.9-2.9 2-3.4.2l-2.3-8c-.6-2-2-3.1-3.6-3.1s-3 1.1-3.6 3.1l-2.3 8c-.5 1.8-3.1 1.7-3.4-.2l-2.1-13.4C11.6 22.1 10 19.3 10 14.5Z';
+// Smaller incisor for the children's icon.
+const INCISOR = 'M15 12a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8.5c0 3.2-.9 5.6-1.8 8.6L29.6 37c-.5 1.9-3.2 1.9-3.7 0l-1.9-6-1.9 6c-.5 1.9-3.2 1.9-3.7 0l-1.6-7.9c-.9-3-1.8-5.4-1.8-8.6Z';
+const SPARK = 'M0-5.5 1.2-1.2 5.5 0 1.2 1.2 0 5.5-1.2 1.2-5.5 0-1.2-1.2Z';
 ---
 
 <svg
@@ -28,90 +34,134 @@ const SPARK = 'M0-5l1.3 3.7L5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z';
   stroke-width={strokeWidth}
   stroke-linecap="round"
   stroke-linejoin="round"
-  class:list={['treatment-icon', className]}
+  class:list={['treatment-icon', `ti-${name}`, className]}
   aria-hidden="true"
   focusable="false"
 >
   {name === 'implantes' && (
     <>
-      <path d="M15 6c-3.3 0-5.5 2.6-5.5 6 0 3.6 2.4 6 5.4 6h18.2c3 0 5.4-2.4 5.4-6 0-3.4-2.2-6-5.5-6-2.6 0-4.4 1.4-9 1.4S17.6 6 15 6Z" />
-      <path d="M19.5 18v4.5h9V18" />
-      <path d="M19 22.5h10l-1.2 16.5L24 43l-3.8-4L19 22.5Z" />
-      <path d="M18.2 27.2l11.6-1.6M18.6 31.7l10.8-1.6M19 36.2l10-1.6" class="accent" />
+      <path d="M15 5h18a4 4 0 0 1 4 4v3.5a6.5 6.5 0 0 1-6.5 6.5h-13A6.5 6.5 0 0 1 11 12.5V9a4 4 0 0 1 4-4Z" />
+      <path d="M20 19v3.5h8V19" />
+      <path d="M19 22.5h10l-1.4 15.2L24 43l-3.6-5.3Z" />
+      <g class="accent ti-move">
+        <path d="M18.4 27.4 29.6 26M18.8 31.7l10.4-1.4M19.3 36l9.4-1.3" />
+      </g>
+      <rect x="39" y="38" width="5" height="5" class="accent-sq" />
     </>
   )}
 
   {name === 'ortodoncia' && (
     <>
-      <path d="M8 12c0-2.8 2.2-5 5-5h4c2.8 0 5 2.2 5 5v12c0 6-1.6 15-4.5 15h-5C9.6 39 8 30 8 24V12Z" />
-      <path d="M26 12c0-2.8 2.2-5 5-5h4c2.8 0 5 2.2 5 5v12c0 6-1.6 15-4.5 15h-5C27.6 39 26 30 26 24V12Z" />
-      <path d="M3 20h42" class="accent" />
-      <rect x="12" y="17" width="6" height="6" rx="1.4" class="accent accent-fill" />
-      <rect x="30" y="17" width="6" height="6" rx="1.4" class="accent accent-fill" />
+      <path d="M7 11h15v16.5A7.5 7.5 0 0 1 14.5 35h0A7.5 7.5 0 0 1 7 27.5Z" />
+      <path d="M26 11h15v16.5a7.5 7.5 0 0 1-7.5 7.5h0a7.5 7.5 0 0 1-7.5-7.5Z" />
+      <rect x="11.5" y="18" width="6" height="6" rx="1" />
+      <rect x="30.5" y="18" width="6" height="6" rx="1" />
+      <path d="M3 21h41" class="accent ti-wire" />
+      <rect x="21" y="39" width="5" height="5" class="accent-sq" />
     </>
   )}
 
   {name === 'estetica' && (
     <>
-      <path d={TOOTH} transform="translate(1 5) scale(.86)" vector-effect="non-scaling-stroke" />
-      <path d={SPARK} transform="translate(39 8)" class="accent accent-fill" />
-      <path d={SPARK} transform="translate(9 6) scale(.6)" class="accent" vector-effect="non-scaling-stroke" />
-      <path d="M15 17.5c1.2-2 3-3 5-3.2" />
+      <path d={TOOTH} />
+      <path d="M16 14.5c.3-1.8 1.4-2.8 3-3" stroke-opacity=".55" />
+      <path d={SPARK} transform="translate(39 8)" class="accent ti-spark" />
+      <path d={SPARK} transform="translate(6 30) scale(.55)" class="accent ti-spark ti-spark-2" />
+      <rect x="40" y="38" width="4.5" height="4.5" class="accent-sq" />
     </>
   )}
 
   {name === 'endodoncia' && (
     <>
       <path d={TOOTH} />
-      <path d="M18.5 15.6c3-2 8-2 11 0" class="accent" />
-      <path d="M20.4 18.5c1 5.6 1 11.4-.8 18.6M27.6 18.5c-1 5.6-1 11.4.8 18.6" class="accent" />
+      <path d="M18.5 17.5h11v4.5h-11Z" stroke-opacity=".7" />
+      <path d="M20 22c0 4.5.6 8.8 1.4 14M28 22c0 4.5-.6 8.8-1.4 14" class="accent ti-draw" pathLength="1" />
+      <path d="M33 3 25.5 15.5" stroke-width="1.3" />
+      <rect x="31.6" y="1.4" width="4" height="4" rx=".6" transform="rotate(30 33.6 3.4)" />
+      <rect x="4" y="38" width="5" height="5" class="accent-sq" />
     </>
   )}
 
   {name === 'odontopediatria' && (
     <>
-      <path d={TOOTH} transform="translate(3 6) scale(.82)" vector-effect="non-scaling-stroke" />
-      <circle cx="19.6" cy="17.5" r="1.1" fill="currentColor" stroke="none" />
-      <circle cx="27.2" cy="17.5" r="1.1" fill="currentColor" stroke="none" />
-      <path d="M19.4 21.6c2.3 2.3 5.7 2.3 8 0" />
-      <path d="M40 3.5l1.4 3 3.2.4-2.4 2.2.6 3.2-2.8-1.6-2.8 1.6.6-3.2-2.4-2.2 3.2-.4Z" class="accent accent-fill" />
+      <path d={INCISOR} />
+      <circle cx="20.5" cy="16.5" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="27.5" cy="16.5" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M20 21.5c2.2 2.4 5.8 2.4 8 0" class="accent" />
+      <path d={SPARK} transform="translate(40 9) scale(.75)" class="accent ti-spark" />
+      <path d="M5 13.5h4M7 11.5v4" class="accent ti-spark ti-spark-2" />
+      <rect x="39" y="38" width="5" height="5" class="accent-sq" />
     </>
   )}
 
   {name === 'periodoncia' && (
     <>
-      <path d={TOOTH} />
-      <path d="M4 25.5c3.4-3.2 6.6-3.2 9.4 0 1.6 1.8 3.4 2.2 5.2.6M29.4 26.1c1.8 1.6 3.6 1.2 5.2-.6 2.8-3.2 6-3.2 9.4 0" class="accent" />
-      <path d="M18.6 26.1c2.4-1.6 4.2-2.2 5.4-2.2s3 .6 5.4 2.2" class="accent" />
+      <path d="M13 8.5A5.5 5.5 0 0 1 18.5 3c2.6 0 3.6 1.3 5.5 1.3S26.9 3 29.5 3A5.5 5.5 0 0 1 35 8.5c0 3.8-1.3 6-2 9.4l-1.9 14.7c-.3 2-3 2.1-3.4.1L26 25.6c-.4-1.4-1.2-2-2-2s-1.6.6-2 2l-1.7 7.1c-.4 2-3.1 1.9-3.4-.1L15 17.9c-.7-3.4-2-5.6-2-9.4Z" />
+      <path d="M4 20c4-3 7 2.4 10-.4s6-2.6 10-2.6 7-.2 10 2.6 6-2.6 10 .4" class="accent ti-wave" />
+      <path d="M4 36h40M8 40.5h32" stroke-opacity=".5" stroke-dasharray="1.5 3.5" />
+      <rect x="40" y="4" width="4.5" height="4.5" class="accent-sq" />
     </>
   )}
 
   {name === 'rehabilitacion' && (
     <>
-      <rect x="4" y="9" width="12" height="14" rx="4.5" />
-      <rect x="18" y="9" width="12" height="14" rx="4.5" />
-      <rect x="32" y="9" width="12" height="14" rx="4.5" />
-      <path d="M6 27h36" />
-      <path d="M10 23v17M38 23v17" class="accent" />
-      <path d="M7.6 31.5h4.8M7.6 35.5h4.8M35.6 31.5h4.8M35.6 35.5h4.8" class="accent" />
+      <path d="M4 15a5 5 0 0 1 5-5h4.5a5 5 0 0 1 5 5v8.5c0 4-2.3 7.5-7.3 7.5S4 27.5 4 23.5Z" />
+      <path d="M29.5 15a5 5 0 0 1 5-5H39a5 5 0 0 1 5 5v8.5c0 4-2.4 7.5-7.2 7.5s-7.3-3.5-7.3-7.5Z" />
+      <path d="M17 13.5a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v9c0 3.4-2.6 6-7 6s-7-2.6-7-6Z" class="accent ti-lift" />
+      <path d="M11.2 31v8M36.8 31v8" />
+      <path d="M8 39h7M33 39h7" stroke-opacity=".55" />
+      <rect x="21.5" y="38" width="5" height="5" class="accent-sq" />
     </>
   )}
 
   {name === 'cirugia' && (
     <>
-      <path d={TOOTH} transform="translate(2.4 8.4) scale(.88)" vector-effect="non-scaling-stroke" />
-      <path d="M24 13V2.8" class="accent" />
-      <path d="M20.2 6.4L24 2.6l3.8 3.8" class="accent" />
+      <path d={TOOTH} transform="translate(-4 2) scale(.92)" />
+      <path d="M44 4 30.5 17.5" class="accent" />
+      <path d="M30.5 17.5 27 23l5.6-3.4" class="accent ti-blade" />
+      <path d="M44 4l-2.6 7.2-4.6-2.6Z" class="accent" />
+      <rect x="39" y="38" width="5" height="5" class="accent-sq" />
     </>
   )}
 
-  {name === 'armonia' && (
+  {name === 'tooth' && (
     <>
-      <path d="M5 28c4.5-6 8.5-9.5 12-9.5 2.6 0 4.6 1.6 7 1.6s4.4-1.6 7-1.6c3.5 0 7.5 3.5 12 9.5-5 6-10.5 9-19 9S10 34 5 28Z" />
-      <path d="M5 28c6 1.4 12.6 2 19 2s13-.6 19-2" />
-      <path d="M24 3.5c2.6 3.4 4 5.6 4 7.4a4 4 0 0 1-8 0c0-1.8 1.4-4 4-7.4Z" class="accent accent-fill" />
+      <path d={TOOTH} />
+      <path d="M16 14.5c.3-1.8 1.4-2.8 3-3" class="accent" />
+      <rect x="40" y="38" width="4.5" height="4.5" class="accent-sq" />
     </>
   )}
-
-  {name === 'tooth' && <path d={TOOTH} />}
 </svg>
+
+<style is:global>
+  .treatment-icon .accent-sq { fill: var(--icon-accent, #88664e); stroke: none; }
+  .treatment-icon .ti-spark,
+  .treatment-icon .ti-move,
+  .treatment-icon .ti-wire,
+  .treatment-icon .ti-wave,
+  .treatment-icon .ti-lift,
+  .treatment-icon .ti-blade,
+  .treatment-icon .accent-sq {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.7s var(--ease-spring), opacity 0.4s ease;
+  }
+  .treatment-icon .ti-draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s var(--ease-out-expo); }
+
+  .group:hover .treatment-icon .ti-spark { transform: rotate(90deg) scale(1.25); }
+  .group:hover .treatment-icon .ti-spark-2 { transform: rotate(-90deg) scale(1.3); }
+  .group:hover .treatment-icon .ti-move { transform: translateY(1.5px); }
+  .group:hover .treatment-icon .ti-wire { transform: scaleX(0.86); }
+  .group:hover .treatment-icon .ti-wave { transform: translateY(-1.5px); }
+  .group:hover .treatment-icon .ti-lift { transform: translateY(-2.5px); }
+  .group:hover .treatment-icon .ti-blade { transform: translate(-1.5px, 1.5px); }
+  .group:hover .treatment-icon .accent-sq { transform: rotate(45deg) scale(0.85); }
+  .group:hover .treatment-icon .ti-draw { animation: ti-redraw 0.9s var(--ease-out-expo); }
+  @keyframes ti-redraw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .group:hover .treatment-icon * { transform: none !important; animation: none !important; }
+  }
+</style>

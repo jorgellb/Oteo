@@ -1,8 +1,9 @@
 ---
 /**
- * Hero illustrations for treatment / info pages ("Coral & Mediterranean").
- * One inline SVG (viewBox 480×480): a shared backdrop (halo, blob, rings, bronze
- * sprigs, rising bubbles) plus one subject group per `name`.
+ * Hero illustrations for treatment / info pages ("Bronce & Piedra").
+ * One inline SVG (viewBox 480×480): a shared backdrop (halo, a rounded-square
+ * plinth, dashed square rings, small interlocking "OD" frames and floating
+ * squares) plus one subject group per `name`.
  * Every id is prefixed `ti-${name}-` so several illustrations can share a page.
  */
 type Name =
@@ -14,7 +15,6 @@ type Name =
   | 'periodoncia'
   | 'rehabilitacion'
   | 'cirugia'
-  | 'armonia'
   | 'team'
   | 'pricing'
   | 'contact'
@@ -145,10 +145,9 @@ const CANINE =
 const BABY =
   'M-58 0C-72 -14 -82 -40 -80 -64C-78 -92 -60 -108 -38 -108C-22 -108 -14 -98 0 -98C14 -98 22 -108 38 -108C60 -108 78 -92 80 -64C82 -40 72 -14 58 0C56 24 52 48 42 64C36 72 28 70 26 60C22 44 14 34 0 32C-14 34 -22 44 -26 60C-28 70 -36 72 -42 64C-52 48 -56 24 -58 0Z';
 
-/* Coral sprig growing upward from (0,0); tips are zero-length round-capped dots. */
-const SPRIG =
-  'M0 0C1 -14 -3 -28 1 -42C4 -52 3 -62 -1 -72M0 -20C-8 -24 -14 -32 -16 -44M-11 -30C-19 -32 -24 -37 -26 -44M2 -38C10 -41 16 -48 18 -58M2 -54C-4 -58 -8 -62 -10 -68';
-const SPRIG_DOTS = 'M-1 -72h0M-16 -44h0M-26 -44h0M18 -58h0M-10 -68h0';
+/* Small interlocking "O" + "D" frames (the logo monogram), anchored at its bottom-left corner. */
+const MINI_O = 'M0 -40H30V-12H0Z';
+const MINI_D = 'M18 -26H46V2H18Z';
 
 /* ---------- gradients (only the ones a variant uses are emitted) ---------- */
 type Stop = [offset: number, color: string, opacity?: number];
@@ -180,7 +179,6 @@ const NEEDS: Record<Name, string[]> = {
   periodoncia: [...TOOTH, 'bronze', 'bone'],
   rehabilitacion: [...TOOTH, 'bronze', 'bone', 'metal', 'pink'],
   cirugia: [...TOOTH, 'bronze', 'bone', 'metal'],
-  armonia: ['bronze', 'champagne', 'lipUp'],
   team: ['enamel', 'bronze', 'champagne', 'frame'],
   pricing: ['enamel', 'bronze', 'champagne', 'bone'],
   contact: ['enamel', 'bronze', 'champagne'],
@@ -189,7 +187,7 @@ const NEEDS: Record<Name, string[]> = {
 const grads = ['halo', 'glow', 'shadow', 'blob', ...NEEDS[name]].map((key) => ({ key, ...GRADIENTS[key] }));
 
 /* ---------- shared backdrop config ---------- */
-type Sprig = { x: number; y: number; r: number; s: number; c: 'bronze' | 'champagne' };
+type Sprig = { x: number; y: number; r: number; s: number; c: 'bronze' | 'champagne' }; // a mini monogram
 const DEFAULT_SPRIGS: Sprig[] = [
   { x: 84, y: 426, r: -16, s: 1, c: 'bronze' },
   { x: 404, y: 432, r: 14, s: 0.76, c: 'champagne' },
@@ -203,7 +201,6 @@ const SCENE: Record<Name, { blob: number; sprigs?: Sprig[] }> = {
   periodoncia: { blob: 200 },
   rehabilitacion: { blob: 240 },
   cirugia: { blob: 280, sprigs: [{ x: 66, y: 448, r: -18, s: 0.85, c: 'bronze' }, { x: 420, y: 450, r: 16, s: 0.66, c: 'champagne' }] },
-  armonia: { blob: 320 },
   team: { blob: 20, sprigs: [{ x: 92, y: 384, r: -26, s: 1.05, c: 'bronze' }, { x: 388, y: 384, r: 24, s: 1, c: 'champagne' }, { x: 312, y: 142, r: 36, s: 0.62, c: 'bronze' }] },
   pricing: { blob: 100 },
   contact: { blob: 60 },
@@ -343,23 +340,28 @@ const COINS = [384, 371, 358];
         <linearGradient id={id(g.key)} x2={g.dir ? undefined : '0'} y2={g.dir === 'h' ? undefined : '1'}>{stops}</linearGradient>
       );
     })}
-    <g id={id('sprig')} fill="none" stroke-linecap="round">
-      <path d={SPRIG} stroke="currentColor" stroke-width="2.4" />
-      <path d={SPRIG_DOTS} stroke-width="6" />
+    <g id={id('sprig')} fill="none" stroke-linecap="square">
+      <path d={MINI_O} stroke="currentColor" stroke-width="3.2" />
+      <path d={MINI_D} stroke-width="3.2" />
+      <rect x="-3" y="-43" width="6" height="6" fill="currentColor" stroke="none" />
     </g>
   </defs>
 
-  {/* ── backdrop: halo, bronze glow, organic blob, rings, sprigs ── */}
+  {/* ── backdrop: halo, bronze glow, rounded-square plinth, square rings, mini monograms ── */}
   <circle cx="240" cy="240" r="212" fill={url('halo')} />
   <circle cx="338" cy="168" r="150" fill={url('glow')} />
-  <path
-    d="M240 92C318 88 384 140 392 218C400 300 348 380 262 390C176 400 100 352 90 268C80 182 160 96 240 92Z"
+  <rect
+    x="96"
+    y="96"
+    width="288"
+    height="288"
+    rx="64"
     fill={url('blob')}
-    transform={`rotate(${scene.blob} 240 240)`}
+    transform={`rotate(${f(((scene.blob / 40) % 4) * 3 - 4.5)} 240 240)`}
   />
   <g fill="none" stroke="#E2C9AD">
-    <circle cx="240" cy="240" r="172" stroke-opacity=".12" />
-    <circle cx="240" cy="240" r="196" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 9" />
+    <rect x="72" y="72" width="336" height="336" rx="78" stroke-opacity=".12" />
+    <rect x="50" y="50" width="380" height="380" rx="92" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="square" stroke-dasharray="2 9" class="ti-ring" />
   </g>
   {sprigs.map((s) => (
     <use
@@ -762,42 +764,6 @@ const COINS = [384, 371, 358];
       </g>
     )}
 
-    {name === 'armonia' && (
-      <g transform="translate(0 16)">
-        <defs>
-          <path id={id('l')} d="M128 302C150 292 178 268 204 262C218 259 230 266 240 272C250 266 262 259 276 262C302 268 330 292 352 302C334 330 296 356 240 358C184 356 146 330 128 302Z" />
-        </defs>
-        {/* symmetrical facial guide: axes, golden-ratio arcs, ogive */}
-        <g fill="none" stroke="#E2C9AD" stroke-linecap="round">
-          <path d="M240 54V404M70 302H410" stroke-opacity=".35" stroke-dasharray="2 6" />
-          <path d="M59 302A181 181 0 0 1 421 302" stroke-opacity=".16" />
-          <path class="ti-draw" pathLength="1" d="M128 302A112 112 0 0 1 352 302" stroke-opacity=".5" />
-          <path d="M171 302A69 69 0 0 1 309 302" stroke-opacity=".3" />
-          <path class="ti-draw" pathLength="1" d="M128 302A200 200 0 0 1 240 160A200 200 0 0 1 352 302" stroke-opacity=".7" stroke-width="1.3" />
-        </g>
-        <g fill="#262B30" stroke="#E2C9AD" stroke-width="1.4">
-          {[[240, 190], [240, 233], [240, 160], [128, 302], [352, 302]].map(([x, y]) => (
-            <circle cx={x} cy={y} r="3" />
-          ))}
-        </g>
-        {/* lips */}
-        <use href={ref('l')} fill="#1D2125" fill-opacity=".3" transform="translate(5 7)" />
-        <path d="M128 302C150 292 178 268 204 262C218 259 230 266 240 272C250 266 262 259 276 262C302 268 330 292 352 302C320 300 292 296 270 297C258 298 250 301 240 301C230 301 222 298 210 297C188 296 160 300 128 302Z" fill={url('lipUp')} />
-        <path d="M128 302C160 304 188 302 210 302C222 303 230 305 240 305C250 305 258 303 270 302C292 302 320 304 352 302C334 330 296 356 240 358C184 356 146 330 128 302Z" fill={url('bronze')} />
-        <path d="M196 326C218 318 262 318 284 326C262 336 218 336 196 326Z" fill="#FFFFFF" fill-opacity=".35" />
-        <path d="M184 280C196 270 214 268 226 274" fill="none" stroke="#F3E8DD" stroke-opacity=".8" stroke-width="2" stroke-linecap="round" />
-        <use href={ref('l')} fill="none" stroke="#F3E8DD" stroke-opacity=".6" stroke-width="1.2" stroke-linejoin="round" />
-        {/* hyaluronic acid droplet */}
-        <g class="ti-hover">
-          <path d="M240 70C252 90 266 106 266 124C266 139 254 150 240 150C226 150 214 139 214 124C214 106 228 90 240 70Z" fill={url('champagne')} stroke="#F3E9DE" stroke-opacity=".8" />
-          <path d="M226 122C226 112 230 102 236 94" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
-          <circle cx="229" cy="134" r="2.5" fill="#FFFFFF" />
-        </g>
-        <path class="ti-sparkle" d={star4(290, 92, 8)} fill="#FFFFFF" />
-        <path class="ti-sparkle" d={star4(186, 120, 5)} fill="#E2C9AD" style="animation-delay:-1.6s" />
-      </g>
-    )}
-
     {name === 'team' && (
       <g>
         <defs>
@@ -975,12 +941,12 @@ const COINS = [384, 371, 358];
     )}
   </g>
 
-  {/* ── rising bubbles ── */}
+  {/* ── floating squares ── */}
   <g fill="#F3E9DE" fill-opacity=".06" stroke="#E2C9AD" stroke-opacity=".55" stroke-width="1.2">
-    {BUBBLES.filter((b) => !b.fill).map((b) => <circle class="ti-bubble" cx={b.x} cy={b.y} r={b.r} style={bubbleStyle(b)} />)}
+    {BUBBLES.filter((b) => !b.fill).map((b) => <rect class="ti-bubble" x={b.x - b.r} y={b.y - b.r} width={b.r * 2} height={b.r * 2} style={bubbleStyle(b)} />)}
   </g>
   <g fill="#E2C9AD" fill-opacity=".35">
-    {BUBBLES.filter((b) => b.fill).map((b) => <circle class="ti-bubble" cx={b.x} cy={b.y} r={b.r} style={bubbleStyle(b)} />)}
+    {BUBBLES.filter((b) => b.fill).map((b) => <rect class="ti-bubble" x={b.x - b.r} y={b.y - b.r} width={b.r * 2} height={b.r * 2} style={bubbleStyle(b)} />)}
   </g>
 </svg>
 
@@ -1030,10 +996,14 @@ const COINS = [384, 371, 358];
     50% { transform: translateY(-5px); }
   }
   @keyframes ti-bubble {
-    0% { transform: translateY(16px); opacity: 0; }
+    0% { transform: translateY(16px) rotate(0deg); opacity: 0; }
     20% { opacity: 1; }
     75% { opacity: 0.9; }
-    100% { transform: translateY(-28px); opacity: 0; }
+    100% { transform: translateY(-28px) rotate(90deg); opacity: 0; }
+  }
+  .ti .ti-ring { animation: ti-ring 60s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes ti-ring {
+    to { stroke-dashoffset: -220; }
   }
   @keyframes ti-sparkle {
     0%, 100% { transform: scale(0.65); opacity: 0.45; }
@@ -1050,7 +1020,8 @@ const COINS = [384, 371, 358];
     .ti .ti-hover,
     .ti .ti-bubble,
     .ti .ti-sparkle,
-    .ti .ti-flow {
+    .ti .ti-flow,
+    .ti .ti-ring {
       animation: none;
     }
     .ti .ti-draw {

@@ -1,0 +1,11 @@
+# Old oteodental.com (WordPress) URLs → new site
+/tratamientos-dentales/   /#tratamientos              301
+/tratamientos-dentales    /#tratamientos              301
+/galeria/                 /nuestra-clinica/           301
+/galeria                  /nuestra-clinica/           301
+/galeria-de-videos/       /nuestra-clinica/#videos    301
+/galeria-de-videos        /nuestra-clinica/#videos    301
+/inicio/                  /                           301
+/wp-admin/*               /                           301
+/wp-login.php             /                           301
+/feed/                    /                           301
