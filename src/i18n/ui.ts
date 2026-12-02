@@ -48,7 +48,7 @@ const es = {
     'Oteo Dental, clínica dental familiar en San José de Valderas (Alcorcón) desde hace más de 35 años: implantes, ortodoncia e Invisalign, estética dental, endodoncia y odontopediatría.',
   'home.meta.title': 'Clínica dental en Alcorcón | Dentistas Oteo Dental',
   'home.meta.description':
-    'Dentistas en Alcorcón desde hace más de 35 años. Implantes, ortodoncia invisible Invisalign, carillas, blanqueamiento Zoom y odontopediatría en San José de Valderas. Pide cita: 916 11 09 14.',
+    'Dentistas en Alcorcón desde hace más de 35 años: implantes, Invisalign, carillas, blanqueamiento Zoom y odontopediatría en San José de Valderas. 916 11 09 14.',
 
   // Home · hero
   'home.hero.badge': 'Clínica dental en Alcorcón · desde hace más de 35 años',
@@ -325,7 +325,7 @@ const en: Dict = {
     'Oteo Dental, a family dental clinic in San José de Valderas (Alcorcón, Madrid) for over 35 years: implants, orthodontics and Invisalign, cosmetic dentistry, root canals and children’s dentistry.',
   'home.meta.title': 'Dentist in Alcorcón, Madrid | Oteo Dental',
   'home.meta.description':
-    'Family dentists in Alcorcón (Madrid) for over 35 years. Implants, Invisalign clear aligners, veneers, Zoom whitening and children’s dentistry in San José de Valderas. Call 916 11 09 14.',
+    'Family dentists in Alcorcón, Madrid, for over 35 years: implants, Invisalign, veneers, Zoom whitening and children’s dentistry. Call 916 11 09 14.',
 
   'home.hero.badge': 'Dental clinic in Alcorcón · for over 35 years',
   'home.hero.h1.lead': 'The dentist you can trust',

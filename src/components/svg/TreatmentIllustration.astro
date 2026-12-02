@@ -187,29 +187,29 @@ const NEEDS: Record<Name, string[]> = {
 const grads = ['halo', 'glow', 'shadow', 'blob', ...NEEDS[name]].map((key) => ({ key, ...GRADIENTS[key] }));
 
 /* ---------- shared backdrop config ---------- */
-type Sprig = { x: number; y: number; r: number; s: number; c: 'bronze' | 'champagne' }; // a mini monogram
-const DEFAULT_SPRIGS: Sprig[] = [
+type Mark = { x: number; y: number; r: number; s: number; c: 'bronze' | 'champagne' }; // a mini monogram
+const DEFAULT_MARKS: Mark[] = [
   { x: 84, y: 426, r: -16, s: 1, c: 'bronze' },
   { x: 404, y: 432, r: 14, s: 0.76, c: 'champagne' },
 ];
-const SCENE: Record<Name, { blob: number; sprigs?: Sprig[] }> = {
+const SCENE: Record<Name, { blob: number; marks?: Mark[] }> = {
   implantes: { blob: 0 },
   ortodoncia: { blob: 40 },
   estetica: { blob: 80 },
   endodoncia: { blob: 120 },
-  odontopediatria: { blob: 160, sprigs: [{ x: 74, y: 418, r: -20, s: 0.9, c: 'champagne' }, { x: 108, y: 430, r: 8, s: 0.6, c: 'bronze' }] },
+  odontopediatria: { blob: 160, marks: [{ x: 74, y: 418, r: -20, s: 0.9, c: 'champagne' }, { x: 108, y: 430, r: 8, s: 0.6, c: 'bronze' }] },
   periodoncia: { blob: 200 },
   rehabilitacion: { blob: 240 },
-  cirugia: { blob: 280, sprigs: [{ x: 66, y: 448, r: -18, s: 0.85, c: 'bronze' }, { x: 420, y: 450, r: 16, s: 0.66, c: 'champagne' }] },
-  team: { blob: 20, sprigs: [{ x: 92, y: 384, r: -26, s: 1.05, c: 'bronze' }, { x: 388, y: 384, r: 24, s: 1, c: 'champagne' }, { x: 312, y: 142, r: 36, s: 0.62, c: 'bronze' }] },
+  cirugia: { blob: 280, marks: [{ x: 66, y: 448, r: -18, s: 0.85, c: 'bronze' }, { x: 420, y: 450, r: 16, s: 0.66, c: 'champagne' }] },
+  team: { blob: 20, marks: [{ x: 92, y: 384, r: -26, s: 1.05, c: 'bronze' }, { x: 388, y: 384, r: 24, s: 1, c: 'champagne' }, { x: 312, y: 142, r: 36, s: 0.62, c: 'bronze' }] },
   pricing: { blob: 100 },
   contact: { blob: 60 },
-  legal: { blob: 140, sprigs: [{ x: 150, y: 384, r: -28, s: 1, c: 'bronze' }, { x: 404, y: 432, r: 14, s: 0.7, c: 'champagne' }] },
+  legal: { blob: 140, marks: [{ x: 150, y: 384, r: -28, s: 1, c: 'bronze' }, { x: 404, y: 432, r: 14, s: 0.7, c: 'champagne' }] },
 };
 const scene = SCENE[name];
-const sprigs = scene.sprigs ?? DEFAULT_SPRIGS;
+const marks = scene.marks ?? DEFAULT_MARKS;
 
-const BUBBLES = [
+const SQUARES = [
   { x: 92, y: 152, r: 4, o: -2, fill: false },
   { x: 66, y: 292, r: 6.5, o: -6, fill: true },
   { x: 132, y: 412, r: 3, o: -1, fill: false },
@@ -219,7 +219,7 @@ const BUBBLES = [
   { x: 318, y: 440, r: 3, o: -5, fill: true },
   { x: 170, y: 62, r: 2.5, o: -2.5, fill: true },
 ];
-const bubbleStyle = (b: (typeof BUBBLES)[number]) => `animation-delay:${b.o}s`;
+const squareStyle = (b: (typeof SQUARES)[number]) => `animation-delay:${b.o}s`;
 
 /* ---------- variant geometry ---------- */
 
@@ -340,7 +340,7 @@ const COINS = [384, 371, 358];
         <linearGradient id={id(g.key)} x2={g.dir ? undefined : '0'} y2={g.dir === 'h' ? undefined : '1'}>{stops}</linearGradient>
       );
     })}
-    <g id={id('sprig')} fill="none" stroke-linecap="square">
+    <g id={id('mark')} fill="none" stroke-linecap="square">
       <path d={MINI_O} stroke="currentColor" stroke-width="3.2" />
       <path d={MINI_D} stroke-width="3.2" />
       <rect x="-3" y="-43" width="6" height="6" fill="currentColor" stroke="none" />
@@ -363,9 +363,9 @@ const COINS = [384, 371, 358];
     <rect x="72" y="72" width="336" height="336" rx="78" stroke-opacity=".12" />
     <rect x="50" y="50" width="380" height="380" rx="92" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="square" stroke-dasharray="2 9" class="ti-ring" />
   </g>
-  {sprigs.map((s) => (
+  {marks.map((s) => (
     <use
-      href={ref('sprig')}
+      href={ref('mark')}
       transform={`translate(${s.x} ${s.y}) rotate(${s.r}) scale(${s.s})`}
       color={s.c === 'bronze' ? '#88664E' : '#C9A27E'}
       stroke={s.c === 'bronze' ? '#D4B08F' : '#E2C9AD'}
@@ -943,10 +943,10 @@ const COINS = [384, 371, 358];
 
   {/* ── floating squares ── */}
   <g fill="#F3E9DE" fill-opacity=".06" stroke="#E2C9AD" stroke-opacity=".55" stroke-width="1.2">
-    {BUBBLES.filter((b) => !b.fill).map((b) => <rect class="ti-bubble" x={b.x - b.r} y={b.y - b.r} width={b.r * 2} height={b.r * 2} style={bubbleStyle(b)} />)}
+    {SQUARES.filter((b) => !b.fill).map((b) => <rect class="ti-square" x={b.x - b.r} y={b.y - b.r} width={b.r * 2} height={b.r * 2} style={squareStyle(b)} />)}
   </g>
   <g fill="#E2C9AD" fill-opacity=".35">
-    {BUBBLES.filter((b) => b.fill).map((b) => <rect class="ti-bubble" x={b.x - b.r} y={b.y - b.r} width={b.r * 2} height={b.r * 2} style={bubbleStyle(b)} />)}
+    {SQUARES.filter((b) => b.fill).map((b) => <rect class="ti-square" x={b.x - b.r} y={b.y - b.r} width={b.r * 2} height={b.r * 2} style={squareStyle(b)} />)}
   </g>
 </svg>
 
@@ -963,15 +963,15 @@ const COINS = [384, 371, 358];
   .ti .ti-hover {
     animation: ti-hover 5s ease-in-out infinite;
   }
-  .ti .ti-bubble {
+  .ti .ti-square {
     transform-box: fill-box;
     transform-origin: center;
-    animation: ti-bubble 9s ease-in-out infinite;
+    animation: ti-square 9s ease-in-out infinite;
   }
-  .ti .ti-bubble:nth-child(3n + 1) {
+  .ti .ti-square:nth-child(3n + 1) {
     animation-duration: 11s;
   }
-  .ti .ti-bubble:nth-child(3n + 2) {
+  .ti .ti-square:nth-child(3n + 2) {
     animation-duration: 7.5s;
   }
   .ti .ti-sparkle {
@@ -995,7 +995,7 @@ const COINS = [384, 371, 358];
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
   }
-  @keyframes ti-bubble {
+  @keyframes ti-square {
     0% { transform: translateY(16px) rotate(0deg); opacity: 0; }
     20% { opacity: 1; }
     75% { opacity: 0.9; }
@@ -1018,7 +1018,7 @@ const COINS = [384, 371, 358];
   @media (prefers-reduced-motion: reduce) {
     .ti .ti-float,
     .ti .ti-hover,
-    .ti .ti-bubble,
+    .ti .ti-square,
     .ti .ti-sparkle,
     .ti .ti-flow,
     .ti .ti-ring {

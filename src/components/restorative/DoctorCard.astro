@@ -1,0 +1,70 @@
+---
+/**
+ * Portrait card for the dentist in charge of a treatment: photo, name, what
+ * they do in this treatment, a short text and their published credentials.
+ */
+import Picture from '../ui/Picture.astro';
+import { member, type TeamMember } from '../../data/team';
+import { getLangFromUrl, useTranslations, type TranslationKey } from '../../i18n/utils';
+
+interface Props {
+  id: TeamMember['id'];
+  /** What this dentist does in this treatment (small label above the name). */
+  label: string;
+  text?: string;
+  /** Which credentials to list (indexes into the member's credentials). */
+  credentials?: number[];
+  quote?: boolean;
+  alt: string;
+  class?: string;
+  style?: string;
+}
+
+const { id, label, text, credentials, quote = false, alt, class: className = '', style } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const doc = member(id);
+const creds = (credentials ?? doc.credentials?.map((_, i) => i) ?? [])
+  .map((i) => doc.credentials?.[i])
+  .filter((k): k is TranslationKey => Boolean(k));
+---
+
+<article class:list={['surface-card group flex h-full flex-col overflow-hidden !rounded-[2rem]', className]} data-reveal style={style}>
+  <div class="relative flex items-end gap-5 bg-sand px-7 pt-7 md:px-8 md:pt-8">
+    <div class="relative -mb-px shrink-0">
+      <span class="absolute -left-2 -top-2 h-6 w-6 border-l-[3px] border-t-[3px] border-bronze" aria-hidden="true"></span>
+      <Picture
+        src={doc.image}
+        alt={alt}
+        width={480}
+        height={480}
+        webp={[{ src: doc.image.replace(/\.jpg$/, '-480.webp'), w: 480 }]}
+        sizes="128px"
+        class="h-32 w-32 rounded-t-[1.25rem] object-cover object-top md:h-36 md:w-36"
+      />
+    </div>
+    <div class="pb-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{label}</p>
+      <h3 class="mt-2 text-2xl leading-tight text-ink-900 md:text-[1.7rem]">{doc.name}</h3>
+      <p class="mt-1 text-sm text-slate-500">{t(doc.role)}</p>
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col border-t border-ink-900/[0.06] px-7 pb-8 pt-7 md:px-8">
+    {text && <p class="text-[15px] leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" set:html={text} />}
+    {creds.length > 0 && (
+      <ul class="mt-6 space-y-2.5">
+        {creds.map((key) => (
+          <li class="flex gap-3 text-sm leading-snug text-slate-700">
+            <svg class="mt-0.5 shrink-0 text-bronze" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".14" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            {t(key)}
+          </li>
+        ))}
+      </ul>
+    )}
+    {quote && doc.quote && (
+      <blockquote class="mt-auto pt-7 font-display text-xl italic leading-snug text-ink-900">
+        <span class="text-bronze">“</span>{t(doc.quote).replace(/[.]$/, '')}<span class="text-bronze">”</span>
+      </blockquote>
+    )}
+  </div>
+</article>

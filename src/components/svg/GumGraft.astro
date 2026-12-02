@@ -1,0 +1,173 @@
+---
+/**
+ * Connective-tissue gum graft, front view of the upper incisors, looping in
+ * three stages (12 s): 1) recession leaves the root of a central incisor
+ * exposed, 2) a small graft taken from the side of the palate is placed over
+ * it, 3) the gum margin is back where it belongs. `stages` renders the matching
+ * captions, highlighted in sync. Reduced motion shows the final state.
+ */
+interface Props {
+  stages: readonly string[];
+  donor: string;
+  class?: string;
+}
+const { stages, donor, class: className } = Astro.props;
+
+/* Upper incisor crown, front view; local origin at the cervical centre, ≈124 × 180. */
+const INCISOR =
+  'M-40 6C-22 -10 22 -10 40 6C52 14 60 50 62 100C63 130 62 156 56 168C52 176 44 178 34 178C18 180 -18 180 -34 178C-46 178 -54 174 -58 166C-62 150 -63 128 -62 100C-60 50 -52 14 -40 6Z';
+const ROOT = 'M-44 8C-44 -36 -30 -100 -10 -136C-4 -144 4 -144 10 -136C30 -100 44 -36 44 8Z';
+
+const TEETH = [
+  { cx: 96, cy: 122, sx: 0.62, sy: 0.7 },
+  { cx: 190, cy: 114, sx: 0.8, sy: 0.8 },
+  { cx: 290, cy: 114, sx: 0.8, sy: 0.8, recession: true },
+  { cx: 384, cy: 122, sx: 0.62, sy: 0.7 },
+];
+
+// Gum margin (y grows downwards): papillae between teeth, zenith over each crown.
+const P = 146; // papilla tip
+const GUM_RECESSED = `M0 0H480V170L462 156Q384 ${2 * 118 - 150} 340 ${P}Q290 ${2 * 70 - P} 240 ${P}Q190 ${2 * 108 - P} 140 ${P}Q96 ${2 * 118 - 150} 18 156L0 170Z`;
+const FLAP = `M240 ${P}Q290 ${2 * 108 - P} 340 ${P}Q290 ${2 * 70 - P} 240 ${P}Z`;
+const STAGE_DELAYS = ['0s', '-8s', '-4s'];
+---
+
+<figure class:list={['gg-fig', className]}>
+  <svg viewBox="0 0 480 312" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="gg-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F4EF" /><stop offset=".35" stop-color="#FFFFFF" /><stop offset="1" stop-color="#ECEEEF" /></linearGradient>
+      <linearGradient id="gg-root" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2C9A4" /><stop offset="1" stop-color="#EBDCC4" /></linearGradient>
+      <linearGradient id="gg-gum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="170"><stop offset="0" stop-color="#A8705D" /><stop offset=".55" stop-color="#C99280" /><stop offset="1" stop-color="#E0B4A2" /></linearGradient>
+      <pattern id="gg-stip" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#FFFFFF" fill-opacity=".2" /><circle cx="6.5" cy="6.2" r=".7" fill="#6E4234" fill-opacity=".14" /></pattern>
+      <linearGradient id="gg-graft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5B9A6" /><stop offset="1" stop-color="#B97C66" /></linearGradient>
+      <radialGradient id="gg-shadow"><stop offset="0" stop-color="#1D2125" stop-opacity=".18" /><stop offset="1" stop-color="#1D2125" stop-opacity="0" /></radialGradient>
+    </defs>
+
+    <ellipse cx="240" cy="262" rx="200" ry="10" fill="url(#gg-shadow)" />
+
+    <!-- roots (only visible where the gum has receded) and crowns -->
+    {TEETH.map((tooth) => (
+      <g transform={`translate(${tooth.cx} ${tooth.cy}) scale(${tooth.sx} ${tooth.sy})`}>
+        <path d={ROOT} fill="url(#gg-root)" />
+        <path d={INCISOR} fill="url(#gg-enamel)" stroke="#474E55" stroke-opacity=".22" stroke-width="2.4" />
+        <path d="M-44 40C-46 80 -44 120 -38 150" stroke="#FFFFFF" stroke-width="7" stroke-opacity=".9" />
+      </g>
+    ))}
+    <path d="M254 116Q290 104 326 116" stroke="#C9A27E" stroke-width="1.4" stroke-dasharray="2 3" />
+
+    <!-- gum with the recession, and the flap that grows back over it -->
+    <path d={GUM_RECESSED} fill="url(#gg-gum)" />
+    <path d={GUM_RECESSED} fill="url(#gg-stip)" />
+    <path d="M0 0H480V44C360 34 120 34 0 44Z" fill="#7E4D3E" fill-opacity=".3" />
+    <path d="M0 44C120 34 360 34 480 44" stroke="#F3E8DD" stroke-opacity=".35" stroke-dasharray="2 5" />
+    <path d="M18 156Q96 86 140 146Q190 70 240 146M340 146Q384 86 462 156" stroke="#F3E8DD" stroke-opacity=".55" stroke-width="1.6" />
+    <path class="gg-flap" d={FLAP} fill="url(#gg-gum)" />
+    <path class="gg-flap" d={FLAP} fill="url(#gg-stip)" />
+    <path class="gg-flap" d={`M240 ${P}Q290 ${2 * 108 - P} 340 ${P}`} stroke="#F3E8DD" stroke-opacity=".55" stroke-width="1.6" />
+
+    <!-- recession highlight -->
+    <ellipse class="gg-pulse" cx="290" cy="94" rx="40" ry="24" stroke="#88664E" stroke-width="1.8" stroke-dasharray="4 4" />
+
+    <!-- donor site: the palate seen from below -->
+    <g transform="translate(58 54)">
+      <circle r="38" fill="#FFFFFF" stroke="#88664E" stroke-opacity=".35" stroke-width="1.4" />
+      <path d="M-26 22C-30 -6 -22 -26 0 -28C22 -26 30 -6 26 22" stroke="#C98F79" stroke-width="9" />
+      <path d="M-26 22C-30 -6 -22 -26 0 -28C22 -26 30 -6 26 22" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="1 5" />
+      <rect class="gg-donor" x="10" y="-6" width="9" height="20" rx="3" fill="#88664E" transform="rotate(-14 14 4)" />
+    </g>
+    <path class="gg-route" pathLength="1" d="M98 62C150 40 232 46 272 86" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.6" stroke-dasharray=".02 .03" />
+
+    <!-- the graft travelling from the palate to the recession -->
+    <g class="gg-graft">
+      <rect x="262" y="86" width="56" height="20" rx="9" fill="url(#gg-graft)" stroke="#88664E" stroke-opacity=".5" />
+      <path d="M272 96H308" stroke="#F3E8DD" stroke-opacity=".7" stroke-dasharray="3 4" />
+    </g>
+
+    <!-- stage counter -->
+    <g font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="20" text-anchor="middle">
+      {[1, 2, 3].map((n, i) => (
+        <g class="gg-dot" style={`animation-delay:${STAGE_DELAYS[i]}`}>
+          <circle cx={200 + i * 40} cy="292" r="15" fill="#FFFFFF" stroke="#88664E" stroke-width="1.4" />
+          <text x={200 + i * 40} y="298.5" fill="#7A5B43">{n}</text>
+        </g>
+      ))}
+    </g>
+  </svg>
+
+  <figcaption class="mt-6">
+    <ol class="grid gap-2.5 sm:grid-cols-3">
+      {stages.map((label, i) => (
+        <li class="gg-stage flex items-center gap-3 rounded-2xl border border-ink-900/[0.08] bg-white px-4 py-3 text-sm text-slate-600" style={`animation-delay:${STAGE_DELAYS[i]}`}>
+          <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-base italic text-accent ring-1 ring-accent/30">{i + 1}</span>
+          {label}
+        </li>
+      ))}
+    </ol>
+    <p class="mt-4 inline-flex items-center gap-2 text-xs text-slate-500">
+      <span class="h-2.5 w-2.5 rounded-[3px] bg-bronze"></span>{donor}
+    </p>
+  </figcaption>
+</figure>
+
+<style is:global>
+  /* 12 s loop: 0–4 s recession, 4–8 s graft from the palate, 8–12 s gum restored. */
+  .gg-fig .gg-flap {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: gg-flap 12s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+  }
+  .gg-fig .gg-graft {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gg-graft 12s cubic-bezier(0.55, 0, 0.3, 1) infinite;
+  }
+  .gg-fig .gg-route { animation: gg-route 12s ease-in-out infinite; }
+  .gg-fig .gg-donor { animation: gg-donor 12s ease-in-out infinite; }
+  .gg-fig .gg-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gg-pulse 12s ease-in-out infinite;
+  }
+  .gg-fig .gg-dot { animation: gg-dot 12s linear infinite; }
+  .gg-fig .gg-stage { animation: gg-stage 12s linear infinite; }
+
+  @keyframes gg-flap {
+    0%, 64% { transform: scaleY(0); opacity: 1; }
+    80%, 96% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+  @keyframes gg-graft {
+    0%, 34% { transform: translate(-232px, -42px) scale(0.4); opacity: 0; }
+    38% { transform: translate(-232px, -42px) scale(0.4); opacity: 1; }
+    56%, 70% { transform: none; opacity: 1; }
+    78%, 100% { transform: none; opacity: 0; }
+  }
+  @keyframes gg-route {
+    0%, 33% { opacity: 0; }
+    38%, 58% { opacity: 1; }
+    66%, 100% { opacity: 0; }
+  }
+  @keyframes gg-donor {
+    0%, 30% { opacity: 0.35; }
+    36%, 60% { opacity: 1; }
+    70%, 100% { opacity: 0.35; }
+  }
+  @keyframes gg-pulse {
+    0% { opacity: 0; transform: scale(0.9); }
+    8%, 26% { opacity: 1; transform: scale(1.04); }
+    34%, 100% { opacity: 0; transform: scale(1.1); }
+  }
+  @keyframes gg-dot {
+    0%, 32% { opacity: 1; }
+    34%, 100% { opacity: 0.35; }
+  }
+  @keyframes gg-stage {
+    0%, 32% { background: #f3e9de; border-color: rgba(136, 102, 78, 0.45); color: #1d2125; }
+    34%, 100% { background: #ffffff; border-color: rgba(29, 33, 37, 0.08); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gg-fig * { animation: none !important; }
+    .gg-fig .gg-graft, .gg-fig .gg-route, .gg-fig .gg-pulse { opacity: 0; }
+    .gg-fig .gg-flap { transform: none; }
+  }
+</style>

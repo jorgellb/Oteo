@@ -1,0 +1,520 @@
+---
+/**
+ * Animated hero illustrations for the restorative pages (implants, oral
+ * surgery, oral rehabilitation). One inline SVG (viewBox 480×480) in the
+ * "Bronce & Piedra" style: graphite backdrop, interlocking frames taken from
+ * the OD monogram, square "pixels" instead of bubbles, and one cross-section
+ * subject per `name`. CSS-only motion, switched off with prefers-reduced-motion.
+ * Every id is prefixed `ra-${name}-` so several illustrations can share a page.
+ */
+type Name = 'implant' | 'surgery' | 'rehab';
+
+interface Props {
+  name: Name;
+  /** Accessible title; when absent the SVG is decorative. */
+  title?: string;
+  class?: string;
+}
+
+const { name, title, class: className } = Astro.props;
+
+const id = (s: string) => `ra-${name}-${s}`;
+const url = (s: string) => `url(#${id(s)})`;
+const ref = (s: string) => `#${id(s)}`;
+
+const f = (n: number) => Math.round(n * 10) / 10;
+
+/** Implant screw: tapered body with triangular threads; returns outline + crest lines. */
+const screw = (cx: number, y0: number, y1: number, r0: number, r1: number, p: number, t: number) => {
+  const rAt = (y: number) => r0 + (r1 - r0) * ((y - y0) / (y1 - y0));
+  const n = Math.floor((y1 - 12 - y0 - 6 - p * 1.3) / p) + 1;
+  let right = '';
+  let left = '';
+  let crests = '';
+  for (let i = 0; i < n; i++) {
+    const y = y0 + 6 + i * p;
+    right += `L${f(cx + rAt(y))} ${f(y)}L${f(cx + rAt(y) + t)} ${f(y + p * 0.4)}L${f(cx + rAt(y + p * 0.8))} ${f(y + p * 0.8)}`;
+    const yl = y + p / 2;
+    crests += `M${f(cx - rAt(yl) - t + 1)} ${f(yl + p * 0.4)}L${f(cx + rAt(y) + t - 1)} ${f(y + p * 0.4)}`;
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    const y = y0 + 6 + p / 2 + i * p;
+    left += `L${f(cx - rAt(y + p * 0.8))} ${f(y + p * 0.8)}L${f(cx - rAt(y) - t)} ${f(y + p * 0.4)}L${f(cx - rAt(y))} ${f(y)}`;
+  }
+  const outline = `M${f(cx - r0)} ${y0}L${f(cx + r0)} ${y0}${right}L${f(cx + r1)} ${y1 - 12}C${f(cx + r1)} ${y1 + 2} ${f(cx - r1)} ${y1 + 2} ${f(cx - r1)} ${y1 - 12}${left}Z`;
+  return { outline, crests };
+};
+
+/* Molar (two roots), local origin at the cervical centre; crown up to y≈-112, roots to y≈128. */
+const MOLAR =
+  'M-60 0C-68 -16 -78 -38 -77 -62C-76 -90 -62 -110 -40 -112C-24 -113 -14 -100 0 -100C14 -100 24 -113 40 -112C62 -110 76 -90 77 -62C78 -38 68 -16 60 0C57 36 54 84 45 116C42 128 29 130 25 118C18 84 13 58 0 48C-13 58 -18 84 -25 118C-29 130 -42 128 -45 116C-54 84 -57 36 -60 0Z';
+const MOLAR_CROWN =
+  'M-60 0C-68 -16 -78 -38 -77 -62C-76 -90 -62 -110 -40 -112C-24 -113 -14 -100 0 -100C14 -100 24 -113 40 -112C62 -110 76 -90 77 -62C78 -38 68 -16 60 0Q0 7 -60 0Z';
+const MOLAR_ROOTS =
+  'M-60 0L60 0C57 36 54 84 45 116C42 128 29 130 25 118C18 84 13 58 0 48C-13 58 -18 84 -25 118C-29 130 -42 128 -45 116C-54 84 -57 36 -60 0Z';
+const MOLAR_PULP =
+  'M-30 -14C-34 -32 -33 -56 -27 -68C-24 -75 -17 -73 -15 -64C-10 -56 10 -56 15 -64C17 -73 24 -75 27 -68C33 -56 34 -32 30 -14C30 -10 28 -8 26 -6C34 24 39 76 37 121L33 121C32 80 24 34 12 -4C6 -8 -6 -8 -12 -4C-24 34 -32 80 -33 121L-37 121C-39 76 -34 24 -26 -6C-28 -8 -30 -10 -30 -14Z';
+const MOLAR_GLOSS = 'M-62 -34C-68 -60 -60 -88 -42 -100';
+/* Prepared stump for a crown, and the occlusal cavity that receives an inlay. */
+const STUMP = 'M-50 4L-43 -62Q-40 -76 -26 -78L26 -78Q40 -76 43 -62L50 4Z';
+const CAVITY = 'M-27 -103C-20 -98 -10 -96 0 -96C10 -96 20 -98 27 -103L21 -60Q0 -53 -21 -60Z';
+
+/** Small filled square ("pixel"), the signature detail of the Oteo line icons. */
+const px = (x: number, y: number, s: number) => `M${f(x - s / 2)} ${f(y - s / 2)}h${s}v${s}h${-s}Z`;
+
+/* ---------- gradients ---------- */
+type Stop = [offset: number, color: string, opacity?: number];
+type Grad = { stops: Stop[]; radial?: boolean; dir?: 'h' | 'd' };
+const GRADIENTS: Record<string, Grad> = {
+  halo: { radial: true, stops: [[0, '#C9A27E', 0.28], [0.55, '#C9A27E', 0.09], [1, '#C9A27E', 0]] },
+  glow: { radial: true, stops: [[0, '#88664E', 0.24], [1, '#88664E', 0]] },
+  shadow: { radial: true, stops: [[0, '#121518', 0.75], [1, '#121518', 0]] },
+  tile: { dir: 'd', stops: [[0, '#474E55', 0.26], [1, '#262B30', 0]] },
+  enamel: { stops: [[0, '#FFFFFF'], [0.55, '#F7F7F6'], [1, '#ECEEEF']] },
+  shade: { dir: 'h', stops: [[0.5, '#474E55', 0], [1, '#474E55', 0.28]] },
+  ceramic: { stops: [[0, '#FFFFFF'], [1, '#F3E9DE']] },
+  dentin: { stops: [[0, '#F3E9DE'], [1, '#E3D3BF']] },
+  bone: { stops: [[0, '#F2EDE6'], [1, '#E3D8CB']] },
+  gum: { stops: [[0, '#D9A792'], [1, '#A46B57']] },
+  metal: { dir: 'h', stops: [[0, '#5A6168'], [0.3, '#DADDDF'], [0.46, '#FFFFFF'], [0.68, '#C3C7CA'], [1, '#5A6168']] },
+  scan: { stops: [[0, '#E2C9AD', 0], [1, '#E2C9AD', 0.55]] },
+};
+const grads = Object.entries(GRADIENTS).map(([key, g]) => ({ key, ...g }));
+
+/* ---------- shared backdrop: OD frames, ring, floating pixels ---------- */
+const FRAMES = {
+  implant: [{ x: 92, y: 96, w: 196, h: 214 }, { x: 196, y: 176, w: 200, h: 214 }],
+  surgery: [{ x: 74, y: 120, w: 220, h: 190 }, { x: 210, y: 92, w: 196, h: 236 }],
+  rehab: [{ x: 84, y: 104, w: 212, h: 200 }, { x: 200, y: 160, w: 200, h: 228 }],
+}[name];
+const PIXELS = [
+  { x: 96, y: 112, s: 7, d: 0 },
+  { x: 404, y: 128, s: 5, d: -1.2 },
+  { x: 64, y: 246, s: 5, d: -2.1 },
+  { x: 424, y: 300, s: 8, d: -0.6 },
+  { x: 150, y: 442, s: 5, d: -1.7 },
+  { x: 356, y: 66, s: 6, d: -2.6 },
+];
+
+/* ---------- implant ---------- */
+const implantScrew = screw(240, 262, 388, 21, 14, 15, 8);
+const IMPLANT_PORES: [number, number, number][] = [
+  [160, 312, 6], [186, 336, 4], [162, 356, 4.5], [192, 374, 3.5], [196, 306, 2.5],
+  [300, 316, 5], [324, 338, 6], [318, 302, 3], [298, 366, 4], [320, 368, 3], [290, 346, 2.5],
+];
+// Bone cells drifting towards the threads (osseointegration).
+const CELLS = [
+  { x: 168, y: 296, d: 0 },
+  { x: 176, y: 350, d: -1.1 },
+  { x: 186, y: 386, d: -2.3 },
+  { x: 312, y: 290, d: -0.6 },
+  { x: 306, y: 340, d: -1.8 },
+  { x: 296, y: 380, d: -2.9 },
+].map((c) => ({ ...c, dx: f((240 - c.x) * 0.55) }));
+
+/* ---------- surgery ---------- */
+const WISDOM_TF = 'translate(300 326) rotate(-30) scale(.66)';
+
+/* ---------- rehab ---------- */
+const LEFT_TF = 'translate(176 300) scale(.72)';
+const RIGHT_TF = 'translate(306 300) scale(.72)';
+const SHADE_TABS = ['#FFFFFF', '#F5EEE4', '#EEE1CF', '#E3D0B7'];
+---
+
+<svg
+  viewBox="0 0 480 480"
+  width="100%"
+  xmlns="http://www.w3.org/2000/svg"
+  class:list={['ra', `ra--${name}`, className]}
+  role={title ? 'img' : undefined}
+  aria-labelledby={title ? id('title') : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  focusable={title ? undefined : 'false'}
+>
+  {title && <title id={id('title')}>{title}</title>}
+  <defs>
+    {grads.map((g) => {
+      const stops = g.stops.map(([o, c, op]) => <stop offset={o} stop-color={c} stop-opacity={op} />);
+      return g.radial ? (
+        <radialGradient id={id(g.key)}>{stops}</radialGradient>
+      ) : (
+        <linearGradient id={id(g.key)} x2={g.dir ? undefined : '0'} y2={g.dir === 'h' ? undefined : '1'}>{stops}</linearGradient>
+      );
+    })}
+  </defs>
+
+  {/* ── backdrop ── */}
+  <circle cx="240" cy="240" r="214" fill={url('halo')} />
+  <circle cx="338" cy="166" r="150" fill={url('glow')} />
+  <rect x="112" y="112" width="256" height="256" rx="64" fill={url('tile')} transform="rotate(8 240 240)" />
+  <g class="ra-spin" fill="none" stroke="#E2C9AD">
+    <circle cx="240" cy="240" r="198" stroke-opacity=".3" stroke-width="1.6" stroke-linecap="round" stroke-dasharray=".1 9" />
+  </g>
+  <circle cx="240" cy="240" r="174" fill="none" stroke="#E2C9AD" stroke-opacity=".1" />
+  {/* interlocking frames from the OD monogram */}
+  <g fill="none" stroke-width="2.4" stroke-linecap="square">
+    <rect x={FRAMES[0].x} y={FRAMES[0].y} width={FRAMES[0].w} height={FRAMES[0].h} stroke="#C9A27E" stroke-opacity=".22" />
+    <rect x={FRAMES[1].x} y={FRAMES[1].y} width={FRAMES[1].w} height={FRAMES[1].h} stroke="#8A9196" stroke-opacity=".28" />
+  </g>
+  <g fill="#C9A27E">
+    <path class="ra-pixel" d={px(FRAMES[0].x, FRAMES[0].y, 9)} />
+    <path class="ra-pixel" d={px(FRAMES[1].x + FRAMES[1].w, FRAMES[1].y + FRAMES[1].h, 9)} style="animation-delay:-1.6s" />
+  </g>
+  <g>
+    {PIXELS.map((p, i) => (
+      <path
+        class="ra-pixel"
+        d={px(p.x, p.y, p.s)}
+        fill={i % 2 ? 'none' : '#E2C9AD'}
+        stroke={i % 2 ? '#E2C9AD' : 'none'}
+        stroke-width="1.2"
+        fill-opacity=".55"
+        style={`animation-delay:${p.d}s`}
+      />
+    ))}
+  </g>
+
+  {/* ── subject ── */}
+  <g class="ra-float">
+    {name === 'implant' && (
+      <g>
+        <defs>
+          <path id={id('b')} d="M126 276Q126 262 140 262L340 262Q354 262 354 276L350 350C346 390 318 412 284 412L196 412C162 412 134 390 130 350Z" />
+          <path id={id('c')} d="M200 184C186 176 172 154 170 126C168 96 180 74 204 72C220 70 228 84 240 84C252 84 260 70 276 72C300 74 312 96 310 126C308 154 294 176 280 184C266 190 214 190 200 184Z" />
+          <path id={id('k')} d={implantScrew.crests} />
+          <clipPath id={id('bc')}><use href={ref('b')} /></clipPath>
+        </defs>
+        <ellipse cx="240" cy="426" rx="124" ry="10" fill={url('shadow')} />
+        <path d="M240 50V414" stroke="#E2C9AD" stroke-opacity=".28" stroke-dasharray="2 6" stroke-linecap="round" />
+
+        {/* bone ridge: cortical shell, trabecular core, pores */}
+        <use href={ref('b')} fill="#121518" fill-opacity=".4" transform="translate(6 7)" />
+        <use href={ref('b')} fill={url('bone')} />
+        <path d="M141 288L339 288L336 348C333 380 310 398 282 398L198 398C170 398 147 380 144 348Z" fill="#E3D8CB" />
+        <g fill="#F2EDE6">{IMPLANT_PORES.map(([x, y, r]) => <ellipse cx={x} cy={y} rx={r} ry={f(r * 0.75)} />)}</g>
+
+        {/* osseointegration: rings and bone cells closing in on the threads */}
+        <g clip-path={url('bc')}>
+          <rect class="ra-scan" x="126" y="232" width="228" height="30" fill={url('scan')} />
+          <path class="ra-scan" d="M126 262H354" stroke="#C9A27E" stroke-width="1.6" />
+          <rect class="ra-ring" x="208" y="262" width="64" height="134" rx="32" fill="none" stroke="#88664E" stroke-width="1.6" />
+          <rect class="ra-ring" x="208" y="262" width="64" height="134" rx="32" fill="none" stroke="#88664E" stroke-width="1.6" style="animation-delay:-1.6s" />
+          <g fill="#88664E">
+            {CELLS.map((c) => <path class="ra-cell" d={px(c.x, c.y, 5)} style={`--dx:${c.dx}px;animation-delay:${c.d}s`} />)}
+          </g>
+        </g>
+
+        {/* titanium screw */}
+        <path d={implantScrew.outline} fill={url('metal')} stroke="#343A40" stroke-opacity=".35" stroke-linejoin="round" />
+        <g fill="none" stroke-linecap="round">
+          <use href={ref('k')} stroke="#FFFFFF" stroke-opacity=".75" stroke-width="1.3" />
+          <use href={ref('k')} stroke="#343A40" stroke-opacity=".28" stroke-width="1.2" transform="translate(0 3)" />
+        </g>
+
+        {/* gum */}
+        <path d="M131 336C119 312 117 278 129 262C136 252 150 246 168 246L204 246C212 246 216 244 219 240L261 240C264 244 268 246 276 246L312 246C330 246 344 252 351 262C363 278 361 312 349 336L354 276Q354 262 340 262L140 262Q126 262 126 276Z" fill={url('gum')} />
+        <path d="M134 270C139 258 150 250 168 250L204 250M276 250L312 250C330 250 341 258 346 270" fill="none" stroke="#F3E8DD" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round" />
+
+        {/* abutment */}
+        <g fill={url('metal')}>
+          <path d="M229 198L251 198Q255 198 255.5 202L260 240L220 240L224.5 202Q225 198 229 198Z" />
+          <path d="M216 236L264 236L260 250L220 250Z" />
+        </g>
+        <path d="M226 212H254M225 224H255" stroke="#343A40" stroke-opacity=".25" stroke-linecap="round" />
+
+        {/* seat flash, then the crown that lowers onto the abutment */}
+        <ellipse class="ra-flash" cx="240" cy="242" rx="44" ry="7" fill="none" stroke="#E2C9AD" stroke-width="1.6" />
+        <g class="ra-seat">
+          <path class="ra-guides" d="M186 196L198 236M294 196L282 236" stroke="#E2C9AD" stroke-opacity=".6" stroke-dasharray="2 4" stroke-linecap="round" />
+          <use href={ref('c')} fill="#121518" fill-opacity=".3" transform="translate(6 8)" />
+          <use href={ref('c')} fill={url('enamel')} />
+          <use href={ref('c')} fill={url('shade')} />
+          <path d="M184 150C180 124 186 100 202 86" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+          <path d="M226 92Q240 100 254 92" fill="none" stroke="#474E55" stroke-opacity=".15" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+
+        {/* "Ti" call-out */}
+        <path d="M118 318H214" stroke="#E2C9AD" stroke-opacity=".75" stroke-dasharray="2 4" stroke-linecap="round" />
+        <circle cx="216" cy="318" r="3" fill="#88664E" />
+        <rect x="70" y="300" width="48" height="36" rx="10" fill="#262B30" stroke="#C9A27E" stroke-opacity=".8" />
+        <text x="94" y="324.5" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="21" fill="#E2C9AD">Ti</text>
+
+        {/* dimension line */}
+        <path class="ra-measure" pathLength="1" d="M386 262V388M379 262H393M379 388H393" fill="none" stroke="#E2C9AD" stroke-width="1.4" stroke-linecap="round" />
+        <path d={px(386, 325, 6)} fill="#C9A27E" />
+      </g>
+    )}
+
+    {name === 'surgery' && (
+      <g>
+        <defs>
+          <path id={id('b')} d="M92 290Q92 276 106 276L374 276Q388 276 388 290L385 346C382 388 352 414 316 414L164 414C128 414 98 388 95 346Z" />
+          <path id={id('m')} d={MOLAR} />
+          <clipPath id={id('bc')}><use href={ref('b')} /></clipPath>
+          <clipPath id={id('wz')}><path d="M238 0H480V480H226V282L238 266Z" /></clipPath>
+        </defs>
+        <ellipse cx="240" cy="430" rx="140" ry="10" fill={url('shadow')} />
+
+        {/* bone ridge */}
+        <use href={ref('b')} fill="#121518" fill-opacity=".4" transform="translate(6 7)" />
+        <use href={ref('b')} fill={url('bone')} />
+        <path d="M106 302L374 302L371 344C368 378 346 400 316 400L164 400C134 400 112 378 109 344Z" fill="#E3D8CB" />
+        <g fill="#F2EDE6">
+          {[[118, 326, 3.5], [240, 350, 5], [236, 386, 3], [366, 318, 3], [140, 360, 4]].map(([x, y, r]) => (
+            <ellipse cx={x} cy={y} rx={r} ry={f(r * 0.75)} />
+          ))}
+        </g>
+        {/* inferior alveolar nerve canal, with a slow pulse running along it */}
+        <g clip-path={url('bc')} fill="none" stroke-linecap="round">
+          <path d="M96 368C150 392 232 402 300 398C340 396 368 384 390 360" stroke="#C9A27E" stroke-opacity=".35" stroke-width="10" />
+          <path class="ra-flow" d="M96 368C150 392 232 402 300 398C340 396 368 384 390 360" stroke="#88664E" stroke-width="1.6" stroke-dasharray="5 7" />
+        </g>
+
+        {/* upright second molar */}
+        <g transform="translate(170 284) scale(.84)">
+          <use href={ref('m')} fill={url('enamel')} />
+          <use href={ref('m')} fill={url('shade')} />
+          <path d={MOLAR_GLOSS} fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+        </g>
+        {/* impacted wisdom tooth, rocking gently as it is luxated */}
+        <g class="ra-rock" opacity=".88">
+          <g transform={WISDOM_TF}>
+            <use href={ref('m')} fill={url('enamel')} />
+            <use href={ref('m')} fill={url('shade')} />
+            <path d={MOLAR_GLOSS} fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        {/* gum */}
+        <path d="M96 340C86 316 86 288 98 278C104 270 112 266 118 262C122 258 124 252 126 248C142 266 156 276 170 276C184 276 200 266 214 248C220 254 226 258 236 260C270 262 320 256 352 258C366 260 376 266 382 276C392 290 392 318 384 340L388 290Q388 276 374 276L106 276Q92 276 92 290Z" fill={url('gum')} />
+        <path d="M128 253C144 270 156 279 170 279C184 279 198 270 212 253M240 263C272 265 320 259 352 261C364 262 372 268 377 276" fill="none" stroke="#F3E8DD" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round" />
+
+        {/* x-ray outline of the hidden part of the wisdom tooth */}
+        <g clip-path={url('wz')} class="ra-rock">
+          <use href={ref('m')} transform={WISDOM_TF} fill="none" stroke="#C9A27E" stroke-opacity=".85" stroke-width="2.4" stroke-dasharray="3 4" />
+        </g>
+
+        {/* pressure on the neighbouring molar */}
+        <circle class="ra-ring" cx="240" cy="266" r="16" fill="none" stroke="#C9A27E" stroke-width="1.6" />
+        <circle cx="240" cy="266" r="4" fill="#88664E" />
+
+        {/* extraction path */}
+        <g fill="none" stroke="#E2C9AD" stroke-width="2" stroke-linecap="round">
+          <path class="ra-flow" d="M292 230C302 196 328 166 368 148" stroke-dasharray="5 6" />
+          <path d="M356 147.6L368 148L361.2 157.8" stroke-linejoin="round" />
+        </g>
+
+        {/* elevator */}
+        <g transform="translate(424 200) rotate(140)">
+          <rect y="-5" width="54" height="10" rx="5" fill={url('metal')} />
+          <path d="M10 -5V5M18 -5V5M26 -5V5M34 -5V5M42 -5V5" stroke="#343A40" stroke-opacity=".35" />
+          <path d="M54 -2L96 -1V1L54 2Z" fill="#DADDDF" />
+          <path d="M96 -2.5C104 -3 110 -1 112 0C110 1 104 3 96 2.5Z" fill="#FFFFFF" />
+        </g>
+
+        {/* "Rx" call-out */}
+        <rect x="74" y="164" width="52" height="36" rx="10" fill="#262B30" stroke="#C9A27E" stroke-opacity=".8" />
+        <text x="100" y="188.5" text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="21" fill="#E2C9AD">Rx</text>
+        <path d="M126 182C176 178 236 196 262 240" fill="none" stroke="#E2C9AD" stroke-opacity=".6" stroke-dasharray="2 4" stroke-linecap="round" />
+      </g>
+    )}
+
+    {name === 'rehab' && (
+      <g>
+        <defs>
+          <path id={id('b')} d="M104 312Q104 298 118 298L362 298Q376 298 376 312L372 360C369 392 344 410 312 410L168 410C136 410 111 392 108 360Z" />
+          <path id={id('m')} d={MOLAR} />
+          <path id={id('cr')} d={MOLAR_CROWN} />
+          <path id={id('cv')} d={CAVITY} />
+        </defs>
+        <ellipse cx="240" cy="426" rx="136" ry="10" fill={url('shadow')} />
+
+        {/* bone */}
+        <use href={ref('b')} fill="#121518" fill-opacity=".4" transform="translate(6 7)" />
+        <use href={ref('b')} fill={url('bone')} />
+        <path d="M118 322L362 322L359 358C356 382 338 396 312 396L168 396C142 396 124 382 121 358Z" fill="#E3D8CB" />
+        <g fill="#F2EDE6">
+          {[[132, 340, 4], [240, 334, 5.5], [228, 362, 3.5], [252, 378, 3], [348, 340, 4], [142, 372, 3]].map(([x, y, r]) => (
+            <ellipse cx={x} cy={y} rx={r} ry={f(r * 0.75)} />
+          ))}
+        </g>
+
+        {/* left: molar with an occlusal cavity */}
+        <g transform={LEFT_TF}>
+          <use href={ref('m')} fill={url('enamel')} />
+          <use href={ref('m')} fill={url('shade')} />
+          <path d={MOLAR_PULP} fill="#E3D3BF" fill-opacity=".55" />
+          <use href={ref('cv')} fill="#474E55" fill-opacity=".55" />
+          <path d="M-21 -60Q0 -53 21 -60" fill="none" stroke="#262B30" stroke-opacity=".35" stroke-width="2" />
+          <path d={MOLAR_GLOSS} fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        {/* right: tooth prepared for a crown */}
+        <g transform={RIGHT_TF}>
+          <path d={MOLAR_ROOTS} fill={url('enamel')} />
+          <path d={MOLAR_ROOTS} fill={url('shade')} />
+          <path d={STUMP} fill={url('dentin')} stroke="#C9A27E" stroke-opacity=".55" stroke-width="2" />
+          <path d="M-30 -66H30" stroke="#88664E" stroke-opacity=".25" stroke-width="2" stroke-linecap="round" />
+        </g>
+
+        {/* gum */}
+        <path d="M104 330L104 304Q104 288 120 285C128 284 131 280 134 276Q176 300 218 276C230 266 254 266 264 276Q306 300 348 276C351 280 354 284 362 285Q376 288 376 304L376 330Q376 314 362 314L118 314Q104 314 104 330Z" fill={url('gum')} />
+        <path d="M110 300Q112 290 122 288M222 280C232 272 250 272 260 280M358 288Q368 290 370 300" fill="none" stroke="#F3E8DD" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round" />
+
+        {/* inlay lowering into the cavity */}
+        <g class="ra-seat ra-seat--late">
+          <path class="ra-guides" d="M152 176V206M200 176V206" stroke="#E2C9AD" stroke-opacity=".6" stroke-dasharray="2 4" stroke-linecap="round" />
+          <g transform={LEFT_TF}>
+            <use href={ref('cv')} fill="#121518" fill-opacity=".25" transform="translate(6 -56)" />
+            <use href={ref('cv')} fill={url('ceramic')} stroke="#88664E" stroke-width="2.2" transform="translate(0 -64)" />
+          </g>
+        </g>
+        <ellipse class="ra-flash ra-flash--late" cx="176" cy="226" rx="26" ry="5" fill="none" stroke="#E2C9AD" stroke-width="1.6" />
+
+        {/* ceramic crown lowering onto the stump */}
+        <g class="ra-seat">
+          <path class="ra-guides" d="M262 172L268 214M350 172L344 214" stroke="#E2C9AD" stroke-opacity=".6" stroke-dasharray="2 4" stroke-linecap="round" />
+          <g transform="translate(306 254) scale(.72)">
+            <use href={ref('cr')} fill="#121518" fill-opacity=".3" transform="translate(8 10)" />
+            <use href={ref('cr')} fill={url('ceramic')} />
+            <use href={ref('cr')} fill={url('shade')} />
+            <path d={MOLAR_GLOSS} fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <path d="M-28 -96Q0 -84 28 -96" fill="none" stroke="#88664E" stroke-opacity=".3" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </g>
+        <ellipse class="ra-flash" cx="306" cy="300" rx="44" ry="6" fill="none" stroke="#E2C9AD" stroke-width="1.6" />
+
+        {/* shade matching: four ceramic swatches, the chosen one ringed */}
+        <g transform="translate(76 136)">
+          <rect width="124" height="40" rx="20" fill="#262B30" stroke="#C9A27E" stroke-opacity=".55" />
+          {SHADE_TABS.map((c, i) => (
+            <path d={`M${15 + i * 25} 10h14a4 4 0 0 1 4 4v7c0 5-4 9-11 9s-11-4-11-9v-7a4 4 0 0 1 4-4Z`} fill={c} />
+          ))}
+          <rect class="ra-pick" x="9" y="6" width="30" height="28" rx="9" fill="none" stroke="#C9A27E" stroke-width="1.8" />
+        </g>
+        <path d="M138 176C138 194 150 204 166 210" fill="none" stroke="#E2C9AD" stroke-opacity=".55" stroke-dasharray="2 4" stroke-linecap="round" />
+
+        {/* contact / dimension line between the two restorations */}
+        <path class="ra-measure" pathLength="1" d="M200 420H282M200 414V426M282 414V426" fill="none" stroke="#E2C9AD" stroke-width="1.4" stroke-linecap="round" />
+        <path d={px(241, 420, 6)} fill="#C9A27E" />
+      </g>
+    )}
+  </g>
+</svg>
+
+<style is:global>
+  /* Global but .ra-scoped: keeps Astro from stamping a scope attribute on every SVG node. */
+  .ra {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .ra .ra-float { animation: ra-float 8s ease-in-out infinite; }
+  .ra .ra-spin {
+    transform-box: view-box;
+    transform-origin: 240px 240px;
+    animation: ra-spin 90s linear infinite;
+  }
+  .ra .ra-pixel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ra-pixel 5s ease-in-out infinite;
+  }
+  .ra .ra-scan { animation: ra-scan 6s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .ra .ra-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ra-ring 3.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .ra .ra-cell { animation: ra-cell 4.2s ease-in-out infinite; }
+  .ra .ra-seat { animation: ra-seat 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .ra .ra-seat .ra-guides { animation: ra-guides 8s ease-in-out infinite; }
+  .ra .ra-flash {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: ra-flash 8s ease-out infinite;
+  }
+  .ra .ra-seat--late,
+  .ra .ra-seat--late .ra-guides,
+  .ra .ra-flash--late { animation-delay: -4s; }
+  .ra--implant .ra-seat { --seat: 48px; }
+  .ra--rehab .ra-seat { --seat: 46px; }
+  .ra .ra-measure {
+    stroke-dasharray: 1;
+    animation: ra-measure 8s ease-in-out infinite;
+  }
+  .ra .ra-flow { animation: ra-flow 1.6s linear infinite; }
+  .ra .ra-pick { animation: ra-pick 8s steps(1, end) infinite; }
+  .ra .ra-rock {
+    transform-box: view-box;
+    transform-origin: 300px 326px;
+    animation: ra-rock 3.6s ease-in-out infinite;
+  }
+
+  @keyframes ra-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes ra-spin { to { transform: rotate(360deg); } }
+  @keyframes ra-pixel {
+    0%, 100% { opacity: 0.25; transform: rotate(0deg) scale(0.8); }
+    50% { opacity: 1; transform: rotate(45deg) scale(1); }
+  }
+  @keyframes ra-scan {
+    0% { transform: translateY(0); opacity: 0; }
+    12% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(150px); opacity: 0; }
+  }
+  @keyframes ra-ring {
+    0% { transform: scale(0.85); opacity: 0.7; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+  @keyframes ra-cell {
+    0% { transform: translateX(0); opacity: 0; }
+    20% { opacity: 0.9; }
+    75% { transform: translateX(var(--dx, 0px)); opacity: 0.9; }
+    100% { transform: translateX(var(--dx, 0px)); opacity: 0; }
+  }
+  /* Crown / inlay: hovers, lowers into place, holds, lifts again. */
+  @keyframes ra-seat {
+    0%, 14% { transform: translateY(0); }
+    40%, 70% { transform: translateY(var(--seat, 44px)); }
+    92%, 100% { transform: translateY(0); }
+  }
+  @keyframes ra-guides {
+    0%, 18% { opacity: 1; }
+    36%, 76% { opacity: 0; }
+    90%, 100% { opacity: 1; }
+  }
+  @keyframes ra-flash {
+    0%, 38% { opacity: 0; transform: scale(0.7); }
+    42% { opacity: 1; transform: scale(1); }
+    60%, 100% { opacity: 0; transform: scale(1.6); }
+  }
+  @keyframes ra-measure {
+    0%, 8% { stroke-dashoffset: 1; }
+    40%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -1; }
+  }
+  @keyframes ra-flow { to { stroke-dashoffset: -24; } }
+  @keyframes ra-pick {
+    0% { transform: translateX(0); }
+    12% { transform: translateX(25px); }
+    24% { transform: translateX(50px); }
+    36%, 100% { transform: translateX(25px); }
+  }
+  @keyframes ra-rock {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(-2.5deg) translate(1px, -2px); }
+    60% { transform: rotate(1.5deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ra *,
+    .ra .ra-float { animation: none !important; }
+    .ra .ra-measure { stroke-dashoffset: 0; }
+    .ra .ra-flash, .ra .ra-cell { opacity: 0; }
+  }
+</style>

@@ -8,162 +8,358 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import RestorativeArt from '../components/svg/RestorativeArt.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
+import DoctorCard from '../components/restorative/DoctorCard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
+import { member } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const beatriz = member('beatriz');
 
-// Short UI strings that only this page needs.
 const copy = ({
   es: {
-    coordinate: 'Coordinamos todas las especialidades en un único plan',
-    crown: 'Corona tradicional',
-    inlay: 'Incrustación',
-    natural: 'Diente natural',
-    restoration: 'Restauración',
-    preferred: 'Nuestra primera opción',
-    nerveLead: '¿La caries ya ha llegado al nervio?',
-    solutionsEyebrow: 'Soluciones a medida',
-    solutionsDesc: 'Cada boca necesita una combinación distinta. Estas son las restauraciones con las que devolvemos función y estética, conservando siempre todo el diente sano posible.',
-    inlayTitle: 'Incrustaciones',
-    inlayDesc: 'Reconstruyen solo la parte dañada del diente con cerámica de alta resistencia.',
-    crownTitle: 'Coronas',
-    crownDesc: 'Cubren y protegen un diente muy debilitado o destruido, devolviéndole su forma y su fuerza.',
-    bridgeTitle: 'Puentes',
-    bridgeDesc: 'Reponen uno o varios dientes ausentes apoyándose en los dientes vecinos.',
-    implantTitle: 'Prótesis sobre implantes',
-    implantDesc: 'Dientes fijos anclados a implantes cuando faltan varias piezas o toda una arcada.',
-    estheticsLead: '¿Quieres además mejorar el color o la forma?',
-    pricingLead: '¿Cuánto cuesta tu tratamiento?',
+    meta: {
+      title: 'Rehabilitación oral y prótesis en Alcorcón | Oteo Dental',
+      description:
+        'Coronas de disilicato de litio y zirconio, incrustaciones y prótesis fijas o removibles en Alcorcón. Devolvemos la función y la estética a tu boca. Pide cita.',
+    },
+    hero: {
+      badge: 'Coronas, incrustaciones y prótesis',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Devolvemos la función, el aspecto y la salud a tu boca con coronas de disilicato de litio y zirconio, incrustaciones y prótesis completas o parciales, conservando siempre todo el diente sano posible.',
+      highlights: ['Coronas sin metal', 'Incrustaciones que conservan tu diente', 'Prótesis fijas y removibles'],
+      art: 'Ilustración animada de una incrustación y una corona de cerámica colocándose sobre dos muelas',
+    },
+    vision: {
+      eyebrow: 'Visión de conjunto',
+      title: 'Mucho más que',
+      accent: 'reponer dientes',
+      p1: 'Rehabilitar es mirar la boca como un todo para que vuelvas a disfrutarla plenamente: masticar con comodidad, sonreír sin pensarlo y mantenerla sana durante años. Por eso no tratamos piezas sueltas: planificamos el conjunto.',
+      doctor: {
+        label: 'Responsable de rehabilitación oral',
+        text: 'Planifica y ajusta tus coronas, incrustaciones y prótesis, también las que van sobre implantes. Y si una muela duele, su formación en endodoncia permite salvarla antes de restaurarla.',
+        alt: 'Dra. Beatriz Oteo Zaccagnini, responsable de rehabilitación oral en Oteo Dental, Alcorcón',
+      },
+      pillars: [
+        { title: 'Estudio completo', desc: 'Exploración, radiografías, fotografías y un escaneado con escáner de última generación para entender el origen del problema.' },
+        { title: 'Un plan para toda la boca', desc: 'Combinamos los tratamientos que necesitas en el orden correcto, con un presupuesto detallado por escrito.' },
+        { title: 'Hecho a tu medida', desc: 'Coronas, incrustaciones y prótesis confeccionadas en laboratorio: disilicato de litio, zirconio, porcelana o resina.' },
+        { title: 'Ajuste y revisiones', desc: 'Comprobamos la mordida al detalle y te revisamos para que tu rehabilitación dure muchos años.' },
+      ],
+      coordinate: 'Coordinamos todas las especialidades en un único plan',
+    },
+    ladder: {
+      eyebrow: 'Filosofía conservadora',
+      title: 'Cuanto antes,',
+      accent: 'menos invasivo',
+      desc: 'La caries empieza en la superficie, pero al llegar a la dentina avanza deprisa. Tratarla a tiempo marca la diferencia entre un pequeño empaste y una corona. Siempre elegimos la opción que conserva más diente sano.',
+      less: 'Más conservador',
+      more: 'Más invasivo',
+      steps: [
+        { title: 'Empaste de composite', desc: 'Caries pequeña: retiramos el tejido dañado y lo sustituimos por composite, resistente y del color del diente.' },
+        { title: 'Incrustación', desc: 'Gran caries o muela endodonciada: reponemos solo la parte que falta, en porcelana o resina, sin tallar la muela.' },
+        { title: 'Corona', desc: 'Pérdida de estructura importante: una funda de disilicato de litio o zirconio devuelve la resistencia y la estética.' },
+        { title: 'Implante o prótesis', desc: 'Si el diente se pierde, lo reponemos con un implante, un puente o una prótesis, según tu caso.' },
+      ],
+      nerve: ['¿La caries ha llegado al nervio? Primero salvamos el diente con una ', 'endodoncia', '.'],
+    },
+    inlay: {
+      kicker: 'Incrustación frente a corona',
+      title: 'Conservar antes que tallar',
+      desc: 'Tras una gran caries y una endodoncia, si la pérdida de estructura no es demasiado grande, colocamos una <strong>incrustación</strong> en lugar de una funda: así evitamos limar la muela y preservamos al máximo el diente sano. Tomamos una impresión, el laboratorio confecciona la parte que falta en porcelana o resina y la fijamos con cemento de resina. Un proceso rápido y muy conservador.',
+      check: 'Se adhiere al diente: no hace falta tallarlo para una funda.',
+      crown: 'Corona tradicional',
+      inlay: 'Incrustación',
+      preferred: 'Nuestra primera opción',
+      natural: 'Diente natural',
+      restoration: 'Restauración',
+      photoAlt: 'Incrustaciones de porcelana hechas a medida antes de cementarlas, Oteo Dental Alcorcón',
+      photoCaption: 'Incrustaciones de porcelana, listas para cementar',
+    },
+    crowns: {
+      title: 'Coronas sin metal',
+      desc: 'Cuando un diente ha perdido mucha estructura por una caries grande o un golpe, una corona le devuelve la resistencia necesaria para masticar y la estética perdida.',
+      materials: [
+        { name: 'Disilicato de litio', desc: 'Muy resistente y sin metal: nunca aparecerá la línea oscura junto a la encía de las coronas antiguas.' },
+        { name: 'Zirconio', desc: 'Altamente resistente y estético, para dientes que soportan mucha fuerza al masticar.' },
+      ],
+      photoAlt: 'Coronas de cerámica sin metal de disilicato de litio y zirconio, Oteo Dental Alcorcón',
+      margin: { title: 'El borde junto a la encía', old: 'Corona antigua con metal', modern: 'Disilicato de litio' },
+    },
+    solutions: {
+      eyebrow: 'Soluciones a medida',
+      title: 'Restauraciones',
+      accent: 'para cada caso',
+      desc: 'Cada boca necesita una combinación distinta. Estas son las restauraciones con las que devolvemos función y estética, y te contamos con honestidad las ventajas y limitaciones de cada una.',
+      list: [
+        { key: 'crown', title: 'Coronas', desc: 'Fundas de disilicato de litio o zirconio para dientes muy dañados por caries o traumatismos.' },
+        { key: 'inlay', title: 'Incrustaciones', desc: 'Reconstruyen solo la parte dañada de la muela, en porcelana o resina, sin tallarla.' },
+        { key: 'bridge', title: 'Puentes fijos', desc: 'Reponen dientes ausentes apoyándose en los vecinos. Hoy, si falta una pieza, solemos preferir un implante para no limar dientes sanos.' },
+        { key: 'denture', title: 'Prótesis removibles', desc: 'Parciales o completas, de quitar y poner, sujetas con ganchos y topes. Te explicamos sus limitaciones y las alternativas fijas.' },
+        { key: 'implant', title: 'Prótesis sobre implantes', desc: 'Dientes fijos anclados a implantes cuando faltan una o varias piezas.', link: 'Implantes dentales' },
+      ],
+      estheticsLead: '¿Quieres además mejorar el color o la forma?',
+      pricingLead: '¿Cuánto costará tu tratamiento?',
+    },
+    cases: {
+      eyebrow: 'Casos reales',
+      title: 'Resultados',
+      accent: 'de nuestra clínica',
+      desc: 'Fotografías de pacientes tratados en Oteo Dental. Desliza para comparar el antes y el después.',
+      smile: 'La sonrisa completa',
+      list: [
+        {
+          title: 'Coronas de disilicato',
+          text: 'El disilicato es un material muy resistente y sin metal, así que nunca aparecerán las bandas oscuras de las coronas antiguas. La integración con la encía es perfecta: nadie sabrá si llevas fundas, porque parecen dientes reales.',
+          before: 'Incisivos superiores oscurecidos y deteriorados antes de las coronas de disilicato, caso de Oteo Dental en Alcorcón',
+          after: 'Los mismos dientes con coronas de disilicato de litio, integradas con la encía',
+        },
+        {
+          title: 'Reconstrucción dental',
+          text: 'El paciente llegó con un incisivo fracturado por un golpe. Tras comprobar la vitalidad del diente, lo reconstruimos por capas de distintos colores, imitando su estructura interna, para que no se note que se había roto.',
+          before: 'Incisivo central fracturado por un traumatismo, antes de la reconstrucción',
+          after: 'El incisivo reconstruido por capas, integrado con el resto de dientes',
+        },
+      ],
+    },
+    cta: {
+      title: '¿Te molesta algún diente o te cuesta masticar?',
+      desc: 'Te hacemos un estudio completo, te explicamos las opciones con calma y te damos un presupuesto por escrito, sin compromiso.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'rehabilitación oral',
+      list: [
+        {
+          q: '¿Qué es la rehabilitación oral?',
+          a: 'Es el conjunto de tratamientos que devuelven la función, el aspecto y la salud a la boca cuando hay dientes dañados, desgastados o ausentes: coronas, incrustaciones, puentes y prótesis, muchas veces combinados con implantes, endodoncia o periodoncia.',
+        },
+        {
+          q: '¿Es mejor una corona o una incrustación?',
+          a: 'Si la pérdida de estructura no es muy grande, preferimos la incrustación: repone solo lo que falta y evita tallar la muela. La corona se reserva para dientes con una pérdida importante, porque los cubre y protege por completo.',
+        },
+        {
+          q: '¿De qué material son vuestras coronas?',
+          a: 'Trabajamos con disilicato de litio y zirconio: materiales muy resistentes y estéticos, sin metal. Por eso no aparece la línea oscura junto a la encía que se veía en las coronas antiguas.',
+        },
+        {
+          q: '¿Se nota que llevo una corona?',
+          a: 'No debería. Elegimos el color, la forma y la translucidez para que la corona se integre con tus dientes y con tu encía. El objetivo es que nadie sepa que llevas una funda.',
+        },
+        {
+          q: '¿Prótesis removible o fija?',
+          a: `La removible es la prótesis de quitar y poner de toda la vida: se sujeta con ganchos y suele tener algo de movilidad. Las opciones fijas —sobre <a href="${pathFor('implantes', 'es')}">implantes</a> o, en algunos casos, puentes— son más cómodas para comer y más estéticas. Te ayudamos a elegir según tu caso.`,
+        },
+        {
+          q: '¿Cuánto duran estos tratamientos?',
+          a: 'Con buena higiene y revisiones periódicas, las restauraciones de cerámica están pensadas para durar muchos años. En cada revisión comprobamos el ajuste y la mordida, y detectamos a tiempo cualquier problema.',
+        },
+        {
+          q: '¿Cuánto cuesta una rehabilitación?',
+          a: `Depende de lo que necesite tu boca, así que no damos precios sin verte. Tras el estudio te entregamos un <strong>presupuesto detallado por escrito</strong>, por fases si hace falta. Pregúntanos también por el <a href="${pathFor('pricing', 'es')}">pago a plazos</a>.`,
+        },
+      ],
+    },
   },
   en: {
-    coordinate: 'We coordinate every specialty in a single plan',
-    crown: 'Traditional crown',
-    inlay: 'Inlay',
-    natural: 'Natural tooth',
-    restoration: 'Restoration',
-    preferred: 'Our first choice',
-    nerveLead: 'Has the decay already reached the nerve?',
-    solutionsEyebrow: 'Tailored solutions',
-    solutionsDesc: 'Every mouth needs a different combination. These are the restorations we use to bring back function and aesthetics, always keeping as much healthy tooth as possible.',
-    inlayTitle: 'Inlays & onlays',
-    inlayDesc: 'Rebuild only the damaged part of the tooth with high-strength ceramic.',
-    crownTitle: 'Crowns',
-    crownDesc: 'Cover and protect a badly weakened or broken tooth, restoring its shape and strength.',
-    bridgeTitle: 'Bridges',
-    bridgeDesc: 'Replace one or more missing teeth by anchoring to the neighbouring teeth.',
-    implantTitle: 'Implant-supported prosthetics',
-    implantDesc: 'Fixed teeth anchored to implants when several teeth or a full arch are missing.',
-    estheticsLead: 'Would you also like to improve colour or shape?',
-    pricingLead: 'What will your treatment cost?',
-  },
-  de: {
-    coordinate: 'Wir koordinieren alle Fachbereiche in einem einzigen Plan',
-    crown: 'Klassische Krone',
-    inlay: 'Inlay',
-    natural: 'Natürlicher Zahn',
-    restoration: 'Restauration',
-    preferred: 'Unsere erste Wahl',
-    nerveLead: 'Hat die Karies den Nerv bereits erreicht?',
-    solutionsEyebrow: 'Maßgeschneiderte Lösungen',
-    solutionsDesc: 'Jeder Mund braucht eine andere Kombination. Mit diesen Versorgungen stellen wir Funktion und Ästhetik wieder her – und erhalten dabei so viel gesunde Zahnsubstanz wie möglich.',
-    inlayTitle: 'Inlays & Onlays',
-    inlayDesc: 'Ersetzen nur den beschädigten Teil des Zahns – aus hochfester Keramik.',
-    crownTitle: 'Kronen',
-    crownDesc: 'Umhüllen und schützen einen stark geschwächten oder zerstörten Zahn und geben ihm Form und Stabilität zurück.',
-    bridgeTitle: 'Brücken',
-    bridgeDesc: 'Ersetzen einen oder mehrere fehlende Zähne und stützen sich dabei auf die Nachbarzähne.',
-    implantTitle: 'Implantatgetragener Zahnersatz',
-    implantDesc: 'Feste Zähne auf Implantaten, wenn mehrere Zähne oder ein ganzer Kiefer fehlen.',
-    estheticsLead: 'Möchten Sie zusätzlich Farbe oder Form verbessern?',
-    pricingLead: 'Was kostet Ihre Behandlung?',
-  },
-  nl: {
-    coordinate: 'We coördineren alle specialismen in één plan',
-    crown: 'Traditionele kroon',
-    inlay: 'Inlay',
-    natural: 'Natuurlijke tand',
-    restoration: 'Restauratie',
-    preferred: 'Onze eerste keuze',
-    nerveLead: 'Heeft de cariës de zenuw al bereikt?',
-    solutionsEyebrow: 'Oplossingen op maat',
-    solutionsDesc: 'Elke mond vraagt om een andere combinatie. Met deze restauraties herstellen we functie en esthetiek, met behoud van zoveel mogelijk gezonde tand.',
-    inlayTitle: 'Inlays en onlays',
-    inlayDesc: 'Herstellen alleen het beschadigde deel van de tand met zeer sterke keramiek.',
-    crownTitle: 'Kronen',
-    crownDesc: 'Bedekken en beschermen een sterk verzwakte of beschadigde tand en geven hem vorm en kracht terug.',
-    bridgeTitle: 'Bruggen',
-    bridgeDesc: 'Vervangen een of meer ontbrekende tanden door steun te nemen op de buurtanden.',
-    implantTitle: 'Prothese op implantaten',
-    implantDesc: 'Vaste tanden verankerd op implantaten wanneer meerdere tanden of een volledige kaak ontbreken.',
-    estheticsLead: 'Wilt u ook de kleur of vorm verbeteren?',
-    pricingLead: 'Wat kost uw behandeling?',
-  },
-  fr: {
-    coordinate: 'Nous coordonnons toutes les spécialités dans un plan unique',
-    crown: 'Couronne traditionnelle',
-    inlay: 'Inlay',
-    natural: 'Dent naturelle',
-    restoration: 'Restauration',
-    preferred: 'Notre premier choix',
-    nerveLead: 'La carie a-t-elle déjà atteint le nerf ?',
-    solutionsEyebrow: 'Solutions sur mesure',
-    solutionsDesc: 'Chaque bouche demande une combinaison différente. Voici les restaurations avec lesquelles nous redonnons fonction et esthétique, en conservant toujours le plus possible de dent saine.',
-    inlayTitle: 'Inlays et onlays',
-    inlayDesc: 'Reconstituent uniquement la partie abîmée de la dent en céramique haute résistance.',
-    crownTitle: 'Couronnes',
-    crownDesc: 'Recouvrent et protègent une dent très affaiblie ou détruite, en lui rendant sa forme et sa solidité.',
-    bridgeTitle: 'Bridges',
-    bridgeDesc: "Remplacent une ou plusieurs dents absentes en s'appuyant sur les dents voisines.",
-    implantTitle: 'Prothèses sur implants',
-    implantDesc: "Dents fixes ancrées sur des implants lorsqu'il manque plusieurs dents ou toute une arcade.",
-    estheticsLead: 'Vous souhaitez aussi améliorer la couleur ou la forme ?',
-    pricingLead: 'Combien coûte votre traitement ?',
+    meta: {
+      title: 'Crowns, inlays & dentures in Alcorcón | Oteo Dental',
+      description:
+        'Lithium disilicate and zirconia crowns, inlays, bridges and dentures in Alcorcón, Madrid. We restore the way your mouth works and looks. Book a visit.',
+    },
+    hero: {
+      badge: 'Crowns, inlays and dentures',
+      accent: 'in Alcorcón',
+      subtitle:
+        'We restore function, appearance and health to your mouth with lithium disilicate and zirconia crowns, inlays and full or partial dentures, always keeping as much healthy tooth as possible.',
+      highlights: ['Metal-free crowns', 'Inlays that save your tooth', 'Fixed and removable dentures'],
+      art: 'Animated illustration of an inlay and a ceramic crown being fitted onto two molars',
+    },
+    vision: {
+      eyebrow: 'The big picture',
+      title: 'Much more than',
+      accent: 'replacing teeth',
+      p1: 'Rehabilitation means looking at your mouth as a whole so you can enjoy it fully again: chewing comfortably, smiling without thinking about it and keeping it healthy for years. That is why we don’t treat teeth one by one: we plan the whole.',
+      doctor: {
+        label: 'In charge of oral rehabilitation',
+        text: 'Plans and fits your crowns, inlays and dentures, including those on implants. And if a tooth is hurting, her training in endodontics means it can be saved before it is restored.',
+        alt: 'Dr Beatriz Oteo Zaccagnini, in charge of oral rehabilitation at Oteo Dental, Alcorcón',
+      },
+      pillars: [
+        { title: 'Full assessment', desc: 'An examination, X-rays, photos and a scan with a state-of-the-art scanner to understand what is causing the problem.' },
+        { title: 'One plan for your whole mouth', desc: 'We combine the treatments you need in the right order, with a detailed written quote.' },
+        { title: 'Made to measure', desc: 'Crowns, inlays and dentures made in the laboratory: lithium disilicate, zirconia, porcelain or resin.' },
+        { title: 'Fitting and check-ups', desc: 'We check your bite in detail and see you regularly so your restorations last for many years.' },
+      ],
+      coordinate: 'We bring every speciality together in a single plan',
+    },
+    ladder: {
+      eyebrow: 'A conservative approach',
+      title: 'The sooner,',
+      accent: 'the less invasive',
+      desc: 'Decay starts on the surface, but once it reaches the dentine it spreads quickly. Treating it early is the difference between a small filling and a crown. We always choose the option that keeps the most healthy tooth.',
+      less: 'More conservative',
+      more: 'More invasive',
+      steps: [
+        { title: 'Composite filling', desc: 'Small cavity: we remove the decay and replace it with composite, strong and tooth-coloured.' },
+        { title: 'Inlay', desc: 'Large cavity or root-filled tooth: we replace only the missing part, in porcelain or resin, without cutting the tooth down.' },
+        { title: 'Crown', desc: 'Major loss of structure: a lithium disilicate or zirconia crown restores strength and appearance.' },
+        { title: 'Implant or denture', desc: 'If the tooth is lost, we replace it with an implant, a bridge or a denture, depending on your case.' },
+      ],
+      nerve: ['Has the decay reached the nerve? First we save the tooth with ', 'root canal treatment', '.'],
+    },
+    inlay: {
+      kicker: 'Inlay or crown?',
+      title: 'Preserve before you prepare',
+      desc: 'After a large cavity and a root canal, if not too much tooth has been lost, we fit an <strong>inlay</strong> instead of a crown: there is no need to file the tooth down, so we keep as much healthy tooth as possible. We take an impression, the laboratory makes the missing part in porcelain or resin, and we bond it in place with resin cement. A quick and very conservative process.',
+      check: 'It bonds to the tooth: no need to cut it down for a crown.',
+      crown: 'Traditional crown',
+      inlay: 'Inlay',
+      preferred: 'Our first choice',
+      natural: 'Natural tooth',
+      restoration: 'Restoration',
+      photoAlt: 'Made-to-measure porcelain inlays before being bonded, Oteo Dental Alcorcón',
+      photoCaption: 'Porcelain inlays, ready to be bonded',
+    },
+    crowns: {
+      title: 'Metal-free crowns',
+      desc: 'When a tooth has lost a lot of structure through a large cavity or a knock, a crown gives it back the strength it needs for chewing, and its looks.',
+      materials: [
+        { name: 'Lithium disilicate', desc: 'Very strong and metal-free: you will never see the dark line at the gum that older crowns used to show.' },
+        { name: 'Zirconia', desc: 'Highly resistant and natural-looking, for teeth that take a lot of force when you chew.' },
+      ],
+      photoAlt: 'Metal-free lithium disilicate and zirconia ceramic crowns, Oteo Dental Alcorcón',
+      margin: { title: 'Where the crown meets the gum', old: 'Old crown with metal', modern: 'Lithium disilicate' },
+    },
+    solutions: {
+      eyebrow: 'Tailored solutions',
+      title: 'Restorations',
+      accent: 'for every case',
+      desc: 'Every mouth needs a different combination. These are the restorations we use to bring back function and looks, and we are honest with you about the pros and cons of each.',
+      list: [
+        { key: 'crown', title: 'Crowns', desc: 'Lithium disilicate or zirconia crowns for teeth badly damaged by decay or injury.' },
+        { key: 'inlay', title: 'Inlays', desc: 'Rebuild only the damaged part of the tooth, in porcelain or resin, without cutting it down.' },
+        { key: 'bridge', title: 'Fixed bridges', desc: 'Replace missing teeth by resting on the ones either side. Today, when one tooth is missing, we usually prefer an implant so healthy teeth aren’t filed down.' },
+        { key: 'denture', title: 'Removable dentures', desc: 'Partial or full, taken in and out and held with clasps and rests. We explain their limitations and the fixed alternatives.' },
+        { key: 'implant', title: 'Implant-supported teeth', desc: 'Fixed teeth anchored to implants when one or several teeth are missing.', link: 'Dental implants' },
+      ],
+      estheticsLead: 'Would you also like to improve colour or shape?',
+      pricingLead: 'What will your treatment cost?',
+    },
+    cases: {
+      eyebrow: 'Real cases',
+      title: 'Results',
+      accent: 'from our clinic',
+      desc: 'Photos of patients treated at Oteo Dental. Drag to compare before and after.',
+      smile: 'The full smile',
+      list: [
+        {
+          title: 'Lithium disilicate crowns',
+          text: 'Lithium disilicate is very strong and contains no metal, so the dark bands of old crowns never appear. It blends perfectly with the gum: nobody will be able to tell you have crowns, because they look like real teeth.',
+          before: 'Discoloured, worn upper front teeth before lithium disilicate crowns, a case from Oteo Dental in Alcorcón',
+          after: 'The same teeth with lithium disilicate crowns that blend with the gum',
+        },
+        {
+          title: 'Tooth reconstruction',
+          text: 'Our patient came in with a front tooth broken in a knock. After checking that the tooth was still vital, we rebuilt it in layers of different shades, mimicking its inner structure, so that nobody can tell it had been broken.',
+          before: 'Front tooth fractured in an accident, before reconstruction',
+          after: 'The tooth rebuilt in layers, blending in with the rest',
+        },
+      ],
+    },
+    cta: {
+      title: 'A tooth bothering you, or chewing harder than it should be?',
+      desc: 'We’ll carry out a full assessment, talk you through your options calmly and give you a written quote, with no obligation.',
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Your questions about',
+      accent: 'oral rehabilitation',
+      list: [
+        {
+          q: 'What is oral rehabilitation?',
+          a: 'It is the group of treatments that restore function, appearance and health to the mouth when teeth are damaged, worn or missing: crowns, inlays, bridges and dentures, often combined with implants, root canal treatment or gum care.',
+        },
+        {
+          q: 'Is a crown or an inlay better?',
+          a: 'If not too much tooth has been lost, we prefer an inlay: it replaces only what is missing and avoids cutting the tooth down. Crowns are kept for teeth that have lost a lot of structure, because they cover and protect them completely.',
+        },
+        {
+          q: 'What are your crowns made of?',
+          a: 'We work with lithium disilicate and zirconia: very strong, aesthetic, metal-free materials. That is why there is no dark line at the gum like the ones you saw with older crowns.',
+        },
+        {
+          q: 'Will people notice my crown?',
+          a: 'They shouldn’t. We choose the colour, shape and translucency so the crown blends in with your teeth and gum. The aim is that nobody knows you have one.',
+        },
+        {
+          q: 'Removable or fixed?',
+          a: `A removable denture is the classic take-out plate: it is held with clasps and usually moves a little. Fixed options —on <a href="${pathFor('implantes', 'en')}">implants</a> or, in some cases, bridges— are more comfortable to eat with and look better. We help you choose for your case.`,
+        },
+        {
+          q: 'How long do these treatments last?',
+          a: 'With good oral hygiene and regular check-ups, ceramic restorations are designed to last for many years. At every check-up we review the fit and your bite and catch any problem early.',
+        },
+        {
+          q: 'How much does rehabilitation cost?',
+          a: `It depends on what your mouth needs, so we don’t give prices without seeing you. After your assessment we give you a <strong>detailed written quote</strong>, in phases if needed. Ask us about <a href="${pathFor('pricing', 'en')}">paying in instalments</a>, too.`,
+        },
+      ],
+    },
   },
 } as const)[lang];
 
 /* ---------------------------------------------------------------------------
    Icon geometry (48 / 24 grid, `currentColor` strokes + one bronze detail).
    --------------------------------------------------------------------------- */
-const CORAL = '#88664E';
+const BRONZE = '#88664E';
 // Permanent molar, centred on (24, 23.5), 32 × 33 units.
 const TOOTH =
   'M16 7c-4.4 0-8 3.4-8 8.6 0 5 2.6 7.9 3.6 13.4.9 5 1.5 11 5 11 3.2 0 3.3-5.6 4.6-9.6.6-1.9 1.6-2.9 2.8-2.9s2.2 1 2.8 2.9c1.3 4 1.4 9.6 4.6 9.6 3.5 0 4.1-6 5-11 1-5.5 3.6-8.4 3.6-13.4C40 10.4 36.4 7 32 7c-3.4 0-5 1.8-8 1.8S19.4 7 16 7Z';
+/* Front-view upper incisor crown, local origin at the cervical centre (≈124 × 180). */
+const MARGIN_INCISOR =
+  'M-40 6C-22 -10 22 -10 40 6C52 14 60 50 62 100C63 130 62 156 56 168C52 176 44 178 34 178C18 180 -18 180 -34 178C-46 178 -54 174 -58 166C-62 150 -63 128 -62 100C-60 50 -52 14 -40 6Z';
+const CROWN_PART =
+  'M8 15.6C8 10.4 11.6 7 16 7c3.4 0 4.6 1.8 8 1.8S28.6 7 32 7c4.4 0 8 3.4 8 8.6 0 3.6-1.3 6.1-2.3 9.4H10.3C9.3 21.7 8 19.2 8 15.6Z';
 const r2 = (n: number) => Math.round(n * 100) / 100;
 /** Molar outline placed at (cx, cy) with scale s, keeping the visual stroke width `sw`. */
 const tooth = (cx: number, cy: number, s: number, sw = 2) =>
   `<path d="${TOOTH}" transform="translate(${r2(cx - 24 * s)} ${r2(cy - 23.5 * s)}) scale(${s})" stroke-width="${r2(sw / s)}"/>`;
 const star4 = (cx: number, cy: number, r: number) =>
   `M${cx} ${cy - r}Q${cx} ${cy} ${cx + r} ${cy}Q${cx} ${cy} ${cx} ${cy + r}Q${cx} ${cy} ${cx - r} ${cy}Q${cx} ${cy} ${cx} ${cy - r}Z`;
-const coralFill = `stroke="${CORAL}" fill="${CORAL}" fill-opacity=".14"`;
+const bronzeFill = `stroke="${BRONZE}" fill="${BRONZE}" fill-opacity=".16"`;
 
 const icons = {
   // Pillars
-  scan: `${tooth(24, 24, 0.66)}<path d="M6 13V8a2 2 0 0 1 2-2h5M35 6h5a2 2 0 0 1 2 2v5M42 35v5a2 2 0 0 1-2 2h-5M13 42H8a2 2 0 0 1-2-2v-5"/><path d="M4 24h40" stroke="${CORAL}" stroke-dasharray="2 3"/>`,
-  design: `<rect x="5" y="7" width="38" height="27" rx="4"/><path d="M18 41h12M24 34v7"/><path d="M11 13.5h26M17 13.5v7.4M24 13.5v12.6M31 13.5v7.4" stroke-opacity=".45"/><path d="M11 16.5c4 6.5 8.5 9.8 13 9.8s9-3.3 13-9.8" stroke="${CORAL}"/><circle cx="11" cy="16.5" r="2" fill="#FFFFFF" stroke="${CORAL}"/><circle cx="24" cy="26.3" r="2" fill="#FFFFFF" stroke="${CORAL}"/><circle cx="37" cy="16.5" r="2" fill="#FFFFFF" stroke="${CORAL}"/>`,
-  craft: `<path d="M10 24c0-8 3.5-13 8.5-13 2.6 0 3.6 1.4 5.5 1.4s2.9-1.4 5.5-1.4c5 0 8.5 5 8.5 13 0 4-2 6.5-5 8.5H15c-3-2-5-4.5-5-8.5Z"/><path d="M12.5 21.5c7.5 1.6 15.5 1.6 23 0M14 27.5c6.6 1.4 13.4 1.4 20 0" stroke-opacity=".45"/><path d="M15 32.5l1.6 9M33 32.5l-1.6 9" stroke-opacity=".45"/><path d="${star4(40, 7, 4.5)}" ${coralFill}/>`,
-  bite: `<path d="M10 5h28v7c0 4-2.2 6.5-5 6.5-2 0-3-2-4.5-2s-2.7 2-4.5 2-3-2-4.5-2-2.5 2-4.5 2c-2.8 0-5-2.5-5-6.5Z"/><path d="M10 43h28v-7c0-4-2.2-6.5-5-6.5-2 0-3 2-4.5 2s-2.7-2-4.5-2-3 2-4.5 2-2.5-2-4.5-2c-2.8 0-5 2.5-5 6.5Z"/><path d="M4 24h40" stroke="${CORAL}" stroke-dasharray="2 3"/><circle cx="15" cy="24" r="1.6" fill="${CORAL}" stroke="none"/><circle cx="24" cy="24" r="1.6" fill="${CORAL}" stroke="none"/><circle cx="33" cy="24" r="1.6" fill="${CORAL}" stroke="none"/>`,
+  scan: `${tooth(24, 24, 0.66)}<path d="M6 13V8a2 2 0 0 1 2-2h5M35 6h5a2 2 0 0 1 2 2v5M42 35v5a2 2 0 0 1-2 2h-5M13 42H8a2 2 0 0 1-2-2v-5"/><path d="M4 24h40" stroke="${BRONZE}" stroke-dasharray="2 3"/>`,
+  design: `<rect x="5" y="7" width="38" height="27" rx="4"/><path d="M18 41h12M24 34v7"/><path d="M11 13.5h26M17 13.5v7.4M24 13.5v12.6M31 13.5v7.4" stroke-opacity=".45"/><path d="M11 16.5c4 6.5 8.5 9.8 13 9.8s9-3.3 13-9.8" stroke="${BRONZE}"/><circle cx="11" cy="16.5" r="2" fill="#FFFFFF" stroke="${BRONZE}"/><circle cx="24" cy="26.3" r="2" fill="#FFFFFF" stroke="${BRONZE}"/><circle cx="37" cy="16.5" r="2" fill="#FFFFFF" stroke="${BRONZE}"/>`,
+  craft: `<path d="M10 24c0-8 3.5-13 8.5-13 2.6 0 3.6 1.4 5.5 1.4s2.9-1.4 5.5-1.4c5 0 8.5 5 8.5 13 0 4-2 6.5-5 8.5H15c-3-2-5-4.5-5-8.5Z"/><path d="M12.5 21.5c7.5 1.6 15.5 1.6 23 0M14 27.5c6.6 1.4 13.4 1.4 20 0" stroke-opacity=".45"/><path d="M15 32.5l1.6 9M33 32.5l-1.6 9" stroke-opacity=".45"/><path d="${star4(40, 7, 4.5)}" ${bronzeFill}/>`,
+  bite: `<path d="M10 5h28v7c0 4-2.2 6.5-5 6.5-2 0-3-2-4.5-2s-2.7 2-4.5 2-3-2-4.5-2-2.5 2-4.5 2c-2.8 0-5-2.5-5-6.5Z"/><path d="M10 43h28v-7c0-4-2.2-6.5-5-6.5-2 0-3 2-4.5 2s-2.7-2-4.5-2-3 2-4.5 2-2.5-2-4.5-2c-2.8 0-5 2.5-5 6.5Z"/><path d="M4 24h40" stroke="${BRONZE}" stroke-dasharray="2 3"/><rect x="13.6" y="22.6" width="2.8" height="2.8" fill="${BRONZE}" stroke="none"/><rect x="22.6" y="22.6" width="2.8" height="2.8" fill="${BRONZE}" stroke="none"/><rect x="31.6" y="22.6" width="2.8" height="2.8" fill="${BRONZE}" stroke="none"/>`,
   // Restorations
-  inlay: `${tooth(24, 25.5, 0.9)}<path d="M19 12.4l1.4 8h7.2l1.4-8" ${coralFill}/>`,
-  crown: `<path d="M13 18.5c0-7 4.8-12 11-12s11 5 11 12c0 1.6-1 2.6-2.6 2.6H15.6c-1.6 0-2.6-1-2.6-2.6Z" ${coralFill}/><path d="M21.5 23.3 24 25l2.5-1.7" stroke="${CORAL}" stroke-opacity=".6"/><path d="M17.5 33l1.4-6.5h10.2l1.4 6.5"/><path d="M17.5 33c0 5 1.2 9 3.2 9 1.8 0 1.8-3.6 3.3-3.6s1.5 3.6 3.3 3.6c2 0 3.2-4 3.2-9Z"/>`,
-  bridge: `<path d="M5 14c0-4 2.4-6 5.5-6S16 10 16 14v8H5ZM32 14c0-4 2.4-6 5.5-6S43 10 43 14v8H32Z"/><path d="M18 14c0-4 2.4-6 6-6s6 2 6 6v8H18Z" ${coralFill}/><path d="M16 15.5h2M30 15.5h2" stroke="${CORAL}"/><path d="M6.5 22v8c0 5 1.5 10 4 10s4-5 4-10v-8M33.5 22v8c0 5 1.5 10 4 10s4-5 4-10v-8"/><path d="M3 27h42" stroke-opacity=".35" stroke-dasharray="2 3"/>`,
-  implant: `<path d="M5 16c0-3 2-5 4.75-5s4.75 2 4.75 5c0-3 2-5 4.75-5s4.75 2 4.75 5c0-3 2-5 4.75-5s4.75 2 4.75 5c0-3 2-5 4.75-5s4.75 2 4.75 5v5.5c0 1.4-1.1 2.5-2.5 2.5h-33A2.5 2.5 0 0 1 5 21.5Z"/><path d="M14.5 16v3.5M24 16v3.5M33.5 16v3.5" stroke-opacity=".45"/><path d="M15 24v3.5h4V24M29 24v3.5h4V24"/><path d="M14.5 27.5h5l-.8 12.5-1.7 2.5-1.7-2.5ZM28.5 27.5h5l-.8 12.5-1.7 2.5-1.7-2.5Z"/><path d="M14.6 31.5h4.8M14.9 35.2h4.2M28.6 31.5h4.8M28.9 35.2h4.2" stroke="${CORAL}"/>`,
-  // Check-ups (24 grid)
-  bitewing: `<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 8.3c0 1.7.9 2.9 2 2.9s2-1.2 2-2.9M13 8.3c0 1.7.9 2.9 2 2.9s2-1.2 2-2.9M7 15.7c0-1.7.9-2.9 2-2.9s2 1.2 2 2.9M13 15.7c0-1.7.9-2.9 2-2.9s2 1.2 2 2.9"/><circle cx="12" cy="13.6" r="1.2" fill="${CORAL}" stroke="none"/>`,
-  interproximal: `<rect x="3" y="5" width="8" height="14" rx="3.5"/><rect x="13" y="5" width="8" height="14" rx="3.5"/><circle cx="12" cy="10" r="1.4" fill="${CORAL}" stroke="none"/><circle cx="12" cy="10" r="4.2" stroke="${CORAL}" stroke-dasharray="1.5 1.5"/>`,
+  inlay: `${tooth(24, 25.5, 0.9)}<path d="M19 12.4l1.4 8h7.2l1.4-8" ${bronzeFill}/>`,
+  crown: `<path d="M13 18.5c0-7 4.8-12 11-12s11 5 11 12c0 1.6-1 2.6-2.6 2.6H15.6c-1.6 0-2.6-1-2.6-2.6Z" ${bronzeFill}/><path d="M21.5 23.3 24 25l2.5-1.7" stroke="${BRONZE}" stroke-opacity=".6"/><path d="M17.5 33l1.4-6.5h10.2l1.4 6.5"/><path d="M17.5 33c0 5 1.2 9 3.2 9 1.8 0 1.8-3.6 3.3-3.6s1.5 3.6 3.3 3.6c2 0 3.2-4 3.2-9Z"/>`,
+  bridge: `<path d="M5 14c0-4 2.4-6 5.5-6S16 10 16 14v8H5ZM32 14c0-4 2.4-6 5.5-6S43 10 43 14v8H32Z"/><path d="M18 14c0-4 2.4-6 6-6s6 2 6 6v8H18Z" ${bronzeFill}/><path d="M16 15.5h2M30 15.5h2" stroke="${BRONZE}"/><path d="M6.5 22v8c0 5 1.5 10 4 10s4-5 4-10v-8M33.5 22v8c0 5 1.5 10 4 10s4-5 4-10v-8"/><path d="M3 27h42" stroke-opacity=".35" stroke-dasharray="2 3"/>`,
+  denture: `<path d="M6 26c0-7 8-12 18-12s18 5 18 12v4c0 2-1.6 3.5-3.5 3.5h-29C7.6 33.5 6 32 6 30Z" ${bronzeFill}/><path d="M12 17.5V14a3 3 0 0 1 6 0v1.6M21 14.6V11a3 3 0 0 1 6 0v3.6M30 15.6V14a3 3 0 0 1 6 0v3.5"/><path d="M6 28c-3 0-4.4-3-2.4-5.6M42 28c3 0 4.4-3 2.4-5.6" stroke="${BRONZE}"/><path d="M12 40h24" stroke-opacity=".35" stroke-dasharray="2 3"/>`,
+  implant: `<path d="M5 16c0-3 2-5 4.75-5s4.75 2 4.75 5c0-3 2-5 4.75-5s4.75 2 4.75 5c0-3 2-5 4.75-5s4.75 2 4.75 5c0-3 2-5 4.75-5s4.75 2 4.75 5v5.5c0 1.4-1.1 2.5-2.5 2.5h-33A2.5 2.5 0 0 1 5 21.5Z"/><path d="M14.5 16v3.5M24 16v3.5M33.5 16v3.5" stroke-opacity=".45"/><path d="M15 24v3.5h4V24M29 24v3.5h4V24"/><path d="M14.5 27.5h5l-.8 12.5-1.7 2.5-1.7-2.5ZM28.5 27.5h5l-.8 12.5-1.7 2.5-1.7-2.5Z"/><path d="M14.6 31.5h4.8M14.9 35.2h4.2M28.6 31.5h4.8M28.9 35.2h4.2" stroke="${BRONZE}"/>`,
+  // Restoration ladder (48 grid)
+  composite: `<path d="${TOOTH}"/><path d="M20.5 8.9c1.2.5 2.3.7 3.5.7s2.3-.2 3.5-.7v3.6a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2Z" ${bronzeFill}/>`,
+  ladderInlay: `<path d="${TOOTH}"/><path d="M17.4 8.2C19.6 9 21.8 9.6 24 9.6s4.4-.6 6.6-1.4L29 18.4a2 2 0 0 1-2 1.7h-6a2 2 0 0 1-2-1.7Z" ${bronzeFill}/>`,
+  ladderCrown: `<path d="${TOOTH}"/><path d="${CROWN_PART}" ${bronzeFill}/><path d="M10.3 25h27.4" stroke="${BRONZE}"/>`,
+  ladderImplant: `<path d="M15 10a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-8a5 5 0 0 1-5-5Z"/><path d="M21 20h6v4h-6Z"/><path d="M19.5 24h9l-1.2 15-3.3 4-3.3-4Z" ${bronzeFill}/><path d="M20 28.5h8M20.4 32.5h7.2M20.8 36.5h6.4" stroke="${BRONZE}"/><path d="M6 24h8M34 24h8" stroke-opacity=".35" stroke-dasharray="2 3"/>`,
 };
 
-const pillars = [
-  { title: t('rehabilitacion.pillar.1.title'), desc: t('rehabilitacion.pillar.1.desc'), icon: icons.scan },
-  { title: t('rehabilitacion.pillar.2.title'), desc: t('rehabilitacion.pillar.2.desc'), icon: icons.design },
-  { title: t('rehabilitacion.pillar.3.title'), desc: t('rehabilitacion.pillar.3.desc'), icon: icons.craft },
-  { title: t('rehabilitacion.pillar.4.title'), desc: t('rehabilitacion.pillar.4.desc'), icon: icons.bite },
-];
+const pillarIcons = [icons.scan, icons.design, icons.craft, icons.bite];
+const pillars = copy.vision.pillars.map((p, i) => ({ ...p, icon: pillarIcons[i] }));
 
 const coordinated = (['implantes', 'endodoncia', 'periodoncia', 'ortodoncia', 'estetica'] as const).map((key) => ({
   key,
@@ -171,28 +367,31 @@ const coordinated = (['implantes', 'endodoncia', 'periodoncia', 'ortodoncia', 'e
   label: t(`nav.treatments.${key}`),
 }));
 
-const solutions = [
-  { title: copy.inlayTitle, desc: copy.inlayDesc, icon: icons.inlay },
-  { title: copy.crownTitle, desc: copy.crownDesc, icon: icons.crown },
-  { title: copy.bridgeTitle, desc: copy.bridgeDesc, icon: icons.bridge },
-  { title: copy.implantTitle, desc: copy.implantDesc, icon: icons.implant, link: { href: pathFor('implantes', lang), label: t('nav.treatments.implantes') } },
+const ladderIcons = [icons.composite, icons.ladderInlay, icons.ladderCrown, icons.ladderImplant];
+const ladder = copy.ladder.steps.map((s, i) => ({ ...s, icon: ladderIcons[i] }));
+
+const solutionIcons = { crown: icons.crown, inlay: icons.inlay, bridge: icons.bridge, denture: icons.denture, implant: icons.implant };
+const solutions = copy.solutions.list.map((s) => ({ ...s, icon: solutionIcons[s.key] }));
+
+const caseImages = [
+  {
+    beforeImg: '/img/casos/coronas-disilicato-antes',
+    afterImg: '/img/casos/coronas-disilicato-despues',
+    smiles: ['/img/casos/coronas-disilicato-sonrisa-antes', '/img/casos/coronas-disilicato-sonrisa-despues'],
+  },
+  {
+    beforeImg: '/img/casos/reconstruccion-antes',
+    afterImg: '/img/casos/reconstruccion-despues',
+    smiles: ['/img/casos/reconstruccion-sonrisa'],
+  },
 ];
-
-const checkups = [
-  { label: t('rehabilitacion.prevention.list.1'), icon: icons.bitewing },
-  { label: t('rehabilitacion.prevention.list.2'), icon: icons.interproximal },
+const webpSet = (base: string) => [
+  { src: `${base}-720.webp`, w: 720 },
+  { src: `${base}.webp`, w: 1400 },
 ];
+const cases = copy.cases.list.map((c, i) => ({ ...c, ...caseImages[i] }));
 
-// Bitewing radiograph: three lower and three upper molars, with a cavity between two of them.
-const xray = (cx: number, cy: number, flip: boolean) => `translate(${cx} ${cy}) scale(2.2 ${flip ? -2.2 : 2.2}) translate(-24 -23.5)`;
-const xrayTeeth = [55, 130, 205];
-
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`rehabilitacion.faq.q${n}.q` as any),
-  answer: t(`rehabilitacion.faq.q${n}.a` as any),
-}));
-
-const unquote = (s: string) => s.replace(/^\s*["“„«]\s*|\s*["”“»]\s*$/g, '');
+const faqs = copy.faq.list.map((f) => ({ question: f.q, answer: f.a }));
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const url = absoluteUrl(pathFor('rehabilitacion', lang));
@@ -201,35 +400,48 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('rehabilitacion.meta.title'),
-  description: t('rehabilitacion.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: {
     '@type': 'MedicalProcedure',
     name: t('nav.treatments.rehabilitacion'),
     procedureType: 'https://schema.org/NoninvasiveProcedure',
-    bodyLocation: 'Mouth',
+    bodyLocation: lang === 'es' ? 'Dientes' : 'Teeth',
+    howPerformed: copy.inlay.desc.replace(/<[^>]+>/g, ''),
   },
+  reviewedBy: { '@type': 'Person', name: beatriz.name.replace(/^Dra\.?\s*/, ''), jobTitle: t(beatriz.role) },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
+});
+
+const darkLink = 'font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne';
+
+/** Adapts a photo to the shared before/after component's image shape. */
+const caseImg = (src: string, alt: string, webp?: { src: string; w: number }[]) => ({
+  src,
+  alt: { es: alt, en: alt },
+  webp: webp ?? [],
+  width: 1400,
+  height: 928,
 });
 ---
 
-<Layout title={t('rehabilitacion.meta.title')} description={t('rehabilitacion.meta.description')} lang={lang} schema={pageSchema}>
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} schema={pageSchema} ogImage="/img/tratamientos/coronas-disilicato-zirconio.jpg" ogImageAlt={copy.crowns.photoAlt}>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('rehabilitacion.hero.badge')}
+      badge={copy.hero.badge}
       title={t('nav.treatments.rehabilitacion')}
-      accent={t('hero.in.vera')}
-      subtitle={t('rehabilitacion.hero.desc')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       breadcrumbs={[{ label: t('nav.treatments.rehabilitacion') }]}
-      illustration="rehabilitacion"
-      illustrationTitle={t('nav.treatments.rehabilitacion')}
-      highlights={[t('rehabilitacion.hero.planning'), t('rehabilitacion.hero.results'), t('rehabilitacion.pillar.1.title')]}
-    />
+      highlights={[...copy.hero.highlights]}
+    >
+      <RestorativeArt slot="visual" name="rehab" title={copy.hero.art} class="relative" />
+    </PageHero>
 
     <!-- Integral vision (overflow-clip, not hidden, so the sticky column follows the viewport) -->
     <section class="section-y relative overflow-clip bg-white">
@@ -237,18 +449,18 @@ const pageSchema = JSON.stringify({
         <div class="grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-5">
             <div class="lg:sticky lg:top-32">
-              <SectionHeading eyebrow={t('rehabilitacion.vision.badge')} title={t('rehabilitacion.vision.title')} />
-              <p class="mt-6 text-lg leading-relaxed text-slate-600" data-reveal style="--d:.05s">{t('rehabilitacion.vision.p1')}</p>
-
-              <figure class="relative mt-10 rounded-[2rem] bg-sand p-8 md:p-10" data-reveal style="--d:.1s">
-                <svg class="absolute -top-5 left-8 h-10 w-12 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-                <blockquote class="font-display text-xl italic leading-relaxed text-ink-900 md:text-2xl">
-                  {unquote(t('rehabilitacion.vision.quote'))}
-                </blockquote>
-                <figcaption class="mt-6">
-                  <a href={pathFor('team', lang)} class="link-u text-sm font-semibold text-accent">{t('team.cta')} →</a>
-                </figcaption>
-              </figure>
+              <SectionHeading eyebrow={copy.vision.eyebrow} title={copy.vision.title} accent={copy.vision.accent} />
+              <p class="mt-6 text-lg leading-relaxed text-slate-600" data-reveal style="--d:.05s">{copy.vision.p1}</p>
+              <DoctorCard
+                id="beatriz"
+                label={copy.vision.doctor.label}
+                text={copy.vision.doctor.text}
+                credentials={[1, 2]}
+                quote
+                alt={copy.vision.doctor.alt}
+                class="mt-10"
+                style="--d:.1s"
+              />
             </div>
           </div>
 
@@ -264,7 +476,7 @@ const pageSchema = JSON.stringify({
               {pillars.map((pillar, i) => (
                 <li class:list={['surface-card group relative p-7 md:p-8', i % 2 === 1 && 'sm:translate-y-10']} data-reveal style={`--d:${i * 0.08}s`}>
                   <div class="mb-6 flex items-start justify-between">
-                    <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
+                    <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-champagne-pale text-ink-800 transition-colors duration-500 group-hover:bg-ink group-hover:text-white">
                       <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={pillar.icon} />
                     </span>
                     <span class="font-display text-3xl italic text-bronze" aria-hidden="true">{pad(i + 1)}</span>
@@ -276,7 +488,7 @@ const pageSchema = JSON.stringify({
             </ol>
 
             <div class="relative mt-8 rounded-[1.75rem] border border-accent/15 bg-champagne-pale/40 p-6 sm:mt-16 md:p-7" data-reveal>
-              <p class="font-semibold text-ink-900">{copy.coordinate}</p>
+              <p class="font-semibold text-ink-900">{copy.vision.coordinate}</p>
               <ul class="mt-4 flex flex-wrap gap-2.5">
                 {coordinated.map((item) => (
                   <li>
@@ -295,18 +507,52 @@ const pageSchema = JSON.stringify({
 
     <!-- Conservative philosophy -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <GeoFrames seed={88} color="teal" class="pointer-events-none absolute -right-10 top-10 hidden h-[260px] w-auto opacity-[0.1] lg:block" />
+      <GeoFrames seed={88} color="bronze" class="pointer-events-none absolute -right-10 top-10 hidden h-[260px] w-auto opacity-[0.1] lg:block" />
       <div class="container-k relative">
-        <SectionHeading eyebrow={t('rehabilitacion.philosophy.badge')} title={t('rehabilitacion.philosophy.title')} description={t('rehabilitacion.philosophy.desc')} align="center" />
+        <SectionHeading eyebrow={copy.ladder.eyebrow} title={copy.ladder.title} accent={copy.ladder.accent} description={copy.ladder.desc} align="center" />
+
+        <!-- restoration ladder -->
+        <div class="relative mt-16" data-reveal>
+          <div class="mb-6 hidden items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] lg:flex" aria-hidden="true">
+            <span class="text-accent">{copy.ladder.less}</span>
+            <span class="text-slate-500">{copy.ladder.more}</span>
+          </div>
+          <svg class="draw pointer-events-none absolute left-[12.5%] right-[12.5%] top-[86px] hidden h-3 lg:block" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="rh-ladder" x1="0" x2="1"><stop offset="0" stop-color="#C9A27E" /><stop offset="1" stop-color="#6E5039" /></linearGradient></defs>
+            <path d="M0 2H100" stroke="url(#rh-ladder)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1" />
+          </svg>
+          <ol class="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {ladder.map((step, i) => (
+              <li class="relative flex flex-col items-start rounded-[1.75rem] bg-white p-7 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5 lg:items-center lg:text-center" style={`--d:${i * 0.1}s`}>
+                <span
+                  class="relative z-10 flex h-[72px] w-[72px] items-center justify-center rounded-2xl text-ink-800 ring-1 ring-accent/15"
+                  style={`background:color-mix(in srgb, #F3E9DE ${100 - i * 18}%, #E2C9AD)`}
+                >
+                  <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={step.icon} />
+                </span>
+                <span class="font-display mt-6 text-sm italic text-bronze">{pad(i + 1)}</span>
+                <h3 class="mt-1 font-sans text-lg font-semibold tracking-tight text-ink-900">{step.title}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{step.desc}</p>
+                <span class="mt-5 flex gap-1 lg:mt-auto lg:pt-5" aria-hidden="true">
+                  {[0, 1, 2, 3].map((k) => <span class:list={['h-1.5 w-5 rounded-full', k <= i ? 'bg-bronze' : 'bg-ink-900/10']}></span>)}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[15px] text-slate-600">
+            <svg class="text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16v.01" /></svg>
+            <span>{copy.ladder.nerve[0]}<a href={pathFor('endodoncia', lang)} class="prose-link">{copy.ladder.nerve[1]}</a>{copy.ladder.nerve[2]}</span>
+          </p>
+        </div>
 
         <div class="mt-16 grid gap-6 lg:grid-cols-12">
           <article class="rounded-[2rem] bg-white p-7 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 md:p-10 lg:col-span-7" data-reveal>
-            <p class="eyebrow">{t('rehabilitacion.inlays.subtitle')}</p>
-            <h3 class="mt-4 text-3xl md:text-[2.4rem]">{t('rehabilitacion.inlays.title')}</h3>
+            <p class="eyebrow">{copy.inlay.kicker}</p>
+            <h3 class="mt-4 text-3xl md:text-[2.4rem]">{copy.inlay.title}</h3>
 
             <figure class="mt-8 rounded-[1.5rem] bg-sand px-5 py-6 md:px-7 md:py-8">
               <div class="mx-auto max-w-[480px]">
-                <svg class="block w-full" viewBox="0 0 360 170" aria-hidden="true">
+                <svg class="rh-compare block w-full" viewBox="0 0 360 170" aria-hidden="true">
                   <defs>
                     <clipPath id="rh-roots"><rect x="0" y="26" width="48" height="30" /></clipPath>
                     <clipPath id="rh-tooth"><path d={TOOTH} /></clipPath>
@@ -315,82 +561,117 @@ const pageSchema = JSON.stringify({
                   <g transform="translate(90 88) scale(3.8) translate(-24 -23.5)">
                     <path d={TOOTH} fill="#F3E9DE" />
                     <path d={TOOTH} fill="#F2EDE6" clip-path="url(#rh-roots)" />
-                    <path d="M15.6 26.4 17 16.2Q24 13.6 31 16.2l1.4 10.2Z" fill="#F2EDE6" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
+                    <path d="M15.6 26.4 17 16.2Q24 13.6 31 16.2l1.4 10.2Z" fill="#F2EDE6" stroke="#8A9196" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" />
                     <path d={TOOTH} fill="none" stroke="#7A5B43" stroke-width="2" vector-effect="non-scaling-stroke" />
                     <path d="M12.6 13.4c.7-2.3 2.2-3.6 4.4-4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
                   </g>
                   <!-- inlay: only the missing part is added -->
                   <g transform="translate(270 88) scale(3.8) translate(-24 -23.5)">
                     <path d={TOOTH} fill="#F2EDE6" />
-                    <path d="M18.6 0v13.6Q24 16.4 29.4 13.6V0Z" fill="#F3E9DE" stroke="#7A5B43" stroke-width="1.4" vector-effect="non-scaling-stroke" clip-path="url(#rh-tooth)" />
+                    <path d="M18.6 0v13.6Q24 16.4 29.4 13.6V0Z" fill="#D9C7B4" clip-path="url(#rh-tooth)" />
+                    <g class="rh-inlay">
+                      <path d="M18.6 0v13.6Q24 16.4 29.4 13.6V0Z" fill="#F3E9DE" stroke="#7A5B43" stroke-width="1.4" vector-effect="non-scaling-stroke" clip-path="url(#rh-tooth)" />
+                    </g>
                     <path d={TOOTH} fill="none" stroke="#7A5B43" stroke-width="2" vector-effect="non-scaling-stroke" />
                     <path d="M12.6 13.4c.7-2.3 2.2-3.6 4.4-4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke" />
                   </g>
                   <circle cx="340" cy="28" r="13" fill="#88664E" />
-                  <path d="m334 28.5 4.2 4.2 8-8.4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="draw-me" pathLength="1" d="m334 28.5 4.2 4.2 8-8.4" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="--dd:1.2s" />
                   <path d="M180 22v130" stroke="#1D2125" stroke-opacity=".12" stroke-dasharray="3 5" />
                 </svg>
                 <figcaption>
                   <div class="mt-4 grid grid-cols-2 gap-4 text-center">
-                    <p class="text-sm font-semibold text-slate-600">{copy.crown}</p>
+                    <p class="text-sm font-semibold text-slate-600">{copy.inlay.crown}</p>
                     <p class="text-sm font-semibold text-ink-900">
-                      {copy.inlay}
-                      <span class="mt-1 block text-xs font-medium text-bronze-deep">{copy.preferred}</span>
+                      {copy.inlay.inlay}
+                      <span class="mt-1 block text-xs font-medium text-bronze-deep">{copy.inlay.preferred}</span>
                     </p>
                   </div>
                   <div class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-ink-900/[0.07] pt-4 text-xs font-medium text-slate-600">
-                    <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-[4px] bg-[#F2EDE6] ring-1 ring-ink-900/15"></span>{copy.natural}</span>
-                    <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-[4px] bg-champagne-pale ring-1 ring-accent/50"></span>{copy.restoration}</span>
+                    <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-[4px] bg-[#F2EDE6] ring-1 ring-ink-900/15"></span>{copy.inlay.natural}</span>
+                    <span class="inline-flex items-center gap-2"><span class="h-3 w-3 rounded-[4px] bg-champagne-pale ring-1 ring-accent/50"></span>{copy.inlay.restoration}</span>
                   </div>
                 </figcaption>
               </div>
             </figure>
 
-            <p class="mt-8 text-[17px] leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" set:html={t('rehabilitacion.inlays.desc')} />
+            <p class="mt-8 text-[17px] leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" set:html={copy.inlay.desc} />
             <p class="mt-6 flex items-center gap-3 rounded-2xl border border-accent/15 bg-champagne-pale/40 p-4 text-[15px] font-medium text-ink-900">
               <svg class="shrink-0 text-accent" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" stroke="#88664E" /></svg>
-              {t('rehabilitacion.inlays.check')}
+              {copy.inlay.check}
             </p>
+            <figure class="relative mt-8 overflow-hidden rounded-[1.5rem] bg-ink-950">
+              <Picture
+                src="/img/tratamientos/incrustaciones.jpg"
+                alt={copy.inlay.photoAlt}
+                width={1400}
+                height={934}
+                webp={[{ src: '/img/tratamientos/incrustaciones-640.webp', w: 640 }, { src: '/img/tratamientos/incrustaciones.webp', w: 1400 }]}
+                sizes="(min-width: 1024px) 640px, 100vw"
+                class="aspect-[16/9] w-full object-cover"
+              />
+              <figcaption class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-ink-900 backdrop-blur-md">{copy.inlay.photoCaption}</figcaption>
+            </figure>
           </article>
 
-          <article class="relative isolate overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)] md:p-10 lg:col-span-5" data-reveal style="--d:.1s">
-            <GeoFrames seed={93} color="duo" class="pointer-events-none absolute -bottom-6 -right-10 -z-10 h-[120px] w-auto opacity-20 md:h-[170px]" />
-            <h3 class="text-3xl text-white md:text-[2.2rem]">{t('rehabilitacion.prevention.title')}</h3>
-            <p class="mt-4 leading-relaxed text-white/70">{t('rehabilitacion.prevention.desc')}</p>
-
-            <svg class="mt-8 w-full" viewBox="0 0 260 124" aria-hidden="true">
-              <defs><clipPath id="rh-film"><rect x="2" y="2" width="256" height="120" rx="16" /></clipPath></defs>
-              <rect x="2" y="2" width="256" height="120" rx="16" fill="#121518" fill-opacity=".55" stroke="#E2C9AD" stroke-opacity=".3" />
-              <g clip-path="url(#rh-film)">
-                {xrayTeeth.map((x) => (
-                  <g>
-                    <path d={TOOTH} transform={xray(x, 102.3, false)} fill="#ECEEEF" fill-opacity=".82" />
-                    <path d={TOOTH} transform={xray(x, 21.7, true)} fill="#ECEEEF" fill-opacity=".82" />
-                    <ellipse cx={x} cy="96" rx="9" ry="10" fill="#262B30" fill-opacity=".45" />
-                    <ellipse cx={x} cy="28" rx="9" ry="10" fill="#262B30" fill-opacity=".45" />
-                  </g>
+          <article class="relative isolate flex flex-col overflow-hidden rounded-[2rem] bg-ink text-white shadow-[var(--shadow-elevated)] lg:col-span-5" data-reveal style="--d:.1s">
+            <div class="relative aspect-[4/3] overflow-hidden bg-black">
+              <Picture
+                src="/img/tratamientos/coronas-disilicato-zirconio.jpg"
+                alt={copy.crowns.photoAlt}
+                width={1400}
+                height={930}
+                webp={[{ src: '/img/tratamientos/coronas-disilicato-zirconio-640.webp', w: 640 }, { src: '/img/tratamientos/coronas-disilicato-zirconio.webp', w: 1400 }]}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                class="h-full w-full object-cover"
+              />
+              <span class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink-900 to-transparent" aria-hidden="true"></span>
+            </div>
+            <div class="relative flex flex-1 flex-col p-7 md:p-10">
+              <GeoFrames seed={93} color="duo" class="pointer-events-none absolute -bottom-6 -right-10 -z-10 h-[120px] w-auto opacity-20 md:h-[170px]" />
+              <h3 class="text-3xl text-white md:text-[2.2rem]">{copy.crowns.title}</h3>
+              <p class="mt-4 leading-relaxed text-white/70">{copy.crowns.desc}</p>
+              <ul class="mt-8 space-y-3">
+                {copy.crowns.materials.map((m, i) => (
+                  <li class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                    <p class="flex items-center gap-3 font-semibold text-white">
+                      <span class:list={['h-3 w-3 rounded-[3px]', i === 0 ? 'bg-champagne-soft' : 'bg-white']}></span>
+                      {m.name}
+                    </p>
+                    <p class="mt-1.5 text-[15px] leading-relaxed text-white/65">{m.desc}</p>
+                  </li>
                 ))}
-                <path d="M2 62h256" stroke="#E2C9AD" stroke-opacity=".25" stroke-dasharray="2 4" />
-              </g>
-              <circle cx="88.5" cy="84" r="3.6" fill="#88664E" />
-              <circle cx="92" cy="84" r="13" fill="none" stroke="#88664E" stroke-width="1.4" stroke-dasharray="2 3" />
-            </svg>
+              </ul>
 
-            <ul class="mt-6 space-y-3">
-              {checkups.map((item) => (
-                <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-champagne/15 text-champagne-soft">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={item.icon} />
-                  </span>
-                  <span class="text-[15px] font-medium text-white">{item.label}</span>
-                </li>
-              ))}
-            </ul>
-
-            <p class="mt-8 border-t border-white/10 pt-6 text-[15px] text-white/70">
-              {copy.nerveLead}{' '}
-              <a href={pathFor('endodoncia', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{t('nav.treatments.endodoncia')}</a>
-            </p>
+              <figure class="rh-margin mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                <figcaption class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{copy.crowns.margin.title}</figcaption>
+                <svg viewBox="0 0 320 150" class="mt-4 block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="rh-m-enamel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F4EF" /><stop offset=".4" stop-color="#FFFFFF" /><stop offset="1" stop-color="#ECEEEF" /></linearGradient>
+                    <linearGradient id="rh-m-old" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9CDD0" /><stop offset=".45" stop-color="#ECEEEF" /><stop offset="1" stop-color="#DADDDF" /></linearGradient>
+                    <linearGradient id="rh-m-gum" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="58"><stop offset="0" stop-color="#A8705D" /><stop offset="1" stop-color="#E0B4A2" /></linearGradient>
+                  </defs>
+                  {[{ x: 82, old: true }, { x: 238, old: false }].map((m) => (
+                    <g transform={`translate(${m.x} 0)`}>
+                      <path d={MARGIN_INCISOR} transform="translate(0 46) scale(.56)" fill={m.old ? 'url(#rh-m-old)' : 'url(#rh-m-enamel)'} />
+                      <path d="M-24 64C-30 92 -28 118 -22 132" stroke="#FFFFFF" stroke-width="4" stroke-opacity=".8" />
+                      <path d="M-62 10Q-62 0 -52 0H52Q62 0 62 10V60C46 60 36 48 0 46C-36 48 -46 60 -62 60Z" fill="url(#rh-m-gum)" />
+                      {m.old && <path d="M-34 55.5C-26 50.5 -16 47.6 0 47.4C16 47.6 26 50.5 34 55.5" stroke="#262B30" stroke-width="4.5" />}
+                      <circle class="rh-m-ring" cx="0" cy="54" r="22" stroke={m.old ? '#8A9196' : '#C9A27E'} stroke-width="1.6" stroke-dasharray="3 4" />
+                      <g transform="translate(40 92)">
+                        <circle r="11" fill={m.old ? '#474E55' : '#88664E'} />
+                        {m.old ? <path d="M-4 -4l8 8M4 -4l-8 8" stroke="#FFFFFF" stroke-width="1.8" /> : <path d="m-4.5 .3 3 3 6-6.3" stroke="#FFFFFF" stroke-width="1.8" />}
+                      </g>
+                    </g>
+                  ))}
+                  <path d="M160 14V136" stroke="#E2C9AD" stroke-opacity=".2" stroke-dasharray="3 5" />
+                </svg>
+                <div class="mt-3 grid grid-cols-2 text-center text-xs font-medium">
+                  <p class="text-white/55">{copy.crowns.margin.old}</p>
+                  <p class="text-champagne-soft">{copy.crowns.margin.modern}</p>
+                </div>
+              </figure>
+            </div>
           </article>
         </div>
       </div>
@@ -407,26 +688,19 @@ const pageSchema = JSON.stringify({
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
-        <SectionHeading
-          eyebrow={copy.solutionsEyebrow}
-          title={t('rehabilitacion.hero.title')}
-          accent={t('rehabilitacion.hero.title.span')}
-          description={copy.solutionsDesc}
-          tone="dark"
-          split
-        />
+        <SectionHeading eyebrow={copy.solutions.eyebrow} title={copy.solutions.title} accent={copy.solutions.accent} description={copy.solutions.desc} tone="dark" split />
 
-        <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {solutions.map((item, i) => (
-            <li class="group relative flex flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-xl transition-colors duration-500 hover:border-champagne/40 hover:bg-white/[0.08]" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.07] text-champagne-soft ring-1 ring-white/10 transition-colors duration-500 group-hover:bg-white group-hover:text-accent">
+            <li class:list={['group relative flex flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-xl transition-colors duration-500 hover:border-champagne/40 hover:bg-white/[0.08]', i < 3 ? 'lg:col-span-2' : 'lg:col-span-3']} data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/[0.07] text-champagne-soft ring-1 ring-white/10 transition-colors duration-500 group-hover:bg-white group-hover:text-ink-800">
                 <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={item.icon} />
               </span>
               <h3 class="font-sans text-xl font-semibold tracking-tight text-white">{item.title}</h3>
               <p class="mt-2 flex-1 text-[15px] leading-relaxed text-white/65">{item.desc}</p>
-              {item.link && (
-                <a href={item.link.href} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
-                  <span class="link-u">{item.link.label}</span>
+              {'link' in item && item.link && (
+                <a href={pathFor('implantes', lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
+                  <span class="link-u">{item.link}</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>
               )}
@@ -440,8 +714,8 @@ const pageSchema = JSON.stringify({
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-2.5 0-4.5 2-4.5 5 0 3 1.4 4.6 2 7.6.5 2.6.9 5.4 2.6 5.4 1.6 0 1.8-2.8 2.4-4.8.3-1 .8-1.5 1.5-1.5s1.2.5 1.5 1.5c.6 2 .8 4.8 2.4 4.8 1.7 0 2.1-2.8 2.6-5.4.6-3 2-4.6 2-7.6 0-3-2-5-4.5-5-1.8 0-2.6 1-4 1s-2.2-1-4-1Z" /><path d="M19.5 2.5v3M18 4h3" stroke="#D4B08F" /></svg>
             </span>
             <span>
-              {copy.estheticsLead}{' '}
-              <a href={pathFor('estetica', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{t('nav.treatments.estetica')}</a>
+              {copy.solutions.estheticsLead}{' '}
+              <a href={pathFor('estetica', lang)} class={darkLink}>{t('nav.treatments.estetica')}</a>
             </span>
           </p>
           <p class="flex items-center gap-4 text-white/75 md:border-l md:border-white/10 md:pl-6">
@@ -449,19 +723,61 @@ const pageSchema = JSON.stringify({
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="M3 10h18" /><path d="M7 14.5h4" stroke="#D4B08F" /></svg>
             </span>
             <span>
-              {copy.pricingLead}{' '}
-              <a href={pathFor('pricing', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{t('nav.pricing')}</a>
+              {copy.solutions.pricingLead}{' '}
+              <a href={pathFor('pricing', lang)} class={darkLink}>{t('nav.pricing')}</a>
             </span>
           </p>
         </div>
       </div>
     </section>
 
-    <div class="bg-white py-10 md:py-14">
-      <CtaBand />
+    <!-- Real cases -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.cases.eyebrow} title={copy.cases.title} accent={copy.cases.accent} description={copy.cases.desc} split />
+
+        <div class="mt-14 grid gap-8 lg:grid-cols-2">
+          {cases.map((c, i) => (
+            <article class="flex flex-col rounded-[2.25rem] bg-sand p-4 ring-1 ring-ink-900/5 sm:p-6" data-reveal style={`--d:${i * 0.1}s`}>
+              <BeforeAfter
+                before={caseImg(`${c.beforeImg}.jpg`, c.before, webpSet(c.beforeImg))}
+                after={caseImg(`${c.afterImg}.jpg`, c.after, webpSet(c.afterImg))}
+                sizes="(min-width: 1024px) 580px, 100vw"
+              />
+              <div class="flex flex-1 flex-col px-2 pb-2 pt-7 sm:px-3">
+                <p class="font-display text-sm italic text-bronze">{pad(i + 1)}</p>
+                <h3 class="mt-1 text-3xl text-ink-900">{c.title}</h3>
+                <p class="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">{c.text}</p>
+                <div class="mt-6 flex items-center gap-3 border-t border-ink-900/[0.07] pt-5">
+                  <p class="mr-auto text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{copy.cases.smile}</p>
+                  {c.smiles.map((s, k) => (
+                    <figure class="relative overflow-hidden rounded-xl ring-1 ring-ink-900/10">
+                      <Picture src={`${s}.jpg`} alt="" width={1400} height={928} webp={[{ src: `${s}-720.webp`, w: 720 }]} sizes="128px" class="h-16 w-24 object-cover sm:h-20 sm:w-32" />
+                      {c.smiles.length > 1 && (
+                        <figcaption class="absolute bottom-1 left-1 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-900">{k === 0 ? t('cases.before') : t('cases.after')}</figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="mt-10 text-center" data-reveal>
+          <a href={pathFor('cases', lang)} class="btn btn-outline">
+            {t('cases.cta')}
+            <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <div class="bg-white pb-10 md:pb-14">
+      <CtaBand title={copy.cta.title} description={copy.cta.desc} />
     </div>
 
-    <FaqSection eyebrow={t('rehabilitacion.faq.badge')} title={t('rehabilitacion.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="rehabilitacion" />
 
@@ -470,3 +786,28 @@ const pageSchema = JSON.stringify({
 
   <FooterInfo />
 </Layout>
+
+<style is:global>
+  .rh-compare .rh-inlay {
+    transform: translateY(-9px);
+    opacity: 0.35;
+    transition: transform 1.1s var(--ease-out-expo) 0.5s, opacity 0.8s ease 0.5s;
+  }
+  .visible .rh-compare .rh-inlay {
+    transform: none;
+    opacity: 1;
+  }
+  .rh-margin .rh-m-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rh-m-ring 3s ease-in-out infinite;
+  }
+  @keyframes rh-m-ring {
+    0%, 100% { transform: scale(0.92); opacity: 0.55; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rh-compare .rh-inlay { transform: none; opacity: 1; transition: none; }
+    .rh-margin .rh-m-ring { animation: none; }
+  }
+</style>

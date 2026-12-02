@@ -9,33 +9,382 @@ import ProcessSteps from '../components/ui/ProcessSteps.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
+import RestorativeArt from '../components/svg/RestorativeArt.astro';
+import ImplantAnatomy from '../components/svg/ImplantAnatomy.astro';
+import BoneGraft from '../components/svg/BoneGraft.astro';
+import DoctorCard from '../components/restorative/DoctorCard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
+import { CLINIC_INFO } from '../data/clinic';
+import { member } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const steps = [1, 2, 3, 4, 5, 6, 7].map((n) => ({
-  title: t(`implantes.steps.${n}.title` as any),
-  desc: t(`implantes.steps.${n}.desc` as any),
-}));
+const P = {
+  pricing: pathFor('pricing', lang),
+  cirugia: pathFor('cirugia', lang),
+  periodoncia: pathFor('periodoncia', lang),
+  rehabilitacion: pathFor('rehabilitacion', lang),
+  team: pathFor('team', lang),
+};
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`implantes.faq.q${n}.q` as any),
-  answer: t(`implantes.faq.q${n}.a` as any),
-}));
+const copy = ({
+  es: {
+    meta: {
+      title: 'Implantes dentales en Alcorcón | Oteo Dental',
+      description:
+        'Implantes de titanio de primera marca en Alcorcón, con un 99 % de éxito demostrable. Estudio con escáner, injertos de hueso y coronas a medida. Pide tu cita.',
+    },
+    hero: {
+      badge: 'Implantología y cirugía regenerativa',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Perder un diente no tiene por qué cambiar tu forma de comer, hablar ni sonreír. Lo reponemos con un implante de titanio de primera marca y una corona hecha a tu medida, con un <strong>99 % de éxito demostrable</strong> en nuestra clínica.',
+      highlights: ['Titanio de primera marca', 'Estudio con escáner digital', 'Injertos de hueso y encía'],
+      art: 'Ilustración animada de un implante dental de titanio con su corona',
+    },
+    what: {
+      eyebrow: '¿Qué es un implante?',
+      title: 'Una raíz de titanio',
+      accent: 'que se une a tu hueso',
+      p1: 'Un implante es una pieza de titanio que se coloca en el hueso maxilar y hace de raíz del diente perdido. Su superficie favorece que el hueso crezca y se una a ella —lo que llamamos <strong>osteointegración</strong>— y, sobre esa base firme, colocamos una corona que restaura la pieza de forma definitiva.',
+      p2: 'En Oteo Dental utilizamos la mejor marca de implantes del mercado y una técnica quirúrgica precisa, porque de ambas cosas depende que tu implante dure muchos años.',
+      gap: 'Un hueco no es solo una cuestión estética: con el tiempo, los dientes vecinos tienden a inclinarse hacia el espacio libre, la mordida se descompensa y masticar cuesta más. Reponer el diente a tiempo protege al resto de tu boca.',
+      figure: 'Así es un implante',
+      parts: ['Corona a medida', 'Pilar de conexión', 'Implante de titanio', 'Hueso maxilar'],
+      neighbours: 'Los dientes vecinos no se tocan',
+      stats: [
+        { count: '99', prefix: '', suffix: ' %', label: 'de éxito demostrable en nuestros implantes' },
+        { count: String(CLINIC_INFO.foundedYearsAgo), prefix: '+', suffix: '', label: 'años cuidando sonrisas en Alcorcón' },
+        { count: '', prefix: '', suffix: '', label: 'titanio de la mejor marca del mercado', symbol: 'Ti' },
+      ],
+      note: 'Porcentaje de éxito según los datos de la propia clínica.',
+    },
+    compare: {
+      eyebrow: 'Las alternativas',
+      title: '¿Por qué hoy elegimos',
+      accent: 'el implante?',
+      desc: 'Cuando falta un diente hay tres caminos. Te los explicamos con honestidad, porque la mejor opción es la que también cuida de los dientes que te quedan.',
+      recommended: 'Nuestra recomendación',
+      options: [
+        {
+          title: 'Puente fijo',
+          kicker: 'Prótesis parcial fija',
+          desc: 'La solución tradicional: se liman los dientes vecinos para apoyar sobre ellos un puente.',
+          img: { src: '/img/tratamientos/puente-protesis-fija.jpg', w: 1400, h: 928, webp: '/img/tratamientos/puente-protesis-fija-640.webp', alt: 'Puentes de cerámica de una prótesis parcial fija, Oteo Dental Alcorcón' },
+          dark: true,
+          points: [
+            { ok: true, text: 'Es fijo: no se quita' },
+            { ok: false, text: 'Obliga a limar dientes sanos' },
+            { ok: false, text: 'A menudo hay que quitarles el nervio' },
+            { ok: false, text: 'Con los años, muchos acaban fracturados' },
+          ],
+        },
+        {
+          title: 'Prótesis removible',
+          kicker: 'De quitar y poner',
+          desc: 'El aparato de toda la vida, que se sujeta a los dientes con ganchos y topes.',
+          img: { src: '/img/tratamientos/protesis-removible.jpg', w: 644, h: 374, webp: '', alt: 'Prótesis parcial removible con ganchos metálicos' },
+          dark: false,
+          points: [
+            { ok: true, text: 'No requiere cirugía' },
+            { ok: false, text: 'Cierta movilidad al comer y masticar' },
+            { ok: false, text: 'Resina: una estética bastante pobre' },
+            { ok: false, text: 'Los ganchos pueden verse al sonreír' },
+          ],
+        },
+        {
+          title: 'Implante dental',
+          kicker: 'Diente fijo sobre titanio',
+          desc: 'Sustituye la raíz perdida sin tocar los dientes de al lado y queda fijo, como un diente propio.',
+          img: { src: '/img/tratamientos/implante-dental.jpg', w: 1300, h: 1083, webp: '/img/tratamientos/implante-dental-640.webp', alt: 'Esquema de un implante dental con su corona entre dos dientes naturales' },
+          dark: false,
+          points: [
+            { ok: true, text: 'Los dientes vecinos quedan intactos' },
+            { ok: true, text: 'Fijo, sin ganchos ni movimientos' },
+            { ok: true, text: 'Aspecto y función de un diente natural' },
+            { ok: true, text: '99 % de éxito en nuestra clínica' },
+          ],
+        },
+      ],
+      footer: ['Si en tu caso el implante no es posible, o prefieres otra opción, también hacemos puentes y prótesis a medida. Te lo contamos en ', 'rehabilitación oral', '.'],
+    },
+    team: {
+      eyebrow: 'Quién te atiende',
+      title: 'Cirugía y prótesis,',
+      accent: 'en la misma familia',
+      desc: 'Tu implante pasa por dos manos expertas que trabajan juntas desde el primer día: quien lo coloca y quien diseña el diente que irá encima.',
+      alvaro: {
+        label: 'Cirugía e implantología',
+        text: 'Estudia tu caso, coloca el implante y, si hace falta, regenera el hueso o la encía. <strong>Más de diez años</strong> dedicados a la cirugía oral.',
+        alt: 'Dr. Álvaro Oteo Zaccagnini, dentista responsable de implantes en Oteo Dental, Alcorcón',
+      },
+      beatriz: {
+        label: 'Implanto-prótesis',
+        text: 'Diseña y ajusta la corona o la prótesis sobre el implante para que muerdas, hables y sonrías con total naturalidad.',
+        alt: 'Dra. Beatriz Oteo Zaccagnini, dentista especializada en implanto-prótesis en Oteo Dental, Alcorcón',
+      },
+      link: 'Conoce a todo el equipo',
+    },
+    steps: {
+      eyebrow: 'El proceso',
+      title: 'Tu implante,',
+      accent: 'paso a paso',
+      list: [
+        { title: 'Estudio y diagnóstico', desc: 'Exploramos tu boca y hacemos una radiografía panorámica y un escaneado con un escáner de última generación, en menos de un minuto.' },
+        { title: 'Plan y presupuesto', desc: 'Te explicamos las opciones y los plazos, y te entregamos un presupuesto detallado por escrito. Sin sorpresas.' },
+        { title: 'Preparación', desc: 'Si hay encías inflamadas o falta hueso, lo tratamos antes: una boca sana es la mejor base para un implante.' },
+        { title: 'Colocación', desc: 'Con anestesia local, el Dr. Álvaro Oteo coloca el implante de titanio en su posición exacta. Una intervención tranquila y precisa.' },
+        { title: 'Osteointegración', desc: 'En las semanas siguientes el hueso se une al implante. Revisamos la cicatrización y te acompañamos en cada control.' },
+        { title: 'Tu diente definitivo', desc: 'La Dra. Beatriz Oteo toma los registros, el laboratorio confecciona la corona y la ajustamos a tu mordida.' },
+      ],
+      photoAlt: 'Sala de radiografía panorámica de Oteo Dental en Alcorcón',
+      photoCaption: 'Sala de radiografía panorámica de la clínica',
+      final: { title: 'Y después, revisiones', desc: 'Con una buena higiene y tus revisiones periódicas, el implante te acompañará muchos años. Te enseñamos a cuidarlo como a un diente propio.' },
+    },
+    graft: {
+      eyebrow: 'Cirugía regenerativa',
+      title: '¿Falta hueso?',
+      accent: 'Lo regeneramos',
+      desc: 'A veces, tras perder un diente, no queda hueso suficiente para el implante. Con un injerto óseo recuperamos el volumen necesario para colocarlo en su posición tridimensional correcta.',
+      items: [
+        { title: 'Hueso del propio paciente.', desc: 'Partículas finas obtenidas raspando con suavidad las zonas vecinas a la regeneración.' },
+        { title: 'Sustituto óseo.', desc: 'Se combina con tu propio hueso para dar más estabilidad a la regeneración.' },
+      ],
+      whenTitle: 'Cuándo se plantea un injerto',
+      when: [
+        'Cuando el diente se perdió hace tiempo y el hueso se ha ido reabsorbiendo.',
+        'Si la enfermedad de las encías ha hecho perder parte del soporte óseo.',
+        'Cuando hace falta más volumen para que la encía y la corona luzcan naturales.',
+      ],
+      stages: ['Falta de hueso', 'Injerto y membrana', 'Hueso regenerado e implante'],
+      legend: ['Hueso propio', 'Sustituto óseo'],
+      gum: ['¿Lo que falta es encía? También la injertamos, con tejido de tu propio paladar. Más en ', 'cirugía oral', '.'],
+    },
+    cta: {
+      title: '¿Te falta algún diente?',
+      desc: 'Ven a conocernos: estudiamos tu caso, te explicamos todas las opciones y te damos un presupuesto por escrito, sin compromiso.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'implantes dentales',
+      list: [
+        {
+          q: '¿Duele ponerse un implante?',
+          a: 'Durante la intervención, no: trabajamos con anestesia local y la zona queda completamente dormida. Después es normal notar algunas molestias o algo de inflamación los primeros días, que se controlan bien con la medicación y los cuidados que te indicamos por escrito.',
+        },
+        {
+          q: '¿Qué éxito tienen vuestros implantes?',
+          a: 'En Oteo Dental tenemos un <strong>99 % de éxito demostrable</strong> en nuestros implantes. Trabajamos con la mejor marca del mercado y una técnica muy precisa, y cuidamos también lo que viene después: la higiene y las revisiones.',
+        },
+        {
+          q: '¿Puedo ponerme un implante si me falta hueso?',
+          a: 'En muchos casos, sí. Con un injerto óseo —partículas de tu propio hueso combinadas con un sustituto óseo— recuperamos el volumen necesario para colocar el implante en su posición correcta. Lo valoramos en tu estudio inicial.',
+        },
+        {
+          q: '¿Es mejor un implante o un puente?',
+          a: 'Para reponer un diente solemos recomendar el implante, porque no obliga a limar los dientes vecinos. Los puentes tradicionales debilitan esos dientes —muchas veces hay que quitarles el nervio— y con los años pueden fracturarse.',
+        },
+        {
+          q: '¿Cuánto dura el tratamiento?',
+          a: 'Depende de cada caso: de la cantidad de hueso, de si hace falta un injerto y de la zona de la boca. Desde el primer día te damos un calendario orientativo con todas las visitas, para que sepas qué esperar.',
+        },
+        {
+          q: '¿Cuánto cuesta un implante?',
+          a: `Cada caso es distinto, así que no damos precios cerrados sin verte. Tras el estudio te entregamos un <strong>presupuesto detallado por escrito</strong>. Pregúntanos también por el <a href="${pathFor('pricing', 'es')}">pago a plazos</a>.`,
+        },
+        {
+          q: '¿Cómo se cuida un implante?',
+          a: `Como un diente natural: cepillado cuidadoso, limpieza entre los dientes y revisiones con higiene profesional. Unas encías sanas son la mejor garantía de que tu implante dure; por eso la <a href="${pathFor('periodoncia', 'es')}">periodoncia</a> forma parte del tratamiento.`,
+        },
+      ],
+    },
+  },
+  en: {
+    meta: {
+      title: 'Dental implants in Alcorcón, Madrid | Oteo Dental',
+      description:
+        'Premium titanium dental implants in Alcorcón, Madrid, with a 99% documented success rate at our clinic. Digital scan, bone grafting and made-to-measure crowns.',
+    },
+    hero: {
+      badge: 'Implant dentistry and regenerative surgery',
+      accent: 'in Alcorcón',
+      subtitle:
+        'Losing a tooth doesn’t have to change the way you eat, speak or smile. We replace it with a premium titanium implant and a crown made to measure, with a <strong>documented 99% success rate</strong> at our clinic.',
+      highlights: ['Premium-brand titanium', 'Digital scan assessment', 'Bone and gum grafts'],
+      art: 'Animated illustration of a titanium dental implant and its crown',
+    },
+    what: {
+      eyebrow: 'What is an implant?',
+      title: 'A titanium root',
+      accent: 'that bonds with your bone',
+      p1: 'An implant is a small titanium post placed in the jawbone, where it takes the place of the missing tooth’s root. Its surface encourages the bone to grow onto it —a process called <strong>osseointegration</strong>— and on that solid base we fit a crown that restores the tooth for good.',
+      p2: 'At Oteo Dental we use the best implant brand on the market and a precise surgical technique, because how long your implant lasts depends on both.',
+      gap: 'A gap is not just a cosmetic issue: over time the neighbouring teeth tend to tilt into the space, your bite becomes unbalanced and chewing gets harder. Replacing the tooth in good time protects the rest of your mouth.',
+      figure: 'Inside a dental implant',
+      parts: ['Made-to-measure crown', 'Abutment (connector)', 'Titanium implant', 'Jawbone'],
+      neighbours: 'The neighbouring teeth are left untouched',
+      stats: [
+        { count: '99', prefix: '', suffix: '%', label: 'documented success rate for our implants' },
+        { count: String(CLINIC_INFO.foundedYearsAgo), prefix: '+', suffix: '', label: 'years caring for smiles in Alcorcón' },
+        { count: '', prefix: '', suffix: '', label: 'titanium from the best brand on the market', symbol: 'Ti' },
+      ],
+      note: 'Success rate based on the clinic’s own records.',
+    },
+    compare: {
+      eyebrow: 'Your options',
+      title: 'Why we usually choose',
+      accent: 'an implant',
+      desc: 'When a tooth is missing there are three ways forward. We talk you through them honestly, because the best option is the one that also looks after the teeth you still have.',
+      recommended: 'Our recommendation',
+      options: [
+        {
+          title: 'Fixed bridge',
+          kicker: 'Fixed partial prosthesis',
+          desc: 'The traditional approach: the teeth either side are filed down so a bridge can rest on them.',
+          img: { src: '/img/tratamientos/puente-protesis-fija.jpg', w: 1400, h: 928, webp: '/img/tratamientos/puente-protesis-fija-640.webp', alt: 'Ceramic bridges for a fixed partial prosthesis, Oteo Dental Alcorcón' },
+          dark: true,
+          points: [
+            { ok: true, text: 'It is fixed in place' },
+            { ok: false, text: 'Healthy teeth have to be filed down' },
+            { ok: false, text: 'They often need a root canal first' },
+            { ok: false, text: 'Over the years, many bridges fracture' },
+          ],
+        },
+        {
+          title: 'Removable denture',
+          kicker: 'Take it in and out',
+          desc: 'The classic plate that clips onto your teeth with hooks and rests.',
+          img: { src: '/img/tratamientos/protesis-removible.jpg', w: 644, h: 374, webp: '', alt: 'Removable partial denture with metal clasps' },
+          dark: false,
+          points: [
+            { ok: true, text: 'No surgery needed' },
+            { ok: false, text: 'Some movement when eating and chewing' },
+            { ok: false, text: 'Acrylic resin: rather poor aesthetics' },
+            { ok: false, text: 'Clasps may show when you smile' },
+          ],
+        },
+        {
+          title: 'Dental implant',
+          kicker: 'A fixed tooth on titanium',
+          desc: 'Replaces the lost root without touching the teeth next to it, and stays fixed like your own tooth.',
+          img: { src: '/img/tratamientos/implante-dental.jpg', w: 1300, h: 1083, webp: '/img/tratamientos/implante-dental-640.webp', alt: 'Diagram of a dental implant and crown between two natural teeth' },
+          dark: false,
+          points: [
+            { ok: true, text: 'Neighbouring teeth stay intact' },
+            { ok: true, text: 'Fixed: no clasps, no movement' },
+            { ok: true, text: 'Looks and works like a natural tooth' },
+            { ok: true, text: '99% success rate at our clinic' },
+          ],
+        },
+      ],
+      footer: ['If an implant isn’t possible in your case, or you would rather another option, we also make bridges and dentures to measure. Find out more about ', 'oral rehabilitation', '.'],
+    },
+    team: {
+      eyebrow: 'Who looks after you',
+      title: 'Surgery and prosthetics,',
+      accent: 'kept in the family',
+      desc: 'Your implant goes through two expert pairs of hands that work together from day one: the dentist who places it and the dentist who designs the tooth that sits on top.',
+      alvaro: {
+        label: 'Surgery and implantology',
+        text: 'Assesses your case, places the implant and, when needed, regenerates bone or gum. <strong>More than ten years</strong> devoted to oral surgery.',
+        alt: 'Dr Álvaro Oteo Zaccagnini, the dentist in charge of implants at Oteo Dental, Alcorcón',
+      },
+      beatriz: {
+        label: 'Implant prosthodontics',
+        text: 'Designs and fits the crown or denture on your implant so you can bite, speak and smile completely naturally.',
+        alt: 'Dr Beatriz Oteo Zaccagnini, dentist specialising in implant prosthodontics at Oteo Dental, Alcorcón',
+      },
+      link: 'Meet the whole team',
+    },
+    steps: {
+      eyebrow: 'The process',
+      title: 'Your implant,',
+      accent: 'step by step',
+      list: [
+        { title: 'Assessment', desc: 'We examine your mouth and take a panoramic X-ray and a scan with a state-of-the-art scanner, which takes less than a minute.' },
+        { title: 'Plan and quote', desc: 'We explain your options and timings and give you a detailed written quote. No surprises.' },
+        { title: 'Preparation', desc: 'If your gums are inflamed or there isn’t enough bone, we treat that first: a healthy mouth is the best foundation for an implant.' },
+        { title: 'Placement', desc: 'Under local anaesthetic, Dr Álvaro Oteo places the titanium implant in exactly the right position. A calm, precise procedure.' },
+        { title: 'Osseointegration', desc: 'Over the following weeks the bone bonds with the implant. We check how it is healing and see you at every review.' },
+        { title: 'Your final tooth', desc: 'Dr Beatriz Oteo takes the records, the laboratory makes your crown and we adjust it to your bite.' },
+      ],
+      photoAlt: 'Panoramic X-ray room at Oteo Dental in Alcorcón',
+      photoCaption: 'The clinic’s panoramic X-ray room',
+      final: { title: 'Then, regular check-ups', desc: 'With good home care and regular check-ups, your implant will be with you for many years. We’ll show you how to look after it like one of your own teeth.' },
+    },
+    graft: {
+      eyebrow: 'Regenerative surgery',
+      title: 'Not enough bone?',
+      accent: 'We rebuild it',
+      desc: 'Sometimes, after a tooth is lost, there isn’t enough bone left for an implant. A bone graft restores the volume we need to place it in the correct three-dimensional position.',
+      items: [
+        { title: 'Your own bone.', desc: 'Fine particles gently collected from the areas next to the site being regenerated.' },
+        { title: 'Bone substitute.', desc: 'Combined with your own bone to give the regenerated area more stability.' },
+      ],
+      whenTitle: 'When a graft may be needed',
+      when: [
+        'When the tooth was lost some time ago and the bone has gradually shrunk.',
+        'If gum disease has destroyed part of the bone support.',
+        'When more volume is needed for the gum and crown to look natural.',
+      ],
+      stages: ['Bone loss', 'Graft and membrane', 'New bone and implant'],
+      legend: ['Your own bone', 'Bone substitute'],
+      gum: ['Is it gum that’s missing? We graft that too, using tissue from your own palate. More in ', 'oral surgery', '.'],
+    },
+    cta: {
+      title: 'Missing a tooth?',
+      desc: 'Come and meet us: we’ll assess your case, explain every option and give you a written quote, with no obligation.',
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Your questions about',
+      accent: 'dental implants',
+      list: [
+        {
+          q: 'Does getting an implant hurt?',
+          a: 'Not during the procedure: we use local anaesthetic, so the area is completely numb. Afterwards it is normal to feel some discomfort or a little swelling for the first few days, which is easily managed with the medication and written aftercare instructions we give you.',
+        },
+        {
+          q: 'How successful are your implants?',
+          a: 'At Oteo Dental we have a <strong>documented 99% success rate</strong> with our implants. We use the best brand on the market and a very precise technique, and we take care of what comes afterwards too: hygiene and check-ups.',
+        },
+        {
+          q: 'Can I have an implant if I have lost bone?',
+          a: 'In many cases, yes. With a bone graft —particles of your own bone combined with a bone substitute— we rebuild the volume needed to place the implant in the right position. We assess this at your first appointment.',
+        },
+        {
+          q: 'Is an implant better than a bridge?',
+          a: 'To replace a single tooth we usually recommend an implant, because it doesn’t mean filing down the teeth either side. Traditional bridges weaken those teeth —they often need a root canal— and over the years they can fracture.',
+        },
+        {
+          q: 'How long does treatment take?',
+          a: 'It depends on your case: how much bone there is, whether a graft is needed and where the tooth is. From day one we give you an outline schedule with every appointment, so you know what to expect.',
+        },
+        {
+          q: 'How much does an implant cost?',
+          a: `Every case is different, so we don’t quote fixed prices without seeing you. After your assessment we give you a <strong>detailed written quote</strong>. Ask us about <a href="${pathFor('pricing', 'en')}">paying in instalments</a>, too.`,
+        },
+        {
+          q: 'How do I look after an implant?',
+          a: `Just like a natural tooth: careful brushing, cleaning between your teeth and check-ups with a professional clean. Healthy gums are the best guarantee that your implant will last, which is why <a href="${pathFor('periodoncia', 'en')}">periodontal care</a> is part of the treatment.`,
+        },
+      ],
+    },
+  },
+} as const)[lang];
 
-const conditions = [
-  { title: t('implantes.regeneration.diag.title'), desc: t('implantes.regeneration.diag.desc'), icon: 'scan' },
-  { title: t('implantes.regeneration.team.title'), desc: t('implantes.regeneration.team.desc'), icon: 'team' },
-  { title: t('implantes.regeneration.space.title'), desc: t('implantes.regeneration.space.desc'), icon: 'room' },
-];
+const steps = copy.steps.list.map((s) => ({ title: s.title, desc: s.desc }));
+const faqs = copy.faq.list.map((f) => ({ question: f.q, answer: f.a }));
 
-// Section titles in ui.ts are sometimes written in capitals; show them in sentence case.
-const sentence = (s: string) => (s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s);
+const alvaro = member('alvaro');
+const beatriz = member('beatriz');
 
 const url = absoluteUrl(pathFor('implantes', lang));
 const pageSchema = JSON.stringify({
@@ -43,113 +392,206 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('implantes.meta.title'),
-  description: t('implantes.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: {
     '@type': 'MedicalProcedure',
     name: t('nav.treatments.implantes'),
     procedureType: 'https://schema.org/SurgicalProcedure',
-    bodyLocation: 'Mouth',
+    bodyLocation: lang === 'es' ? 'Maxilar y mandíbula' : 'Jaw',
+    howPerformed: copy.what.p1.replace(/<[^>]+>/g, ''),
+    preparation: copy.steps.list[0].desc,
+    followup: copy.steps.final.desc,
   },
+  reviewedBy: [
+    { '@type': 'Person', name: alvaro.name.replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
+    { '@type': 'Person', name: beatriz.name.replace(/^Dra\.?\s*/, ''), jobTitle: t(beatriz.role) },
+  ],
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
 });
+
+const darkLink = 'font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne';
 ---
 
-<Layout title={t('implantes.meta.title')} description={t('implantes.meta.description')} lang={lang} schema={pageSchema}>
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} schema={pageSchema} ogImage="/img/tratamientos/implante-dental.jpg" ogImageAlt={copy.compare.options[2].img.alt}>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('implantes.hero.badge')}
+      badge={copy.hero.badge}
       title={t('nav.treatments.implantes')}
-      accent={t('hero.in.vera')}
-      subtitle={t('implantes.hero.subtitle')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       subtitleHtml
       breadcrumbs={[{ label: t('nav.treatments.implantes') }]}
-      illustration="implantes"
-      illustrationTitle={t('nav.treatments.implantes')}
-      highlights={[t('implantes.hero.warranty'), t('implantes.hero.planning'), 'Straumann®']}
-    />
+      highlights={[...copy.hero.highlights]}
+    >
+      <RestorativeArt slot="visual" name="implant" title={copy.hero.art} class="relative" />
+    </PageHero>
 
-    <!-- Experience & philosophy -->
-    <section class="section-y relative overflow-clip bg-white">
+    <!-- What an implant is -->
+    <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
-        <div class="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <div class="lg:col-span-5">
-            <div class="lg:sticky lg:top-32">
-              <SectionHeading eyebrow={t('implantes.excellence.badge')} title={t('implantes.excellence.title')} />
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:order-2 lg:col-span-6">
+            <SectionHeading eyebrow={copy.what.eyebrow} title={copy.what.title} accent={copy.what.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.1s">
+              <p set:html={copy.what.p1} />
+              <p>{copy.what.p2}</p>
+            </div>
 
-              <figure class="relative mt-10 rounded-[2rem] bg-sand p-8 md:p-10" data-reveal style="--d:.1s">
-                <svg class="absolute -top-5 left-8 h-10 w-12 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-                <blockquote class="font-display text-xl italic leading-relaxed text-ink-900 md:text-2xl">
-                  {t('implantes.excellence.quote').replace(/^["“]|["”]$/g, '')}
-                </blockquote>
-                <figcaption class="mt-6 flex items-center gap-3 text-sm">
-                  <img src="/equipo/Ana-padilla.jpg" alt="" width="48" height="48" class="h-12 w-12 rounded-full object-cover ring-2 ring-white" loading="lazy" decoding="async" />
-                  <span>
-                    <span class="block font-semibold text-ink-900">Dra. Ana Padilla</span>
-                    <span class="block text-slate-500">{t('role.director')}</span>
-                  </span>
-                </figcaption>
-              </figure>
+            <dl class="mt-10 grid grid-cols-3 gap-3 sm:gap-4" data-reveal style="--d:.15s">
+              {copy.what.stats.map((s, i) => (
+                <div class:list={['flex flex-col rounded-[1.5rem] p-4 sm:p-6', i === 0 ? 'bg-ink text-white shadow-[var(--shadow-elevated)]' : 'bg-sand ring-1 ring-ink-900/[0.05]']}>
+                  <dt class:list={['order-2 mt-2 text-[13px] leading-snug sm:text-sm', i === 0 ? 'text-white/70' : 'text-slate-600']}>{s.label}</dt>
+                  <dd class:list={['font-display tabular order-1 text-4xl leading-none sm:text-5xl', i === 0 ? 'text-champagne-soft' : 'text-ink-900']}>
+                    {'symbol' in s && s.symbol ? (
+                      <span class="italic text-bronze">{s.symbol}</span>
+                    ) : (
+                      <span data-count={s.count} data-prefix={s.prefix} data-suffix={s.suffix}>{s.prefix}{s.count}{s.suffix}</span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p class="mt-3 text-xs text-slate-500" data-reveal style="--d:.2s">{copy.what.note}</p>
 
-              <div class="mt-5 flex gap-4 rounded-[1.5rem] border border-accent/15 bg-champagne-pale/40 p-6" data-reveal style="--d:.15s">
-                <svg class="mt-0.5 shrink-0 text-accent" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
-                <p class="text-[15px] leading-relaxed text-slate-700">
-                  <strong class="font-semibold text-ink-900">{t('implantes.excellence.honesty.title')}</strong>
-                  {' '}{t('implantes.excellence.honesty.desc')}
-                </p>
-              </div>
+            <div class="mt-10 border-l-2 border-bronze pl-6" data-reveal style="--d:.2s">
+              <p class="text-[17px] leading-relaxed text-slate-700">{copy.what.gap}</p>
             </div>
           </div>
 
-          <div class="lg:col-span-7">
-            <div data-reveal>
-              <h2 class="text-3xl leading-tight md:text-[2.6rem]">{t('implantes.excellence.slow.title')}</h2>
-              <p class="mt-6 text-lg leading-relaxed text-slate-600">{t('implantes.excellence.slow.desc')}</p>
+          <figure class="lg:order-1 lg:col-span-6" data-reveal="left">
+            <div class="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(120%_90%_at_50%_10%,#ffffff_0%,#FAF8F5_60%,#F3E9DE_100%)] p-5 ring-1 ring-ink-900/[0.06] sm:p-8">
+              <GeoFrames seed={142} color="bronze" class="pointer-events-none absolute -right-6 -top-4 h-[130px] w-auto opacity-[0.14]" />
+              <figcaption class="relative mb-2 flex items-center justify-between gap-3">
+                <span class="eyebrow">{copy.what.figure}</span>
+              </figcaption>
+              <ImplantAnatomy class="relative" />
+              <ol class="relative mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-700">
+                {copy.what.parts.map((part, i) => (
+                  <li class="flex items-center gap-2.5">
+                    <span class="font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[13px] italic text-accent ring-1 ring-accent/30">{i + 1}</span>
+                    {part}
+                  </li>
+                ))}
+              </ol>
+              <p class="relative mt-5 flex items-center gap-2.5 border-t border-ink-900/[0.07] pt-4 text-[13px] font-medium text-slate-600">
+                <svg class="shrink-0 text-bronze" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".14" /><path d="m5 8.2 2 2 4-4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                {copy.what.neighbours}
+              </p>
             </div>
-
-            <div class="mt-12 grid gap-5 sm:grid-cols-2">
-              <div class="surface-card group p-8" data-reveal>
-                <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
-                  <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 8h10l-1.2 26L24 40l-3.8-6L19 8Z" /><path d="M17.5 14l13-2M17.8 20l12.4-2M18.2 26l11.6-2" stroke="#88664E" /><circle cx="24" cy="24" r="21" stroke-opacity=".25" stroke-dasharray="3 5" /></svg>
-                </span>
-                <h3 class="font-sans text-xl font-semibold tracking-tight">{t('implantes.excellence.materials.title')}</h3>
-                <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{t('implantes.excellence.materials.desc')}</p>
-              </div>
-              <div class="surface-card group p-8" data-reveal style="--d:.08s">
-                <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-bronze-pale text-bronze-deep transition-colors duration-500 group-hover:bg-bronze-deep group-hover:text-white">
-                  <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30c6-8 12-8 18 0s12 8 18 0" /><path d="M6 20c6-8 12-8 18 0s12 8 18 0" stroke-opacity=".4" /><path d="M24 6v6M24 36v6" /></svg>
-                </span>
-                <h3 class="font-sans text-xl font-semibold tracking-tight">{t('implantes.excellence.invasion.title')}</h3>
-                <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{t('implantes.excellence.invasion.desc')}</p>
-              </div>
-            </div>
-
-            <div class="mt-12 border-l-2 border-bronze pl-6" data-reveal>
-              <p class="text-lg leading-relaxed text-slate-700">{t('implantes.excellence.definition')}</p>
-            </div>
-          </div>
+          </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- Bridge vs denture vs implant -->
+    <section class="section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={130} color="bronze" class="pointer-events-none absolute -right-10 top-10 hidden h-[260px] w-auto opacity-[0.1] lg:block" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.compare.eyebrow} title={copy.compare.title} accent={copy.compare.accent} description={copy.compare.desc} align="center" />
+
+        <div class="mt-16 grid gap-6 lg:grid-cols-3">
+          {copy.compare.options.map((o, i) => {
+            const best = i === 2;
+            return (
+              <article
+                class:list={[
+                  'relative flex flex-col overflow-hidden rounded-[2rem] bg-white transition-transform duration-500',
+                  best ? 'shadow-[var(--shadow-elevated)] ring-2 ring-bronze lg:-translate-y-4' : 'shadow-[var(--shadow-soft)] ring-1 ring-ink-900/[0.06]',
+                ]}
+                data-reveal
+                style={`--d:${i * 0.08}s`}
+              >
+                {best && (
+                  <span class="absolute right-4 top-4 z-10 inline-flex items-center gap-2 rounded-full bg-bronze-deep px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white shadow-[var(--shadow-card)]">
+                    <span class="h-1.5 w-1.5 bg-champagne-soft"></span>
+                    {copy.compare.recommended}
+                  </span>
+                )}
+                <div class:list={['relative aspect-[16/10] overflow-hidden', o.dark ? 'bg-ink-900' : 'bg-white']}>
+                  {o.img.webp ? (
+                    <Picture src={o.img.src} alt={o.img.alt} width={o.img.w} height={o.img.h} webp={[{ src: o.img.webp, w: 640 }]} sizes="(min-width: 1024px) 400px, 100vw" class="h-full w-full object-cover" />
+                  ) : (
+                    <Picture src={o.img.src} alt={o.img.alt} width={o.img.w} height={o.img.h} class="h-full w-full object-contain p-4" />
+                  )}
+                </div>
+                <div class="flex flex-1 flex-col border-t border-ink-900/[0.06] p-7 md:p-8">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{o.kicker}</p>
+                  <h3 class="mt-2 text-3xl text-ink-900">{o.title}</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{o.desc}</p>
+                  <ul class="mt-6 space-y-3 border-t border-ink-900/[0.06] pt-6">
+                    {o.points.map((p) => (
+                      <li class="flex items-start gap-3 text-[15px] leading-snug text-slate-700">
+                        {p.ok ? (
+                          <svg class="mt-0.5 shrink-0 text-bronze" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="currentColor" fill-opacity=".16" /><path d="m5.5 9.2 2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                        ) : (
+                          <svg class="mt-0.5 shrink-0 text-slate-400" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="4" fill="currentColor" fill-opacity=".14" /><path d="M6.5 6.5l5 5M11.5 6.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                        )}
+                        <span class:list={[p.ok ? 'text-ink-900' : 'text-slate-600']}>{p.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <p class="mx-auto mt-12 max-w-3xl text-center text-[15px] leading-relaxed text-slate-600" data-reveal>
+          {copy.compare.footer[0]}<a href={P.rehabilitacion} class="prose-link">{copy.compare.footer[1]}</a>{copy.compare.footer[2]}
+        </p>
+      </div>
+    </section>
+
+    <!-- The two dentists -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.team.eyebrow} title={copy.team.title} accent={copy.team.accent} description={copy.team.desc} split />
+        <div class="relative mt-14 grid gap-6 md:grid-cols-2">
+          <span class="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-ink text-champagne-soft shadow-[var(--shadow-elevated)] md:flex" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="5" width="10" height="12" /><rect x="11" y="8" width="10" height="12" /></svg>
+          </span>
+          <DoctorCard id="alvaro" label={copy.team.alvaro.label} text={copy.team.alvaro.text} credentials={[2, 1]} quote alt={copy.team.alvaro.alt} />
+          <DoctorCard id="beatriz" label={copy.team.beatriz.label} text={copy.team.beatriz.text} credentials={[1, 0]} alt={copy.team.beatriz.alt} style="--d:.1s" />
+        </div>
+        <p class="mt-10 text-center" data-reveal>
+          <a href={P.team} class="link-u text-sm font-semibold text-accent">{copy.team.link} →</a>
+        </p>
       </div>
     </section>
 
     <!-- Step by step -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <GeoFrames seed={130} color="teal" class="pointer-events-none absolute -right-10 top-10 h-[280px] w-auto opacity-[0.1]" />
+      <GeoFrames seed={133} color="bronze" class="pointer-events-none absolute -left-12 top-24 hidden h-[220px] w-auto opacity-[0.1] lg:block" />
       <div class="container-k relative">
-        <SectionHeading eyebrow={t('implantes.steps.badge')} title={t('implantes.steps.title')} align="center" />
-        <ProcessSteps steps={steps} class="mt-16" />
-        <div class="mx-auto mt-16 flex max-w-3xl flex-col items-center gap-4 rounded-[2rem] bg-white p-8 text-center shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 sm:flex-row sm:text-left" data-reveal>
-          <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent text-white">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-          </span>
-          <div>
-            <p class="font-display text-2xl text-ink-900">{t('implantes.steps.final.title')}</p>
-            <p class="mt-1 text-slate-600">{t('implantes.steps.final.desc')}</p>
+        <SectionHeading eyebrow={copy.steps.eyebrow} title={copy.steps.title} accent={copy.steps.accent} align="center" />
+        <ProcessSteps steps={steps} columns={3} class="mt-16" />
+
+        <div class="mt-16 grid items-stretch gap-6 lg:grid-cols-12">
+          <figure class="relative overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)] lg:col-span-5" data-reveal="left">
+            <Picture
+              src="/img/clinica/instalaciones-12.jpg"
+              alt={copy.steps.photoAlt}
+              width={1600}
+              height={1189}
+              webp={[{ src: '/img/clinica/instalaciones-12-960.webp', w: 960 }, { src: '/img/clinica/instalaciones-12.webp', w: 1600 }]}
+              sizes="(min-width: 1024px) 480px, 100vw"
+              class="h-full max-h-[340px] w-full object-cover lg:max-h-none"
+            />
+            <figcaption class="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-ink-900 backdrop-blur-md">{copy.steps.photoCaption}</figcaption>
+          </figure>
+          <div class="relative isolate flex flex-col justify-center overflow-hidden rounded-[2rem] bg-ink p-8 text-white shadow-[var(--shadow-premium)] md:p-12 lg:col-span-7" data-reveal="right">
+            <GeoFrames seed={136} color="duo" class="pointer-events-none absolute -bottom-4 -right-8 -z-10 h-[170px] w-auto opacity-25" />
+            <span class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-bronze text-white">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+            <p class="font-display text-3xl text-white md:text-4xl">{copy.steps.final.title}</p>
+            <p class="mt-4 max-w-xl text-lg leading-relaxed text-white/70">{copy.steps.final.desc}</p>
           </div>
         </div>
       </div>
@@ -166,44 +608,36 @@ const pageSchema = JSON.stringify({
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
-        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-          <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('implantes.regeneration.badge')} title={t('implantes.regeneration.title')} description={t('implantes.regeneration.desc')} tone="dark" />
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <SectionHeading eyebrow={copy.graft.eyebrow} title={copy.graft.title} accent={copy.graft.accent} description={copy.graft.desc} tone="dark" />
             <ul class="mt-10 space-y-4" data-reveal style="--d:.1s">
-              <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-champagne shadow-[0_0_0_6px_rgba(201,162,126,0.15)]"></span>
-                <p class="text-white/75"><strong class="font-semibold text-white">{t('implantes.regeneration.biomaterials.title')}</strong> {t('implantes.regeneration.biomaterials.desc')}</p>
-              </li>
-              <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-bronze shadow-[0_0_0_6px_rgba(136,102,78,0.15)]"></span>
-                <p class="text-white/75"><strong class="font-semibold text-white">{t('implantes.regeneration.autologous.title')}</strong> {t('implantes.regeneration.autologous.desc')}</p>
-              </li>
+              {copy.graft.items.map((item, i) => (
+                <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <span class:list={['mt-1.5 h-2.5 w-2.5 shrink-0', i === 0 ? 'rounded-full bg-champagne-soft shadow-[0_0_0_6px_rgba(226,201,173,0.12)]' : 'rotate-12 rounded-[2px] bg-bronze ring-1 ring-champagne/70 shadow-[0_0_0_6px_rgba(136,102,78,0.18)]']}></span>
+                  <p class="text-white/75"><strong class="font-semibold text-white">{item.title}</strong> {item.desc}</p>
+                </li>
+              ))}
             </ul>
-            <p class="mt-8 text-[15px] text-white/60" data-reveal style="--d:.15s">
-              <a href={pathFor('cirugia', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{t('nav.treatments.cirugia')}</a>
-              {' · '}
-              <a href={pathFor('periodoncia', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{t('nav.treatments.periodoncia')}</a>
+            <p class="mt-8 text-[15px] leading-relaxed text-white/65" data-reveal style="--d:.15s">
+              {copy.graft.gum[0]}<a href={P.cirugia} class={darkLink}>{copy.graft.gum[1]}</a>{copy.graft.gum[2]}
             </p>
           </div>
 
-          <div class="lg:col-span-6" data-reveal="right">
-            <div class="rounded-[2rem] border border-white/10 bg-white/[0.05] p-8 backdrop-blur-xl md:p-10">
-              <h3 class="text-2xl text-white md:text-3xl">{t('implantes.regeneration.conditions.title')}</h3>
-              <ol class="mt-8 space-y-6">
-                {conditions.map((c, i) => (
-                  <li class="flex items-start gap-5">
-                    <span class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-lg italic text-accent">{i + 1}</span>
-                    <div>
-                      <p class="font-semibold text-white">{sentence(c.title)}</p>
-                      <p class="mt-0.5 text-sm text-white/60">{sentence(c.desc)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <figure class="mt-10 border-t border-white/10 pt-8">
-                <blockquote class="font-display text-lg italic leading-relaxed text-white/85">{t('implantes.regeneration.quote').replace(/^["“]|["”]$/g, '')}</blockquote>
-                <figcaption class="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{sentence(t('implantes.regeneration.team'))}</figcaption>
-              </figure>
+          <div class="lg:col-span-7" data-reveal="right">
+            <div class="rounded-[2rem] border border-white/10 bg-white/[0.05] p-5 backdrop-blur-xl sm:p-8">
+              <BoneGraft stages={copy.graft.stages} legend={copy.graft.legend} />
+              <div class="mt-8 border-t border-white/10 pt-7">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">{copy.graft.whenTitle}</p>
+                <ul class="mt-4 space-y-3">
+                  {copy.graft.when.map((w) => (
+                    <li class="flex gap-3 text-[15px] leading-snug text-white/75">
+                      <span class="mt-[7px] h-1.5 w-1.5 shrink-0 bg-champagne"></span>
+                      {w}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -211,10 +645,10 @@ const pageSchema = JSON.stringify({
     </section>
 
     <div class="bg-white py-10 md:py-14">
-      <CtaBand />
+      <CtaBand title={copy.cta.title} description={copy.cta.desc} />
     </div>
 
-    <FaqSection eyebrow={t('implantes.faq.badge')} title={t('implantes.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="implantes" />
 

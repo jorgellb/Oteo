@@ -8,81 +8,285 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
 import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
+import RestorativeArt from '../components/svg/RestorativeArt.astro';
+import GumGraft from '../components/svg/GumGraft.astro';
+import BeforeAfter from '../components/cases/BeforeAfter.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
+import { member } from '../data/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const alvaro = member('alvaro');
 
-// Page-only UI strings (diagram labels, link sentences).
 const copy = ({
   es: {
-    implantLink: ['La Dra. Ana Padilla también es la responsable de nuestros ', ': cirugía e implante, en las mismas manos expertas.'],
-    tray: 'Instrumental quirúrgico esterilizado',
-    tools: ['Bisturí', 'Periostótomo', 'Fórceps', 'Sutura'],
-    links: ['Muchas de estas cirugías preparan el terreno para otros tratamientos, como los ', ', la ', ' o la ', '.'],
-    xray: 'Muela del juicio retenida, vista en radiografía',
-    xrayParts: ['Muela del juicio retenida', 'Segundo molar', 'Nervio dentario inferior'],
-    age: 'años: la edad a la que suelen aparecer',
+    meta: {
+      title: 'Cirugía oral en Alcorcón: muelas del juicio | Oteo Dental',
+      description:
+        'Cirugía oral en Alcorcón: muelas del juicio, extracciones complejas, quistes e injertos de encía y de hueso, con más de 10 años de experiencia. Pide tu cita.',
+    },
+    hero: {
+      badge: 'Más de 10 años de experiencia quirúrgica',
+      accent: 'en Alcorcón',
+      subtitle:
+        'Muelas del juicio, extracciones complejas, quistes e injertos de encía y de hueso. Intervenciones precisas, con anestesia local y un seguimiento cercano hasta que todo ha cicatrizado.',
+      highlights: ['Más de 10 años en cirugía oral', 'Anestesia local', 'Seguimiento postoperatorio'],
+      art: 'Ilustración animada de la extracción de una muela del juicio retenida',
+    },
+    expert: {
+      eyebrow: 'Quién te opera',
+      title: 'Tu tranquilidad,',
+      accent: 'en manos expertas',
+      p1: 'La cirugía oral exige formación, pero también experiencia para adaptarse a la anatomía de cada persona. El <strong>Dr. Álvaro Oteo</strong> lleva más de diez años dedicado a este campo y es Máster en Cirugía, Periodoncia e Implantología por la Universidad de León.',
+      p2: 'Antes de cada intervención te explicamos qué vamos a hacer, cuánto durará y cómo será la recuperación, y te damos todas las indicaciones por escrito. Sin prisas y sin dudas pendientes.',
+      years: 'años de experiencia en cirugía oral',
+      photoAlt: 'Dr. Álvaro Oteo Zaccagnini, cirujano oral de Oteo Dental en Alcorcón',
+      implantLink: ['El Dr. Álvaro Oteo también coloca nuestros ', 'implantes dentales', ': cirugía e implante, en las mismas manos.'],
+    },
+    procedures: {
+      eyebrow: 'Qué tratamos',
+      title: 'Procedimientos de',
+      accent: 'cirugía oral',
+      list: [
+        { title: 'Muelas del juicio', desc: 'Extracción de cordales retenidas, mal colocadas o que dan problemas, planificada con radiografía.' },
+        { title: 'Extracciones dentales', desc: 'De dientes que ya no se pueden conservar, incluidos los casos complejos, cuidando el hueso para el futuro.' },
+        { title: 'Quistes', desc: 'Eliminación de quistes de los maxilares para recuperar la salud del hueso y de los dientes vecinos.' },
+        { title: 'Cirugía regenerativa', desc: 'Injertos de encía con tejido de tu propio paladar e injertos de hueso para poder colocar implantes.' },
+      ],
+      links: ['Muchas de estas cirugías preparan el terreno para otros tratamientos, como los ', 'implantes', ', la ', 'periodoncia', ' o la ', 'ortodoncia', '.'],
+    },
+    wisdom: {
+      eyebrow: 'El caso más frecuente',
+      title: 'Muelas del juicio:',
+      accent: '¿quitarlas o no?',
+      p1: 'Las muelas del juicio, o terceros molares, suelen aparecer entre los 18 y los 25 años. Muchas veces no tienen espacio suficiente y se quedan atrapadas en el hueso o salen torcidas.',
+      p2: '<strong>No siempre hay que extraerlas</strong>, pero cuando quedan retenidas pueden inflamar la encía (pericoronaritis), dañar la muela vecina o acumular una placa imposible de limpiar. La radiografía nos dice si conviene actuar y cuándo.',
+      age: 'años: la edad a la que suelen aparecer',
+      xray: 'Muela del juicio retenida, en radiografía',
+      xrayParts: ['Muela del juicio retenida', 'Segundo molar', 'Nervio dentario inferior'],
+      reasonsTitle: 'Cuándo recomendamos extraerlas',
+      reasons: ['Falta de espacio en la arcada', 'Infecciones o inflamación repetidas', 'Riesgo para la muela vecina o quistes', 'Antes de un tratamiento de ortodoncia'],
+    },
+    grafts: {
+      eyebrow: 'Cirugía regenerativa',
+      title: 'Injertos de encía',
+      accent: 'y de hueso',
+      desc: 'Regenerar lo que se ha perdido es una de las partes más delicadas de la cirugía oral. Siempre que es posible usamos tejido del propio paciente: no hay rechazo y el resultado es muy predecible.',
+      stages: ['Recesión: raíz expuesta', 'Injerto de tejido conectivo', 'Encía recuperada'],
+      donor: 'Zona donante: lateral del paladar',
+      gum: {
+        title: 'Injerto de encía',
+        desc: 'Cuando la encía se retrae y deja la raíz al descubierto —muchas veces por un cepillado demasiado fuerte—, tomamos un pequeño fragmento de tejido conectivo del lateral del paladar y lo colocamos sobre la recesión.',
+        photoAlt: 'Encía sana y bien adaptada alrededor de los incisivos superiores, Oteo Dental Alcorcón',
+      },
+      bone: {
+        title: 'Injerto de hueso',
+        desc: 'Si no hay hueso suficiente para un implante, lo regeneramos con partículas de tu propio hueso, obtenidas de las zonas vecinas, y un sustituto óseo que aporta estabilidad.',
+        link: 'Implantes dentales',
+      },
+      case: {
+        eyebrow: 'Caso real',
+        title: 'Injerto de encía en un incisivo central',
+        text: 'La paciente vino a la consulta porque la encía se le había retraído en uno de los incisivos centrales y no le gustaba cómo se veía. Hicimos un injerto con tejido conectivo de su propio paladar, colocado sobre la recesión.',
+        result: 'Un tratamiento sencillo, muy predecible y sin rechazo, porque el injerto es de la propia paciente.',
+        smile: 'La sonrisa completa',
+        before: 'Incisivos centrales con recesión de encía antes del injerto, caso de Oteo Dental en Alcorcón',
+        after: 'Los mismos incisivos con la encía recuperada tras el injerto de tejido conectivo',
+      },
+    },
+    day: {
+      eyebrow: 'Tu intervención',
+      title: 'Antes, durante',
+      accent: 'y después',
+      desc: 'Una cirugía tranquila empieza mucho antes de entrar en el gabinete. Así te acompañamos en cada fase.',
+      tray: 'Instrumental quirúrgico esterilizado',
+      tools: ['Bisturí', 'Periostótomo', 'Fórceps', 'Sutura'],
+      phases: [
+        { title: 'Antes', desc: 'Exploración y radiografía panorámica para planificar la intervención. Te explicamos el procedimiento y te damos las indicaciones por escrito.' },
+        { title: 'Durante', desc: 'Anestesia local para que no sientas dolor, instrumental esterilizado y una técnica cuidadosa para que la zona cicatrice bien.' },
+        { title: 'Después', desc: 'Frío local, dieta blanda y la medicación pautada. Te vemos en revisión y, si hay puntos, los retiramos en la consulta.' },
+      ],
+      photoAlt: 'Sala de esterilización de Oteo Dental, clínica dental en Alcorcón',
+      photoCaption: 'Sala de esterilización de la clínica',
+    },
+    cta: {
+      title: '¿Te molesta una muela del juicio?',
+      desc: 'Te hacemos una valoración con radiografía, te explicamos si conviene intervenir y te damos un presupuesto por escrito, sin compromiso.',
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Dudas sobre',
+      accent: 'cirugía oral',
+      list: [
+        {
+          q: '¿Duele la cirugía oral?',
+          a: 'Durante la intervención, no: la zona queda completamente dormida con anestesia local. Después pueden aparecer molestias e inflamación los primeros días, que se controlan bien con frío local y la medicación que te pautamos.',
+        },
+        {
+          q: '¿Hay que quitar siempre las muelas del juicio?',
+          a: 'No. Si tienen espacio, salen bien colocadas y se pueden limpiar, pueden quedarse. Recomendamos extraerlas cuando no hay sitio, provocan infecciones repetidas, dañan la muela vecina o lo requiere un tratamiento de ortodoncia.',
+        },
+        {
+          q: '¿Cuánto dura la recuperación?',
+          a: 'Depende de la complejidad de la intervención. Lo habitual es que las molestias vayan remitiendo en pocos días. Te damos un protocolo de cuidados por escrito y te vemos en revisión para comprobar que todo cicatriza bien.',
+        },
+        {
+          q: '¿Qué cuidados debo seguir después de una extracción?',
+          a: 'Morder una gasa para cortar el sangrado, aplicar frío por fuera las primeras horas, comer blando y templado o frío, no enjuagarte con fuerza el primer día y evitar el tabaco, que dificulta la cicatrización.',
+        },
+        {
+          q: '¿Un injerto de encía puede dar rechazo?',
+          a: 'No, porque usamos tejido del propio paciente, normalmente del lateral del paladar. Es un tratamiento sencillo y muy predecible.',
+        },
+        {
+          q: '¿Qué es un injerto de hueso y cuándo se necesita?',
+          a: `Es una técnica para regenerar el hueso perdido, por ejemplo cuando no hay volumen suficiente para colocar un implante. Combinamos partículas de tu propio hueso con un sustituto óseo que aporta estabilidad. Te lo explicamos en <a href="${pathFor('implantes', 'es')}">implantes dentales</a>.`,
+        },
+      ],
+    },
   },
   en: {
-    implantLink: ['Dr. Ana Padilla is also in charge of ', ' at the clinic, so surgery and implant stay in the same expert hands.'],
-    tray: 'Sterilised surgical instruments',
-    tools: ['Scalpel', 'Periosteal elevator', 'Forceps', 'Suture'],
-    links: ['Many of these procedures prepare the ground for other treatments, such as ', ', ', ' or ', '.'],
-    xray: 'Impacted wisdom tooth on an X-ray',
-    xrayParts: ['Impacted wisdom tooth', 'Second molar', 'Inferior alveolar nerve'],
-    age: 'years: the age at which they usually appear',
-  },
-  de: {
-    implantLink: ['Dr. Ana Padilla ist bei uns auch für ', ' verantwortlich – Chirurgie und Implantat bleiben so in denselben erfahrenen Händen.'],
-    tray: 'Steriles chirurgisches Instrumentarium',
-    tools: ['Skalpell', 'Raspatorium', 'Extraktionszange', 'Nahtmaterial'],
-    links: ['Viele dieser Eingriffe bereiten weitere Behandlungen vor, etwa ', ', ', ' oder ', '.'],
-    xray: 'Retinierter Weisheitszahn im Röntgenbild',
-    xrayParts: ['Retinierter Weisheitszahn', 'Zweiter Backenzahn', 'Unterkiefernerv'],
-    age: 'Jahre: in diesem Alter brechen sie meist durch',
-  },
-  nl: {
-    implantLink: ['Dr. Ana Padilla is bij ons ook verantwoordelijk voor ', ', zodat chirurgie en implantaat in dezelfde ervaren handen blijven.'],
-    tray: 'Gesteriliseerd chirurgisch instrumentarium',
-    tools: ['Scalpel', 'Raspatorium', 'Extractietang', 'Hechtdraad'],
-    links: ['Veel van deze ingrepen bereiden andere behandelingen voor, zoals ', ', ', ' of ', '.'],
-    xray: 'Ingesloten verstandskies op een röntgenfoto',
-    xrayParts: ['Ingesloten verstandskies', 'Tweede kies', 'Onderkaakzenuw'],
-    age: 'jaar: de leeftijd waarop ze meestal doorkomen',
-  },
-  fr: {
-    implantLink: ['Le Dr. Ana Padilla est aussi responsable des ', ' à la clinique : chirurgie et implant restent entre les mêmes mains expertes.'],
-    tray: 'Instruments chirurgicaux stérilisés',
-    tools: ['Bistouri', 'Décolleur', 'Davier', 'Fil de suture'],
-    links: ['Beaucoup de ces interventions préparent d’autres traitements, comme les ', ', la ', ' ou l’', '.'],
-    xray: 'Dent de sagesse incluse à la radiographie',
-    xrayParts: ['Dent de sagesse incluse', 'Deuxième molaire', 'Nerf alvéolaire inférieur'],
-    age: 'ans : l’âge auquel elles apparaissent en général',
+    meta: {
+      title: 'Oral surgery & wisdom teeth in Alcorcón | Oteo Dental',
+      description:
+        'Oral surgery in Alcorcón, Madrid: wisdom teeth, complex extractions, cysts, and gum and bone grafts, with more than 10 years’ surgical experience. Book a visit.',
+    },
+    hero: {
+      badge: 'More than 10 years’ surgical experience',
+      accent: 'in Alcorcón',
+      subtitle:
+        'Wisdom teeth, complex extractions, cysts, and gum and bone grafts. Precise procedures under local anaesthetic, with close follow-up until everything has healed.',
+      highlights: ['10+ years in oral surgery', 'Local anaesthetic', 'Post-operative follow-up'],
+      art: 'Animated illustration of an impacted wisdom tooth being removed',
+    },
+    expert: {
+      eyebrow: 'Your surgeon',
+      title: 'Peace of mind,',
+      accent: 'in expert hands',
+      p1: 'Oral surgery takes training, but also the experience to adapt to each person’s anatomy. <strong>Dr Álvaro Oteo</strong> has devoted more than ten years to this field and holds a Master’s in Surgery, Periodontics and Implantology from the University of León.',
+      p2: 'Before every procedure we explain what we are going to do, how long it will take and what recovery will be like, and we give you all the instructions in writing. No rush, and no questions left unanswered.',
+      years: 'years of experience in oral surgery',
+      photoAlt: 'Dr Álvaro Oteo Zaccagnini, oral surgeon at Oteo Dental in Alcorcón',
+      implantLink: ['Dr Álvaro Oteo also places our ', 'dental implants', ', so surgery and implant stay in the same hands.'],
+    },
+    procedures: {
+      eyebrow: 'What we treat',
+      title: 'Oral surgery',
+      accent: 'procedures',
+      list: [
+        { title: 'Wisdom teeth', desc: 'Removal of impacted, badly positioned or troublesome wisdom teeth, planned with an X-ray.' },
+        { title: 'Tooth extractions', desc: 'Of teeth that can no longer be saved, complex cases included, protecting the bone for the future.' },
+        { title: 'Cysts', desc: 'Removal of jaw cysts to restore the health of the bone and the neighbouring teeth.' },
+        { title: 'Regenerative surgery', desc: 'Gum grafts using tissue from your own palate, and bone grafts so that implants can be placed.' },
+      ],
+      links: ['Many of these procedures prepare the ground for other treatments, such as ', 'dental implants', ', ', 'periodontics', ' or ', 'orthodontics', '.'],
+    },
+    wisdom: {
+      eyebrow: 'Our most common case',
+      title: 'Wisdom teeth:',
+      accent: 'out or not?',
+      p1: 'Wisdom teeth, or third molars, usually come through between the ages of 18 and 25. Often there isn’t enough room for them, so they stay trapped in the bone or erupt at an angle.',
+      p2: '<strong>They don’t always need to come out</strong>, but when they are impacted they can inflame the gum (pericoronitis), damage the neighbouring molar or collect plaque that is impossible to clean. An X-ray tells us whether, and when, to act.',
+      age: 'years: the age at which they usually appear',
+      xray: 'Impacted wisdom tooth on an X-ray',
+      xrayParts: ['Impacted wisdom tooth', 'Second molar', 'Inferior alveolar nerve'],
+      reasonsTitle: 'When we recommend removing them',
+      reasons: ['Not enough room in the jaw', 'Repeated infection or swelling', 'Risk to the next molar, or cysts', 'Before orthodontic treatment'],
+    },
+    grafts: {
+      eyebrow: 'Regenerative surgery',
+      title: 'Gum grafts',
+      accent: 'and bone grafts',
+      desc: 'Rebuilding what has been lost is one of the most delicate parts of oral surgery. Whenever possible we use the patient’s own tissue: there is no rejection and the result is highly predictable.',
+      stages: ['Recession: exposed root', 'Connective tissue graft', 'Gum line restored'],
+      donor: 'Donor site: the side of the palate',
+      gum: {
+        title: 'Gum graft',
+        desc: 'When the gum recedes and leaves the root exposed —often from brushing too hard— we take a small piece of connective tissue from the side of the palate and place it over the recession.',
+        photoAlt: 'Healthy, well-contoured gums around the upper front teeth, Oteo Dental Alcorcón',
+      },
+      bone: {
+        title: 'Bone graft',
+        desc: 'If there isn’t enough bone for an implant, we regenerate it with particles of your own bone, collected from the surrounding area, and a bone substitute that adds stability.',
+        link: 'Dental implants',
+      },
+      case: {
+        eyebrow: 'Real case',
+        title: 'Gum graft on a central incisor',
+        text: 'Our patient came to see us because the gum on one of her upper front teeth had receded and she didn’t like how it looked. We placed a graft of connective tissue from her own palate over the recession.',
+        result: 'A straightforward, highly predictable treatment with no risk of rejection, because the graft comes from the patient herself.',
+        smile: 'The full smile',
+        before: 'Upper front teeth with gum recession before the graft, a case treated at Oteo Dental in Alcorcón',
+        after: 'The same teeth with the gum line restored after the connective tissue graft',
+      },
+    },
+    day: {
+      eyebrow: 'Your procedure',
+      title: 'Before, during',
+      accent: 'and after',
+      desc: 'A calm procedure starts long before you sit in the chair. This is how we look after you at every stage.',
+      tray: 'Sterilised surgical instruments',
+      tools: ['Scalpel', 'Periosteal elevator', 'Forceps', 'Suture'],
+      phases: [
+        { title: 'Before', desc: 'An examination and a panoramic X-ray to plan the procedure. We explain what will happen and give you written instructions.' },
+        { title: 'During', desc: 'Local anaesthetic so you feel no pain, sterilised instruments and a careful technique so the area heals well.' },
+        { title: 'After', desc: 'Cold compresses, soft food and the prescribed medication. We see you again for a check and, if there are stitches, remove them at the clinic.' },
+      ],
+      photoAlt: 'Sterilisation room at Oteo Dental, dental clinic in Alcorcón',
+      photoCaption: 'The clinic’s sterilisation room',
+    },
+    cta: {
+      title: 'Trouble with a wisdom tooth?',
+      desc: 'We’ll assess it with an X-ray, tell you whether it needs treating and give you a written quote, with no obligation.',
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Your questions about',
+      accent: 'oral surgery',
+      list: [
+        {
+          q: 'Does oral surgery hurt?',
+          a: 'Not during the procedure: the area is completely numbed with local anaesthetic. Afterwards there may be some discomfort and swelling for the first few days, which is easily managed with cold compresses and the medication we prescribe.',
+        },
+        {
+          q: 'Do wisdom teeth always have to come out?',
+          a: 'No. If there is room for them, they come through straight and can be cleaned, they can stay. We recommend removing them when there isn’t enough space, they cause repeated infections, they damage the next molar or orthodontic treatment requires it.',
+        },
+        {
+          q: 'How long does recovery take?',
+          a: 'It depends on how complex the procedure is. Usually the discomfort eases within a few days. We give you written aftercare instructions and see you again to check that everything is healing well.',
+        },
+        {
+          q: 'What should I do after an extraction?',
+          a: 'Bite on a gauze pad to stop the bleeding, hold something cold against your cheek for the first few hours, eat soft food that is lukewarm or cold, avoid rinsing hard on the first day and don’t smoke, as it slows down healing.',
+        },
+        {
+          q: 'Can a gum graft be rejected?',
+          a: 'No, because we use the patient’s own tissue, usually from the side of the palate. It is a straightforward, highly predictable treatment.',
+        },
+        {
+          q: 'What is a bone graft and when is it needed?',
+          a: `It is a technique to rebuild lost bone, for example when there isn’t enough volume to place an implant. We combine particles of your own bone with a bone substitute that adds stability. Find out more on our <a href="${pathFor('implantes', 'en')}">dental implants</a> page.`,
+        },
+      ],
+    },
   },
 } as const)[lang];
-
-/** Treatment names used mid-sentence (German nouns keep their capital). */
-const inline = (s: string) => (lang === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1));
-const plain = (html: string) => html.replace(/\s*<br\s*\/?>\s*/g, ' ');
-const unquote = (s: string) => s.replace(/^["“]|["”]$/g, '');
-const noColon = (s: string) => s.replace(/\s*:\s*$/, '');
-
-const [wisdomTitle, wisdomAccent] = t('cirugia.wisdom.title').split(/\s*<br\s*\/?>\s*/);
 
 // ---------------------------------------------------------------------------
 // Line icons (48×48 grid). `bronze` strokes carry the accent, `fill` paints it
 // (`soft` = translucent), `tf` rotates/scales without thickening the stroke.
 // ---------------------------------------------------------------------------
 type Glyph = { d: string; bronze?: boolean; fill?: boolean; soft?: boolean; faint?: boolean; dash?: boolean; tf?: string };
-const CORAL = '#88664E';
+const BRONZE = '#88664E';
 const glyph = (g: Glyph) => ({
-  stroke: g.bronze ? CORAL : undefined,
-  fill: g.fill ? (g.bronze ? CORAL : 'currentColor') : undefined,
+  stroke: g.bronze ? BRONZE : undefined,
+  fill: g.fill ? (g.bronze ? BRONZE : 'currentColor') : undefined,
   'fill-opacity': g.soft ? 0.22 : undefined,
   'stroke-opacity': g.faint ? 0.35 : undefined,
   'stroke-dasharray': g.dash ? '2 2.6' : undefined,
@@ -95,39 +299,36 @@ const ROOT_TOOTH = 'M17 6c0-2 2-3 7-3s7 1 7 3l-1 12c-.6 8-2.4 15-4 20-.6 2-1.4 2
 const SMALL_MOLAR = 'M0 7c0-3 2-5 5-5h4c3 0 5 2 5 5v8c0 6-2 14-4 14H4C2 29 0 21 0 15Z';
 
 const procedureIcons: Glyph[][] = [
+  // wisdom tooth, tilted under the bone line, coming out
+  [
+    { d: TOOTH, tf: 'translate(4 9) rotate(-28 24 24) scale(.62)' },
+    { d: 'M3 30h22M33 30h12', faint: true },
+    { d: 'M30 16 41 5M34 5h7v7', bronze: true },
+    { d: 'M6 35h4M14 38h4M8 42h4', faint: true, dash: true },
+  ],
+  // extraction
   [
     { d: TOOTH, tf: 'translate(7 0) scale(.71)' },
     { d: 'M4 38h12M32 38h12' },
     { d: 'M16 38c0 4 2 7 4 7h8c2 0 4-3 4-7', faint: true, dash: true },
     { d: 'M42 27V8M38 12l4-4 4 4', bronze: true },
   ],
-  [
-    { d: 'M10 5h28', faint: true },
-    { d: 'M24 21v-4M24 14v-3M24 8V5', bronze: true },
-    { d: 'M4 20c5-3 10-3 14 0M30 20c5-3 10-3 14 0' },
-    { d: 'M18 20c2 3 4 4 6 4s4-1 6-4', bronze: true },
-    { d: 'M18 32c0-4 3-6 6-6s6 2 6 6l-1 9-5 4-5-4Z', faint: true, dash: true },
-    { d: 'M21.5 24.5h5v4h-5Z', bronze: true, fill: true },
-  ],
+  // cyst at the root tip
   [
     { d: ROOT_TOOTH },
     { d: 'M18 40a6 6 0 1 0 12 0 6 6 0 1 0-12 0', bronze: true, fill: true, soft: true },
     { d: 'M18 40a6 6 0 1 0 12 0 6 6 0 1 0-12 0', bronze: true, dash: true },
     { d: 'M44 18 33 31', faint: true },
   ],
+  // regeneration: bone defect filled with graft particles
   [
-    { d: 'M6 35h36v8H6Z' },
-    { d: 'M17 39c2-1.6 4-1.6 6 0s4 1.6 6 0', bronze: true },
-    { d: 'M15 17a9 9 0 1 0 18 0 9 9 0 1 0-18 0' },
-    { d: 'M30.5 23.5 37 30' },
-    { d: 'M21 16a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0M25 20a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 1 0-2.4 0', bronze: true, fill: true },
+    { d: 'M5 26h12c1.6 5.6 4.2 8 7 8s5.4-2.4 7-8h12v12a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Z' },
+    { d: 'M20.4 27.6h3v3h-3ZM24.6 28.8h3v3h-3ZM22.4 31.4h3v3h-3Z', bronze: true, fill: true },
+    { d: 'M24 4v13M19.5 12.5 24 17l4.5-4.5', bronze: true },
+    { d: 'M5 21c4-3 8-3 12 0M31 21c4-3 8-3 12 0', faint: true },
   ],
 ];
-const procedures = [1, 2, 3, 4].map((n, i) => ({
-  title: t(`cirugia.procedures.${n}.title` as any),
-  desc: t(`cirugia.procedures.${n}.desc` as any),
-  icon: procedureIcons[i],
-}));
+const procedures = copy.procedures.list.map((p, i) => ({ ...p, icon: procedureIcons[i] }));
 
 const reasonIcons: Glyph[][] = [
   [
@@ -154,7 +355,16 @@ const reasonIcons: Glyph[][] = [
     { d: 'M12 17h6v6h-6ZM30 17h6v6h-6Z', bronze: true, fill: true },
   ],
 ];
-const reasons = [1, 2, 3, 4].map((n, i) => ({ text: t(`cirugia.wisdom.reasons.${n}` as any), icon: reasonIcons[i] }));
+const reasons = copy.wisdom.reasons.map((text, i) => ({ text, icon: reasonIcons[i] }));
+
+const phaseIcons = [
+  // before: x-ray film
+  '<rect x="4" y="6" width="20" height="16" rx="3"/><path d="M8 11c0 2 1 3 2.2 3s2.2-1 2.2-3M15.6 11c0 2 1 3 2.2 3s2.2-1 2.2-3" /><path d="M8 18.5h12" stroke="#88664E"/>',
+  // during: shield with check
+  '<path d="M14 3.5 23 7v6.2c0 5.4-3.8 9.4-9 11.6-5.2-2.2-9-6.2-9-11.6V7Z"/><path d="m9.8 14 3 3 5.6-6" stroke="#88664E"/>',
+  // after: calendar with check
+  '<rect x="4" y="6" width="20" height="17" rx="3"/><path d="M4 11h20M9 3.5v4M19 3.5v4"/><path d="m10.5 16.5 2.4 2.4 4.6-4.8" stroke="#88664E"/>',
+];
 
 // Wisdom-tooth radiograph: molar section on a 120×172 grid, placed and rotated.
 const MOLAR =
@@ -172,14 +382,10 @@ const xrayCallouts: [number, number, number, number][] = [
   [206, 34, 206, 74],
   [110, 208, 110, 252],
 ];
-
 // Instrument tray rows (marker y) for the numbered legend.
 const trayRows = [92, 156, 228, 300];
 
-const faqs = [1, 2, 3, 4, 5].map((n) => ({
-  question: t(`cirugia.faq.q${n}.q` as any),
-  answer: t(`cirugia.faq.q${n}.a` as any),
-}));
+const faqs = copy.faq.list.map((f) => ({ question: f.q, answer: f.a }));
 
 const url = absoluteUrl(pathFor('cirugia', lang));
 const pageSchema = JSON.stringify({
@@ -187,138 +393,355 @@ const pageSchema = JSON.stringify({
   '@type': 'MedicalWebPage',
   '@id': `${url}#webpage`,
   url,
-  name: t('cirugia.meta.title'),
-  description: t('cirugia.meta.description'),
+  name: copy.meta.title,
+  description: copy.meta.description,
   inLanguage: HTML_LANG[lang],
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: {
     '@type': 'MedicalProcedure',
     name: t('nav.treatments.cirugia'),
     procedureType: 'https://schema.org/SurgicalProcedure',
-    bodyLocation: 'Mouth and jaw',
+    bodyLocation: lang === 'es' ? 'Boca y maxilares' : 'Mouth and jaws',
+    preparation: copy.day.phases[0].desc,
+    howPerformed: copy.day.phases[1].desc,
+    followup: copy.day.phases[2].desc,
   },
+  reviewedBy: { '@type': 'Person', name: alvaro.name.replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-11-11',
+  lastReviewed: '2026-12-02',
+});
+
+const darkLink = 'font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne';
+
+/** Adapts a photo to the shared before/after component's image shape. */
+const caseImg = (src: string, alt: string, webp?: { src: string; w: number }[]) => ({
+  src,
+  alt: { es: alt, en: alt },
+  webp: webp ?? [],
+  width: 1400,
+  height: 928,
 });
 ---
 
-<Layout title={t('cirugia.meta.title')} description={t('cirugia.meta.description')} lang={lang} schema={pageSchema}>
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} schema={pageSchema}>
   <Navigation />
 
   <main id="main">
     <PageHero
-      badge={t('cirugia.hero.badge')}
+      badge={copy.hero.badge}
       title={t('nav.treatments.cirugia')}
-      accent={t('hero.in.vera')}
-      subtitle={t('cirugia.hero.desc')}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
       breadcrumbs={[{ label: t('nav.treatments.cirugia') }]}
-      illustration="cirugia"
-      illustrationTitle={`${t('cirugia.hero.title')} ${t('cirugia.hero.title.span')}`}
-      highlights={[plain(t('cirugia.hero.efficient')), plain(t('cirugia.hero.postop')), plain(t('cirugia.expertise.anesthesia.title'))]}
-    />
+      highlights={[...copy.hero.highlights]}
+    >
+      <RestorativeArt slot="visual" name="surgery" title={copy.hero.art} class="relative" />
+    </PageHero>
 
-    <!-- Expert hands: Dra. Ana Padilla -->
+    <!-- Expert hands: Dr. Álvaro Oteo -->
     <section class="section-y relative overflow-hidden bg-white">
       <div class="container-k">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-5" data-reveal="left">
             <div class="relative isolate mx-auto max-w-[440px]">
               <div class="absolute -bottom-3 -right-3 -z-10 h-2/3 w-2/3 rounded-[2.25rem] bg-champagne-pale sm:-bottom-5 sm:-right-5" aria-hidden="true"></div>
+              <span class="absolute -left-3 -top-3 z-10 h-10 w-10 border-l-[3px] border-t-[3px] border-bronze" aria-hidden="true"></span>
               <div class="relative overflow-hidden rounded-[2.25rem] shadow-[var(--shadow-elevated)]">
-                <img src="/equipo/Ana-padilla.jpg" alt={t('cirugia.hero.image.alt')} width="600" height="600" class="aspect-[4/5] w-full object-cover" loading="lazy" decoding="async" />
+                <Picture
+                  src={alvaro.image}
+                  alt={copy.expert.photoAlt}
+                  width={1000}
+                  height={1000}
+                  webp={[{ src: alvaro.image.replace(/\.jpg$/, '-480.webp'), w: 480 }, { src: alvaro.image.replace(/\.jpg$/, '.webp'), w: 1000 }]}
+                  sizes="(min-width: 1024px) 440px, 90vw"
+                  class="aspect-[4/5] w-full object-cover object-top"
+                />
                 <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 px-5 py-4 backdrop-blur-md">
-                  <p class="font-display text-xl text-ink-900">{t('cirugia.hero.doctor')}</p>
-                  <p class="mt-0.5 text-sm font-semibold text-accent">{t('cirugia.hero.specialist')}</p>
+                  <p class="font-display text-xl text-ink-900">{alvaro.name}</p>
+                  <p class="mt-0.5 text-sm font-semibold text-accent">{t(alvaro.role)}</p>
                 </div>
               </div>
               <div class="absolute right-3 top-6 rounded-2xl bg-ink px-5 py-4 text-white shadow-[var(--shadow-premium)] sm:-right-7">
-                <p class="font-display tabular text-4xl leading-none" data-count="10" data-prefix="+">+10</p>
-                <p class="mt-1.5 max-w-[7.5rem] text-xs leading-snug text-white/70">{t('home.stat.years')}</p>
+                <p class="font-display tabular text-4xl leading-none text-champagne-soft" data-count="10" data-prefix="+">+10</p>
+                <p class="mt-1.5 max-w-[8rem] text-xs leading-snug text-white/70">{copy.expert.years}</p>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-7">
-            <SectionHeading eyebrow={t('cirugia.excellence.badge')} title={t('cirugia.excellence.title')} />
+            <SectionHeading eyebrow={copy.expert.eyebrow} title={copy.expert.title} accent={copy.expert.accent} />
             <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.1s">
-              <p>{t('cirugia.excellence.p1')}</p>
-              <p set:html={t('cirugia.excellence.p2')} />
+              <p set:html={copy.expert.p1} />
+              <p>{copy.expert.p2}</p>
             </div>
-            <figure class="relative mt-10 rounded-[1.75rem] bg-sand p-7 pl-16 md:p-8 md:pl-20" data-reveal style="--d:.15s">
-              <svg class="absolute left-6 top-8 h-7 w-8 text-bronze md:left-8" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-              <blockquote class="font-display text-xl italic leading-relaxed text-ink-900 md:text-2xl">{unquote(t('cirugia.excellence.quote'))}</blockquote>
-            </figure>
+            {alvaro.quote && (
+              <figure class="relative mt-10 rounded-[1.75rem] bg-sand p-7 pl-16 md:p-8 md:pl-20" data-reveal style="--d:.15s">
+                <svg class="absolute left-6 top-8 h-7 w-8 text-bronze md:left-8" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
+                <blockquote class="font-display text-2xl italic leading-relaxed text-ink-900 md:text-[1.7rem]">{t(alvaro.quote)}</blockquote>
+                <figcaption class="mt-3 text-sm text-slate-500">— {alvaro.name}</figcaption>
+              </figure>
+            )}
             <p class="mt-8 leading-relaxed text-slate-600" data-reveal style="--d:.2s">
-              {copy.implantLink[0]}<a href={pathFor('implantes', lang)} class="prose-link">{inline(t('nav.treatments.implantes'))}</a>{copy.implantLink[1]}
+              {copy.expert.implantLink[0]}<a href={pathFor('implantes', lang)} class="prose-link">{copy.expert.implantLink[1]}</a>{copy.expert.implantLink[2]}
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Surgical environment -->
-    <section class="section-y relative overflow-hidden bg-sand">
-      <GeoFrames seed={112} color="teal" class="pointer-events-none absolute -right-10 bottom-0 h-[240px] w-auto opacity-[0.1]" />
-      <div class="container-k relative">
-        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-5">
-            <SectionHeading eyebrow={t('cirugia.expertise.cabinet.badge')} title={t('cirugia.expertise.cabinet.title')} description={t('cirugia.expertise.cabinet.desc')} />
-            <div class="mt-10 space-y-4">
-              <div class="flex gap-5 rounded-[1.5rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" data-reveal style="--d:.1s">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-champagne-pale text-accent">
-                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="5" y="14" width="38" height="28" rx="5" />
-                    <circle cx="20" cy="28" r="8" />
-                    <path d="M20 23v5l3 2" />
-                    <path d="M34 22v.01M34 28h3M34 34h3" />
-                    <path d="M14 10c-1.6-1.6-1.6-3.4 0-5M22 10c-1.6-1.6-1.6-3.4 0-5M30 10c-1.6-1.6-1.6-3.4 0-5" stroke="#88664E" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="font-sans text-lg font-semibold tracking-tight">{plain(t('cirugia.expertise.bio_safety.title'))}</h3>
-                  <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{t('cirugia.expertise.bio_safety.desc')}</p>
-                </div>
-              </div>
-              <div class="flex gap-5 rounded-[1.5rem] bg-white p-6 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" data-reveal style="--d:.15s">
-                <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-bronze-pale text-bronze-deep">
-                  <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M33 6l9 9M37.5 10.5l-5 5" />
-                    <path d="M32.5 15.5 16 32l-4-4 16.5-16.5Z" />
-                    <path d="M21 23l2 2M24.5 19.5l2 2" stroke-opacity=".5" />
-                    <path d="M14 30l-8 8M6 42l2-2" />
-                    <path d="M5.5 33.5c1.6 2.2 2.4 3.6 2.4 4.7a2.4 2.4 0 0 1-4.8 0c0-1.1.8-2.5 2.4-4.7Z" stroke="#7A5B43" />
-                  </svg>
-                </span>
-                <div>
-                  <h3 class="font-sans text-lg font-semibold tracking-tight">{plain(t('cirugia.expertise.anesthesia.title'))}</h3>
-                  <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{t('cirugia.expertise.anesthesia.desc')}</p>
-                </div>
-              </div>
+    <!-- Procedures -->
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={12} seed={83} />
+        <svg class="absolute inset-0 h-full w-full opacity-[0.07]"><defs><pattern id="cir-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#cir-grid)" /></svg>
+        <GeoFrames seed={121} color="duo" class="absolute -left-10 bottom-16 hidden h-[230px] w-auto opacity-20 lg:block" />
+        <GeoFrames seed={126} depth={4} color="champagne" class="absolute -right-6 top-24 hidden h-[170px] w-auto opacity-15 lg:block" />
+      </div>
+
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <SectionHeading eyebrow={copy.procedures.eyebrow} title={copy.procedures.title} accent={copy.procedures.accent} align="center" tone="dark" />
+
+        <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {procedures.map((p, i) => (
+            <div class="group flex flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md transition-colors duration-500 hover:border-champagne/40 hover:bg-white/[0.08]" data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ink-800 shadow-[0_18px_40px_-18px_rgba(201,162,126,0.7)] transition-transform duration-500 group-hover:-translate-y-1">
+                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  {p.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
+                </svg>
+              </span>
+              <span class="font-display text-sm italic text-bronze-soft">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-1 font-sans text-xl font-semibold tracking-tight text-white">{p.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-white/65">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <p class="mx-auto mt-14 max-w-3xl text-center text-[15px] leading-relaxed text-white/65" data-reveal>
+          {copy.procedures.links[0]}<a href={pathFor('implantes', lang)} class={darkLink}>{copy.procedures.links[1]}</a>{copy.procedures.links[2]}<a href={pathFor('periodoncia', lang)} class={darkLink}>{copy.procedures.links[3]}</a>{copy.procedures.links[4]}<a href={pathFor('ortodoncia', lang)} class={darkLink}>{copy.procedures.links[5]}</a>{copy.procedures.links[6]}
+        </p>
+      </div>
+    </section>
+
+    <!-- Wisdom teeth -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.wisdom.eyebrow} title={copy.wisdom.title} accent={copy.wisdom.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.1s">
+              <p>{copy.wisdom.p1}</p>
+              <p set:html={copy.wisdom.p2} />
+            </div>
+            <div class="mt-10 flex items-center gap-5 border-t border-ink-900/[0.08] pt-8" data-reveal style="--d:.15s">
+              <p class="font-display tabular shrink-0 text-5xl text-ink-900 md:text-6xl">18<span class="text-bronze">–</span>25</p>
+              <p class="max-w-[15rem] text-[15px] leading-snug text-slate-600">{copy.wisdom.age}</p>
             </div>
           </div>
 
+          <figure class="lg:col-span-6" data-reveal="right">
+            <div class="relative isolate overflow-hidden rounded-[2rem] bg-ink p-5 text-white shadow-[var(--shadow-premium)] sm:p-8">
+              <figcaption class="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">
+                <span class="font-display text-base normal-case italic tracking-normal text-bronze-soft">Rx</span>
+                {copy.wisdom.xray}
+              </figcaption>
+              <svg viewBox="0 0 480 300" class="cir-xray block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cir-bone" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#E2C9AD" stop-opacity=".16" />
+                    <stop offset="1" stop-color="#E2C9AD" stop-opacity=".05" />
+                  </linearGradient>
+                  <linearGradient id="cir-fade-x" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                    <stop offset=".18" stop-color="#fff" />
+                  </linearGradient>
+                  <mask id="cir-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="300">
+                    <rect width="480" height="300" fill="url(#cir-fade-x)" />
+                  </mask>
+                  <linearGradient id="cir-enamel" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity=".95" />
+                    <stop offset="1" stop-color="#F3E9DE" stop-opacity=".55" />
+                  </linearGradient>
+                </defs>
+                <g mask="url(#cir-fade)">
+                  <!-- mandible -->
+                  <path d="M10 142C80 138 160 136 230 140S340 148 380 136C404 128 420 98 430 58L442 10H476V214C476 254 452 280 410 284L10 290Z" fill="url(#cir-bone)" stroke="#E2C9AD" stroke-opacity=".35" stroke-width="1.4" />
+                  <path d="M10 126C80 120 150 116 230 120S350 130 384 122" stroke="#E2C9AD" stroke-opacity=".25" stroke-dasharray="3 5" />
+                  {[[90, 210, 7], [150, 226, 5], [210, 210, 6], [260, 270, 5], [380, 200, 6], [430, 160, 5], [120, 272, 4]].map(([x, y, r]) => (
+                    <ellipse cx={x} cy={y} rx={r} ry={r * 0.7} stroke="#E2C9AD" stroke-opacity=".14" />
+                  ))}
+                  <!-- inferior alveolar nerve canal -->
+                  <path d="M452 110C430 190 380 246 300 252C220 258 120 254 10 250" stroke="#C9A27E" stroke-opacity=".5" stroke-width="9" />
+                  <path d="M452 110C430 190 380 246 300 252C220 258 120 254 10 250" stroke="#1D2125" stroke-width="5" />
+                  <path class="cir-nerve" d="M452 110C430 190 380 246 300 252C220 258 120 254 10 250" stroke="#E2C9AD" stroke-width="1.2" stroke-dasharray="4 5" />
+                </g>
+                <!-- teeth -->
+                {xrayTeeth.map((tooth) => (
+                  <g transform={tooth.tf}>
+                    <path d={MOLAR} fill="url(#cir-enamel)" />
+                    <path d={PULP} fill="#1D2125" fill-opacity=".55" />
+                    <path d={MOLAR} stroke={tooth.wisdom ? '#D4B08F' : '#ffffff'} stroke-opacity={tooth.wisdom ? 1 : 0.6} stroke-width="1.6" vector-effect="non-scaling-stroke" />
+                  </g>
+                ))}
+                <!-- pressure on the neighbouring molar -->
+                <circle class="cir-press" cx="242" cy="170" r="13" fill="#88664E" fill-opacity=".22" />
+                <path d="M234 154l-5-6M228 170h-7M234 186l-5 6" stroke="#88664E" stroke-width="2" />
+                <!-- call-outs -->
+                {xrayCallouts.map(([mx, my, tx, ty], i) => (
+                  <g>
+                    <path class="draw-me" pathLength="1" d={`M${mx} ${my + (my < ty ? 12 : -12)}L${tx} ${ty}`} stroke="#E2C9AD" stroke-opacity=".55" style={`--dd:${0.3 + i * 0.2}s`} />
+                    <circle cx={tx} cy={ty} r="3" fill={i === 0 ? '#88664E' : '#E2C9AD'} />
+                    <circle cx={mx} cy={my} r="12" fill="#1D2125" stroke={i === 0 ? '#88664E' : '#E2C9AD'} stroke-width="1.5" />
+                    <text x={mx} y={my + 4.6} text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="15" fill={i === 0 ? '#D4B08F' : '#E2C9AD'}>{i + 1}</text>
+                  </g>
+                ))}
+              </svg>
+              <ol class="mt-5 grid gap-x-6 gap-y-2 text-sm text-white/80 sm:grid-cols-3">
+                {copy.wisdom.xrayParts.map((part, i) => (
+                  <li class="flex items-center gap-2.5">
+                    <span class:list={['font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] italic ring-1', i === 0 ? 'text-bronze-soft ring-bronze/50' : 'text-champagne-soft ring-champagne/40']}>{i + 1}</span>
+                    {part}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </figure>
+        </div>
+
+        <div class="mt-16 rounded-[2rem] border border-ink-900/[0.07] bg-sand p-7 md:mt-20 md:p-10" data-reveal>
+          <h3 class="text-2xl md:text-3xl">{copy.wisdom.reasonsTitle}</h3>
+          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {reasons.map((r) => (
+              <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5 lg:flex-col lg:items-start lg:p-6">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-ink-800">
+                  <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    {r.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
+                  </svg>
+                </span>
+                <span class="font-semibold leading-snug text-ink-900">{r.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regenerative surgery: gum and bone grafts -->
+    <section class="section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={112} color="bronze" class="pointer-events-none absolute -right-10 top-12 hidden h-[240px] w-auto opacity-[0.1] lg:block" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.grafts.eyebrow} title={copy.grafts.title} accent={copy.grafts.accent} description={copy.grafts.desc} split />
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-12">
+          <div class="flex flex-col justify-center rounded-[2rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 sm:p-8 lg:col-span-7" data-reveal>
+            <GumGraft stages={copy.grafts.stages} donor={copy.grafts.donor} />
+          </div>
+          <div class="flex flex-col gap-6 lg:col-span-5">
+            <article class="surface-card shrink-0 overflow-hidden" data-reveal style="--d:.08s">
+              <Picture
+                src="/img/tratamientos/injerto-encia.jpg"
+                alt={copy.grafts.gum.photoAlt}
+                width={1400}
+                height={928}
+                webp={[{ src: '/img/tratamientos/injerto-encia-640.webp', w: 640 }, { src: '/img/tratamientos/injerto-encia.webp', w: 1400 }]}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                class="aspect-[16/7] w-full object-cover object-[50%_40%]"
+              />
+              <div class="p-7 md:p-8">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">01</p>
+              <h3 class="mt-2 text-3xl text-ink-900">{copy.grafts.gum.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{copy.grafts.gum.desc}</p>
+              </div>
+            </article>
+            <article class="relative isolate flex-1 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)] md:p-8" data-reveal style="--d:.14s">
+              <GeoFrames seed={93} color="duo" class="pointer-events-none absolute -bottom-6 -right-8 -z-10 h-[130px] w-auto opacity-20" />
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">02</p>
+              <h3 class="mt-2 text-3xl text-white">{copy.grafts.bone.title}</h3>
+              <p class="mt-3 text-[15px] leading-relaxed text-white/70">{copy.grafts.bone.desc}</p>
+              <a href={pathFor('implantes', lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
+                <span class="link-u">{copy.grafts.bone.link}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Real case -->
+        <div class="mt-16 grid items-center gap-10 rounded-[2.25rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 sm:p-8 md:mt-20 lg:grid-cols-12 lg:gap-14 lg:p-10">
+          <div class="lg:col-span-7">
+            <BeforeAfter
+              before={caseImg('/img/casos/injerto-encia-antes.jpg', copy.grafts.case.before, [{ src: '/img/casos/injerto-encia-antes-720.webp', w: 720 }, { src: '/img/casos/injerto-encia-antes.webp', w: 1400 }])}
+              after={caseImg('/img/casos/injerto-encia-despues.jpg', copy.grafts.case.after, [{ src: '/img/casos/injerto-encia-despues-720.webp', w: 720 }, { src: '/img/casos/injerto-encia-despues.webp', w: 1400 }])}
+              sizes="(min-width: 1024px) 640px, 100vw"
+            />
+          </div>
+          <div class="lg:col-span-5" data-reveal style="--d:.1s">
+            <p class="eyebrow">{copy.grafts.case.eyebrow}</p>
+            <h3 class="mt-5 text-3xl leading-tight text-ink-900 md:text-4xl">{copy.grafts.case.title}</h3>
+            <p class="mt-5 text-[16px] leading-relaxed text-slate-600">{copy.grafts.case.text}</p>
+            <p class="mt-5 flex gap-3 rounded-2xl border border-accent/15 bg-champagne-pale/40 p-4 text-[15px] font-medium leading-snug text-ink-900">
+              <svg class="mt-0.5 shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+              {copy.grafts.case.result}
+            </p>
+            <div class="mt-6 flex items-center gap-3 border-t border-ink-900/[0.07] pt-5">
+              <p class="mr-auto text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{copy.grafts.case.smile}</p>
+              {['/img/casos/injerto-encia-sonrisa-antes', '/img/casos/injerto-encia-sonrisa-despues'].map((base, k) => (
+                <figure class="relative overflow-hidden rounded-xl ring-1 ring-ink-900/10">
+                  <Picture src={`${base}.jpg`} alt="" width={1400} height={928} webp={[{ src: `${base}-720.webp`, w: 720 }]} sizes="128px" class="h-16 w-24 object-cover sm:h-20 sm:w-32" />
+                  <figcaption class="absolute bottom-1 left-1 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-900">{k === 0 ? t('cases.before') : t('cases.after')}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p class="mt-5 text-xs text-slate-500">{t('cases.drag')} · <a href={pathFor('cases', lang)} class="link-u font-semibold text-accent">{t('cases.cta')} →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Before, during and after -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.day.eyebrow} title={copy.day.title} accent={copy.day.accent} description={copy.day.desc} />
+
+        <div class="mt-14 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <ol class="relative space-y-4 lg:col-span-5">
+            <span class="absolute bottom-10 left-[31px] top-10 w-px bg-gradient-to-b from-bronze/40 via-bronze/25 to-transparent" aria-hidden="true"></span>
+            {copy.day.phases.map((phase, i) => (
+              <li class="relative flex gap-5 rounded-[1.5rem] bg-white p-5 pr-6 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5" data-reveal style={`--d:${i * 0.08}s`}>
+                <span class="relative z-10 flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-ink-800">
+                  <svg width="26" height="26" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={phaseIcons[i]} />
+                </span>
+                <div>
+                  <h3 class="font-sans text-lg font-semibold tracking-tight text-ink-900">{phase.title}</h3>
+                  <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{phase.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
           <figure class="lg:col-span-7" data-reveal="right">
-            <div class="rounded-[2rem] bg-white p-5 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 sm:p-8">
+            <div class="rounded-[2rem] bg-sand p-5 ring-1 ring-ink-900/5 sm:p-8">
               <figcaption class="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
-                {copy.tray}
+                {copy.day.tray}
               </figcaption>
               <svg viewBox="0 0 560 360" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <defs>
                   <linearGradient id="cir-steel" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0" stop-color="#ffffff" />
-                    <stop offset="1" stop-color="#D6E4EA" />
+                    <stop offset="1" stop-color="#C9CDD0" />
                   </linearGradient>
                   <pattern id="cir-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#7A5B43" fill-opacity=".14" /></pattern>
                 </defs>
                 <!-- tray -->
-                <rect x="10" y="10" width="540" height="340" rx="30" fill="#EEF4F6" stroke="#1D2125" stroke-opacity=".1" stroke-width="1.5" />
+                <rect x="10" y="10" width="540" height="340" rx="30" fill="#ffffff" stroke="#1D2125" stroke-opacity=".1" stroke-width="1.5" />
                 <rect x="30" y="30" width="500" height="300" rx="20" fill="url(#cir-dots)" stroke="#1D2125" stroke-opacity=".06" />
                 <!-- sterilisation indicator -->
                 <g transform="translate(430 46)">
                   <rect width="82" height="28" rx="8" fill="#F3E9DE" stroke="#7A5B43" stroke-opacity=".4" />
                   <path d="M12 7v14M19 7v14M26 7v14M33 7v14" stroke="#7A5B43" stroke-opacity=".35" stroke-width="3" />
-                  <path d="M50 14.5l5 5 10-10" stroke="#7A5B43" stroke-width="2.4" />
+                  <path class="draw-me" pathLength="1" d="M50 14.5l5 5 10-10" stroke="#7A5B43" stroke-width="2.4" style="--dd:.8s" />
                 </g>
 
                 <!-- 1 scalpel -->
@@ -346,20 +769,20 @@ const pageSchema = JSON.stringify({
                 <!-- 4 suture -->
                 <path d="M110 300a26 26 0 0 1 52 0" stroke="#1D2125" stroke-width="2.8" />
                 <path d="M110 300l-3 6" stroke="#1D2125" stroke-width="2.4" />
-                <path d="M162 300c10 18 30 24 50 14s36-26 60-18 34 28 58 26 40-16 60-10" stroke="#88664E" stroke-width="2.2" />
+                <path class="draw-me" pathLength="1" d="M162 300c10 18 30 24 50 14s36-26 60-18 34 28 58 26 40-16 60-10" stroke="#88664E" stroke-width="2.2" style="--dd:.5s" />
 
                 <!-- markers -->
                 {trayRows.map((y, i) => (
                   <g>
                     <circle cx="52" cy={y} r="12" fill="#ffffff" stroke="#7A5B43" stroke-width="1.5" />
-                    <text x="52" y={y + 4.6} text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="14" fill="#7A5B43">{i + 1}</text>
+                    <text x="52" y={y + 4.8} text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="15" fill="#7A5B43">{i + 1}</text>
                   </g>
                 ))}
               </svg>
               <ol class="mt-6 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-700 md:grid-cols-4">
-                {copy.tools.map((tool, i) => (
+                {copy.day.tools.map((tool, i) => (
                   <li class="flex items-center gap-2.5">
-                    <span class="font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sand text-[13px] italic text-accent ring-1 ring-accent/25">{i + 1}</span>
+                    <span class="font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[13px] italic text-accent ring-1 ring-accent/25">{i + 1}</span>
                     {tool}
                   </li>
                 ))}
@@ -367,152 +790,27 @@ const pageSchema = JSON.stringify({
             </div>
           </figure>
         </div>
-      </div>
-    </section>
 
-    <!-- Specialised procedures -->
-    <section class="relative isolate overflow-hidden bg-ink text-white">
-      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
-      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Particles count={12} seed={83} />
-        <svg class="absolute inset-0 h-full w-full opacity-[0.07]"><defs><pattern id="cir-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#cir-grid)" /></svg>
-        <GeoFrames seed={121} color="duo" class="absolute -left-10 bottom-16 hidden h-[230px] w-auto opacity-20 lg:block" />
-        <GeoFrames seed={126} depth={4} color="champagne" class="absolute -right-6 top-24 hidden h-[170px] w-auto opacity-15 lg:block" />
-      </div>
-
-      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
-        <SectionHeading eyebrow={t('cirugia.procedures.badge')} title={t('cirugia.procedures.title')} align="center" tone="dark" />
-
-        <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {procedures.map((p, i) => (
-            <div class="group flex flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md transition-colors duration-500 hover:border-champagne/40 hover:bg-white/[0.08]" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-accent shadow-[0_18px_40px_-18px_rgba(201,162,126,0.7)] transition-transform duration-500 group-hover:-translate-y-1">
-                <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  {p.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
-                </svg>
-              </span>
-              <span class="font-display text-sm italic text-bronze-soft">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="mt-1 font-sans text-xl font-semibold tracking-tight text-white">{p.title}</h3>
-              <p class="mt-3 text-[15px] leading-relaxed text-white/65">{p.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <p class="mx-auto mt-14 max-w-3xl text-center text-[15px] leading-relaxed text-white/65" data-reveal>
-          {copy.links[0]}<a href={pathFor('implantes', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{inline(t('nav.treatments.implantes'))}</a>{copy.links[1]}<a href={pathFor('periodoncia', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{inline(t('nav.treatments.periodoncia'))}</a>{copy.links[2]}<a href={pathFor('ortodoncia', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{inline(t('nav.treatments.ortodoncia'))}</a>{copy.links[3]}
-        </p>
-      </div>
-    </section>
-
-    <!-- Wisdom teeth -->
-    <section class="section-y relative overflow-hidden bg-white">
-      <div class="container-k">
-        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-          <div class="lg:col-span-6">
-            <SectionHeading eyebrow={t('cirugia.wisdom.badge')} title={wisdomTitle} accent={wisdomAccent} />
-            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.1s">
-              <p>{t('cirugia.wisdom.p1')}</p>
-              <p set:html={t('cirugia.wisdom.p2')} />
-            </div>
-            <div class="mt-10 flex items-center gap-5 border-t border-ink-900/[0.08] pt-8" data-reveal style="--d:.15s">
-              <p class="font-display tabular shrink-0 text-5xl text-ink-900 md:text-6xl">18<span class="text-bronze">–</span>25</p>
-              <p class="max-w-[15rem] text-[15px] leading-snug text-slate-600">{copy.age}</p>
-            </div>
-          </div>
-
-          <figure class="lg:col-span-6" data-reveal="right">
-            <div class="relative isolate overflow-hidden rounded-[2rem] bg-ink p-5 text-white shadow-[var(--shadow-premium)] sm:p-8">
-              <figcaption class="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft">
-                <span class="font-display text-base normal-case italic tracking-normal text-bronze-soft">Rx</span>
-                {copy.xray}
-              </figcaption>
-              <svg viewBox="0 0 480 300" class="block h-auto w-full" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <defs>
-                  <linearGradient id="cir-bone" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#E2C9AD" stop-opacity=".16" />
-                    <stop offset="1" stop-color="#E2C9AD" stop-opacity=".05" />
-                  </linearGradient>
-                  <linearGradient id="cir-fade-x" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#fff" stop-opacity="0" />
-                    <stop offset=".18" stop-color="#fff" />
-                  </linearGradient>
-                  <mask id="cir-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="300">
-                    <rect width="480" height="300" fill="url(#cir-fade-x)" />
-                  </mask>
-                  <linearGradient id="cir-enamel" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#ffffff" stop-opacity=".95" />
-                    <stop offset="1" stop-color="#F3E9DE" stop-opacity=".55" />
-                  </linearGradient>
-                </defs>
-                <g mask="url(#cir-fade)">
-                <!-- mandible -->
-                <path d="M10 142C80 138 160 136 230 140S340 148 380 136C404 128 420 98 430 58L442 10H476V214C476 254 452 280 410 284L10 290Z" fill="url(#cir-bone)" stroke="#E2C9AD" stroke-opacity=".35" stroke-width="1.4" />
-                <path d="M10 126C80 120 150 116 230 120S350 130 384 122" stroke="#E2C9AD" stroke-opacity=".25" stroke-dasharray="3 5" />
-                {[[90, 210, 7], [150, 226, 5], [210, 210, 6], [260, 270, 5], [380, 200, 6], [430, 160, 5], [120, 272, 4]].map(([x, y, r]) => (
-                  <ellipse cx={x} cy={y} rx={r} ry={r * 0.7} stroke="#E2C9AD" stroke-opacity=".14" />
-                ))}
-                <!-- inferior alveolar nerve canal -->
-                <path d="M452 110C430 190 380 246 300 252C220 258 120 254 10 250" stroke="#C9A27E" stroke-opacity=".5" stroke-width="9" />
-                <path d="M452 110C430 190 380 246 300 252C220 258 120 254 10 250" stroke="#1D2125" stroke-width="5" />
-                <path d="M452 110C430 190 380 246 300 252C220 258 120 254 10 250" stroke="#E2C9AD" stroke-width="1.2" stroke-dasharray="4 5" />
-                </g>
-                <!-- teeth -->
-                {xrayTeeth.map((tooth) => (
-                  <g transform={tooth.tf}>
-                    <path d={MOLAR} fill="url(#cir-enamel)" />
-                    <path d={PULP} fill="#1D2125" fill-opacity=".55" />
-                    <path d={MOLAR} stroke={tooth.wisdom ? '#D4B08F' : '#ffffff'} stroke-opacity={tooth.wisdom ? 1 : 0.6} stroke-width="1.6" vector-effect="non-scaling-stroke" />
-                  </g>
-                ))}
-                <!-- pressure on the neighbouring molar -->
-                <circle cx="242" cy="170" r="13" fill="#88664E" fill-opacity=".22" />
-                <path d="M234 154l-5-6M228 170h-7M234 186l-5 6" stroke="#88664E" stroke-width="2" />
-                <!-- call-outs -->
-                {xrayCallouts.map(([mx, my, tx, ty], i) => (
-                  <g>
-                    <path d={`M${mx} ${my + (my < ty ? 12 : -12)}L${tx} ${ty}`} stroke="#E2C9AD" stroke-opacity=".55" />
-                    <circle cx={tx} cy={ty} r="3" fill={i === 0 ? '#88664E' : '#E2C9AD'} />
-                    <circle cx={mx} cy={my} r="12" fill="#1D2125" stroke={i === 0 ? '#88664E' : '#E2C9AD'} stroke-width="1.5" />
-                    <text x={mx} y={my + 4.6} text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="14" fill={i === 0 ? '#D4B08F' : '#E2C9AD'}>{i + 1}</text>
-                  </g>
-                ))}
-              </svg>
-              <ol class="mt-5 grid gap-x-6 gap-y-2 text-sm text-white/80 sm:grid-cols-3">
-                {copy.xrayParts.map((part, i) => (
-                  <li class="flex items-center gap-2.5">
-                    <span class:list={['font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[13px] italic ring-1', i === 0 ? 'text-bronze-soft ring-bronze/50' : 'text-champagne-soft ring-champagne/40']}>{i + 1}</span>
-                    {part}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </figure>
-        </div>
-
-        <div class="mt-16 rounded-[2rem] border border-ink-900/[0.07] bg-sand p-7 md:mt-20 md:p-10" data-reveal>
-          <h3 class="text-2xl md:text-3xl">{noColon(t('cirugia.wisdom.reasons.title'))}</h3>
-          <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {reasons.map((r) => (
-              <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5 lg:flex-col lg:items-start lg:p-6">
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-champagne-pale text-accent">
-                  <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    {r.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
-                  </svg>
-                </span>
-                <span class="font-semibold leading-snug text-ink-900">{r.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <figure class="relative mt-14 overflow-hidden rounded-[2rem] shadow-[var(--shadow-card)]" data-reveal>
+          <Picture
+            src="/img/clinica/instalaciones-08.jpg"
+            alt={copy.day.photoAlt}
+            width={2400}
+            height={822}
+            webp={[{ src: '/img/clinica/instalaciones-08-960.webp', w: 960 }, { src: '/img/clinica/instalaciones-08.webp', w: 2400 }]}
+            sizes="(min-width: 1280px) 1216px, 100vw"
+            class="h-[220px] w-full object-cover sm:h-auto"
+          />
+          <figcaption class="absolute bottom-4 left-4 rounded-2xl bg-white/90 px-4 py-3 text-sm font-medium text-ink-900 backdrop-blur-md">{copy.day.photoCaption}</figcaption>
+        </figure>
       </div>
     </section>
 
     <div class="bg-white pb-10 md:pb-14">
-      <CtaBand />
+      <CtaBand title={copy.cta.title} description={copy.cta.desc} />
     </div>
 
-    <FaqSection eyebrow={t('cirugia.faq.badge')} title={t('cirugia.faq.title')} faqs={faqs} />
+    <FaqSection eyebrow={copy.faq.eyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
 
     <RelatedTreatments current="cirugia" />
 
@@ -521,3 +819,20 @@ const pageSchema = JSON.stringify({
 
   <FooterInfo />
 </Layout>
+
+<style is:global>
+  .cir-xray .cir-nerve { animation: cir-nerve 2s linear infinite; }
+  .cir-xray .cir-press {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: cir-press 2.4s ease-in-out infinite;
+  }
+  @keyframes cir-nerve { to { stroke-dashoffset: -18; } }
+  @keyframes cir-press {
+    0%, 100% { transform: scale(0.85); opacity: 0.6; }
+    50% { transform: scale(1.25); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cir-xray .cir-nerve, .cir-xray .cir-press { animation: none; }
+  }
+</style>
