@@ -4,7 +4,7 @@ import { pathFor, TREATMENTS } from '../i18n/routes';
 import SectionHeading from './ui/SectionHeading.astro';
 import TreatmentIcon from './svg/TreatmentIcon.astro';
 import TreatmentIllustration from './svg/TreatmentIllustration.astro';
-import CoralBranch from './svg/CoralBranch.astro';
+import GeoFrames from './svg/GeoFrames.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -14,7 +14,7 @@ const [featured, ...rest] = TREATMENTS;
 
 <section id="tratamientos" class="section-y relative overflow-hidden bg-sand">
   <span id="treatments" class="absolute -top-24" aria-hidden="true"></span>
-  <CoralBranch seed={44} color="teal" class="pointer-events-none absolute -left-16 top-16 h-[320px] w-auto opacity-[0.08]" />
+  <GeoFrames seed={44} color="teal" class="pointer-events-none absolute -left-16 top-16 h-[320px] w-auto opacity-[0.08]" />
 
   <div class="container-k relative">
     <SectionHeading
@@ -72,7 +72,7 @@ const [featured, ...rest] = TREATMENTS;
       <!-- CTA tile -->
       <li class="md:col-span-2" data-reveal style="--d:.2s">
         <div class="relative isolate flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-bronze-deep to-[#94705a] p-8 text-white sm:flex-row sm:items-center lg:p-10">
-          <CoralBranch seed={52} color="white" class="pointer-events-none absolute -bottom-6 right-6 -z-10 h-[200px] w-auto opacity-25" />
+          <GeoFrames seed={52} color="white" class="pointer-events-none absolute -bottom-6 right-6 -z-10 h-[200px] w-auto opacity-25" />
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">{t('nav.mega.promo.title')}</p>
             <p class="font-display mt-3 text-3xl leading-tight lg:text-[2.1rem]">{t('cta.title')}</p>

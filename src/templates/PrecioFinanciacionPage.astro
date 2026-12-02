@@ -7,9 +7,9 @@ import PageHero from '../components/ui/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import ProcessSteps from '../components/ui/ProcessSteps.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
-import Waves from '../components/svg/Waves.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, type TreatmentKey } from '../i18n/routes';
@@ -377,14 +377,14 @@ const pageSchema = JSON.stringify({
 
     <!-- Payment options + how it works -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={44} color="teal" class="pointer-events-none absolute -right-12 top-12 h-[300px] w-auto opacity-[0.08]" />
+      <GeoFrames seed={44} color="teal" class="pointer-events-none absolute -right-12 top-12 h-[300px] w-auto opacity-[0.08]" />
       <div class="container-k relative">
         <SectionHeading eyebrow={copy.optionsEyebrow} title={copy.optionsTitle} accent={copy.optionsAccent} description={copy.optionsDesc} split />
 
         <div class="mt-16 grid gap-5 md:grid-cols-3">
           {copy.options.map((o, i) => (
             <article class:list={['group relative overflow-hidden rounded-[2rem] p-8 md:p-9', i === 0 ? 'bg-ink text-white shadow-[var(--shadow-premium)]' : 'surface-card']} data-reveal style={`--d:${i * 0.08}s`}>
-              {i === 0 && <CoralBranch seed={8} depth={4} color="duo" class="pointer-events-none absolute right-5 top-5 h-24 w-auto opacity-40" />}
+              {i === 0 && <GeoFrames seed={8} depth={4} color="duo" class="pointer-events-none absolute right-5 top-5 h-24 w-auto opacity-40" />}
               <span class:list={['relative mb-8 flex h-16 w-16 items-center justify-center rounded-2xl', i === 0 ? 'bg-white/10 text-champagne ring-1 ring-white/15' : 'bg-champagne-pale text-accent']}>
                 <svg width="34" height="34" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {optionIcons[i] === 'calendar' && (
@@ -429,10 +429,10 @@ const pageSchema = JSON.stringify({
 
     <!-- Multidisciplinary quote + financial advisor -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
-      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={12} seed={21} />
+        <Particles count={12} seed={21} />
         <svg class="absolute inset-0 h-full w-full opacity-[0.06]"><defs><pattern id="fin-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#fin-grid)" /></svg>
       </div>
 

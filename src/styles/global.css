@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Koral design system — "Coral & Mediterráneo"
-   Ocean blues for depth, turquoise and bronze taken from the logo, sand for
-   warm light surfaces. `primary` / `accent` keep their old names so every
-   template inherits the new palette.
+   Oteo Dental design system — "Bronce & Piedra"
+   Graphite from the logo's slate "D" for depth, the brand bronze of the "O"
+   for accents, champagne for light-on-dark details and warm stone surfaces.
+   Token names (`ink`, `bronze`, `champagne`, `accent`, `sand`) are used by
+   every template.
    ========================================================================== */
 
 @theme {
@@ -17,7 +18,11 @@
   --color-primary: #1d2125;
   --color-primary-light: #343a40;
 
-  /* Teal: readable on white (4.9:1). Use `champagne` on dark backgrounds. */
+  /* Logo slate grey, for secondary marks and the monogram "D". */
+  --color-slate-logo: #575e63;
+  --color-steel: #b9bdc1;
+
+  /* Accent: deep bronze, readable on white (6.1:1). Use `champagne` on dark backgrounds. */
   --color-accent: #7a5b43;
   --color-accent-dark: #5e4433;
   --color-accent-light: #f4ece3;
@@ -25,8 +30,8 @@
   --color-champagne-soft: #e2c9ad;
   --color-champagne-pale: #f3e9de;
 
-  /* Coral: decorative / large text on light, any text on dark.
-     `bronze-deep` carries white button text. */
+  /* Bronze (brand #88664e): decorative / large text on light, any text on dark.
+     `bronze-deep` carries white button text (7.6:1). */
   --color-bronze: #88664e;
   --color-bronze-soft: #d4b08f;
   --color-bronze-pale: #f3e8dd;
@@ -37,15 +42,13 @@
   --color-sand-300: #e3d8cb;
   --color-cream: #faf8f5;
 
-  /* Legacy names kept for older markup */
   --color-gold: #88664e;
   --color-gold-light: #f3e8dd;
   --color-ink: #1d2125;
   --color-glass: rgba(255, 255, 255, 0.85);
 
-  --font-inter: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
 
   --shadow-soft: 0 1px 2px rgba(29, 33, 37, 0.04), 0 8px 24px -8px rgba(29, 33, 37, 0.08);
   --shadow-card: 0 1px 2px rgba(29, 33, 37, 0.04), 0 12px 32px -12px rgba(29, 33, 37, 0.1);
@@ -83,10 +86,10 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-serif);
-    font-optical-sizing: auto;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    letter-spacing: -0.012em;
+    line-height: 1.04;
     color: var(--color-ink-900);
     text-wrap: balance;
     margin-top: 0;
@@ -133,10 +136,11 @@
 
   .font-display {
     font-family: var(--font-serif);
-    font-optical-sizing: auto;
+    font-weight: 400;
+    font-synthesis-weight: none;
   }
 
-  /* Small uppercase label above titles, with a turquoise-to-bronze tick */
+  /* Small uppercase label above titles, with a bronze-to-slate tick (the two logo colours) */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -150,19 +154,22 @@
   }
   .eyebrow::before {
     content: "";
-    width: 1.75rem;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--color-champagne), var(--color-bronze));
+    width: 1.9rem;
+    height: 6px;
+    background:
+      linear-gradient(var(--color-bronze), var(--color-bronze)) 0 0 / 55% 100% no-repeat,
+      linear-gradient(var(--color-slate-logo), var(--color-slate-logo)) 100% 0 / 40% 100% no-repeat;
   }
   .eyebrow-light { color: var(--color-champagne-soft); }
   .eyebrow-center::after {
     content: "";
-    width: 1.75rem;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--color-bronze), var(--color-champagne));
+    width: 1.9rem;
+    height: 6px;
+    background:
+      linear-gradient(var(--color-slate-logo), var(--color-slate-logo)) 0 0 / 40% 100% no-repeat,
+      linear-gradient(var(--color-bronze), var(--color-bronze)) 100% 0 / 55% 100% no-repeat;
   }
+  .eyebrow-light::before { filter: brightness(1.45); }
 
   /* Italic serif accent inside headings */
   .accent-italic {
@@ -423,17 +430,18 @@ path.draw-me {
   stroke-dashoffset: 0;
 }
 
-/* Coral branch tips appear after the branches have drawn */
-.coral-branch.draw .coral-tip {
+/* GeoFrames: corner squares appear after the frames have drawn; drafting
+   guides keep their own dotted pattern and simply fade in. */
+.geo-frames.draw .geo-tip,
+.geo-frames.draw .geo-guides {
   opacity: 0;
-  transition: opacity 0.8s ease 1.6s;
+  transition: opacity 0.9s ease 1.4s;
 }
-.visible .coral-branch.draw .coral-tip,
-.coral-branch.draw.visible .coral-tip {
-  opacity: 1;
-}
-/* the tip dots are a single path of zero-length segments: never dash them */
-.draw path.coral-tip { stroke-dasharray: none; stroke-dashoffset: 0; }
+.visible .geo-frames.draw .geo-tip,
+.geo-frames.draw.visible .geo-tip { opacity: 1; }
+.visible .geo-frames.draw .geo-guides,
+.geo-frames.draw.visible .geo-guides { opacity: 0.55; }
+.draw .geo-guides path { stroke-dasharray: 2 5; stroke-dashoffset: 0; transition: none; }
 
 /* Treatment line icons: highlighted detail */
 .treatment-icon .accent { stroke: var(--icon-accent, #88664e); }

@@ -6,8 +6,8 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
 import { useTranslations } from '../i18n/utils';
 import { pathFor, TREATMENTS, type Lang } from '../i18n/routes';
@@ -33,9 +33,9 @@ const copy = ({
   <main id="main">
     <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-ink text-white noise-overlay">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={16} seed={404} />
-        <CoralBranch seed={404} color="duo" class="absolute -bottom-4 right-[-40px] h-[380px] w-auto opacity-30" />
-        <CoralBranch seed={44} color="white" class="absolute -left-10 -top-10 h-[300px] w-auto rotate-180 opacity-[0.06]" />
+        <Particles count={16} seed={404} />
+        <GeoFrames seed={404} color="duo" class="absolute -bottom-4 right-[-40px] h-[380px] w-auto opacity-30" />
+        <GeoFrames seed={44} color="white" class="absolute -left-10 -top-10 h-[300px] w-auto rotate-180 opacity-[0.06]" />
       </div>
 
       <div class="container-k relative py-40">

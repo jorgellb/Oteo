@@ -6,9 +6,9 @@ import Contact from '../components/Contact.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
-import Waves from '../components/svg/Waves.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
 import { TEAM, type TeamMember } from '../data/team';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
@@ -264,7 +264,7 @@ const pageSchema = JSON.stringify({
             {i === 0 && <span class="absolute inset-[-7%] animate-spin-slow rounded-full border border-dashed border-champagne/40"></span>}
           </div>
         ))}
-        <CoralBranch seed={27} depth={4} color="duo" sway class="absolute -left-2 top-[4%] h-[26%] w-auto opacity-80" />
+        <GeoFrames seed={27} depth={4} color="duo" sway class="absolute -left-2 top-[4%] h-[26%] w-auto opacity-80" />
         <div class="absolute bottom-[6%] right-0 flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.08] px-4 py-3 backdrop-blur-xl">
           <span class="font-display text-3xl leading-none text-white">{TEAM.length}</span>
           <span class="text-[11px] font-semibold uppercase leading-tight tracking-[0.16em] text-champagne-soft">{copy.people}<br />{t('hero.in.vera')}</span>
@@ -280,7 +280,7 @@ const pageSchema = JSON.stringify({
         <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
           <div class="relative mx-auto w-full max-w-[440px] lg:col-span-5" data-reveal="left">
             <div class="draw absolute -left-12 -top-8 h-[240px] w-auto" aria-hidden="true">
-              <CoralBranch seed={21} color="duo" draw class="h-full w-auto opacity-70" />
+              <GeoFrames seed={21} color="duo" draw class="h-full w-auto opacity-70" />
             </div>
             <div class="absolute inset-x-6 bottom-0 top-16 rounded-t-[999px] bg-[linear-gradient(180deg,#D5F6F8_0%,#FBF8F4_70%)]" aria-hidden="true"></div>
             <div class="absolute -inset-3 top-12 rounded-t-[999px] rounded-b-[2.6rem] border border-dashed border-accent/25" aria-hidden="true"></div>
@@ -334,7 +334,7 @@ const pageSchema = JSON.stringify({
 
     <!-- Dentists -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={130} color="teal" class="pointer-events-none absolute -left-10 top-10 h-[280px] w-auto opacity-[0.08]" />
+      <GeoFrames seed={130} color="teal" class="pointer-events-none absolute -left-10 top-10 h-[280px] w-auto opacity-[0.08]" />
       <div class="container-k relative">
         <SectionHeading eyebrow={copy.doctors} title={t('team.page.intro.title')} description={t('team.page.intro.desc')} split />
 
@@ -352,7 +352,7 @@ const pageSchema = JSON.stringify({
                   decoding="async"
                 />
                 <span class="font-display absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-lg italic text-bronze-deep backdrop-blur-md" aria-hidden="true">{String(i + 2).padStart(2, '0')}</span>
-                <CoralBranch seed={90 + i} depth={4} color="white" class="pointer-events-none absolute -bottom-2 right-4 h-24 w-auto translate-y-4 opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-80" />
+                <GeoFrames seed={90 + i} depth={4} color="white" class="pointer-events-none absolute -bottom-2 right-4 h-24 w-auto translate-y-4 opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-80" />
               </div>
               <div class="flex flex-1 flex-col p-7 md:p-8">
                 <h3 class="text-[1.7rem] text-ink-900">{d.name}</h3>
@@ -387,11 +387,11 @@ const pageSchema = JSON.stringify({
 
     <!-- Values & joint planning -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
-      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={12} seed={41} />
-        <CoralBranch seed={135} color="duo" class="absolute -right-8 bottom-24 hidden h-[220px] w-auto opacity-20 lg:block" />
+        <Particles count={12} seed={41} />
+        <GeoFrames seed={135} color="duo" class="absolute -right-8 bottom-24 hidden h-[220px] w-auto opacity-20 lg:block" />
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">

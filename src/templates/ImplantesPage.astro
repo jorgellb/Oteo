@@ -9,9 +9,9 @@ import ProcessSteps from '../components/ui/ProcessSteps.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
-import Waves from '../components/svg/Waves.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
@@ -139,7 +139,7 @@ const pageSchema = JSON.stringify({
 
     <!-- Step by step -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={130} color="teal" class="pointer-events-none absolute -right-10 top-10 h-[280px] w-auto opacity-[0.1]" />
+      <GeoFrames seed={130} color="teal" class="pointer-events-none absolute -right-10 top-10 h-[280px] w-auto opacity-[0.1]" />
       <div class="container-k relative">
         <SectionHeading eyebrow={t('implantes.steps.badge')} title={t('implantes.steps.title')} align="center" />
         <ProcessSteps steps={steps} class="mt-16" />
@@ -157,12 +157,12 @@ const pageSchema = JSON.stringify({
 
     <!-- Bone regeneration -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
-      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={12} seed={33} />
+        <Particles count={12} seed={33} />
         <svg class="absolute inset-0 h-full w-full opacity-[0.07]"><defs><pattern id="impl-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#impl-grid)" /></svg>
-        <CoralBranch seed={135} color="duo" class="absolute -right-10 bottom-20 h-[260px] w-auto opacity-20" />
+        <GeoFrames seed={135} color="duo" class="absolute -right-10 bottom-20 h-[260px] w-auto opacity-20" />
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">

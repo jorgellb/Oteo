@@ -1,0 +1,60 @@
+---
+/**
+ * Oteo Dental logo: the interlocking "O" (bronze) and "D" (slate) monogram,
+ * redrawn as vectors from the original artwork, plus the wordmark set in
+ * Manrope. Colours come from CSS custom properties so the header can switch
+ * between its light (over photos) and dark (scrolled) versions:
+ *   --logo-o, --logo-d (monogram) and `color` (wordmark).
+ * With `animated`, the two frames slide into place on load.
+ */
+interface Props {
+  class?: string;
+  /** Hide the wordmark and show only the monogram. */
+  markOnly?: boolean;
+  /** Stack the wordmark under the monogram, as in the original logo. */
+  stacked?: boolean;
+  animated?: boolean;
+}
+
+const { class: className = '', markOnly = false, stacked = false, animated = false } = Astro.props;
+---
+
+<span class:list={['oteo-logo inline-flex items-center', stacked ? 'flex-col gap-2' : 'gap-3', { 'is-animated': animated }, className]}>
+  <svg viewBox="0 0 96 40" class="oteo-mark h-[1.55em] w-auto shrink-0" aria-hidden="true" focusable="false">
+    <g class="mark-o" fill="var(--logo-o, #88664E)">
+      <rect width="12" height="40" />
+      <rect width="55" height="8" />
+      <rect x="43" width="12" height="32" />
+      <rect y="32" width="32" height="8" />
+    </g>
+    <g class="mark-d" fill="var(--logo-d, #575E63)">
+      <rect x="32" y="8" width="11" height="32" />
+      <rect x="32" y="32" width="64" height="8" />
+      <rect x="84" width="12" height="40" />
+      <rect x="55" y="8" width="29" height="7.5" />
+    </g>
+  </svg>
+  {!markOnly && (
+    <span class:list={['oteo-word flex items-baseline whitespace-nowrap leading-none', stacked ? 'gap-3' : 'gap-2']}>
+      <span class="font-sans text-[1.02em] font-extrabold tracking-[0.08em]">OTEO</span>
+      <span class="font-sans text-[0.6em] font-bold tracking-[0.3em] opacity-80">DENTAL</span>
+    </span>
+  )}
+</span>
+
+<style is:global>
+  .oteo-logo.is-animated .mark-o { animation: mark-in-o 1.1s var(--ease-out-expo) both 0.1s; }
+  .oteo-logo.is-animated .mark-d { animation: mark-in-d 1.1s var(--ease-out-expo) both 0.25s; }
+  @keyframes mark-in-o {
+    from { transform: translateX(-10px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes mark-in-d {
+    from { transform: translateX(10px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .oteo-logo.is-animated .mark-o,
+    .oteo-logo.is-animated .mark-d { animation: none; }
+  }
+</style>

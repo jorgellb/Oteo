@@ -3,7 +3,7 @@ import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor } from '../i18n/routes';
 import { TEAM } from '../data/team';
 import SectionHeading from './ui/SectionHeading.astro';
-import CoralBranch from './svg/CoralBranch.astro';
+import GeoFrames from './svg/GeoFrames.astro';
 import Picture from './ui/Picture.astro';
 
 const lang = getLangFromUrl(Astro.url);
@@ -38,7 +38,7 @@ const t = useTranslations(lang);
               class="aspect-[4/5] w-full object-cover saturate-[0.85] transition-all duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-[1.04] group-hover:saturate-100"
             />
             <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink-900/70 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" aria-hidden="true"></div>
-            <CoralBranch seed={90 + i} depth={4} color="white" class="pointer-events-none absolute -bottom-2 right-3 h-24 w-auto translate-y-4 opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-70" />
+            <GeoFrames seed={90 + i} depth={4} color="white" class="pointer-events-none absolute -bottom-2 right-3 h-24 w-auto translate-y-4 opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-70" />
           </div>
           <h3 class="mt-5 font-sans text-xl font-semibold tracking-tight">{m.name}</h3>
           <p class="mt-1 text-[13px] font-medium uppercase tracking-[0.14em] text-accent">{t(m.role)}</p>

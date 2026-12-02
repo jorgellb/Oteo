@@ -11,9 +11,9 @@ import PageHero from '../components/ui/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import CoastMap from '../components/svg/CoastMap.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
-import Waves from '../components/svg/Waves.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
 import { useTranslations } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TOWN_KEYS, type Lang } from '../i18n/routes';
 import { TOWNS, fill } from '../data/towns';
@@ -241,7 +241,7 @@ const icons = [
 
     <!-- Towns -->
     <section class="section-y relative overflow-hidden bg-white">
-      <CoralBranch seed={812} color="teal" class="pointer-events-none absolute -right-14 top-10 h-[300px] w-auto opacity-[0.08]" />
+      <GeoFrames seed={812} color="teal" class="pointer-events-none absolute -right-14 top-10 h-[300px] w-auto opacity-[0.08]" />
       <div class="container-k relative">
         <SectionHeading eyebrow={copy.townsEyebrow} title={copy.townsTitle} description={copy.townsDesc} split />
         <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -305,11 +305,11 @@ const icons = [
 
     <!-- Why -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
-      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={12} seed={812} />
-        <CoralBranch seed={813} color="duo" class="absolute -right-10 bottom-20 h-[240px] w-auto opacity-25" />
+        <Particles count={12} seed={812} />
+        <GeoFrames seed={813} color="duo" class="absolute -right-10 bottom-20 h-[240px] w-auto opacity-25" />
       </div>
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
         <SectionHeading eyebrow={copy.whyEyebrow} title={copy.whyTitle} tone="dark" align="center" />

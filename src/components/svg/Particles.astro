@@ -1,0 +1,68 @@
+---
+/**
+ * Small floating squares and diamonds for dark graphite sections, a nod to the
+ * square geometry of the logo. Pure CSS, deterministic layout.
+ */
+interface Props {
+  count?: number;
+  seed?: number;
+  class?: string;
+}
+
+const { count = 14, seed = 3, class: className = '' } = Astro.props;
+
+let state = seed * 7919;
+const rand = () => {
+  state = (state * 16807) % 2147483647;
+  return state / 2147483647;
+};
+
+const particles = Array.from({ length: count }, () => {
+  const size = 4 + Math.round(rand() * 9);
+  return {
+    left: Math.round(rand() * 100),
+    size,
+    duration: 16 + Math.round(rand() * 16),
+    delay: -Math.round(rand() * 24),
+    rise: -(220 + Math.round(rand() * 420)),
+    spin: Math.round(90 + rand() * 180) * (rand() > 0.5 ? 1 : -1),
+    opacity: (0.25 + rand() * 0.45).toFixed(2),
+    filled: rand() > 0.62,
+    diamond: rand() > 0.5,
+  };
+});
+---
+
+<div class:list={['particles absolute inset-0 overflow-hidden pointer-events-none', className]} aria-hidden="true">
+  {particles.map((p) => (
+    <span
+      class:list={['particle', { 'particle-filled': p.filled }]}
+      style={`left:${p.left}%;width:${p.size}px;height:${p.size}px;animation-duration:${p.duration}s;animation-delay:${p.delay}s;--rise:${p.rise}px;--o:${p.opacity};--r0:${p.diamond ? 45 : 0}deg;--spin:${p.spin}deg`}
+    />
+  ))}
+</div>
+
+<style is:global>
+  .particle {
+    position: absolute;
+    bottom: -24px;
+    border: 1px solid rgba(226, 201, 173, 0.6);
+    animation-name: drift-up;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    opacity: 0;
+  }
+  .particle-filled {
+    border-color: transparent;
+    background: linear-gradient(135deg, rgba(201, 162, 126, 0.75), rgba(136, 102, 78, 0.25));
+  }
+  @keyframes drift-up {
+    0% { transform: translateY(0) rotate(var(--r0)) scale(0.6); opacity: 0; }
+    15% { opacity: var(--o, 0.6); }
+    85% { opacity: var(--o, 0.6); }
+    100% { transform: translateY(var(--rise, -260px)) rotate(calc(var(--r0) + var(--spin, 180deg))) scale(1); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .particle { display: none; }
+  }
+</style>

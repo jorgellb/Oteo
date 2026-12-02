@@ -9,7 +9,7 @@ const localizedNotFound = () => ({
   name: 'localized-404',
   hooks: {
     'astro:build:done': async ({ dir }) => {
-      for (const lang of ['en', 'de', 'nl', 'fr']) {
+      for (const lang of ['en']) {
         await rename(new URL(`${lang}/404/index.html`, dir), new URL(`${lang}/404.html`, dir));
         await rm(new URL(`${lang}/404/`, dir), { recursive: true });
       }
@@ -20,12 +20,12 @@ const localizedNotFound = () => ({
 // Fully static site. The only dynamic part, the form email endpoint, is a
 // Cloudflare Pages Function in /functions/api/send-email.js.
 export default defineConfig({
-  site: 'https://clinicadentalkoral.es',
+  site: 'https://www.oteodental.com',
   integrations: [
     sitemap({
       // Legal pages are noindex (see src/i18n/routes.ts), so keep them out of the sitemap.
       filter: (page) =>
-        !/\/(aviso-legal|politica-privacidad|cookies|legal-notice|privacy-policy|cookie-policy|impressum|datenschutz|juridische-mededeling|privacybeleid|mentions-legales|politique-de-confidentialite)\/$/.test(
+        !/\/(aviso-legal|politica-de-privacidad|politica-de-cookies|legal-notice|privacy-policy|cookie-policy)\/$/.test(
           new URL(page).pathname,
         ),
       i18n: {
@@ -33,9 +33,6 @@ export default defineConfig({
         locales: {
           es: 'es-ES',
           en: 'en-GB',
-          de: 'de-DE',
-          nl: 'nl-NL',
-          fr: 'fr-FR',
         },
       },
     }),
@@ -44,7 +41,7 @@ export default defineConfig({
 
   i18n: {
     defaultLocale: 'es',
-    locales: ['es', 'en', 'de', 'nl', 'fr'],
+    locales: ['es', 'en'],
     routing: {
       prefixDefaultLocale: false,
     },

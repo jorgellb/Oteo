@@ -15,7 +15,7 @@ import {
 } from '../i18n/routes';
 import '../styles/fonts.css';
 import '../styles/global.css';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import CallFloat from '../components/CallFloat.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import Toast from '../components/Toast.astro';
 
@@ -37,8 +37,8 @@ const {
   title,
   description = t('meta.default.description'),
   schema,
-  ogImage = '/og/clinica-dental-koral-vera.jpg',
-  ogImageAlt = 'Clínica Dental Koral · Vera, Almería',
+  ogImage = '/og/oteo-dental-alcorcon.jpg',
+  ogImageAlt = 'Oteo Dental · Clínica dental en Alcorcón (Madrid)',
 } = Astro.props;
 
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -49,6 +49,9 @@ const alternates = noindex ? undefined : alternatesFor(pathname);
 
 const fullOgImage = absoluteUrl(ogImage);
 
+const hours = (days: string[], opens: string, closes: string) =>
+  days.map((dayOfWeek) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes }));
+
 // Site-wide entities: the clinic and the website. Pages reference them by @id.
 const siteSchema = {
   '@context': 'https://schema.org',
@@ -56,77 +59,66 @@ const siteSchema = {
     {
       '@type': 'Dentist',
       '@id': `${SITE_URL}/#dentist`,
-      name: 'Clínica Dental Koral',
-      alternateName: ['Koral Dental Clinic', 'Zahnklinik Koral', 'Tandkliniek Koral', 'Clinique Dentaire Koral'],
+      name: 'Oteo Dental',
+      alternateName: ['Clínica Dental Oteo', 'Clínica Oteo Dental'],
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/Logo/logokoral.png`,
-      image: [`${SITE_URL}/Presentacion/Ana-clinica-koral-vera-almeria.jpg`, fullOgImage],
+      logo: `${SITE_URL}/icon-512.png`,
+      image: [absoluteUrl('/img/clinica/fachada-clinica-dental-alcorcon.jpg'), absoluteUrl('/img/clinica/consulta-oteo-dental.jpg'), fullOgImage],
       description: t('meta.default.description'),
-      telephone: '+34950395319',
-      email: 'koraldentalclinic@gmail.com',
-      priceRange: '€€',
+      telephone: '+34916110914',
+      email: 'info@oteodental.com',
       currenciesAccepted: 'EUR',
-      paymentAccepted: 'Cash, Credit Card, Financing',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Av. de Baria, 4, local',
-        addressLocality: 'Vera',
-        addressRegion: 'Almería',
-        postalCode: '04620',
+        streetAddress: 'Calle Betanzos 6, Local A',
+        addressLocality: 'Alcorcón',
+        addressRegion: 'Madrid',
+        postalCode: '28925',
         addressCountry: 'ES',
       },
-      geo: { '@type': 'GeoCoordinates', latitude: 37.2372, longitude: -1.8506 },
-      hasMap: 'https://www.google.com/maps/place/Cl%C3%ADnica+Dental+Koral/@37.2371629,-1.8531261,17z',
-      contactPoint: [
-        { '@type': 'ContactPoint', telephone: '+34950395319', contactType: 'customer service', availableLanguage: ['es', 'en', 'de', 'nl', 'fr'] },
-        { '@type': 'ContactPoint', telephone: '+34634683639', contactType: 'reservations', availableLanguage: ['es', 'en', 'de', 'nl', 'fr'] },
-      ],
+      geo: { '@type': 'GeoCoordinates', latitude: 40.35575, longitude: -3.81095 },
+      hasMap: 'https://www.google.com/maps/search/?api=1&query=Oteo+Dental+Calle+Betanzos+6+Alcorc%C3%B3n',
+      contactPoint: [{ '@type': 'ContactPoint', telephone: '+34916110914', contactType: 'customer service', availableLanguage: ['es', 'en'] }],
       openingHoursSpecification: [
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '10:00', closes: '20:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Tuesday', opens: '08:00', closes: '16:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '10:00', closes: '18:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Thursday', opens: '08:00', closes: '16:00' },
-        { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '08:00', closes: '16:00' },
+        ...hours(['Monday', 'Tuesday', 'Wednesday', 'Thursday'], '10:00', '20:30'),
+        ...hours(['Friday'], '10:00', '18:30'),
       ],
       areaServed: [
-        'Vera', 'Garrucha', 'Mojácar', 'Cuevas del Almanzora', 'Los Gallardos', 'Turre', 'Antas', 'Palomares',
-      ].map((name) => ({ '@type': 'City', name })).concat([{ '@type': 'AdministrativeArea', name: 'Levante Almeriense' } as any]),
-      medicalSpecialty: ['Dentistry', 'Surgical', 'Pediatric'],
+        { '@type': 'Place', name: 'San José de Valderas' },
+        ...['Alcorcón', 'Móstoles', 'Leganés', 'Fuenlabrada', 'Villaviciosa de Odón', 'Boadilla del Monte'].map((name) => ({ '@type': 'City', name })),
+        { '@type': 'Place', name: 'Aluche (Madrid)' },
+      ],
+      medicalSpecialty: ['Dentistry', 'Orthodontic', 'Periodontic', 'Pediatric', 'Surgical'],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Tratamientos dentales',
         itemListElement: [
-          { key: 'implantes', name: 'Implantes dentales Straumann' },
-          { key: 'ortodoncia', name: 'Ortodoncia con alineadores transparentes y brackets' },
-          { key: 'estetica', name: 'Estética dental y carillas' },
-          { key: 'endodoncia', name: 'Endodoncia con microscopio' },
+          { key: 'implantes', name: 'Implantes dentales' },
+          { key: 'ortodoncia', name: 'Ortodoncia con brackets e Invisalign' },
+          { key: 'estetica', name: 'Estética dental: carillas, blanqueamiento Zoom y Digital Smile Design' },
+          { key: 'endodoncia', name: 'Endodoncia' },
           { key: 'odontopediatria', name: 'Odontopediatría' },
           { key: 'periodoncia', name: 'Periodoncia' },
           { key: 'cirugia', name: 'Cirugía oral' },
-          { key: 'rehabilitacion', name: 'Rehabilitación oral' },
-          { key: 'armonia', name: 'Armonía orofacial' },
+          { key: 'rehabilitacion', name: 'Rehabilitación oral y prótesis' },
         ].map((s) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: s.name, url: absoluteUrl(pathFor(s.key as RouteKey, 'es')) },
         })),
       },
-      founder: {
-        '@type': 'Person',
-        name: 'Dra. Ana Padilla',
-        jobTitle: 'Directora médica · Cirugía, implantología y estética dental',
-      },
-      sameAs: [
-        'https://www.facebook.com/koralclinicadental',
-        'https://www.instagram.com/koraldental',
-        'https://www.tiktok.com/@koraldental',
+      founder: { '@type': 'Person', name: 'Dr. Jesús Oteo Calatayud' },
+      employee: [
+        { '@type': 'Person', name: 'Álvaro Oteo Zaccagnini', jobTitle: 'Odontólogo · Estética, cirugía, periodoncia e implantes' },
+        { '@type': 'Person', name: 'Marta Oteo Zaccagnini', jobTitle: 'Odontóloga · Ortodoncia e Invisalign' },
+        { '@type': 'Person', name: 'Beatriz Oteo Zaccagnini', jobTitle: 'Odontóloga · Implanto-prótesis y endodoncia' },
       ],
-      knowsLanguage: ['es', 'en', 'de', 'nl', 'fr'],
+      knowsLanguage: ['es', 'en'],
     },
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: 'Clínica Dental Koral',
+      name: 'Oteo Dental',
       publisher: { '@id': `${SITE_URL}/#dentist` },
       inLanguage: LANGS.map((l) => HTML_LANG[l]),
     },
@@ -160,13 +152,13 @@ const siteSchema = {
     <meta name="format-detection" content="telephone=yes" />
     <meta name="generator" content={Astro.generator} />
 
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-normal-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-normal-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-italic-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/manrope-normal-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-normal-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-serif-italic-latin.woff2" crossorigin />
 
     <!-- Open Graph / social -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Clínica Dental Koral" />
+    <meta property="og:site_name" content="Oteo Dental" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -182,10 +174,10 @@ const siteSchema = {
     <meta name="twitter:image" content={fullOgImage} />
 
     <!-- Local SEO -->
-    <meta name="geo.region" content="ES-AL" />
-    <meta name="geo.placename" content="Vera, Almería" />
-    <meta name="geo.position" content="37.2372;-1.8506" />
-    <meta name="ICBM" content="37.2372, -1.8506" />
+    <meta name="geo.region" content="ES-MD" />
+    <meta name="geo.placename" content="Alcorcón, Madrid" />
+    <meta name="geo.position" content="40.35575;-3.81095" />
+    <meta name="ICBM" content="40.35575, -3.81095" />
 
     <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
     {schema && <script type="application/ld+json" set:html={schema} />}
@@ -198,7 +190,7 @@ const siteSchema = {
       {t('a11y.skip')}
     </a>
     <slot />
-    <WhatsAppFloat />
+    <CallFloat />
     <CookieBanner />
     <Toast />
 

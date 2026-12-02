@@ -2,8 +2,8 @@
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { pathFor, routeKeyFromPath, ROUTES, LANGS, TREATMENTS, TOWN_KEYS } from '../i18n/routes';
 import { TOWNS } from '../data/towns';
-import CoralBranch from './svg/CoralBranch.astro';
-import Waves from './svg/Waves.astro';
+import GeoFrames from './svg/GeoFrames.astro';
+import SmileCurve from './svg/SmileCurve.astro';
 import Picture from './ui/Picture.astro';
 
 interface Props {
@@ -42,11 +42,11 @@ const socials = [
 ---
 
 <footer class="relative isolate overflow-hidden bg-ink text-white" aria-labelledby="footer-heading">
-  <Waves fill={above} flip class="absolute inset-x-0 top-[-1px] z-10" />
+  <SmileCurve fill={above} flip class="absolute inset-x-0 top-[-1px] z-10" />
 
   <h2 id="footer-heading" class="sr-only">Clínica Dental Koral</h2>
-  <CoralBranch seed={57} color="white" class="pointer-events-none absolute -right-16 top-24 -z-10 h-[420px] w-auto opacity-[0.05]" />
-  <CoralBranch seed={63} color="duo" depth={4} class="pointer-events-none absolute -left-10 bottom-24 -z-10 h-[260px] w-auto opacity-20" />
+  <GeoFrames seed={57} color="white" class="pointer-events-none absolute -right-16 top-24 -z-10 h-[420px] w-auto opacity-[0.05]" />
+  <GeoFrames seed={63} color="duo" depth={4} class="pointer-events-none absolute -left-10 bottom-24 -z-10 h-[260px] w-auto opacity-20" />
 
   <div class="container-k pb-10 pt-32 md:pt-40">
     <!-- CTA row -->

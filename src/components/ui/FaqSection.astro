@@ -5,7 +5,7 @@
  */
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import SectionHeading from './SectionHeading.astro';
-import CoralBranch from '../svg/CoralBranch.astro';
+import GeoFrames from '../svg/GeoFrames.astro';
 
 interface Props {
   eyebrow?: string;
@@ -35,7 +35,7 @@ const faqSchema = JSON.stringify({
 ---
 
 <section id={id} class:list={['section-y relative overflow-clip bg-sand', className]}>
-  <CoralBranch seed={41} color="bronze" class="pointer-events-none absolute -right-10 bottom-0 hidden h-[360px] w-auto opacity-[0.12] md:block" />
+  <GeoFrames seed={41} color="bronze" class="pointer-events-none absolute -right-10 bottom-0 hidden h-[360px] w-auto opacity-[0.12] md:block" />
 
   <div class="container-k relative">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">

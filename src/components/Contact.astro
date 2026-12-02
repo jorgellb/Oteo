@@ -2,8 +2,8 @@
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor } from '../i18n/routes';
 import { consentHtml } from '../i18n/consent';
-import CoralBranch from './svg/CoralBranch.astro';
-import Bubbles from './svg/Bubbles.astro';
+import GeoFrames from './svg/GeoFrames.astro';
+import Particles from './svg/Particles.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -24,8 +24,8 @@ const chevron = 'select-chevron';
   <div class="container-k">
     <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-ink shadow-[var(--shadow-premium)] lg:rounded-[3rem]" data-reveal="scale">
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <CoralBranch seed={12} color="duo" class="absolute -bottom-6 -left-16 h-[200px] w-auto opacity-20" />
-        <Bubbles count={10} seed={14} />
+        <GeoFrames seed={12} color="duo" class="absolute -bottom-6 -left-16 h-[200px] w-auto opacity-20" />
+        <Particles count={10} seed={14} />
         <div class="absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.18)_0%,transparent_65%)]"></div>
       </div>
 

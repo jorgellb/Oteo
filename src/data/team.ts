@@ -1,23 +1,53 @@
 import type { TranslationKey } from '../i18n/utils';
 
 export type TeamMember = {
+  /** Stable id, used to find a member from a page (e.g. the orthodontist). */
+  id: 'alvaro' | 'marta' | 'beatriz' | 'monica';
   name: string;
   role: TranslationKey;
   image: string;
   /** Dentists are listed as `Person` entities in structured data. */
   doctor?: boolean;
+  /** Degrees and masters, as published by the clinic. Translation keys. */
+  credentials?: TranslationKey[];
+  /** Personal motto, as published by the clinic. Translation key. */
+  quote?: TranslationKey;
 };
 
 export const TEAM: TeamMember[] = [
-  { name: 'Dra. Ana Padilla', role: 'role.director', image: '/equipo/Ana-padilla.jpg', doctor: true },
-  { name: 'Dra. Ana Soler', role: 'role.ortho', image: '/equipo/ana-soler.jpg', doctor: true },
-  { name: 'Dra. Ángeles Parra', role: 'role.endo', image: '/equipo/angeles-parrar.jpg', doctor: true },
-  { name: 'Dra. Lorraynne Barbosa', role: 'role.general', image: '/equipo/Lorraynne-Barbosa.jpg', doctor: true },
-  { name: 'Blaneirys Peña', role: 'role.hygienist', image: '/equipo/blaneirys.jpg' },
-  { name: 'Minerva Aznar', role: 'role.hygienist', image: '/equipo/minerva.jpg' },
-  { name: 'Ellé-Louise Warner', role: 'role.advisor', image: '/equipo/elle-louise-warner.jpg' },
-  { name: 'Melina Bernkopf', role: 'role.reception', image: '/equipo/Melina-bernkopf.jpg' },
-  { name: 'Ángela Pérez', role: 'role.assistant', image: '/equipo/angela-perez-.jpg' },
-  { name: 'Anda Dorela', role: 'role.assistant', image: '/equipo/Anda-dorela.jpg' },
-  { name: 'María Luisa Aguacil', role: 'role.assistant', image: '/equipo/maria-luisa.jpg' },
+  {
+    id: 'alvaro',
+    name: 'Dr. Álvaro Oteo Zaccagnini',
+    role: 'role.alvaro',
+    image: '/img/equipo/alvaro-oteo-zaccagnini.jpg',
+    doctor: true,
+    credentials: ['cred.alvaro.1', 'cred.alvaro.2', 'cred.alvaro.3', 'cred.alvaro.4'],
+    quote: 'quote.alvaro',
+  },
+  {
+    id: 'marta',
+    name: 'Dra. Marta Oteo Zaccagnini',
+    role: 'role.marta',
+    image: '/img/equipo/marta-oteo-zaccagnini.jpg',
+    doctor: true,
+    credentials: ['cred.marta.1', 'cred.marta.2', 'cred.marta.3'],
+    quote: 'quote.marta',
+  },
+  {
+    id: 'beatriz',
+    name: 'Dra. Beatriz Oteo Zaccagnini',
+    role: 'role.beatriz',
+    image: '/img/equipo/beatriz-oteo-zaccagnini.jpg',
+    doctor: true,
+    credentials: ['cred.beatriz.1', 'cred.beatriz.2', 'cred.beatriz.3'],
+    quote: 'quote.beatriz',
+  },
+  {
+    id: 'monica',
+    name: 'Mónica López Jurado',
+    role: 'role.monica',
+    image: '/img/equipo/monica-lopez-jurado.jpg',
+  },
 ];
+
+export const member = (id: TeamMember['id']) => TEAM.find((m) => m.id === id)!;

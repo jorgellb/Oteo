@@ -8,9 +8,9 @@ import SectionHeading from '../components/ui/SectionHeading.astro';
 import FaqSection from '../components/ui/FaqSection.astro';
 import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
 import CtaBand from '../components/ui/CtaBand.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
-import Waves from '../components/svg/Waves.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
@@ -258,7 +258,7 @@ const pageSchema = JSON.stringify({
 
     <!-- Surgical environment -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={112} color="teal" class="pointer-events-none absolute -right-10 bottom-0 h-[240px] w-auto opacity-[0.1]" />
+      <GeoFrames seed={112} color="teal" class="pointer-events-none absolute -right-10 bottom-0 h-[240px] w-auto opacity-[0.1]" />
       <div class="container-k relative">
         <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
           <div class="lg:col-span-5">
@@ -372,13 +372,13 @@ const pageSchema = JSON.stringify({
 
     <!-- Specialised procedures -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
-      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={12} seed={83} />
+        <Particles count={12} seed={83} />
         <svg class="absolute inset-0 h-full w-full opacity-[0.07]"><defs><pattern id="cir-grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#E2C9AD" stroke-width=".6" /></pattern></defs><rect width="100%" height="100%" fill="url(#cir-grid)" /></svg>
-        <CoralBranch seed={121} color="duo" class="absolute -left-10 bottom-16 hidden h-[230px] w-auto opacity-20 lg:block" />
-        <CoralBranch seed={126} depth={4} color="champagne" class="absolute -right-6 top-24 hidden h-[170px] w-auto opacity-15 lg:block" />
+        <GeoFrames seed={121} color="duo" class="absolute -left-10 bottom-16 hidden h-[230px] w-auto opacity-20 lg:block" />
+        <GeoFrames seed={126} depth={4} color="champagne" class="absolute -right-6 top-24 hidden h-[170px] w-auto opacity-15 lg:block" />
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">

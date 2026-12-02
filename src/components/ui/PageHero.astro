@@ -8,9 +8,9 @@
  *        visual  → replaces the illustration on the right
  */
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import CoralBranch from '../svg/CoralBranch.astro';
-import Bubbles from '../svg/Bubbles.astro';
-import Waves from '../svg/Waves.astro';
+import GeoFrames from '../svg/GeoFrames.astro';
+import Particles from '../svg/Particles.astro';
+import SmileCurve from '../svg/SmileCurve.astro';
 import TreatmentIllustration from '../svg/TreatmentIllustration.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 
@@ -70,9 +70,9 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
     <svg class="absolute right-[-120px] top-1/2 hidden h-[900px] w-[900px] -translate-y-1/2 opacity-[0.10] lg:block" viewBox="0 0 900 900" fill="none">
       {[120, 200, 280, 360, 440].map((r) => <circle cx="450" cy="450" r={r} stroke="#E2C9AD" stroke-dasharray={r % 160 === 0 ? '2 10' : undefined} />)}
     </svg>
-    <CoralBranch seed={11} color="white" class="absolute -left-10 bottom-10 h-[300px] w-auto opacity-[0.07] md:h-[420px]" />
-    <CoralBranch seed={23} depth={4} color="duo" sway class="absolute bottom-24 right-[3%] hidden h-[150px] w-auto opacity-30 xl:block" />
-    <Bubbles count={12} seed={5} />
+    <GeoFrames seed={11} color="white" class="absolute -left-10 bottom-10 h-[300px] w-auto opacity-[0.07] md:h-[420px]" />
+    <GeoFrames seed={23} depth={4} color="duo" sway class="absolute bottom-24 right-[3%] hidden h-[150px] w-auto opacity-30 xl:block" />
+    <Particles count={12} seed={5} />
   </div>
 
   <div class="container-k relative z-10 w-full">
@@ -148,5 +148,5 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
     </div>
   </div>
 
-  <Waves fill={waveFill} class="absolute inset-x-0 bottom-[-1px] z-10" />
+  <SmileCurve fill={waveFill} class="absolute inset-x-0 bottom-[-1px] z-10" />
 </section>

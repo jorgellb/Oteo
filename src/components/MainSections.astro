@@ -1,9 +1,9 @@
 ---
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor } from '../i18n/routes';
-import CoralBranch from './svg/CoralBranch.astro';
-import Bubbles from './svg/Bubbles.astro';
-import Waves from './svg/Waves.astro';
+import GeoFrames from './svg/GeoFrames.astro';
+import Particles from './svg/Particles.astro';
+import SmileCurve from './svg/SmileCurve.astro';
 import TreatmentIcon from './svg/TreatmentIcon.astro';
 import Picture from './ui/Picture.astro';
 
@@ -56,10 +56,10 @@ const doctorAlt: Record<string, string> = {
     <div class="absolute -left-40 top-1/4 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.18)_0%,transparent_65%)]"></div>
     <div class="absolute bottom-0 right-1/4 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(136,102,78,0.16)_0%,transparent_65%)]"></div>
     <div class="draw">
-      <CoralBranch seed={7} color="duo" draw class="absolute bottom-10 right-[-30px] hidden h-[340px] w-auto opacity-40 xl:block" />
+      <GeoFrames seed={7} color="duo" draw class="absolute bottom-10 right-[-30px] hidden h-[340px] w-auto opacity-40 xl:block" />
     </div>
-    <CoralBranch seed={3} color="white" depth={6} class="absolute -left-16 -top-10 h-[360px] w-auto rotate-180 opacity-[0.05]" />
-    <Bubbles count={18} seed={9} />
+    <GeoFrames seed={3} color="white" depth={6} class="absolute -left-16 -top-10 h-[360px] w-auto rotate-180 opacity-[0.05]" />
+    <Particles count={18} seed={9} />
   </div>
 
   <div class="container-k relative pb-40 pt-40 md:pb-44 lg:pt-44">
@@ -141,7 +141,7 @@ const doctorAlt: Record<string, string> = {
   </div>
 
 
-  <Waves fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
+  <SmileCurve fill="#ffffff" class="absolute inset-x-0 bottom-[-1px] z-10" />
 </section>
 
 <!-- ============ TRUST STRIP ============ -->
@@ -169,7 +169,7 @@ const doctorAlt: Record<string, string> = {
       <!-- Portrait -->
       <div class="relative mx-auto w-full max-w-[460px] lg:col-span-5" data-reveal="left">
         <div class="draw absolute -left-14 -top-10 h-[260px] w-auto" aria-hidden="true">
-          <CoralBranch seed={21} color="duo" draw class="h-full w-auto opacity-80" />
+          <GeoFrames seed={21} color="duo" draw class="h-full w-auto opacity-80" />
         </div>
         <svg class="absolute -right-8 bottom-24 h-28 w-28 text-bronze/30" viewBox="0 0 100 100" aria-hidden="true">
           {[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2, 3, 4, 5].map((c) => <circle cx={8 + c * 17} cy={8 + r * 17} r="2" fill="currentColor" />))}

@@ -6,9 +6,9 @@ import FooterInfo from '../components/FooterInfo.astro';
 import Contact from '../components/Contact.astro';
 import PageHero from '../components/ui/PageHero.astro';
 import SectionHeading from '../components/ui/SectionHeading.astro';
-import CoralBranch from '../components/svg/CoralBranch.astro';
-import Bubbles from '../components/svg/Bubbles.astro';
-import Waves from '../components/svg/Waves.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { consentHtml } from '../i18n/consent';
@@ -215,7 +215,7 @@ const pageSchema = JSON.stringify({
 
     <!-- Contact form + opening hours -->
     <section class="section-y relative overflow-hidden bg-sand">
-      <CoralBranch seed={41} color="bronze" class="pointer-events-none absolute -right-10 bottom-0 h-[300px] w-auto opacity-[0.1]" />
+      <GeoFrames seed={41} color="bronze" class="pointer-events-none absolute -right-10 bottom-0 h-[300px] w-auto opacity-[0.1]" />
       <div class="container-k relative">
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div class="lg:col-span-7">
@@ -335,10 +335,10 @@ const pageSchema = JSON.stringify({
 
     <!-- Map -->
     <section class="relative isolate overflow-hidden bg-ink text-white">
-      <Waves fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
-      <Waves fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
       <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <Bubbles count={10} seed={52} />
+        <Particles count={10} seed={52} />
       </div>
 
       <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
