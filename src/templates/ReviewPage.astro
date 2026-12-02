@@ -1,0 +1,74 @@
+---
+/**
+ * /opinion/ (ES) and /en/review/ (EN): target of the QR code in reception and
+ * of the "write a review" links. Thanks the patient and forwards to the Google
+ * review form after a short pause (with a visible button as a fallback).
+ * Not indexed.
+ */
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/ui/Logo.astro';
+import { getLangFromUrl } from '../i18n/utils';
+import { pathFor } from '../i18n/routes';
+import { WRITE_REVIEW_URL } from '../data/reviews';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = {
+  es: {
+    title: 'Déjanos tu opinión | Oteo Dental',
+    h1: 'Gracias por confiar en nosotros',
+    lead: '¿Nos dedicas un minuto? Tu opinión en Google ayuda a otras familias de Alcorcón a encontrar un dentista de confianza.',
+    go: 'Escribir mi reseña en Google',
+    auto: 'Te llevamos a Google en unos segundos…',
+    back: 'Volver a la web',
+  },
+  en: {
+    title: 'Leave us a review | Oteo Dental',
+    h1: 'Thank you for trusting us',
+    lead: 'Could you spare a minute? Your Google review helps other families in Alcorcón find a dentist they can trust.',
+    go: 'Write my Google review',
+    auto: 'Taking you to Google in a few seconds…',
+    back: 'Back to the website',
+  },
+}[lang];
+---
+
+<Layout title={copy.title} lang={lang} noindex>
+  <main id="main" class="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ink px-5 py-16 text-white">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_20%,rgba(201,162,126,0.2),transparent_70%)]" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-lg text-center">
+      <a href={pathFor('home', lang)} class="review-logo inline-block text-2xl text-white"><Logo animated /></a>
+      <div class="mx-auto mt-10 flex justify-center gap-1.5 text-[#E0A526]" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <svg class="review-star" style={`--i:${i}`} width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z" /></svg>
+        ))}
+      </div>
+      <h1 class="mt-8 text-5xl leading-tight text-white">{copy.h1}</h1>
+      <p class="mx-auto mt-5 max-w-md text-lg leading-relaxed text-white/75">{copy.lead}</p>
+      <a href={WRITE_REVIEW_URL} class="btn btn-bronze mt-10 !px-8 !py-4 text-base" data-review id="review-go">{copy.go}</a>
+      <p class="mt-5 text-sm text-white/50" id="review-auto">{copy.auto}</p>
+      <a href={pathFor('home', lang)} class="link-u mt-10 inline-block text-sm text-white/60">{copy.back}</a>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  .review-logo { --logo-o: #c9a27e; --logo-d: rgba(255, 255, 255, 0.88); }
+  .review-star { animation: review-star 0.7s var(--ease-spring) both calc(var(--i) * 0.12s + 0.3s); }
+  @keyframes review-star {
+    from { transform: scale(0.3) rotate(-30deg); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .review-star { animation: none; }
+  }
+</style>
+
+<script>
+  // Arriving from the QR code (?utm_source=qr): forward to Google automatically.
+  // Clicking the button counts as a review click (see Layout's tracker).
+  const go = document.getElementById('review-go') as HTMLAnchorElement | null;
+  const auto = document.getElementById('review-auto');
+  const fromQr = new URLSearchParams(location.search).get('utm_source') === 'qr';
+  if (go && fromQr) setTimeout(() => go.click(), 2500);
+  else auto?.remove();
+</script>

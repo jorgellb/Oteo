@@ -41,6 +41,12 @@ const es = {
   'nav.treatments.periodoncia': 'Periodoncia',
   'nav.treatments.rehabilitacion': 'Rehabilitación oral',
   'nav.treatments.cirugia': 'Cirugía oral',
+  'nav.focus.title': 'Lo más buscado',
+  'nav.focus.invisalign': 'Invisalign',
+  'nav.focus.blanqueamiento': 'Blanqueamiento dental',
+  'nav.focus.carillas': 'Carillas dentales',
+  'nav.focus.muelas': 'Muelas del juicio',
+  'nav.focus.urgencias': 'Urgencias dentales',
   'top.hours': 'L–J 10:00–20:30 · V 10:00–18:30',
 
   // Meta
@@ -270,6 +276,7 @@ const es = {
   'footer.legal.notice': 'Aviso legal',
   'footer.legal.privacy': 'Privacidad',
   'footer.legal.cookies': 'Cookies',
+  'footer.review': 'Déjanos tu opinión',
   'footer.rights': 'Todos los derechos reservados · Oteo Dental',
 
   // Cookies
@@ -321,6 +328,12 @@ const en: Dict = {
   'nav.treatments.periodoncia': 'Periodontics',
   'nav.treatments.rehabilitacion': 'Oral rehabilitation',
   'nav.treatments.cirugia': 'Oral surgery',
+  'nav.focus.title': 'Most searched',
+  'nav.focus.invisalign': 'Invisalign',
+  'nav.focus.blanqueamiento': 'Teeth whitening',
+  'nav.focus.carillas': 'Dental veneers',
+  'nav.focus.muelas': 'Wisdom teeth',
+  'nav.focus.urgencias': 'Dental emergencies',
   'top.hours': 'Mon–Thu 10:00–20:30 · Fri 10:00–18:30',
 
   'meta.default.description':
@@ -536,6 +549,7 @@ const en: Dict = {
   'footer.legal.notice': 'Legal notice',
   'footer.legal.privacy': 'Privacy',
   'footer.legal.cookies': 'Cookies',
+  'footer.review': 'Leave us a review',
   'footer.rights': 'All rights reserved · Oteo Dental',
 
   'cookies.banner.title': 'Your privacy',

@@ -49,6 +49,13 @@ const alternates = noindex ? undefined : alternatesFor(pathname);
 
 const fullOgImage = absoluteUrl(ogImage);
 
+// Optional integrations, switched on by build-time variables (see README):
+// Turnstile anti-bot on the forms, Cloudflare Web Analytics (cookieless) and
+// the Search Console verification tag.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '';
+
 const hours = (days: string[], opens: string, closes: string) =>
   days.map((dayOfWeek) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes }));
 
@@ -178,10 +185,13 @@ const siteSchema = {
     <meta name="geo.position" content="40.35575;-3.81095" />
     <meta name="ICBM" content="40.35575, -3.81095" />
 
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {cfBeaconToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}></script>}
+
     <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
     {schema && <script type="application/ld+json" set:html={schema} />}
   </head>
-  <body data-contact-path={pathFor('contact', lang)}>
+  <body data-contact-path={pathFor('contact', lang)} data-turnstile={turnstileSiteKey || undefined} data-lang={lang}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-5 focus:py-3 focus:rounded-full focus:bg-white focus:text-ink-900 focus:shadow-xl focus:font-semibold"
@@ -242,6 +252,100 @@ const siteSchema = {
           { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
         );
         revealTargets.forEach((el) => observer.observe(el));
+      }
+
+      // ── Conversion counters (anonymous, no cookies, no identifiers) ──────────
+      // Phone, email, directions and review clicks plus form submissions are
+      // counted per page and traffic source by /api/event (see functions/).
+      const sourceOf = () => {
+        if (!document.referrer) return 'direct';
+        try {
+          const ref = new URL(document.referrer);
+          const h = ref.hostname;
+          if (h === location.hostname) return 'internal';
+          if (/(^|\.)google\./.test(h)) return h.startsWith('maps.') || ref.pathname.startsWith('/maps') ? 'maps' : 'google';
+          if (/(^|\.)bing\./.test(h)) return 'bing';
+          if (/duckduckgo|yahoo|ecosia|yandex|baidu|qwant|brave/.test(h)) return 'other_search';
+          if (/facebook|instagram|(^|\.)t\.co$|twitter|(^|\.)x\.com$|linkedin|tiktok|whatsapp|pinterest|youtube/.test(h)) return 'social';
+          return 'referral';
+        } catch {
+          return 'direct';
+        }
+      };
+      const track = (type: string) => {
+        if (/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) || !navigator.sendBeacon) return;
+        const body = JSON.stringify({ type, page: location.pathname, source: sourceOf() });
+        navigator.sendBeacon('/api/event', new Blob([body], { type: 'text/plain' }));
+      };
+      document.addEventListener(
+        'click',
+        (event) => {
+          const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+          if (!link) return;
+          const href = link.getAttribute('href') || '';
+          if (href.startsWith('tel:')) track('call');
+          else if (href.startsWith('mailto:')) track('email');
+          else if ('review' in link.dataset) track('review_click');
+          else if (/google\.[a-z.]+\/maps\/dir/.test(link.href)) track('directions');
+        },
+        { capture: true },
+      );
+      window.addEventListener('oteo:lead', (event) => {
+        track((event as CustomEvent).detail?.kind === 'message' ? 'form_message' : 'form_appointment');
+      });
+
+      // ── Turnstile (anti-bot) on forms, loaded only when someone starts filling one in ──
+      const siteKey = document.body.dataset.turnstile;
+      if (siteKey) {
+        type TurnstileApi = {
+          render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+          getResponse: (id: string) => string | undefined;
+          reset: (id: string) => void;
+        };
+        const w = window as unknown as { turnstile?: TurnstileApi; oteoTurnstile?: unknown };
+        let loader: Promise<void> | undefined;
+        const load = () =>
+          (loader ??= new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error('turnstile'));
+            document.head.appendChild(script);
+          }));
+        const widgets = new WeakMap<HTMLFormElement, string>();
+        const prepare = async (form: HTMLFormElement) => {
+          if (widgets.has(form)) return widgets.get(form)!;
+          await load();
+          const slot = form.querySelector<HTMLElement>('.ts-slot') ?? form;
+          const id = w.turnstile!.render(slot, {
+            sitekey: siteKey,
+            appearance: 'interaction-only',
+            size: 'flexible',
+            language: document.body.dataset.lang || 'es',
+            action: form.id || 'form',
+          });
+          widgets.set(form, id);
+          return id;
+        };
+        document.querySelectorAll<HTMLFormElement>('form[data-turnstile-form]').forEach((form) => {
+          form.addEventListener('focusin', () => prepare(form).catch(() => {}), { once: true });
+        });
+        w.oteoTurnstile = {
+          // Waits (max. ~8 s) until the widget has a token; the server decides what to do without one.
+          ready: async (form: HTMLFormElement) => {
+            try {
+              const id = await prepare(form);
+              for (let i = 0; i < 40 && !w.turnstile!.getResponse(id); i++) await new Promise((r) => setTimeout(r, 200));
+            } catch {
+              /* blocked by the network or an extension: the server answers 403 and the form shows its error */
+            }
+          },
+          reset: (form: HTMLFormElement) => {
+            const id = widgets.get(form);
+            if (id && w.turnstile) w.turnstile.reset(id);
+          },
+        };
       }
 
       // Start decorative motion once the page has loaded and the browser is idle,

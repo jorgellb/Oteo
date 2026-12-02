@@ -1,0 +1,65 @@
+---
+/**
+ * Printable card for reception (/opinion/tarjeta/): QR code to the review page.
+ * Prints two A6 cards on an A5 sheet (or open the QR image directly). Not indexed.
+ */
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/ui/Logo.astro';
+import { getLangFromUrl } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const copy = {
+  es: {
+    title: 'Tarjeta para pedir reseñas | Oteo Dental',
+    print: 'Imprimir tarjetas',
+    help: 'Imprime esta hoja (A5 o A4), recorta las tarjetas y déjalas en recepción. También puedes descargar el QR en alta resolución:',
+    png: 'QR en PNG',
+    svg: 'QR en SVG',
+    q: '¿Qué tal tu visita?',
+    lead: 'Escanea y cuéntalo en Google. Nos ayuda muchísimo.',
+    thanks: '¡Gracias!',
+  },
+  en: {
+    title: 'Review request card | Oteo Dental',
+    print: 'Print the cards',
+    help: 'Print this page (A5 or A4), cut out the cards and leave them at reception. You can also download the QR code in high resolution:',
+    png: 'QR as PNG',
+    svg: 'QR as SVG',
+    q: 'How was your visit?',
+    lead: 'Scan and tell us on Google. It helps us a lot.',
+    thanks: 'Thank you!',
+  },
+}[lang];
+---
+
+<Layout title={copy.title} lang={lang} noindex>
+  <main id="main" class="min-h-[100svh] bg-sand px-5 py-12">
+    <div class="screen-only mx-auto mb-10 max-w-3xl text-center">
+      <p class="text-slate-600">{copy.help} <a class="prose-link" href="/qr/opinion-oteo-dental.png" download>{copy.png}</a> · <a class="prose-link" href="/qr/opinion-oteo-dental.svg" download>{copy.svg}</a></p>
+      <button type="button" class="btn btn-dark mt-6" onclick="window.print()">{copy.print}</button>
+    </div>
+    <div class="cards mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+      {[0, 1].map(() => (
+        <article class="card flex flex-col items-center rounded-[1.25rem] bg-ink p-8 text-center text-white">
+          <span class="card-logo text-xl"><Logo /></span>
+          <p class="font-display mt-6 text-[2.1rem] leading-tight">{copy.q}</p>
+          <p class="mt-2 text-sm text-white/70">{copy.lead}</p>
+          <img src="/qr/opinion-oteo-dental.svg" alt="QR" width="180" height="180" class="mt-6 rounded-lg bg-white p-2" />
+          <p class="mt-4 text-[13px] tracking-wide text-champagne-soft">oteodental.com/opinion</p>
+          <p class="font-display mt-3 text-xl italic text-champagne">{copy.thanks}</p>
+        </article>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  .card-logo { --logo-o: #c9a27e; --logo-d: rgba(255, 255, 255, 0.88); }
+  @media print {
+    @page { size: A5 landscape; margin: 8mm; }
+    .screen-only, .call-float, #cookie-banner { display: none !important; }
+    main { padding: 0 !important; background: #fff !important; min-height: 0 !important; }
+    .cards { gap: 6mm !important; grid-template-columns: 1fr 1fr !important; max-width: none !important; }
+    .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+  }
+</style>

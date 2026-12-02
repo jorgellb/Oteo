@@ -4,7 +4,22 @@ compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "dist"
 
 [vars]
-# Non-sensitive variables. The Resend key goes in as a secret:
+# Non-sensitive variables. Secrets go in with:
 #   npx wrangler pages secret put RESEND_API_KEY
+#   npx wrangler pages secret put TURNSTILE_SECRET_KEY
 RECIPIENT_EMAILS = "info@oteodental.com"
 MAIL_FROM = "Oteo Dental <web@oteodental.com>"
+LEAD_RETENTION_DAYS = "365"
+# Private panel (/admin/), protected by a Cloudflare Access application:
+# ACCESS_TEAM_DOMAIN = "<team>.cloudflareaccess.com"
+# ACCESS_AUD = "<Application Audience (AUD) tag>"
+
+# Requests register and conversion counters (README → «Panel y registro de solicitudes»).
+# 1. npx wrangler d1 create oteo-dental            (copy the database_id it prints)
+# 2. uncomment the block below and paste the id
+# 3. npx wrangler d1 migrations apply oteo-dental --remote
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "oteo-dental"
+# database_id = "<database_id>"
+# migrations_dir = "migrations"

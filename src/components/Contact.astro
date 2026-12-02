@@ -76,7 +76,7 @@ const chevron = 'select-chevron';
             <h3 class="text-3xl text-ink-900">{t('appointment.request.title')}</h3>
             <p class="mt-2 text-[15px] text-slate-500">{t('appointment.request.desc')}</p>
 
-            <form id="contactForm" class="relative mt-8 space-y-5" novalidate={false}>
+            <form id="contactForm" class="relative mt-8 space-y-5" novalidate={false} data-turnstile-form>
               <div class="grid gap-5 md:grid-cols-2">
                 <div>
                   <label for="apt-name" class={label}>{t('form.name')}</label>
@@ -131,6 +131,7 @@ const chevron = 'select-chevron';
                 <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </button>
 
+              <div class="ts-slot empty:hidden" aria-live="polite"></div>
               <div id="formStatus" class="hidden rounded-xl p-4 text-center text-sm font-semibold" role="status" aria-live="polite"></div>
 
               <p class="flex items-center justify-center gap-2 text-center text-[11.5px] text-slate-400">
@@ -185,7 +186,9 @@ const chevron = 'select-chevron';
         button.textContent = sendingMsg + '…';
       }
       try {
+        if (window.oteoTurnstile) await window.oteoTurnstile.ready(form);
         const data = Object.fromEntries(new FormData(form).entries());
+        data.page = location.pathname;
         const response = await fetch('/api/send-email', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -194,11 +197,13 @@ const chevron = 'select-chevron';
         if (!response.ok) throw new Error(errorMsg);
         show(successMsg, 'ok');
         window.showToast?.(successMsg);
+        window.dispatchEvent(new CustomEvent('oteo:lead', { detail: { kind: 'appointment' } }));
         form.reset();
       } catch (err) {
         show(errorMsg, 'error');
         window.showToast?.(errorMsg, 'error');
       } finally {
+        window.oteoTurnstile?.reset(form);
         if (button) {
           button.disabled = false;
           button.innerHTML = original;

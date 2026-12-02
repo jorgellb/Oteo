@@ -94,9 +94,10 @@ import { HOLDER, LEGAL_UPDATED, LINKS } from '../components/legal/legal-data';
   <h2>5. Cuánto tiempo conservamos tus datos</h2>
   <ul>
     <li>
-      <strong>Datos del formulario:</strong> el tiempo necesario para atender tu solicitud. Si no llegas a ser paciente, los
-      eliminamos cuando dejan de ser necesarios, salvo que debamos conservarlos bloqueados para atender posibles
-      responsabilidades legales.
+      <strong>Datos del formulario:</strong> el tiempo necesario para atender tu solicitud. Las solicitudes se guardan en un
+      registro interno de la clínica (alojado en Cloudflare, con acceso restringido al personal autorizado) y se borran
+      automáticamente a los 12 meses; antes, si nos lo pides o cuando dejan de ser necesarias, salvo que debamos conservarlas
+      bloqueadas para atender posibles responsabilidades legales.
     </li>
     <li>
       <strong>Historia clínica:</strong> mientras seas paciente y, después, durante los plazos que exige la normativa sanitaria
@@ -125,8 +126,10 @@ import { HOLDER, LEGAL_UPDATED, LINKS } from '../components/legal/legal-data';
       contacto, tus datos se transmiten a través de Resend para hacerlos llegar por email a la clínica. <a href={LINKS.resendPrivacy} target="_blank" rel="noopener">Política de privacidad de Resend</a>.
     </li>
     <li>
-      <strong>Cloudflare</strong> (Cloudflare, Inc.): alojamiento de la web y protección frente a ataques; por sus servidores
-      pasan los datos técnicos de la conexión y los datos del formulario. <a href={LINKS.cloudflarePrivacy} target="_blank" rel="noopener">Política de privacidad de Cloudflare</a>.
+      <strong>Cloudflare</strong> (Cloudflare, Inc.): alojamiento de la web, protección frente a ataques, el registro interno
+      donde se guardan las solicitudes del formulario y Cloudflare Turnstile, un sistema antispam que comprueba que el
+      formulario lo envía una persona analizando datos técnicos del navegador, sin fines publicitarios. También nos facilita
+      estadísticas de visitas agregadas y anónimas, sin cookies. <a href={LINKS.cloudflarePrivacy} target="_blank" rel="noopener">Política de privacidad de Cloudflare</a>.
     </li>
     <li>El proveedor del correo electrónico de la clínica, donde recibimos y gestionamos tus mensajes.</li>
   </ul>

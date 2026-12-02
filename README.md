@@ -15,6 +15,7 @@ Web de Oteo Dental, clínica dental familiar en San José de Valderas (Alcorcón
 | `npm run build` | Genera la web en `dist/` |
 | `npm run preview:pages` | Compila y sirve la web con la función de email, como en Cloudflare (variables en `.dev.vars`) |
 | `npm run check` | Comprueba tipos y plantillas |
+| `npm test` | Tests de las funciones del servidor (formulario, panel, conversiones) |
 
 ## Estructura
 
@@ -28,9 +29,35 @@ Web de Oteo Dental, clínica dental familiar en San José de Valderas (Alcorcón
 
 ## Cloudflare Pages
 
-- Comando de build: `npm run build` · Carpeta de salida: `dist`.
-- Variables del proyecto (Settings → Variables and Secrets):
-  - `RESEND_API_KEY` (secreta): clave de Resend para enviar los emails.
-  - `RECIPIENT_EMAILS`: buzones que reciben los formularios, separados por comas (p. ej. `info@oteodental.com`).
-  - `MAIL_FROM`: remitente en un dominio verificado en Resend (por defecto `Oteo Dental <web@oteodental.com>`).
-- Recomendado: una regla de *rate limiting* de Cloudflare para `/api/send-email` (p. ej. 5 peticiones/minuto por IP). La función ya valida origen, campos y longitudes, y tiene un campo trampa anti‑bots.
+- Comando de build: `npm run build` · Carpeta de salida: `dist` · Rama de producción: `main`.
+- Dominio: `www.oteodental.com` (todas las canónicas usan www). Redirige `oteodental.com` y `http://` a `https://www.oteodental.com` con un único 301 (Cloudflare → Rules → Redirect Rules).
+
+### 1. Formulario y emails (imprescindible)
+
+Variables (Settings → Variables and Secrets): `RESEND_API_KEY` (secreta), `RECIPIENT_EMAILS`, `MAIL_FROM` (dominio verificado en Resend). Sin ellas el formulario responde con error si tampoco hay base de datos.
+
+### 2. Panel y registro de solicitudes (`/admin/`)
+
+Cada solicitud se guarda en Cloudflare D1 antes de enviar el email, así no se pierde ninguna. El panel lista las solicitudes (estado: nueva / llamada / citada / cerrada), permite exportarlas a CSV y borrarlas, y muestra las conversiones de los últimos 30 días. Las solicitudes se borran solas a los `LEAD_RETENTION_DAYS` días (365).
+
+1. `npx wrangler d1 create oteo-dental` y pega el `database_id` en el bloque `[[d1_databases]]` de `wrangler.toml` (descoméntalo).
+2. `npx wrangler d1 migrations apply oteo-dental --remote`.
+3. Zero Trust → Access → Applications → *Self-hosted*: dominio `www.oteodental.com`, ruta `admin*`, política «Allow» con los emails de la clínica.
+4. Copia el *Application Audience (AUD) tag* y tu dominio de equipo en `ACCESS_AUD` y `ACCESS_TEAM_DOMAIN` (`<equipo>.cloudflareaccess.com`). La función comprueba la firma del token de Access: sin estas dos variables el panel no se abre nunca.
+
+### 3. Antispam y respuesta automática
+
+Cloudflare → Turnstile → Add widget (dominio `www.oteodental.com`, modo *Managed*). La *site key* va en `PUBLIC_TURNSTILE_SITE_KEY` (variable de build) y la *secret key* en `TURNSTILE_SECRET_KEY` (secreta). Con Turnstile activo el paciente recibe un email automático de confirmación (sin repetir motivo ni mensaje); se desactiva con `AUTO_REPLY=off`. El widget solo se descarga cuando alguien empieza a rellenar un formulario.
+
+### 4. Medición
+
+- Visitas: Pages → Metrics → *Web Analytics* → Enable (sin cookies). Si prefieres el script manual, pon el token en `PUBLIC_CF_BEACON_TOKEN`.
+- Conversiones (clics en llamar, email, «cómo llegar», formularios enviados y clics para dejar reseña, por página y origen): se guardan como contadores anónimos en D1 y se ven en `/admin/`.
+- Search Console: verifica la propiedad de dominio `oteodental.com` por DNS (o con `PUBLIC_GOOGLE_SITE_VERIFICATION`) y envía `https://www.oteodental.com/sitemap-index.xml`.
+
+### 5. Reseñas de Google
+
+- `/opinion/` lleva al formulario de reseña de Google; el QR de `public/qr/` apunta ahí y `/opinion/tarjeta/` imprime tarjetas para recepción.
+- En `src/data/reviews.ts`: sustituye `WRITE_REVIEW_URL` por el enlace de Google Business Profile → «Pedir reseñas» (`https://g.page/r/…/review`) y añade en `FEATURED_REVIEWS` las reseñas reales que la clínica quiera mostrar.
+
+Recomendado: una regla de *rate limiting* de Cloudflare para `/api/*` (p. ej. 10 peticiones/minuto por IP).

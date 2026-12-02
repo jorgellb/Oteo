@@ -28,7 +28,7 @@ export default defineConfig({
     sitemap({
       // Legal pages are noindex (see src/i18n/routes.ts), so keep them out of the sitemap.
       filter: (page) =>
-        !/\/(aviso-legal|politica-de-privacidad|politica-de-cookies|legal-notice|privacy-policy|cookie-policy)\/$/.test(
+        !/\/(aviso-legal|politica-de-privacidad|politica-de-cookies|legal-notice|privacy-policy|cookie-policy|opinion|review|opinion\/tarjeta|review\/card)\/$/.test(
           new URL(page).pathname,
         ),
       i18n: {

@@ -27,9 +27,18 @@ export const ROUTES = {
   rehabilitacion: { es: '/rehabilitacion-oral/', en: '/en/oral-rehabilitation/' },
   periodoncia: { es: '/periodoncia/', en: '/en/periodontics/' },
   cirugia: { es: '/cirugia-oral/', en: '/en/oral-surgery/' },
+  // High-intent landing pages for specific treatments (children of a speciality).
+  invisalign: { es: '/invisalign/', en: '/en/invisalign/' },
+  blanqueamiento: { es: '/blanqueamiento-dental/', en: '/en/teeth-whitening/' },
+  carillas: { es: '/carillas-dentales/', en: '/en/dental-veneers/' },
+  muelas: { es: '/muelas-del-juicio/', en: '/en/wisdom-teeth/' },
+  urgencias: { es: '/urgencias-dentales/', en: '/en/emergency-dentist/' },
   legal: { es: '/aviso-legal/', en: '/en/legal-notice/' },
   privacy: { es: '/politica-de-privacidad/', en: '/en/privacy-policy/' },
   cookies: { es: '/politica-de-cookies/', en: '/en/cookie-policy/' },
+  // Review request: short link for the QR code (redirects to Google) and a printable card.
+  review: { es: '/opinion/', en: '/en/review/' },
+  reviewCard: { es: '/opinion/tarjeta/', en: '/en/review/card/' },
   // Local landing pages: the hub and one page per town or district the clinic serves.
   areas: { es: '/dentista-zona-sur-madrid/', en: '/en/dentist-south-west-madrid/' },
   valderas: { es: '/dentista-san-jose-de-valderas/', en: '/en/dentist-san-jose-de-valderas/' },
@@ -45,7 +54,7 @@ export const ROUTES = {
 export type RouteKey = keyof typeof ROUTES;
 
 /** Legal pages are kept out of the index and the sitemap (thin content). */
-export const NOINDEX_ROUTES: RouteKey[] = ['legal', 'privacy', 'cookies'];
+export const NOINDEX_ROUTES: RouteKey[] = ['legal', 'privacy', 'cookies', 'review', 'reviewCard'];
 
 export type TreatmentKey =
   | 'ortodoncia'
@@ -83,6 +92,21 @@ export const RELATED: Record<TreatmentKey, TreatmentKey[]> = {
   rehabilitacion: ['implantes', 'estetica', 'periodoncia'],
   cirugia: ['implantes', 'periodoncia', 'rehabilitacion'],
 };
+
+export type FocusKey = 'invisalign' | 'blanqueamiento' | 'carillas' | 'muelas' | 'urgencias';
+
+/**
+ * Focused landing pages for the most searched treatments. Each one hangs from
+ * its speciality (breadcrumbs, menus, related links); emergencies hang from the
+ * treatments index.
+ */
+export const FOCUS: { key: FocusKey; parent: TreatmentKey | null; label: string }[] = [
+  { key: 'invisalign', parent: 'ortodoncia', label: 'nav.focus.invisalign' },
+  { key: 'blanqueamiento', parent: 'estetica', label: 'nav.focus.blanqueamiento' },
+  { key: 'carillas', parent: 'estetica', label: 'nav.focus.carillas' },
+  { key: 'muelas', parent: 'cirugia', label: 'nav.focus.muelas' },
+  { key: 'urgencias', parent: null, label: 'nav.focus.urgencias' },
+];
 
 export type TownKey = 'valderas' | 'alcorcon' | 'aluche' | 'leganes' | 'villaviciosa' | 'mostoles' | 'boadilla' | 'fuenlabrada';
 
