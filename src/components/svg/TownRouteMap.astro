@@ -1,42 +1,57 @@
 ---
 /**
- * Map of the real driving route from a town to the clinic (OpenStreetMap data
- * in src/data/towns.ts): coastline, road drawn on scroll, a dot that travels
- * along it, origin and clinic markers and a scale bar.
+ * Map of the real driving route from a town to the clinic (OpenStreetMap /
+ * OSRM data in src/data/towns.ts): the other routes as a faint road network,
+ * the town's road drawn on scroll, a dot that travels along it, origin and
+ * clinic markers, a road tag, scale bar and north arrow. For short trips the
+ * metro stations near the clinic (TRANSIT) are shown with their walking links.
  */
-import { TOWNS, CLINIC, COAST } from '../../data/towns';
-import type { TownKey } from '../../i18n/routes';
+import { TOWNS, CLINIC, TRANSIT, walkMinutes } from '../../data/towns';
+import { CLINIC_INFO } from '../../data/clinic';
+import { TOWN_KEYS, type TownKey } from '../../i18n/routes';
+import { getLangFromUrl } from '../../i18n/utils';
 
 interface Props {
   town: TownKey;
   tone?: 'dark' | 'light';
-  seaLabel?: string;
+  /** Show the metro stations near the clinic. Defaults to true for short trips. */
+  transit?: boolean;
   class?: string;
 }
 
-const { town: key, tone = 'dark', seaLabel, class: className = '' } = Astro.props;
+const { town: key, tone = 'light', class: className = '' } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
 const town = TOWNS[key];
+const route = town.routes[0];
 const dark = tone === 'dark';
 
-// Bounds of everything we draw
-const pts: [number, number][] = [...town.routes.flatMap((r) => r.path), [CLINIC.lon, CLINIC.lat], [town.lon, town.lat]];
+// ── Bounds of what we draw ──────────────────────────────────────────────
+const pts: [number, number][] = [...route.path, [CLINIC.lon, CLINIC.lat], [town.lon, town.lat]];
 let minLon = Math.min(...pts.map((p) => p[0]));
 let maxLon = Math.max(...pts.map((p) => p[0]));
 let minLat = Math.min(...pts.map((p) => p[1]));
 let maxLat = Math.max(...pts.map((p) => p[1]));
 const lat0 = ((minLat + maxLat) / 2) * (Math.PI / 180);
 const cos = Math.cos(lat0);
-const minSpan = 0.028;
 const grow = (a: number, b: number, span: number): [number, number] => {
   const mid = (a + b) / 2;
   const half = Math.max(b - a, span) / 2;
   return [mid - half, mid + half];
 };
+const showTransit = Astro.props.transit ?? route.km < 3;
+if (showTransit) {
+  for (const s of TRANSIT) {
+    minLon = Math.min(minLon, s.lon);
+    maxLon = Math.max(maxLon, s.lon);
+    minLat = Math.min(minLat, s.lat);
+    maxLat = Math.max(maxLat, s.lat);
+  }
+}
+const minSpan = 0.024;
 [minLon, maxLon] = grow(minLon, maxLon, minSpan / cos);
 [minLat, maxLat] = grow(minLat, maxLat, minSpan);
-// padding
-const padX = (maxLon - minLon) * 0.2;
-const padY = (maxLat - minLat) * 0.2;
+const padX = (maxLon - minLon) * 0.16;
+const padY = (maxLat - minLat) * 0.16;
 minLon -= padX;
 maxLon += padX;
 minLat -= padY;
@@ -46,153 +61,255 @@ const W = 640;
 let spanX = (maxLon - minLon) * cos;
 let spanY = maxLat - minLat;
 let H = Math.round((W * spanY) / spanX);
-// keep a pleasant aspect ratio
-if (H < 400) {
-  [minLat, maxLat] = grow(minLat, maxLat, (400 / W) * spanX);
+if (H < 420) {
+  [minLat, maxLat] = grow(minLat, maxLat, (420 / W) * spanX);
   spanY = maxLat - minLat;
-  H = 400;
-} else if (H > 600) {
-  [minLon, maxLon] = grow(minLon, maxLon, ((W * spanY) / 600) / cos);
+  H = 420;
+} else if (H > 560) {
+  [minLon, maxLon] = grow(minLon, maxLon, (W * spanY) / 560 / cos);
   spanX = (maxLon - minLon) * cos;
-  H = 600;
+  H = 560;
 }
 
-const x = (lon: number) => +(((lon - minLon) * cos) / spanX * W).toFixed(1);
-const y = (lat: number) => +((maxLat - lat) / spanY * H).toFixed(1);
+const x = (lon: number) => +((((lon - minLon) * cos) / spanX) * W).toFixed(1);
+const y = (lat: number) => +(((maxLat - lat) / spanY) * H).toFixed(1);
 const line = (path: [number, number][]) => path.map(([lon, lat], i) => `${i ? 'L' : 'M'}${x(lon)} ${y(lat)}`).join('');
 
-const coast = COAST.map(([lat, lon]) => [x(lon), y(lat)] as const);
-const coastPath = coast.map(([cx, cy], i) => `${i ? 'L' : 'M'}${cx} ${cy}`).join('');
-const seaPath = `${coastPath}L${W * 4} ${coast[coast.length - 1][1]}L${W * 4} ${coast[0][1]}Z`;
-const seaVisible = coast.some(([cx, cy]) => cx > 0 && cx < W && cy > -H && cy < H * 2);
-
-const routes = town.routes.map((r) => ({ ...r, d: line(r.path), start: [x(r.path[0][0]), y(r.path[0][1])] as const }));
+const d = line(route.path);
+const start = { x: x(route.path[0][0]), y: y(route.path[0][1]) };
 const clinic = { x: x(CLINIC.lon), y: y(CLINIC.lat) };
+// Other towns' routes: a faint road network for context
+const network = TOWN_KEYS.filter((k) => k !== key).map((k) => line(TOWNS[k].routes[0].path));
 
-// Scale bar: a round number of km close to a fifth of the width
+// Road tag: somewhere along the middle of the route, away from station labels
+const segs = route.path.map(([lon, lat]) => [x(lon), y(lat)] as const);
+const lengths = segs.slice(1).map((p, i) => Math.hypot(p[0] - segs[i][0], p[1] - segs[i][1]));
+const total = lengths.reduce((a, b) => a + b, 0);
+const pointAt = (f: number) => {
+  let acc = 0;
+  for (let i = 0; i < lengths.length; i++) {
+    if (acc + lengths[i] >= total * f) {
+      const k = (total * f - acc) / lengths[i];
+      return { x: +(segs[i][0] + (segs[i + 1][0] - segs[i][0]) * k).toFixed(1), y: +(segs[i][1] + (segs[i + 1][1] - segs[i][1]) * k).toFixed(1) };
+    }
+    acc += lengths[i];
+  }
+  return { x: segs[segs.length - 1][0], y: segs[segs.length - 1][1] };
+};
+const roadsLabel = route.roads.join(' · ');
+const tagW = Math.round(roadsLabel.length * 6.6 + 22);
+
+// Metro stations (walking estimate: straight line × 1.25 at 80 m/min)
+const stations = showTransit
+  ? TRANSIT.map((s) => ({ ...s, x: x(s.lon), y: y(s.lat), walk: walkMinutes(s.m) }))
+  : [];
+
+// Scale bar: a round distance close to a fifth of the width
 const kmPerPx = ((maxLon - minLon) * 111.32 * cos) / W;
-const scaleKm = [0.5, 1, 2, 5].reduce((best, k) => (Math.abs(k / kmPerPx - W / 5) < Math.abs(best / kmPerPx - W / 5) ? k : best), 1);
+const scaleKm = [0.25, 0.5, 1, 2, 5].reduce((best, k) => (Math.abs(k / kmPerPx - W / 5) < Math.abs(best / kmPerPx - W / 5) ? k : best), 1);
 const scalePx = Math.round(scaleKm / kmPerPx);
+const scaleLabel = scaleKm < 1 ? `${scaleKm * 1000} m` : `${scaleKm} km`;
 
+const num = (n: number) => String(n).replace('.', lang === 'en' ? '.' : ',');
 const uid = `trm-${key}-${Math.random().toString(36).slice(2, 7)}`;
 const c = dark
-  ? { land: '#262B30', sea: '#1D2125', grid: '#E2C9AD', coast: '#E2C9AD', text: '#F0F1F2', sub: '#E2C9AD', casing: '#1D2125' }
-  : { land: '#F2EDE6', sea: '#F3E9DE', grid: '#7A5B43', coast: '#7A5B43', text: '#1D2125', sub: '#7A5B43', casing: '#FFFFFF' };
+  ? { bg: '#22262B', grid: '#E2C9AD', net: '#E2C9AD', text: '#F0F1F2', sub: '#D4B08F', halo: '#22262B', casing: '#16191C', tagBg: '#1D2125', tagText: '#E2C9AD' }
+  : { bg: '#F6F2EC', grid: '#7A5B43', net: '#7A5B43', text: '#1D2125', sub: '#7A5B43', halo: '#F6F2EC', casing: '#FFFFFF', tagBg: '#1D2125', tagText: '#F3E9DE' };
+
+// ── Label placement: try a few positions, keep the one that covers the least route ──
+const samples: [number, number][] = [];
+for (let i = 0; i < segs.length - 1; i++) {
+  const n = Math.max(1, Math.ceil(lengths[i] / 4));
+  for (let j = 0; j < n; j++) samples.push([segs[i][0] + ((segs[i + 1][0] - segs[i][0]) * j) / n, segs[i][1] + ((segs[i + 1][1] - segs[i][1]) * j) / n]);
+}
+const obstacles = [...samples, ...stations.map((s) => [s.x, s.y] as [number, number])];
+type Place = { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' };
+const place = (px: number, py: number, w: number, top: number, bottom: number, opts: Place[], avoid: { x: number; y: number }[] = []) => {
+  const box = (o: Place) => {
+    const x0 = o.anchor === 'start' ? px + o.dx : o.anchor === 'end' ? px + o.dx - w : px + o.dx - w / 2;
+    return [x0 - 4, py + o.dy - top, x0 + w + 4, py + o.dy + bottom] as const;
+  };
+  const score = (o: Place) => {
+    const [a, b, c2, d2] = box(o);
+    let sc = a < 4 || c2 > W - 4 || b < 4 || d2 > H - 4 ? 1000 : 0;
+    for (const [qx, qy] of obstacles) if (qx > a && qx < c2 && qy > b && qy < d2) sc += 1;
+    for (const q of avoid) if (q.x > a - 14 && q.x < c2 + 14 && q.y > b - 14 && q.y < d2 + 14) sc += 50;
+    return sc;
+  };
+  const best = opts.reduce((b0, o) => (score(o) < score(b0) ? o : b0), opts[0]);
+  return { ...best, box: box(best) };
+};
+type Box = readonly [number, number, number, number];
+const overlap = (p: Box, q: Box) => p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3];
+const CLINIC_OPTS: Place[] = [
+  { dx: 22, dy: -6, anchor: 'start' },
+  { dx: -22, dy: -6, anchor: 'end' },
+  { dx: 22, dy: 30, anchor: 'start' },
+  { dx: -22, dy: 30, anchor: 'end' },
+  { dx: 0, dy: 44, anchor: 'middle' },
+  { dx: 0, dy: -30, anchor: 'middle' },
+];
+const clinicLbl = place(clinic.x, clinic.y, 170, 22, 19, CLINIC_OPTS);
+const ORIGIN_OPTS: Place[] = [
+  { dx: 15, dy: 5, anchor: 'start' },
+  { dx: -15, dy: 5, anchor: 'end' },
+  { dx: 0, dy: 28, anchor: 'middle' },
+  { dx: 0, dy: -16, anchor: 'middle' },
+];
+const startLbl = place(start.x, start.y, route.from.length * 8 + 6, 14, 5, ORIGIN_OPTS, [clinic]);
+const STATION_OPTS: Place[] = [
+  { dx: 14, dy: -2, anchor: 'start' },
+  { dx: -14, dy: -2, anchor: 'end' },
+  { dx: 0, dy: 26, anchor: 'middle' },
+  { dx: 0, dy: -18, anchor: 'middle' },
+];
+const stationLbls = stations.map((s) => {
+  const sub = `${s.lines.join(' · ')} · ${s.walk} min ${lang === 'en' ? 'walk' : 'a pie'}`;
+  const w = Math.max(s.name.length * 7.6, sub.length * 6.2);
+  return { ...place(s.x, s.y, w, 13, 17, STATION_OPTS, [clinic, start]), sub };
+});
+// Road tag: along the middle of the route, clear of every label
+const labelBoxes: Box[] = [clinicLbl.box, startLbl.box, ...stationLbls.map((l) => l.box)];
+const tag = [0.55, 0.45, 0.65, 0.35, 0.75, 0.25].map(pointAt).reduce((best, p) => {
+  const hits = (q: { x: number; y: number }) => {
+    const r: Box = [q.x - tagW / 2 - 6, q.y - 16, q.x + tagW / 2 + 6, q.y + 16];
+    return labelBoxes.filter((bx) => overlap(r, bx)).length * 10 + (r[0] < 6 || r[2] > W - 6 ? 50 : 0) + (Math.hypot(q.x - clinic.x, q.y - clinic.y) < 60 ? 5 : 0);
+  };
+  return hits(p) < hits(best) ? p : best;
+});
+const title =
+  lang === 'en'
+    ? `Driving route from ${route.from} to ${CLINIC_INFO.name} (Calle Betanzos 6, Alcorcón): ${num(route.km)} km, about ${route.min} minutes via ${roadsLabel}.`
+    : `Ruta en coche desde ${route.from} hasta ${CLINIC_INFO.name} (Calle Betanzos 6, Alcorcón): ${num(route.km)} km, unos ${route.min} minutos por ${roadsLabel}.`;
 ---
 
 <svg viewBox={`0 0 ${W} ${H}`} class:list={['town-route-map', className]} role="img" aria-labelledby={`${uid}-t`}>
-  <title id={`${uid}-t`}>{routes.map((r) => `${r.from} → Clínica Dental Koral: ${r.km} km, ${r.min} min`).join(' · ')}</title>
+  <title id={`${uid}-t`}>{title}</title>
   <defs>
     <pattern id={`${uid}-dots`} width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill={c.grid} fill-opacity={dark ? 0.14 : 0.12} />
+      <circle cx="2" cy="2" r="1" fill={c.grid} fill-opacity={dark ? 0.14 : 0.13} />
     </pattern>
-    <linearGradient id={`${uid}-road`} x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#C9A27E" />
-      <stop offset="1" stop-color="#88664E" />
+    <linearGradient id={`${uid}-road`} gradientUnits="userSpaceOnUse" x1={start.x} y1={start.y} x2={clinic.x} y2={clinic.y}>
+      <stop offset="0" stop-color={dark ? '#E2C9AD' : '#C9A27E'} />
+      <stop offset="1" stop-color={dark ? '#C9A27E' : '#6E5039'} />
     </linearGradient>
     <radialGradient id={`${uid}-glow`}>
-      <stop offset="0" stop-color="#88664E" stop-opacity=".5" />
-      <stop offset="1" stop-color="#88664E" stop-opacity="0" />
+      <stop offset="0" stop-color="#C9A27E" stop-opacity={dark ? 0.45 : 0.35} />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
     </radialGradient>
   </defs>
 
-  <rect width={W} height={H} fill={c.land} />
+  <rect width={W} height={H} fill={c.bg} />
   <rect width={W} height={H} fill={`url(#${uid}-dots)`} />
-  {seaVisible && (
-    <g>
-      <path d={seaPath} fill={c.sea} />
-      {[10, 24, 42].map((o, i) => (
-        <path d={coast.map(([cx, cy], j) => `${j ? 'L' : 'M'}${cx + o} ${cy}`).join('')} fill="none" stroke={c.coast} stroke-opacity={0.22 - i * 0.05} stroke-dasharray={i === 2 ? '2 7' : undefined} />
+
+  <!-- Road network (other routes, for context) -->
+  <g fill="none" stroke={c.net} stroke-opacity={dark ? 0.14 : 0.16} stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    {network.map((p) => <path d={p} />)}
+  </g>
+
+  <!-- Metro stations and walking links -->
+  {stations.length > 0 && (
+    <g font-family="Manrope, system-ui, sans-serif">
+      {stations.map((s) => (
+        <path d={`M${s.x} ${s.y}L${clinic.x} ${clinic.y}`} fill="none" stroke={c.sub} stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round" />
       ))}
-      <path d={coastPath} fill="none" stroke={c.coast} stroke-opacity=".7" stroke-width="1.5" />
-      {seaLabel && (
-        <text x={Math.min(W - 24, Math.max(...coast.map((p) => p[0])) + 30)} y={H - 28} text-anchor="end" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill={c.sub} fill-opacity=".7">{seaLabel}</text>
-      )}
+      {stations.map((s, i) => {
+        const l = stationLbls[i];
+        return (
+          <g>
+            <circle cx={s.x} cy={s.y} r="9" fill={c.bg} stroke={c.text} stroke-width="2" />
+            <text x={s.x} y={s.y + 3.4} text-anchor="middle" font-size="9" font-weight="800" fill={c.text}>M</text>
+            <text x={s.x + l.dx} y={s.y + l.dy} text-anchor={l.anchor} font-size="13.5" font-weight="700" fill={c.text} paint-order="stroke" stroke={c.halo} stroke-width="4" stroke-linejoin="round">{s.name}</text>
+            <text x={s.x + l.dx} y={s.y + l.dy + 15} text-anchor={l.anchor} font-size="11" font-weight="700" letter-spacing=".4" fill={c.sub} paint-order="stroke" stroke={c.halo} stroke-width="4" stroke-linejoin="round">{l.sub}</text>
+          </g>
+        );
+      })}
     </g>
   )}
 
-  <!-- Secondary routes (e.g. from the beach districts) -->
-  {routes.slice(1).map((r) => (
-    <g>
-      <path d={r.d} fill="none" stroke={c.casing} stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6" />
-      <path d={r.d} fill="none" stroke="#C9A27E" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" />
-    </g>
-  ))}
-
   <!-- Main route -->
-  <path d={routes[0].d} fill="none" stroke={c.casing} stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".7" />
+  <path d={d} fill="none" stroke={c.casing} stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-opacity={dark ? 0.8 : 1} />
   <g class="draw">
-    <path id={`${uid}-route`} d={routes[0].d} fill="none" stroke={`url(#${uid}-road)`} stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.2s" />
+    <path id={`${uid}-route`} d={d} fill="none" stroke={`url(#${uid}-road)`} stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" style="--dd:.2s" />
   </g>
-  <circle r="6" fill="#fff" stroke="#88664E" stroke-width="2.5" class="route-car">
-    <animateMotion dur={`${Math.max(5, routes[0].min * 0.45)}s`} repeatCount="indefinite" begin="2.4s" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+  <circle r="6.5" fill="#FFFFFF" stroke="#88664E" stroke-width="2.6" class="route-car">
+    <animateMotion dur={`${Math.max(5, route.min * 0.5).toFixed(1)}s`} repeatCount="indefinite" begin="2.4s" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
       <mpath href={`#${uid}-route`} />
     </animateMotion>
   </circle>
 
-  <!-- Origins -->
-  <g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill={c.text}>
-    {routes.map((r, i) => {
-      const left = r.start[0] > W * 0.6;
-      return (
-        <g>
-          <circle cx={r.start[0]} cy={r.start[1]} r={i === 0 ? 7 : 5.5} fill={c.land} stroke="#C9A27E" stroke-width="3" />
-          <text x={r.start[0] + (left ? -14 : 14)} y={r.start[1] + 4.5} text-anchor={left ? 'end' : 'start'} paint-order="stroke" stroke={c.land} stroke-width="5" stroke-linejoin="round">{r.from}</text>
-        </g>
-      );
-    })}
+  <!-- Road tag -->
+  <g transform={`translate(${tag.x} ${tag.y})`} font-family="Manrope, system-ui, sans-serif" class="trm-tag">
+    <rect x={-tagW / 2} y="-12" width={tagW} height="24" rx="12" fill={c.tagBg} stroke={dark ? '#C9A27E' : '#FFFFFF'} stroke-width="2" />
+    <text y="4" text-anchor="middle" font-size="11" font-weight="800" letter-spacing=".6" fill={c.tagText}>{roadsLabel}</text>
+  </g>
+
+  <!-- Origin -->
+  <g font-family="Manrope, system-ui, sans-serif">
+    <circle cx={start.x} cy={start.y} r="8" fill={c.bg} stroke="#C9A27E" stroke-width="3.2" />
+    <circle cx={start.x} cy={start.y} r="2.6" fill="#88664E" />
+    <text x={start.x + startLbl.dx} y={start.y + startLbl.dy} text-anchor={startLbl.anchor} font-size="14" font-weight="700" fill={c.text} paint-order="stroke" stroke={c.halo} stroke-width="5" stroke-linejoin="round">{route.from}</text>
   </g>
 
   <!-- Clinic -->
   <g>
-    <circle cx={clinic.x} cy={clinic.y} r="38" fill={`url(#${uid}-glow)`} />
-    <circle cx={clinic.x} cy={clinic.y} r="12" fill="none" stroke="#88664E" stroke-width="1.5" class="map-pulse" />
-    <path d={`M${clinic.x} ${clinic.y + 2}c-7-8.8-11-14.2-11-19.6a11 11 0 0 1 22 0c0 5.4-4 10.8-11 19.6Z`} fill="#88664E" stroke="#fff" stroke-width="2" />
-    <circle cx={clinic.x} cy={clinic.y - 17} r="4" fill="#fff" />
+    <circle cx={clinic.x} cy={clinic.y} r="40" fill={`url(#${uid}-glow)`} />
+    <rect x={clinic.x - 10} y={clinic.y - 10} width="20" height="20" fill="none" stroke="#88664E" stroke-width="1.5" class="trm-pulse" />
+    <rect x={clinic.x - 9} y={clinic.y - 9} width="18" height="18" fill="#88664E" stroke="#FFFFFF" stroke-width="2.2" />
+    <rect x={clinic.x - 2.8} y={clinic.y - 2.8} width="5.6" height="5.6" fill="#FFFFFF" />
     <text
-      x={clinic.x + (clinic.x > W * 0.7 ? -18 : 18)}
-      y={clinic.y - 22}
-      text-anchor={clinic.x > W * 0.7 ? 'end' : 'start'}
-      font-family="Fraunces, Georgia, serif"
-      font-size="20"
+      x={clinic.x + clinicLbl.dx}
+      y={clinic.y + clinicLbl.dy - 2}
+      text-anchor={clinicLbl.anchor}
+      font-family="Instrument Serif, Georgia, serif"
+      font-size="23"
       font-style="italic"
       fill={c.text}
       paint-order="stroke"
-      stroke={c.land}
-      stroke-width="5">Koral</text>
+      stroke={c.halo}
+      stroke-width="6"
+      stroke-linejoin="round">{CLINIC_INFO.name}</text>
     <text
-      x={clinic.x + (clinic.x > W * 0.7 ? -18 : 18)}
-      y={clinic.y - 6}
-      text-anchor={clinic.x > W * 0.7 ? 'end' : 'start'}
-      font-family="Inter, system-ui, sans-serif"
-      font-size="10"
-      letter-spacing="1.4"
-      fill="#88664E"
+      x={clinic.x + clinicLbl.dx}
+      y={clinic.y + clinicLbl.dy + 15}
+      text-anchor={clinicLbl.anchor}
+      font-family="Manrope, system-ui, sans-serif"
+      font-size="9.5"
+      font-weight="700"
+      letter-spacing="1.5"
+      fill={dark ? '#D4B08F' : '#7A5B43'}
       paint-order="stroke"
-      stroke={c.land}
-      stroke-width="4">AV. DE BARIA, 4 · VERA</text>
+      stroke={c.halo}
+      stroke-width="4"
+      stroke-linejoin="round">C/ BETANZOS 6 · ALCORCÓN</text>
   </g>
 
   <!-- Scale + north -->
-  <g transform={`translate(24 ${H - 26})`} font-family="Inter, system-ui, sans-serif" font-size="10" fill={c.sub}>
+  <g transform={`translate(24 ${H - 26})`} font-family="Manrope, system-ui, sans-serif" font-size="10" font-weight="700" fill={c.sub}>
     <path d={`M0 0h${scalePx}M0 -5v10M${scalePx} -5v10`} stroke={c.sub} stroke-width="1.5" />
-    <text x={scalePx / 2} y="-9" text-anchor="middle">{scaleKm} km</text>
+    <text x={scalePx / 2} y="-9" text-anchor="middle">{scaleLabel}</text>
   </g>
   <g transform={`translate(${W - 30} 34)`} fill="none" stroke={c.sub} stroke-opacity=".6">
     <circle r="14" />
     <path d="M0-10l4 10-4 10-4-10Z" fill={c.sub} fill-opacity=".3" />
-    <text y="-19" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill={c.sub} stroke="none">N</text>
+    <text y="-19" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9" font-weight="700" fill={c.sub} stroke="none">N</text>
   </g>
 </svg>
 
 <style is:global>
   .town-route-map { display: block; width: 100%; height: auto; }
-  .town-route-map .map-pulse {
+  .town-route-map .route-car { opacity: 0; animation: trm-in 0.5s ease 2.3s forwards; }
+  .town-route-map .trm-pulse {
     transform-box: fill-box;
     transform-origin: center;
-    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+    animation: trm-pulse 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
   }
+  @keyframes trm-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes trm-in { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .town-route-map .route-car, .town-route-map .map-pulse { display: none; }
+    .town-route-map .route-car, .town-route-map .trm-pulse { display: none; }
   }
 </style>

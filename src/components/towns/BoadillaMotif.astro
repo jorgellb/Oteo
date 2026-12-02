@@ -1,0 +1,138 @@
+---
+/**
+ * Boadilla del Monte — "monte de encinas". A dehesa seen from above:
+ * scattered holm-oak canopies (scalloped crowns with their shadows) and the
+ * sweeping arc of the M-50 cutting through towards the clinic. The crowns
+ * gently breathe with staggered timing.
+ */
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className = '' } = Astro.props;
+const uid = `tm-boa-${Math.random().toString(36).slice(2, 7)}`;
+
+let seed = 97;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+type P = { x: number; y: number };
+
+const CLINIC = { x: 330, y: 334 };
+// M-50 arc, from the top-left to the clinic.
+const B = [{ x: -16, y: 96 }, { x: 150, y: 88 }, { x: 300, y: 170 }, CLINIC];
+const bez = (t: number) => {
+  const m = 1 - t;
+  return {
+    x: m * m * m * B[0].x + 3 * m * m * t * B[1].x + 3 * m * t * t * B[2].x + t * t * t * B[3].x,
+    y: m * m * m * B[0].y + 3 * m * m * t * B[1].y + 3 * m * t * t * B[2].y + t * t * t * B[3].y,
+  };
+};
+const road = `M${B[0].x} ${B[0].y}C${B[1].x} ${B[1].y} ${B[2].x} ${B[2].y} ${B[3].x} ${B[3].y}`;
+const roadPts = Array.from({ length: 41 }, (_, i) => bez(i / 40));
+const roadDist = (p: P) => Math.min(...roadPts.map((q) => Math.hypot(q.x - p.x, q.y - p.y)));
+
+// Holm oaks: non-overlapping canopies, keeping clear of the road and the clinic.
+const trees: (P & { r: number; ph: number })[] = [];
+for (let tries = 0; tries < 1600 && trees.length < 46; tries++) {
+  const r = 8 + Math.pow(rnd(), 1.6) * 16;
+  const p = { x: -10 + rnd() * 420, y: -10 + rnd() * 420 };
+  if (roadDist(p) < r + 13) continue;
+  if (Math.hypot(p.x - CLINIC.x, p.y - CLINIC.y) < r + 30) continue;
+  if (trees.some((t) => Math.hypot(t.x - p.x, t.y - p.y) < t.r + r + 9)) continue;
+  trees.push({ ...p, r, ph: rnd() * Math.PI * 2 });
+}
+/** Scalloped crown outline. */
+const crown = (t: { x: number; y: number; r: number; ph: number }, scale = 1, lobes = 9) => {
+  const pts: string[] = [];
+  const n = 36;
+  for (let i = 0; i <= n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const rr = t.r * scale * (1 + 0.075 * Math.abs(Math.sin((lobes / 2) * a + t.ph)) + 0.03 * Math.sin(3 * a + t.ph * 2));
+    pts.push(`${i ? 'L' : 'M'}${(t.x + Math.cos(a) * rr).toFixed(1)} ${(t.y + Math.sin(a) * rr).toFixed(1)}`);
+  }
+  return pts.join('') + 'Z';
+};
+const sorted = [...trees].sort((a, b) => a.y - b.y);
+const tag = bez(0.27);
+---
+
+<svg viewBox="0 0 400 400" class:list={['tm-boa', className]} role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262B30" />
+      <stop offset="1" stop-color="#1D2125" />
+    </linearGradient>
+    <pattern id={`${uid}-grass`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M0 4.5h3" stroke="#E2C9AD" stroke-opacity=".08" />
+    </pattern>
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#C9A27E" stop-opacity=".42" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill={`url(#${uid}-bg)`} />
+  <rect width="400" height="400" fill={`url(#${uid}-grass)`} />
+
+  <!-- Shadows (cast to the lower right) -->
+  <g fill="#121518" fill-opacity=".38">
+    {sorted.map((t) => <circle cx={(t.x + t.r * 0.28).toFixed(1)} cy={(t.y + t.r * 0.3).toFixed(1)} r={(t.r * 0.96).toFixed(1)} />)}
+  </g>
+  <g fill="#88664E" fill-opacity=".14">
+    {sorted.map((t) => <path d={crown(t)} />)}
+  </g>
+
+  <!-- Crowns: draw in, then breathe -->
+  <g class="draw" fill="none" stroke="#E2C9AD" stroke-linejoin="round">
+    {sorted.map((t, i) => (
+      <g class="tm-boa-tree" style={`animation-delay:${((i * 0.37) % 4.8).toFixed(2)}s`}>
+        <path d={crown(t, 1, 11)} stroke-opacity=".7" stroke-width="1" pathLength="1" style={`--dd:${(0.1 + (t.x + t.y) / 900).toFixed(2)}s`} />
+        <path d={crown(t, 0.58, 7)} stroke-opacity=".26" stroke-width=".8" pathLength="1" style={`--dd:${(0.5 + (t.x + t.y) / 900).toFixed(2)}s`} />
+      </g>
+    ))}
+  </g>
+  <g fill="#E2C9AD" fill-opacity=".5">
+    {sorted.map((t) => <circle cx={t.x.toFixed(1)} cy={t.y.toFixed(1)} r="1.3" />)}
+  </g>
+
+  <!-- M-50 -->
+  <path d={road} fill="none" stroke="#1D2125" stroke-width="20" stroke-linecap="round" />
+  <path d={road} fill="none" stroke="#E2C9AD" stroke-opacity=".55" stroke-width="14" stroke-linecap="round" />
+  <path d={road} fill="none" stroke="#2B3035" stroke-width="12" stroke-linecap="round" />
+  <g class="draw">
+    <path d={road} fill="none" stroke="#D4B08F" stroke-width="1.5" stroke-linecap="round" pathLength="1" style="--dd:.4s" />
+  </g>
+  <g transform={`translate(${tag.x.toFixed(1)} ${(tag.y - 24).toFixed(1)})`} font-family="Manrope, system-ui, sans-serif">
+    <rect x="-24" y="-11" width="48" height="22" rx="5" fill="#1D2125" stroke="#E2C9AD" stroke-opacity=".8" stroke-width="1.3" />
+    <text y="4.4" text-anchor="middle" font-size="12" font-weight="800" letter-spacing=".8" fill="#F3E9DE">M-50</text>
+  </g>
+
+  <!-- Clinic -->
+  <circle cx={CLINIC.x} cy={CLINIC.y} r="42" fill={`url(#${uid}-glow)`} />
+  <g transform={`translate(${CLINIC.x} ${CLINIC.y})`}>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#D4B08F" stroke-width="1.2" class="tm-boa-pulse" />
+    <rect x="-7" y="-7" width="14" height="14" fill="#88664E" stroke="#fff" stroke-width="1.5" />
+  </g>
+</svg>
+
+<style is:global>
+  .tm-boa .tm-boa-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .tm-boa .tm-boa-tree {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tm-boa-breathe 4.8s ease-in-out infinite;
+  }
+  @keyframes tm-boa-breathe {
+    0%, 100% { transform: scale(0.955); }
+    50% { transform: scale(1.02); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-boa .tm-boa-tree { animation: none; transform: none; }
+    .tm-boa .tm-boa-pulse { animation: none; opacity: 0.4; }
+  }
+</style>

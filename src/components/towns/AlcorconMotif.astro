@@ -1,0 +1,208 @@
+---
+/**
+ * Alcorcón — "metro a un paseo". Octilinear metro diagram of the three
+ * stations near the clinic (real relative positions from TRANSIT): line 10
+ * from Joaquín Vilumbrales down to Puerta del Sur, line 12 (MetroSur) from
+ * Parque Lisboa through Puerta del Sur. Dashed walking links run from each
+ * station to the clinic, tagged with an estimated walk in minutes
+ * (straight-line distance × 1.25 at 80 m/min). Trains slide along the lines.
+ */
+import { TRANSIT, CLINIC, walkMinutes } from '../../data/towns';
+
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className = '' } = Astro.props;
+const uid = `tm-alc-${Math.random().toString(36).slice(2, 7)}`;
+
+// Project lat/lon (km) around the clinic, then scale into the tile.
+const S = 205; // px per km
+const C = { x: 236, y: 92 };
+const cos = Math.cos((CLINIC.lat * Math.PI) / 180);
+const proj = (lat: number, lon: number) => ({
+  x: +(C.x + (lon - CLINIC.lon) * cos * 111.32 * S).toFixed(1),
+  y: +(C.y - (lat - CLINIC.lat) * 111.32 * S).toFixed(1),
+});
+const st = (name: string) => {
+  const s = TRANSIT.find((t) => t.name === name)!;
+  return { ...s, ...proj(s.lat, s.lon), walk: walkMinutes(s.m) };
+};
+const JV = st('Joaquín Vilumbrales');
+const PL = st('Parque Lisboa');
+const PS = st('Puerta del Sur');
+
+type P = { x: number; y: number };
+/** Polyline with rounded corners. */
+const rounded = (pts: P[], r = 14) => {
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [a, b, c] = [pts[i - 1], pts[i], pts[i + 1]];
+    const l1 = Math.hypot(b.x - a.x, b.y - a.y);
+    const l2 = Math.hypot(c.x - b.x, c.y - b.y);
+    const k1 = Math.min(r, l1 / 2) / l1;
+    const k2 = Math.min(r, l2 / 2) / l2;
+    d += `L${(b.x - (b.x - a.x) * k1).toFixed(1)} ${(b.y - (b.y - a.y) * k1).toFixed(1)}Q${b.x} ${b.y} ${(b.x + (c.x - b.x) * k2).toFixed(1)} ${(b.y + (c.y - b.y) * k2).toFixed(1)}`;
+  }
+  const z = pts[pts.length - 1];
+  return `${d}L${z.x} ${z.y}`;
+};
+
+// Line 10: from the north-east (towards Madrid) through Joaquín Vilumbrales to its terminus, Puerta del Sur.
+const l10Pts: P[] = [
+  { x: JV.x + 170, y: JV.y - 170 },
+  JV,
+  { x: PS.x, y: JV.y + (JV.x - PS.x) },
+  PS,
+];
+// Line 12 (MetroSur): from the west (Alcorcón Central) through Parque Lisboa and Puerta del Sur, on towards Leganés.
+const l12Pts: P[] = [
+  { x: PL.x - 160, y: PL.y },
+  PL,
+  { x: PS.x - (PS.y - PL.y), y: PL.y },
+  PS,
+  { x: PS.x + 64, y: PS.y },
+  { x: PS.x + 64 + 140, y: PS.y + 140 },
+];
+const l10 = rounded(l10Pts);
+const l12 = rounded(l12Pts);
+
+// Walking links: gentle curves from each station to the clinic.
+const walk = [JV, PL, PS].map((s, i) => {
+  const mx = (s.x + C.x) / 2;
+  const my = (s.y + C.y) / 2;
+  const bend = [26, -22, -30][i];
+  const len = Math.hypot(C.x - s.x, C.y - s.y);
+  const nx = (-(C.y - s.y) / len) * bend;
+  const ny = ((C.x - s.x) / len) * bend;
+  const qx = mx + nx;
+  const qy = my + ny;
+  // point on the curve at t = .5 for the tag
+  const tx = 0.25 * s.x + 0.5 * qx + 0.25 * C.x;
+  const ty = 0.25 * s.y + 0.5 * qy + 0.25 * C.y;
+  return { d: `M${s.x} ${s.y}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${C.x} ${C.y}`, tx, ty, walk: s.walk };
+});
+
+const ring = (r: number) => `M${C.x} ${C.y - r}a${r} ${r} 0 1 1 0 ${2 * r}a${r} ${r} 0 1 1 0 ${-2 * r}`;
+const LABEL = { 'font-family': 'Manrope, system-ui, sans-serif', 'font-weight': 700, 'letter-spacing': '.4' } as const;
+---
+
+<svg viewBox="0 0 400 400" class:list={['tm-alc', className]} role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262B30" />
+      <stop offset="1" stop-color="#1D2125" />
+    </linearGradient>
+    <pattern id={`${uid}-grid`} width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#E2C9AD" stroke-opacity=".05" />
+    </pattern>
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#C9A27E" stop-opacity=".4" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill={`url(#${uid}-bg)`} />
+  <rect width="400" height="400" fill={`url(#${uid}-grid)`} />
+
+  <!-- Distance rings around the clinic: 500 m and 1 km -->
+  <g fill="none" stroke="#E2C9AD">
+    <path d={ring(S / 2)} stroke-opacity=".16" stroke-dasharray="2 5" />
+    <path d={ring(S)} stroke-opacity=".12" stroke-dasharray="2 5" />
+  </g>
+  <g {...LABEL} font-size="8.5" fill="#E2C9AD" fill-opacity=".45" text-anchor="middle">
+    <text x={C.x - S / 2} y={C.y - 5}>500 m</text>
+    <text x={C.x - S} y={C.y - 5}>1 km</text>
+  </g>
+
+  <!-- Walking links -->
+  <g fill="none" stroke="#D4B08F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 5" stroke-opacity=".85">
+    {walk.map((w) => <path d={w.d} />)}
+  </g>
+
+  <!-- Lines: dark casing, then the line drawing in -->
+  <g fill="none" stroke="#1D2125" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d={l12} />
+    <path d={l10} />
+  </g>
+  <g class="draw" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id={`${uid}-l12`} d={l12} stroke="#B9BDC1" stroke-width="7" stroke-opacity=".85" pathLength="1" style="--dd:.2s" />
+    <path id={`${uid}-l10`} d={l10} stroke="#E2C9AD" stroke-width="7" pathLength="1" style="--dd:.5s" />
+  </g>
+  <!-- L12 is drawn as a double line -->
+  <path d={l12} fill="none" stroke="#1D2125" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="tm-alc-inner" />
+
+  <!-- Trains -->
+  <g class="tm-alc-train">
+    <rect x="-8" y="-3.2" width="16" height="6.4" rx="3.2" fill="#fff" stroke="#88664E" stroke-width="1.4">
+      <animateMotion dur="7s" begin="2.6s" repeatCount="indefinite" rotate="auto" calcMode="linear">
+        <mpath href={`#${uid}-l10`} />
+      </animateMotion>
+    </rect>
+    <rect x="-8" y="-3.2" width="16" height="6.4" rx="3.2" fill="#fff" stroke="#6E5039" stroke-width="1.4">
+      <animateMotion dur="9s" begin="3.4s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="1;0" keyTimes="0;1">
+        <mpath href={`#${uid}-l12`} />
+      </animateMotion>
+    </rect>
+  </g>
+
+  <!-- Stations -->
+  <g fill="#1D2125" stroke="#fff" stroke-width="2.4">
+    <circle cx={JV.x} cy={JV.y} r="6" />
+    <circle cx={PL.x} cy={PL.y} r="6" />
+    <rect x={PS.x - 13} y={PS.y - 8} width="26" height="16" rx="8" stroke-width="2.6" />
+  </g>
+  <g {...LABEL} font-size="10.5" fill="#F3E9DE" paint-order="stroke" stroke="#1D2125" stroke-width="4" stroke-linejoin="round">
+    <text x={JV.x + 12} y={JV.y + 4}>J. Vilumbrales</text>
+    <text x={PL.x} y={PL.y - 14} text-anchor="middle">Parque Lisboa</text>
+    <text x={PS.x} y={PS.y + 25} text-anchor="middle">Puerta del Sur</text>
+  </g>
+
+  <!-- Line roundels -->
+  <g {...LABEL} font-size="9.5" text-anchor="middle">
+    <g transform={`translate(${JV.x + 78} ${JV.y - 78})`}>
+      <circle r="10.5" fill="#E2C9AD" stroke="#1D2125" stroke-width="2.5" />
+      <text y="3.4" fill="#1D2125">10</text>
+    </g>
+    <g transform={`translate(${Math.max(16, PL.x - 42)} ${PL.y})`}>
+      <circle r="10.5" fill="#B9BDC1" stroke="#1D2125" stroke-width="2.5" />
+      <text y="3.4" fill="#1D2125">12</text>
+    </g>
+  </g>
+
+  <!-- Walk tags -->
+  <g {...LABEL} font-size="10" text-anchor="middle">
+    {walk.map((w) => (
+      <g transform={`translate(${w.tx.toFixed(1)} ${w.ty.toFixed(1)})`}>
+        <rect x="-16" y="-9" width="32" height="18" rx="9" fill="#1D2125" stroke="#D4B08F" stroke-opacity=".8" />
+        <text y="3.6" fill="#E2C9AD">{w.walk}′</text>
+      </g>
+    ))}
+  </g>
+
+  <!-- Clinic -->
+  <circle cx={C.x} cy={C.y} r="40" fill={`url(#${uid}-glow)`} />
+  <g transform={`translate(${C.x} ${C.y})`}>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#D4B08F" stroke-width="1.2" class="tm-alc-pulse" />
+    <rect x="-7" y="-7" width="14" height="14" fill="#88664E" stroke="#fff" stroke-width="1.5" />
+  </g>
+</svg>
+
+<style is:global>
+  .tm-alc .tm-alc-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .tm-alc .tm-alc-inner { opacity: 0; transition: opacity 0.6s ease 1.6s; }
+  .tm-alc .draw.visible ~ .tm-alc-inner { opacity: 1; }
+  .tm-alc .tm-alc-train { opacity: 0; transition: opacity 0.6s ease 2.4s; }
+  .tm-alc .draw.visible ~ .tm-alc-train { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-alc .tm-alc-train { display: none; }
+    .tm-alc .tm-alc-inner { opacity: 1; }
+    .tm-alc .tm-alc-pulse { animation: none; opacity: 0.4; }
+  }
+</style>

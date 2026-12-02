@@ -1,0 +1,285 @@
+---
+/**
+ * Schematic map of south-west Madrid: the clinic in San José de Valderas and
+ * the eight towns and districts it serves, with the real driving routes
+ * (OpenStreetMap / OSRM, src/data/towns.ts) projected from lat/lon.
+ * Routes draw themselves on reveal, a dot travels each one towards the clinic
+ * and the clinic pulses. Distance rings are true to scale.
+ *
+ * Props
+ *   highlight  — emphasise one town (its route in bronze, the others dimmed).
+ *   linkTowns  — each town becomes a link to its landing page (current language);
+ *                hovering a town lights up its route.
+ */
+import { TOWNS, CLINIC } from '../../data/towns';
+import { CLINIC_INFO } from '../../data/clinic';
+import { pathFor, TOWN_KEYS, type TownKey } from '../../i18n/routes';
+import { getLangFromUrl } from '../../i18n/utils';
+
+interface Props {
+  class?: string;
+  highlight?: TownKey;
+  linkTowns?: boolean;
+}
+
+const { class: className = '', highlight, linkTowns = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const towns = TOWN_KEYS.map((k) => TOWNS[k]);
+
+// ── Projection (equirectangular, corrected for latitude) ────────────────
+const pts: [number, number][] = [
+  ...towns.flatMap((tw) => tw.routes.flatMap((r) => r.path)),
+  ...towns.map((tw) => [tw.lon, tw.lat] as [number, number]),
+  [CLINIC.lon, CLINIC.lat],
+];
+let minLon = Math.min(...pts.map((p) => p[0]));
+let maxLon = Math.max(...pts.map((p) => p[0]));
+let minLat = Math.min(...pts.map((p) => p[1]));
+let maxLat = Math.max(...pts.map((p) => p[1]));
+const cos = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180);
+const padLon = (maxLon - minLon) * 0.17;
+const padTop = (maxLat - minLat) * 0.13;
+const padBottom = (maxLat - minLat) * 0.15;
+minLon -= padLon;
+maxLon += padLon;
+minLat -= padBottom;
+maxLat += padTop;
+
+const W = 600;
+const scale = W / ((maxLon - minLon) * cos); // px per degree of latitude
+const H = Math.round((maxLat - minLat) * scale);
+const x = (lon: number) => +((lon - minLon) * cos * scale).toFixed(1);
+const y = (lat: number) => +((maxLat - lat) * scale).toFixed(1);
+const pxPerKm = scale / 111.32;
+const clinic = { x: x(CLINIC.lon), y: y(CLINIC.lat) };
+
+// ── Labels: hand-placed so names never sit on top of their own route ────
+type Label = { lines: string[]; dx: number; dy: number; anchor: 'start' | 'middle' | 'end' };
+const LABEL: Record<TownKey, Label> = {
+  valderas: { lines: ['Valderas'], dx: -11, dy: -14, anchor: 'end' },
+  alcorcon: { lines: ['Alcorcón'], dx: -13, dy: 5, anchor: 'end' },
+  aluche: { lines: ['Aluche'], dx: 0, dy: -34, anchor: 'middle' },
+  leganes: { lines: ['Leganés'], dx: 13, dy: 0, anchor: 'start' },
+  villaviciosa: { lines: ['Villaviciosa', 'de Odón'], dx: 0, dy: 24, anchor: 'middle' },
+  mostoles: { lines: ['Móstoles'], dx: 0, dy: 24, anchor: 'middle' },
+  boadilla: { lines: ['Boadilla', 'del Monte'], dx: 13, dy: -6, anchor: 'start' },
+  fuenlabrada: { lines: ['Fuenlabrada'], dx: 13, dy: 0, anchor: 'start' },
+};
+const num = (n: number) => String(n).replace('.', lang === 'en' ? '.' : ',');
+
+const uid = `am-${Math.random().toString(36).slice(2, 7)}`;
+const items = towns.map((tw, i) => {
+  const r = tw.routes[0];
+  const d = r.path.map(([lon, lat], j) => `${j ? 'L' : 'M'}${x(lon)} ${y(lat)}`).join('');
+  return {
+    key: tw.key,
+    name: tw.name,
+    x: x(tw.lon),
+    y: y(tw.lat),
+    d,
+    id: `${uid}-r${i}`,
+    min: r.min,
+    km: num(r.km),
+    label: LABEL[tw.key],
+    i,
+    on: highlight === tw.key,
+  };
+});
+// The highlighted route is drawn last, on top of the others.
+const ordered = highlight ? [...items.filter((it) => !it.on), ...items.filter((it) => it.on)] : items;
+
+// ── Distance rings (true scale) and the direction of central Madrid ─────
+const rings = [2, 4, 6, 8];
+const MADRID = { lat: 40.4168, lon: -3.7038 }; // Puerta del Sol
+const ang = Math.atan2(-(MADRID.lat - CLINIC.lat), (MADRID.lon - CLINIC.lon) * cos);
+const madridDeg = +((ang * 180) / Math.PI).toFixed(1);
+
+const t = {
+  es: {
+    title: 'Mapa del suroeste de Madrid con Oteo Dental, en San José de Valderas (Alcorcón), y las rutas reales en coche desde',
+    madrid: 'Madrid centro',
+    clinicSub: 'C/ BETANZOS 6 · ALCORCÓN',
+  },
+  en: {
+    title: 'Map of south-west Madrid showing Oteo Dental, in San José de Valderas (Alcorcón), and the real driving routes from',
+    madrid: 'Central Madrid',
+    clinicSub: 'C/ BETANZOS 6 · ALCORCÓN',
+  },
+}[lang];
+const title = `${t.title} ${towns.map((tw) => `${tw.name} (${tw.routes[0].min} min)`).join(', ')}.`;
+---
+
+<svg
+  viewBox={`0 0 ${W} ${H}`}
+  class:list={['area-map', highlight && 'area-map-focus', className]}
+  role={linkTowns ? 'group' : 'img'}
+  aria-labelledby={`${uid}-t`}
+>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A2F35" />
+      <stop offset="1" stop-color="#1A1D21" />
+    </linearGradient>
+    <pattern id={`${uid}-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".9" fill="#E2C9AD" fill-opacity=".13" />
+    </pattern>
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#C9A27E" stop-opacity=".42" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id={`${uid}-vignette`} cx=".5" cy=".5" r=".75">
+      <stop offset=".55" stop-color="#121518" stop-opacity="0" />
+      <stop offset="1" stop-color="#121518" stop-opacity=".55" />
+    </radialGradient>
+    <linearGradient id={`${uid}-hl`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E2C9AD" />
+      <stop offset="1" stop-color="#C9A27E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ground -->
+  <rect width={W} height={H} fill={`url(#${uid}-bg)`} />
+  <rect width={W} height={H} fill={`url(#${uid}-dots)`} />
+
+  <!-- Distance rings around the clinic -->
+  <g fill="none" stroke="#E2C9AD" class="am-rings">
+    {rings.map((km, i) => (
+      <circle cx={clinic.x} cy={clinic.y} r={+(km * pxPerKm).toFixed(1)} stroke-opacity={0.16 - i * 0.025} stroke-dasharray={i % 2 ? '2 6' : undefined} />
+    ))}
+  </g>
+  <g font-family="Manrope, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.2" fill="#E2C9AD" fill-opacity=".5" text-anchor="middle">
+    {rings.map((km) => (
+      <text x={clinic.x} y={+(clinic.y - km * pxPerKm - 5).toFixed(1)} paint-order="stroke" stroke="#22262B" stroke-width="4">{km} KM</text>
+    ))}
+  </g>
+
+  <!-- Towards central Madrid (true bearing from the clinic) -->
+  <g class="am-madrid" transform={`translate(${W - 26} 30)`} font-family="Manrope, system-ui, sans-serif">
+    <text x="-26" y="4" text-anchor="end" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#E2C9AD" fill-opacity=".62">{t.madrid.toUpperCase()}</text>
+    <circle r="12" fill="none" stroke="#E2C9AD" stroke-opacity=".3" />
+    <g transform={`rotate(${madridDeg})`}>
+      <path d="M-6 0H6M2-4 6 0 2 4" fill="none" stroke="#E2C9AD" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Routes: casing, then the line that draws itself -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {ordered.map((it) => <path d={it.d} stroke="#16191C" stroke-width={it.on ? 9 : 6.5} stroke-opacity=".75" />)}
+  </g>
+  <g class="draw" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {ordered.map((it) => (
+      <path
+        id={it.id}
+        d={it.d}
+        class:list={['am-route', it.on && 'am-route-on']}
+        data-town={it.key}
+        stroke={it.on ? `url(#${uid}-hl)` : '#C9A27E'}
+        stroke-width={it.on ? 3.6 : 2}
+        stroke-opacity={highlight && !it.on ? 0.32 : 0.85}
+        pathLength="1"
+        style={`--dd:${(0.25 + it.i * 0.16).toFixed(2)}s`}
+      />
+    ))}
+  </g>
+
+  <!-- A dot travels each route towards the clinic -->
+  <g class="am-cars">
+    {ordered
+      .filter((it) => !highlight || it.on)
+      .map((it) => (
+        <circle r={it.on ? 5 : 3.4} fill="#FFFFFF" stroke="#88664E" stroke-width={it.on ? 2.4 : 1.6}>
+          <animateMotion
+            dur={`${Math.max(3.5, it.min * 0.42).toFixed(1)}s`}
+            begin={`${(2.6 + it.i * 0.45).toFixed(2)}s`}
+            repeatCount="indefinite"
+            calcMode="linear"
+            keyPoints="0;1"
+            keyTimes="0;1"
+          >
+            <mpath href={`#${it.id}`} />
+          </animateMotion>
+        </circle>
+      ))}
+  </g>
+
+  <!-- Towns -->
+  <g font-family="Manrope, system-ui, sans-serif">
+    {items.map((it) => {
+      const L = it.label;
+      const tx = it.x + L.dx;
+      const ty = it.y + L.dy;
+      const node = (
+        <>
+          <path d={it.d} class="am-hover-route" fill="none" stroke={`url(#${uid}-hl)`} stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx={it.x} cy={it.y} r="16" fill="transparent" />
+          <circle cx={it.x} cy={it.y} r={it.on ? 7.5 : 5.5} fill="#1D2125" stroke={it.on ? '#E2C9AD' : '#C9A27E'} stroke-width={it.on ? 2.6 : 2} class="am-dot" />
+          <text x={tx} y={ty} text-anchor={L.anchor} class="am-label" paint-order="stroke" stroke="#1F2327" stroke-width="5" stroke-linejoin="round">
+            {L.lines.map((line, j) => (
+              <tspan x={tx} dy={j ? 16 : 0} font-size="15" font-weight={it.on ? 800 : 700} fill={it.on ? '#FFFFFF' : '#F0F1F2'} fill-opacity={highlight && !it.on ? 0.6 : 0.95}>{line}</tspan>
+            ))}
+            <tspan x={tx} dy="15" font-size="11.5" font-weight="700" letter-spacing=".6" fill="#D4B08F" fill-opacity={highlight && !it.on ? 0.55 : 0.95}>{it.min} min · {it.km} km</tspan>
+          </text>
+        </>
+      );
+      return linkTowns ? (
+        <a href={pathFor(it.key, lang)} class:list={['am-town', it.on && 'am-town-on']} aria-label={`${it.name}: ${it.min} min · ${it.km} km`}>{node}</a>
+      ) : (
+        <g class:list={['am-town', it.on && 'am-town-on']}>{node}</g>
+      );
+    })}
+  </g>
+
+  <!-- Clinic -->
+  <g class="am-clinic">
+    <circle cx={clinic.x} cy={clinic.y} r="46" fill={`url(#${uid}-glow)`} />
+    <rect x={clinic.x - 9} y={clinic.y - 9} width="18" height="18" fill="none" stroke="#D4B08F" stroke-width="1.4" class="am-pulse" />
+    <rect x={clinic.x - 9} y={clinic.y - 9} width="18" height="18" fill="none" stroke="#D4B08F" stroke-width="1.2" class="am-pulse am-pulse-2" />
+    <rect x={clinic.x - 8} y={clinic.y - 8} width="16" height="16" fill="#88664E" stroke="#FFFFFF" stroke-width="2" />
+    <rect x={clinic.x - 2.5} y={clinic.y - 2.5} width="5" height="5" fill="#FFFFFF" />
+    <g transform={`translate(${clinic.x + 16} ${clinic.y + 36})`}>
+      <path d="M-14 -24 L-4 -6" stroke="#D4B08F" stroke-opacity=".7" stroke-width="1.2" />
+      <text font-family="Instrument Serif, Georgia, serif" font-size="25" font-style="italic" fill="#FFFFFF" paint-order="stroke" stroke="#1F2327" stroke-width="6" stroke-linejoin="round">{CLINIC_INFO.name}</text>
+      <text y="16" font-family="Manrope, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#D4B08F" paint-order="stroke" stroke="#1F2327" stroke-width="4" stroke-linejoin="round">{t.clinicSub}</text>
+    </g>
+  </g>
+
+  <!-- North -->
+  <g transform={`translate(${W - 34} ${H - 40})`} fill="none" stroke="#E2C9AD" stroke-opacity=".5">
+    <circle r="15" />
+    <path d="M0-10l4 10-4 10-4-10Z" fill="#E2C9AD" fill-opacity=".28" />
+    <text y="-20" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="9" font-weight="700" fill="#E2C9AD" fill-opacity=".7" stroke="none">N</text>
+  </g>
+
+  <rect width={W} height={H} fill={`url(#${uid}-vignette)`} pointer-events="none" />
+</svg>
+
+<style is:global>
+  .area-map { display: block; width: 100%; height: auto; }
+  .area-map .am-hover-route { opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+  .area-map .am-town-on .am-hover-route { opacity: 0; }
+  .area-map a.am-town:hover .am-hover-route,
+  .area-map a.am-town:focus-visible .am-hover-route { opacity: 1; }
+  .area-map a.am-town { cursor: pointer; outline: none; }
+  .area-map a.am-town .am-dot { transition: fill 0.25s ease, r 0.25s ease; }
+  .area-map a.am-town:hover .am-dot,
+  .area-map a.am-town:focus-visible .am-dot { fill: #88664e; stroke: #fff; }
+  .area-map a.am-town:hover .am-label tspan:first-child,
+  .area-map a.am-town:focus-visible .am-label tspan:first-child { fill: #e2c9ad; }
+  .area-map a.am-town:focus-visible .am-dot { stroke-width: 3; }
+  .area-map .am-cars circle { opacity: 0; animation: am-car-in 0.6s ease 2.4s forwards; }
+  .area-map .am-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: am-pulse 2.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .area-map .am-pulse-2 { animation-delay: 1.4s; }
+  @keyframes am-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes am-car-in { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .area-map .am-cars, .area-map .am-pulse { display: none; }
+  }
+</style>

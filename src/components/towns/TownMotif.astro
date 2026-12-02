@@ -1,0 +1,46 @@
+---
+/**
+ * Small animated emblem for each town page (and the cards of the areas hub).
+ * Every town has its own abstract, geometric illustration inspired by the
+ * place (street grid, metro, motorway, huertas, hills, MetroSur ring, holm
+ * oaks, a carved fountain) drawn in bronze and champagne on a graphite tile.
+ * No real monuments are drawn on purpose.
+ */
+import type { TownKey } from '../../i18n/routes';
+import ValderasMotif from './ValderasMotif.astro';
+import AlcorconMotif from './AlcorconMotif.astro';
+import AlucheMotif from './AlucheMotif.astro';
+import LeganesMotif from './LeganesMotif.astro';
+import VillaviciosaMotif from './VillaviciosaMotif.astro';
+import MostolesMotif from './MostolesMotif.astro';
+import BoadillaMotif from './BoadillaMotif.astro';
+import FuenlabradaMotif from './FuenlabradaMotif.astro';
+
+interface Props {
+  town: TownKey;
+  /** Accessible name of the drawing. */
+  title: string;
+  class?: string;
+}
+
+const { town, title, class: className = '' } = Astro.props;
+
+const MOTIFS = {
+  valderas: ValderasMotif,
+  alcorcon: AlcorconMotif,
+  aluche: AlucheMotif,
+  leganes: LeganesMotif,
+  villaviciosa: VillaviciosaMotif,
+  mostoles: MostolesMotif,
+  boadilla: BoadillaMotif,
+  fuenlabrada: FuenlabradaMotif,
+} as const;
+
+const Motif = MOTIFS[town];
+---
+
+<Motif title={title} class:list={['town-motif', className]} />
+
+<style is:global>
+  .town-motif { display: block; width: 100%; height: auto; }
+</style>

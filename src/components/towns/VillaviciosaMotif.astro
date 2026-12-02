@@ -1,0 +1,186 @@
+---
+/**
+ * Villaviciosa de Odón — "monte y vaguada". A topographic plate: nested
+ * contour lines of rolling hills, scattered trees on the slopes and a winding
+ * road down the valley, heading east to the clinic. The contour rings
+ * "breathe" one after another, like light moving over the hills.
+ */
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className = '' } = Astro.props;
+const uid = `tm-vil-${Math.random().toString(36).slice(2, 7)}`;
+
+let seed = 41;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+type P = { x: number; y: number };
+/** Closed Catmull-Rom spline through points. */
+const closed = (pts: P[]) => {
+  const n = pts.length;
+  let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n];
+    const p1 = pts[i];
+    const p2 = pts[(i + 1) % n];
+    const p3 = pts[(i + 2) % n];
+    d += `C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)} ${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)} ${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  return `${d}Z`;
+};
+/** Open Catmull-Rom spline. */
+const open = (pts: P[]) => {
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    d += `C${(p1.x + (p2.x - p0.x) / 6).toFixed(1)} ${(p1.y + (p2.y - p0.y) / 6).toFixed(1)} ${(p2.x - (p3.x - p1.x) / 6).toFixed(1)} ${(p2.y - (p3.y - p1.y) / 6).toFixed(1)} ${p2.x} ${p2.y}`;
+  }
+  return d;
+};
+
+type Hill = { c: P; R: number; levels: number; drift: P; amps: [number, number, number]; phase: number };
+const HILLS: Hill[] = [
+  { c: { x: 102, y: 118 }, R: 118, levels: 7, drift: { x: -16, y: -8 }, amps: [0.1, 0.07, 0.035], phase: 0.6 },
+  { c: { x: 314, y: 316 }, R: 108, levels: 6, drift: { x: 14, y: 12 }, amps: [0.12, 0.05, 0.04], phase: 2.1 },
+  { c: { x: -6, y: 432 }, R: 96, levels: 4, drift: { x: -6, y: 6 }, amps: [0.08, 0.06, 0.03], phase: 4.2 },
+  { c: { x: 420, y: -14 }, R: 78, levels: 3, drift: { x: 6, y: -6 }, amps: [0.09, 0.05, 0.03], phase: 1.3 },
+];
+
+const contours: { d: string; level: number; hill: number; major: boolean }[] = [];
+const summits: P[] = [];
+HILLS.forEach((h, hi) => {
+  for (let l = 0; l < h.levels; l++) {
+    const k = l / h.levels;
+    const r = h.R * (1 - k * 0.9);
+    const cx = h.c.x + h.drift.x * k;
+    const cy = h.c.y + h.drift.y * k;
+    const wob = 1 - k * 0.5;
+    const pts: P[] = [];
+    for (let s = 0; s < 22; s++) {
+      const t = (s / 22) * Math.PI * 2;
+      const f = 1 + wob * (h.amps[0] * Math.sin(2 * t + h.phase) + h.amps[1] * Math.sin(3 * t + h.phase * 1.7) + h.amps[2] * Math.sin(5 * t + h.phase * 0.4));
+      pts.push({ x: cx + Math.cos(t) * r * f, y: cy + Math.sin(t) * r * f * 0.86 });
+    }
+    contours.push({ d: closed(pts), level: l, hill: hi, major: l % 3 === 0 });
+  }
+  if (hi < 2) summits.push({ x: h.c.x + h.drift.x * 0.95, y: h.c.y + h.drift.y * 0.95 });
+});
+
+// Trees: scattered on the slopes of the two main hills.
+const trees: P[] = [];
+for (const h of HILLS.slice(0, 2)) {
+  for (let i = 0; i < 26; i++) {
+    const t = rnd() * Math.PI * 2;
+    const r = h.R * (0.35 + rnd() * 0.6);
+    const p = { x: h.c.x + Math.cos(t) * r, y: h.c.y + Math.sin(t) * r * 0.86 };
+    if (p.x < 6 || p.x > 394 || p.y < 6 || p.y > 394) continue;
+    if (trees.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 11)) continue;
+    trees.push(p);
+  }
+}
+
+const CLINIC = { x: 344, y: 104 };
+const road = open([
+  { x: -12, y: 300 },
+  { x: 48, y: 292 },
+  { x: 104, y: 288 },
+  { x: 152, y: 252 },
+  { x: 182, y: 212 },
+  { x: 232, y: 198 },
+  { x: 268, y: 162 },
+  { x: 300, y: 124 },
+  CLINIC,
+]);
+---
+
+<svg viewBox="0 0 400 400" class:list={['tm-vil', className]} role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262B30" />
+      <stop offset="1" stop-color="#1D2125" />
+    </linearGradient>
+    <pattern id={`${uid}-grid`} width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#E2C9AD" stroke-opacity=".05" />
+    </pattern>
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#C9A27E" stop-opacity=".42" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill={`url(#${uid}-bg)`} />
+  <rect width="400" height="400" fill={`url(#${uid}-grid)`} />
+
+  <!-- Hillside tint under the inner contours -->
+  <g fill="#88664E">
+    {contours.filter((c) => c.level >= 3).map((c) => <path d={c.d} fill-opacity=".045" />)}
+  </g>
+
+  <!-- Contours: draw in, then breathe -->
+  <g class="draw" fill="none" stroke="#E2C9AD" stroke-linejoin="round">
+    {contours.map((c) => (
+      <path
+        d={c.d}
+        stroke-width={c.major ? 1.3 : 0.8}
+        stroke-opacity={c.major ? 0.7 : 0.42}
+        pathLength="1"
+        class="tm-vil-c"
+        style={`--dd:${(0.1 + c.level * 0.16 + c.hill * 0.1).toFixed(2)}s;animation-delay:${(c.level * 0.55).toFixed(2)}s`}
+      />
+    ))}
+    <path d={road} stroke="#E2C9AD" stroke-opacity=".3" stroke-width="7" stroke-linecap="round" pathLength="1" style="--dd:.8s" />
+  </g>
+
+  <!-- Trees -->
+  <g fill="#D4B08F" fill-opacity=".6">
+    {trees.map((t) => <circle cx={t.x.toFixed(1)} cy={t.y.toFixed(1)} r="1.8" />)}
+  </g>
+
+  <!-- Summits -->
+  <g fill="none" stroke="#D4B08F" stroke-width="1.3" stroke-linejoin="round">
+    {summits.map((s) => <path d={`M${s.x.toFixed(1)} ${(s.y - 5).toFixed(1)}l5 8.5h-10Z`} />)}
+  </g>
+
+  <!-- The road: a dashed bronze line down the valley -->
+  <path d={road} fill="none" stroke="#1D2125" stroke-width="3.4" stroke-linecap="round" class="tm-vil-road" />
+  <path d={road} fill="none" stroke="#D4B08F" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 6" class="tm-vil-road" />
+
+  <!-- Clinic -->
+  <circle cx={CLINIC.x} cy={CLINIC.y} r="42" fill={`url(#${uid}-glow)`} />
+  <g transform={`translate(${CLINIC.x} ${CLINIC.y})`}>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#D4B08F" stroke-width="1.2" class="tm-vil-pulse" />
+    <rect x="-7" y="-7" width="14" height="14" fill="#88664E" stroke="#fff" stroke-width="1.5" />
+  </g>
+
+  <!-- North -->
+  <g transform="translate(30 368)" font-family="Manrope, system-ui, sans-serif" fill="none" stroke="#E2C9AD" stroke-opacity=".55">
+    <path d="M0-12l4.5 12L0 12-4.5 0Z" fill="#E2C9AD" fill-opacity=".2" />
+    <text y="-17" text-anchor="middle" font-size="9" font-weight="700" fill="#E2C9AD" fill-opacity=".7" stroke="none">N</text>
+  </g>
+</svg>
+
+<style is:global>
+  .tm-vil .tm-vil-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .tm-vil .tm-vil-c { animation: tm-vil-breathe 6.6s ease-in-out infinite; }
+  @keyframes tm-vil-breathe {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  .tm-vil .tm-vil-road { opacity: 0; transition: opacity 0.9s ease 1.6s; }
+  .tm-vil .draw.visible ~ .tm-vil-road { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-vil .tm-vil-c { animation: none; opacity: 0.85; }
+    .tm-vil .tm-vil-road { opacity: 1; }
+    .tm-vil .tm-vil-pulse { animation: none; opacity: 0.4; }
+  }
+</style>

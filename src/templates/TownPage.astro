@@ -1,8 +1,548 @@
 ---
-/* Placeholder: being rebuilt for Oteo Dental. */
+/**
+ * Local landing page for one town or district (8 pages × ES/EN). The layout is
+ * shared; the substance is not: each town brings its own copy (angle, route,
+ * reasons, treatments, FAQs — src/data/townContent.ts), its own animated
+ * emblem (components/towns) and its real route (src/data/towns.ts).
+ *
+ *   Hero (emblem + route ticket) → How to get here (route map, steps, metro)
+ *   → Why us (reasons, figures, team) → Most-searched treatments → FAQ
+ *   → Nearby towns (area map) → CTA → Appointment form
+ */
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
-interface Props { town?: string }
+import Contact from '../components/Contact.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import TownNearby from '../components/ui/TownNearby.astro';
+import Picture from '../components/ui/Picture.astro';
+import TownRouteMap from '../components/svg/TownRouteMap.astro';
+import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import TownMotif from '../components/towns/TownMotif.astro';
+import { getLangFromUrl, useTranslations, type TranslationKey } from '../i18n/utils';
+import { pathFor, TREATMENTS, type RouteKey, type TownKey, type TreatmentKey } from '../i18n/routes';
+import { TOWNS, CLINIC, TRANSIT, walkMinutes } from '../data/towns';
+import { TOWN_CONTENT, type TownCtx } from '../data/townContent';
+import { townSchema } from '../data/townSchema';
+import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
+import { TEAM, member } from '../data/team';
+
+interface Props {
+  town: TownKey;
+}
+
+const { town: key } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const es = lang === 'es';
+const town = TOWNS[key];
+const r = town.routes[0];
+
+// ── Live figures for the copy ───────────────────────────────────────────
+const num = (n: number) => String(n).replace('.', es ? ',' : '.');
+/** Straight-line distance in metres (equirectangular, fine at this scale). */
+const metres = (lat: number, lon: number) => {
+  const k = Math.cos((CLINIC.lat * Math.PI) / 180);
+  return Math.hypot((lat - CLINIC.lat) * 111320, (lon - CLINIC.lon) * 111320 * k);
+};
+/** Walking estimate: straight line × 1.25 (street detour) at 80 m/min. */
+const walkMin = walkMinutes;
+const station = (name: string) => TRANSIT.find((s) => s.name === name)!;
+const dist = (m: number) => (m < 1000 ? `${m} m` : `${num(Math.round(m / 100) / 10)} km`);
+
+const via = (() => {
+  const rs = r.roads;
+  if (es) {
+    const w = rs.map((x) => `la ${x}`);
+    return w.length > 1 ? `${w.slice(0, -1).join(', ')} y ${w[w.length - 1]}` : w[0];
+  }
+  const lead = rs[0].startsWith('Calle') ? '' : 'the ';
+  return lead + (rs.length > 1 ? `${rs.slice(0, -1).join(', ')} and ${rs[rs.length - 1]}` : rs[0]);
+})();
+
+const DAYS = {
+  es: { one: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'], many: ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados', 'domingos'] },
+  en: { one: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], many: ['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'] },
+}[lang];
+const hoursText = OPENING_HOURS.map((h) => {
+  const first = h.days[0] - 1;
+  const last = h.days[h.days.length - 1] - 1;
+  if (es) return h.days.length > 1 ? `de ${DAYS.one[first]} a ${DAYS.one[last]}, de ${h.opens} a ${h.closes}` : `los ${DAYS.many[first]}, de ${h.opens} a ${h.closes}`;
+  return h.days.length > 1 ? `${DAYS.one[first]} to ${DAYS.one[last]} from ${h.opens} to ${h.closes}` : `on ${DAYS.many[first]} from ${h.opens} to ${h.closes}`;
+}).join(es ? ', y ' : ' and ');
+
+const ctx: TownCtx = {
+  km: num(r.km),
+  min: r.min,
+  via,
+  walk: walkMin(metres(town.lat, town.lon)),
+  jv: walkMin(station('Joaquín Vilumbrales').m),
+  pl: walkMin(station('Parque Lisboa').m),
+  ps: walkMin(station('Puerta del Sur').m),
+  jvDist: dist(station('Joaquín Vilumbrales').m),
+  a: (n: number) => (es ? String(n) : `${n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90) ? 'an' : 'a'} ${n}`),
+  phone: CLINIC_INFO.phone,
+  email: CLINIC_INFO.email,
+  address: CLINIC_INFO.address.replace(' · ', ', '),
+  hours: hoursText,
+  late: OPENING_HOURS.find((h) => h.days.includes(1))?.closes ?? '',
+  fri: OPENING_HOURS.find((h) => h.days.includes(5))?.closes ?? '',
+};
+const copy = TOWN_CONTENT[key][lang](ctx);
+const walking = copy.mode === 'walk';
+const lcFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const showMetroCard = key === 'valderas' || key === 'alcorcon';
+
+// ── Shared labels of this template ──────────────────────────────────────
+const ui = {
+  es: {
+    byCar: 'en coche',
+    onFoot: 'a pie',
+    walkAlt: `${r.min} min en coche · ${num(r.km)} km`,
+    routeEyebrow: 'Cómo llegar',
+    mapNote: 'Ruta real con datos de OpenStreetMap, sin tráfico. Los tiempos a pie son estimados.',
+    maps: 'Abrir la ruta en Google Maps',
+    mapsWalk: 'Ver la ruta a pie en Google Maps',
+    statKm: 'km',
+    statMin: 'min en coche',
+    statRoads: 'vías',
+    metroTitle: 'A pie y en metro',
+    metroDesc: 'Estaciones a un paseo de la clínica (distancia en línea recta y tiempo estimado andando).',
+    metroStrip: 'Metro cerca de la clínica',
+    walk: 'a pie',
+    whyEyebrow: 'Por qué Oteo Dental',
+    stats: [
+      { value: CLINIC_INFO.foundedYearsAgo, suffix: '+', label: 'años en San José de Valderas' },
+      { value: TEAM.filter((m) => m.doctor).length, suffix: '', label: t('home.stat.doctors') },
+      { value: TREATMENTS.length, suffix: '', label: 'especialidades en la misma clínica' },
+      { value: walking ? ctx.walk : r.min, suffix: '′', label: walking ? `a pie desde el centro del barrio` : `en coche desde ${town.name}` },
+    ],
+    teamTitle: 'Quién te atiende',
+    teamCta: 'Conoce al equipo',
+    treatEyebrow: 'Tratamientos',
+    treatCta: 'Ver tratamiento',
+    also: 'Y además',
+    faqEyebrow: 'Preguntas frecuentes',
+    ctaTitle: `¿Te vemos pronto?`,
+    ctaDesc: `Cuéntanos qué necesitas y te damos cita. Estamos en la ${CLINIC_INFO.street}: ${walking ? `${ctx.walk} minutos a pie` : `${r.min} minutos en coche`} ${lcFirst(copy.ticketFrom)}.`,
+    photoAlt: 'en Oteo Dental, Alcorcón',
+    motifLabel: 'Lámina',
+    staff: 'Equipo Oteo Dental',
+  },
+  en: {
+    byCar: 'by car',
+    onFoot: 'on foot',
+    walkAlt: `${r.min} min by car · ${num(r.km)} km`,
+    routeEyebrow: 'Getting here',
+    mapNote: 'Real route from OpenStreetMap data, without traffic. Walking times are estimates.',
+    maps: 'Open the route in Google Maps',
+    mapsWalk: 'See the walking route in Google Maps',
+    statKm: 'km',
+    statMin: 'min by car',
+    statRoads: 'roads',
+    metroTitle: 'On foot and by metro',
+    metroDesc: 'Stations within walking distance of the clinic (straight-line distance and estimated walking time).',
+    metroStrip: 'Metro near the clinic',
+    walk: 'walk',
+    whyEyebrow: 'Why Oteo Dental',
+    stats: [
+      { value: CLINIC_INFO.foundedYearsAgo, suffix: '+', label: 'years in San José de Valderas' },
+      { value: TEAM.filter((m) => m.doctor).length, suffix: '', label: t('home.stat.doctors') },
+      { value: TREATMENTS.length, suffix: '', label: 'specialities under one roof' },
+      { value: walking ? ctx.walk : r.min, suffix: '′', label: walking ? 'walk from the centre of Valderas' : `drive from ${town.name}` },
+    ],
+    teamTitle: 'Who will look after you',
+    teamCta: 'Meet the team',
+    treatEyebrow: 'Treatments',
+    treatCta: 'See treatment',
+    also: 'And also',
+    faqEyebrow: 'FAQ',
+    ctaTitle: 'Shall we see you soon?',
+    ctaDesc: `Tell us what you need and we will give you an appointment. We are at ${CLINIC_INFO.street}: ${walking ? `${ctx.a(ctx.walk)}-minute walk` : `${r.min} minutes’ drive`} ${lcFirst(copy.ticketFrom)}.`,
+    photoAlt: 'at Oteo Dental, Alcorcón',
+    motifLabel: 'Plate',
+    staff: 'The Oteo Dental team',
+  },
+}[lang];
+
+// ── Helpers ─────────────────────────────────────────────────────────────
+const linkify = (s: string, cls = 'prose-link') =>
+  s.replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k: string, txt: string) => `<a href="${pathFor(k as RouteKey, lang)}" class="${cls}">${txt}</a>`);
+
+const doctors = TEAM.filter((m) => m.doctor);
+const short = (id: 'alvaro' | 'marta' | 'beatriz') => member(id).name.replace(' Zaccagnini', '');
+const SPECIALIST: Record<TreatmentKey, string> = {
+  implantes: `${short('alvaro')} · ${short('beatriz')}`,
+  cirugia: short('alvaro'),
+  periodoncia: short('alvaro'),
+  estetica: short('alvaro'),
+  ortodoncia: short('marta'),
+  endodoncia: short('beatriz'),
+  rehabilitacion: short('beatriz'),
+  odontopediatria: ui.staff,
+};
+const label = (k: TreatmentKey) => t(TREATMENTS.find((x) => x.key === k)!.label as TranslationKey);
+const featured = copy.treatments.items.map((i) => i.key);
+const more = TREATMENTS.filter((x) => !featured.includes(x.key));
+
+const mapsUrl = `${CLINIC_INFO.mapsDirections}&origin=${town.lat},${town.lon}${walking ? '&travelmode=walking' : ''}`;
+const stations = TRANSIT.map((s) => ({ ...s, walk: walkMin(s.m), dist: dist(s.m) }));
+const dec = (n: number) => n.toFixed(2).replace('.', es ? ',' : '.');
+const coords = `${dec(town.lat)}° N · ${dec(Math.abs(town.lon))}° ${es ? 'O' : 'W'}`;
+
+const faqs = copy.faqs.map(([q, a]) => ({ question: q, answer: linkify(a) }));
+const schema = townSchema({ town: key, lang, title: copy.metaTitle, description: copy.metaDesc, serviceName: copy.service });
 ---
-<Layout title="Oteo Dental"><Navigation /><main id="main" class="py-40 container-k"><h1>TownPage</h1></main><FooterInfo /></Layout>
+
+<Layout title={copy.metaTitle} description={copy.metaDesc} lang={lang} schema={schema}>
+  <Navigation />
+  <main id="main">
+    <!-- ═══ Hero: emblem + route ticket ═══ -->
+    <section class="town-hero relative isolate overflow-hidden bg-ink noise-overlay pb-36 pt-36 text-white md:pb-44 md:pt-44">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="town-hero-grid absolute inset-0"></div>
+        <div class="absolute -top-40 right-[-8%] h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.20)_0%,transparent_65%)]"></div>
+        <GeoFrames seed={town.key.length * 17} color="white" class="absolute -left-12 bottom-16 h-[280px] w-auto opacity-[0.06] md:h-[380px]" />
+        <Particles count={10} seed={town.key.length * 7} />
+      </div>
+
+      <div class="container-k relative z-10">
+        <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-7">
+            <div data-reveal><Breadcrumbs items={[{ label: t('areas.nav'), href: pathFor('areas', lang) }, { label: town.name }]} class="mb-8" /></div>
+            <p class="mb-7 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] py-2 pl-2 pr-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne-soft backdrop-blur-md" data-reveal style="--d:.05s">
+              <span class="relative flex h-5 w-5 items-center justify-center rounded-full bg-champagne/20">
+                <span class="absolute inset-0 animate-pulse-ring rounded-full bg-champagne/40"></span>
+                <span class="relative h-1.5 w-1.5 rounded-full bg-champagne"></span>
+              </span>
+              {copy.eyebrow}
+            </p>
+            <h1 class="text-[2.6rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.3rem] xl:text-[4.8rem]" data-reveal style="--d:.1s">
+              {copy.h1}
+              <span class="accent-italic block text-bronze-soft">{copy.accent}</span>
+            </h1>
+            <p class="town-lead mt-7 max-w-2xl text-lg leading-relaxed text-white/75 md:text-xl" data-reveal style="--d:.2s" set:html={linkify(copy.lead, 'town-link-light')} />
+            <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:.3s">
+              <a href="#appointment" class="btn btn-bronze shine-effect">
+                {t('nav.appointment')}
+                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a href={CLINIC_INFO.phoneHref} class="btn btn-ghost-light tabular">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" /></svg>
+                {CLINIC_INFO.phone}
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5" data-reveal="scale" style="--d:.2s">
+            <figure class="relative mx-auto max-w-[460px]">
+              <div class="absolute inset-[6%] rounded-full bg-[radial-gradient(circle,rgba(201,162,126,0.28)_0%,transparent_70%)] blur-2xl" aria-hidden="true"></div>
+              <div class="town-emblem relative overflow-hidden rounded-[2rem] ring-1 ring-white/10 shadow-[var(--shadow-premium)]">
+                <TownMotif town={key} title={copy.motif.title} />
+                <span class="pointer-events-none absolute left-4 top-4 rounded-full border border-white/10 bg-ink-900/70 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-soft backdrop-blur" aria-hidden="true">{ui.motifLabel} · {copy.motif.label}</span>
+              </div>
+
+              <!-- Route ticket -->
+              <div class="town-ticket relative z-10 -mt-14 ml-4 w-[min(88%,300px)] sm:ml-8 lg:absolute lg:-bottom-12 lg:-left-14 lg:m-0">
+                <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] text-accent">{copy.ticketFrom}</p>
+                <p class="mt-2 flex items-end gap-2 text-ink-900">
+                  <span class="font-display text-[4.6rem] leading-[0.85] tracking-tight tabular">{walking ? ctx.walk : r.min}</span>
+                  <span class="pb-1.5 leading-none">
+                    <span class="block font-display text-2xl italic text-bronze-deep">min</span>
+                    <span class="mt-1 block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{walking ? ui.onFoot : ui.byCar}</span>
+                  </span>
+                  <span class="ml-auto mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-sand text-accent ring-1 ring-ink-900/5" aria-hidden="true">
+                    {walking ? (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.8" /><path d="m9 21 2.5-6.5L14 17v4M7.5 11.5 10 8l3.5.6 2 3.4 3 1M11.5 14.5 12.5 9" /></svg>
+                    ) : (
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5M5 12h14M4 16.5h16v2H4zM7.5 14.5h.01M16.5 14.5h.01" /></svg>
+                    )}
+                  </span>
+                </p>
+                <p class="mt-3 border-t border-dashed border-ink-900/15 pt-3 text-[13px] font-medium text-slate-600 tabular">
+                  {walking ? ui.walkAlt : `${num(r.km)} km · ${r.roads.join(' · ')}`}
+                </p>
+              </div>
+              <figcaption class="mt-5 text-center text-[13px] leading-snug text-white/55 lg:ml-[16.5rem] lg:mt-5 lg:min-h-[4.5rem] lg:text-left">{copy.motif.caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <SmileCurve fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
+    </section>
+
+    <!-- ═══ How to get here ═══ -->
+    <section class="section-y relative bg-sand !pt-14 md:!pt-20">
+      <div class="container-k">
+        <SectionHeading eyebrow={ui.routeEyebrow} title={copy.route.title} />
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <figure class="town-card overflow-hidden lg:col-span-7 lg:self-start" data-reveal>
+            <div class="flex items-center justify-between gap-4 border-b border-ink-900/[0.07] px-5 py-3.5 md:px-7">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{r.from} → {CLINIC_INFO.name}</p>
+              <p class="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 sm:block tabular">{coords}</p>
+            </div>
+            <TownRouteMap town={key} tone="light" />
+            <figcaption class="flex flex-col gap-3 border-t border-ink-900/[0.07] px-5 py-4 text-[13px] text-slate-500 sm:flex-row sm:items-center sm:justify-between md:px-7">
+              <span>{ui.mapNote}</span>
+              <a href={mapsUrl} target="_blank" rel="noopener" class="link-u shrink-0 font-semibold text-accent">{walking ? ui.mapsWalk : ui.maps} ↗</a>
+            </figcaption>
+          </figure>
+
+          <div class="flex flex-col gap-8 lg:col-span-5">
+            <div class="space-y-4 text-[17px] leading-relaxed text-slate-600" data-reveal style="--d:.05s">
+              {copy.route.body.map((p) => <p set:html={linkify(p)} />)}
+            </div>
+
+            <dl class="grid grid-cols-3 overflow-hidden rounded-[1.5rem] border border-ink-900/[0.07] bg-white text-center shadow-[var(--shadow-soft)]" data-reveal style="--d:.1s">
+              {[
+                [num(r.km), ui.statKm],
+                [String(r.min), ui.statMin],
+                [r.roads[0].replace(/^Calle (de )?/, 'C/ '), ui.statRoads],
+              ].map(([v, l], i) => (
+                <div class:list={['px-3 py-5', i > 0 && 'border-l border-ink-900/[0.07]']}>
+                  <dt class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-500">{l}</dt>
+                  <dd class:list={['mt-1 font-display leading-tight text-ink-900 tabular', i === 2 && v.length > 6 ? 'text-[1.25rem] sm:text-[1.45rem]' : 'text-[1.7rem]']}>{v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <ol class="town-steps relative space-y-6 pl-11" data-reveal style="--d:.15s">
+              {copy.route.steps.map(([title, text], i) => (
+                <li class="relative">
+                  <span class:list={['absolute -left-11 top-0 flex h-8 w-8 items-center justify-center text-[12px] font-bold tabular', i === copy.route.steps.length - 1 ? 'bg-bronze text-white' : 'bg-white text-accent ring-1 ring-bronze/30']}>
+                    {i + 1}
+                  </span>
+                  <p class="font-semibold text-ink-900">{title}</p>
+                  <p class="mt-0.5 text-[15px] leading-relaxed text-slate-600">{text}</p>
+                </li>
+              ))}
+            </ol>
+
+            {!showMetroCard && (
+              <div class="rounded-[1.5rem] border border-dashed border-ink-900/15 px-5 py-4" data-reveal style="--d:.2s">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{ui.metroStrip}</p>
+                <ul class="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-ink-900">
+                  {stations.map((s) => (
+                    <li class="flex items-center gap-2">
+                      {s.lines.map((l) => <span class:list={['metro-line', l === 'L10' ? 'metro-l10' : 'metro-l12']}>{l.slice(1)}</span>)}
+                      <span class="font-semibold">{s.name}</span>
+                      <span class="text-slate-400 tabular">{s.walk}′</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {showMetroCard && (
+          <div class="mt-10 grid gap-6 rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-premium)] md:p-10 lg:grid-cols-12 lg:items-center" data-reveal>
+            <div class="lg:col-span-4">
+              <p class="eyebrow eyebrow-light mb-4">{t('areas.metro')}</p>
+              <p class="font-display text-3xl leading-tight text-white md:text-4xl">{ui.metroTitle}</p>
+              <p class="mt-3 text-[15px] leading-relaxed text-white/60">{ui.metroDesc}</p>
+            </div>
+            <ul class="grid gap-3 sm:grid-cols-3 lg:col-span-8">
+              {stations.map((s, i) => (
+                <li class="rounded-[1.25rem] border border-white/10 bg-white/[0.04] p-5" data-reveal style={`--d:${0.08 * i}s`}>
+                  <span class="flex gap-1.5">
+                    {s.lines.map((l) => <span class:list={['metro-line', l === 'L10' ? 'metro-l10' : 'metro-l12']}>{l.slice(1)}</span>)}
+                  </span>
+                  <p class="mt-3 font-semibold leading-snug text-white">{s.name}</p>
+                  <p class="mt-3 flex items-baseline gap-1.5">
+                    <span class="font-display text-4xl leading-none text-champagne-soft tabular">{s.walk}</span>
+                    <span class="text-[13px] text-white/60">min {ui.walk}</span>
+                  </p>
+                  <p class="mt-1 text-[12px] text-white/45 tabular">{s.dist}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <!-- ═══ Why us ═══ -->
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#FAF8F5" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#FFFFFF" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={12} seed={town.key.length * 13} />
+        <GeoFrames seed={town.key.length * 29} color="duo" class="absolute -right-10 bottom-28 h-[240px] w-auto opacity-25" />
+      </div>
+      <div class="container-k pb-36 pt-32 md:pb-44 md:pt-40">
+        <SectionHeading eyebrow={ui.whyEyebrow} title={copy.why.title} accent={copy.why.accent} description={copy.why.intro} tone="dark" />
+
+        <ul class="mt-14 grid gap-5 md:grid-cols-3">
+          {copy.why.items.map(([title, text], i) => (
+            <li class="rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md" data-reveal style={`--d:${i * 0.08}s`}>
+              <span class="mb-6 flex items-center gap-3" aria-hidden="true">
+                <span class="font-display text-4xl italic leading-none text-champagne">{String(i + 1).padStart(2, '0')}</span>
+                <span class="h-px flex-1 bg-gradient-to-r from-champagne/40 to-transparent"></span>
+                <span class="h-2 w-2 bg-bronze"></span>
+              </span>
+              <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-white/65" set:html={linkify(text, 'town-link-light')} />
+            </li>
+          ))}
+        </ul>
+
+        <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/10 md:grid-cols-4" data-reveal>
+          {ui.stats.map((s) => (
+            <div class="bg-ink-900/80 px-6 py-7">
+              <dd class="font-display text-5xl leading-none text-champagne-soft tabular">
+                <span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span>
+              </dd>
+              <dt class="mt-3 text-[13px] leading-snug text-white/60">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+
+        <div class="mt-14 flex flex-col gap-8 border-t border-white/10 pt-10 lg:flex-row lg:items-center lg:justify-between" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-light mb-5">{ui.teamTitle}</p>
+            <ul class="flex flex-wrap gap-x-8 gap-y-5">
+              {doctors.map((m) => (
+                <li class="flex items-center gap-3.5">
+                  <span class="h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-champagne/40">
+                    <Picture src={m.image} alt={`${m.name}, ${t(m.role)} ${ui.photoAlt}`} width={112} height={112} class="h-full w-full object-cover" webp={[{ src: m.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="56px" />
+                  </span>
+                  <span>
+                    <span class="block text-[15px] font-semibold text-white">{m.name}</span>
+                    <span class="block max-w-[15rem] text-[12px] leading-snug text-white/55">{t(m.role)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a href={pathFor('team', lang)} class="btn btn-ghost-light shrink-0 self-start lg:self-center">{ui.teamCta} →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ Most searched treatments ═══ -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <GeoFrames seed={town.key.length * 41} color="bronze" class="pointer-events-none absolute -right-16 top-10 hidden h-[300px] w-auto opacity-[0.10] md:block" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={ui.treatEyebrow} title={copy.treatments.title} description={copy.treatments.intro} split />
+
+        <ul class="mt-14 grid gap-5 md:grid-cols-3">
+          {copy.treatments.items.map((item, i) => (
+            <li data-reveal style={`--d:${i * 0.08}s`}>
+              <a href={pathFor(item.key, lang)} class="group glow-border relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]">
+                <span class="font-display absolute right-6 top-5 text-5xl italic text-ink-900/[0.06]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-sand text-ink-900 ring-1 ring-ink-900/[0.05] transition-colors duration-500 group-hover:bg-ink-900 group-hover:text-white">
+                  <TreatmentIcon name={item.key} size={40} />
+                </span>
+                <h3 class="mt-6 font-display text-[1.75rem] leading-tight text-ink-900">{label(item.key)}</h3>
+                <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{item.text}</p>
+                <p class="mt-5 text-[12px] font-semibold uppercase leading-snug tracking-[0.12em] text-slate-400">{SPECIALIST[item.key]}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent">
+                  {ui.treatCta}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-10 flex flex-wrap items-center gap-2.5" data-reveal>
+          <span class="mr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{ui.also}</span>
+          {more.map((tr) => (
+            <a href={pathFor(tr.key, lang)} class="group inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold text-ink-900 transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-sand"><TreatmentIcon name={tr.key} size={20} strokeWidth={2} /></span>
+              {t(tr.label as TranslationKey)}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <FaqSection eyebrow={ui.faqEyebrow} title={copy.faqTitle} faqs={faqs} />
+
+    <TownNearby current={key} />
+
+    <section class="relative bg-white pb-4">
+      <CtaBand title={ui.ctaTitle} description={ui.ctaDesc} />
+    </section>
+
+    <Contact />
+  </main>
+  <FooterInfo />
+</Layout>
+
+<style is:global>
+  .town-hero-grid {
+    background-image:
+      linear-gradient(rgba(226, 201, 173, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(226, 201, 173, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 70% at 75% 40%, #000 20%, transparent 80%);
+  }
+  .town-link-light {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(212, 176, 143, 0.55);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+  }
+  .town-link-light:hover { text-decoration-color: #d4b08f; }
+
+  .town-emblem { aspect-ratio: 1; background: #1d2125; }
+  .town-ticket {
+    background: #fff;
+    color: var(--color-ink-900);
+    border-radius: 1.5rem;
+    padding: 1.15rem 1.35rem 1.1rem;
+    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(29, 33, 37, 0.06);
+  }
+  .town-ticket::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 1.15rem;
+    border: 1px solid rgba(136, 102, 78, 0.18);
+    pointer-events: none;
+  }
+
+  .town-card {
+    border-radius: 2rem;
+    background: #fff;
+    border: 1px solid rgba(29, 33, 37, 0.07);
+    box-shadow: var(--shadow-card);
+  }
+
+  .town-steps::before {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    top: 0.5rem;
+    bottom: 0.75rem;
+    border-left: 1px dashed rgba(136, 102, 78, 0.45);
+  }
+
+  .metro-line {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .metro-l10 { background: #e2c9ad; color: #1d2125; }
+  .metro-l12 { background: #b9bdc1; color: #1d2125; box-shadow: inset 0 0 0 2px #575e63; }
+</style>

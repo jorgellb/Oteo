@@ -39,6 +39,12 @@ export const TRANSIT = [
   { name: 'Puerta del Sur', lines: ['L10', 'L12'], m: 1180, lat: 40.34521, lon: -3.81202 },
 ];
 
+/**
+ * Estimated walking time in minutes: straight-line distance × 1.25 (street
+ * detour) at 80 m/min. Shown as an estimate everywhere on the site.
+ */
+export const walkMinutes = (metres: number) => Math.max(1, Math.round((metres * 1.25) / 80));
+
 export const TOWNS: Record<TownKey, Town> = {
   valderas: {"key":"valderas","name":"San José de Valderas","lat":40.3573,"lon":-3.818,"neighbours":["alcorcon","aluche","leganes"],"routes":[{"from":"San José de Valderas","km":1.1,"min":3,"roads":["Calle Sahagún"],"path":[[-3.81796,40.35733],[-3.81735,40.35674],[-3.81653,40.35731],[-3.81571,40.35693],[-3.8131,40.35868],[-3.81014,40.35692],[-3.81093,40.35577]]}]},
   alcorcon: {"key":"alcorcon","name":"Alcorcón","lat":40.3458,"lon":-3.8247,"neighbours":["valderas","mostoles","leganes"],"routes":[{"from":"Alcorcón centro","km":2.4,"min":5,"roads":["Calle de Polvoranca"],"path":[[-3.82476,40.34559],[-3.82406,40.34547],[-3.82365,40.34492],[-3.82594,40.34917],[-3.8257,40.34995],[-3.8235,40.35082],[-3.82336,40.35137],[-3.81666,40.35486],[-3.81336,40.35701],[-3.81093,40.35577]]}]},

@@ -1,5 +1,5 @@
 ---
-import { TOWNS, TRANSIT } from '../data/towns';
+import { TOWNS, TRANSIT, walkMinutes } from '../data/towns';
 import { CLINIC_INFO } from '../data/clinic';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -28,7 +28,7 @@ const copy = ({
     accent: 'en Alcorcón',
     emailAction: 'Enviar un email',
     metroLabel: 'Metro',
-    metroValue: `${TRANSIT[0].name} (${TRANSIT[0].lines.join(' · ')}) · a ${TRANSIT[0].m} m`,
+    metroValue: `${TRANSIT[0].name} (${TRANSIT[0].lines.join(' · ')}) · a unos ${TRANSIT[0].m} m`,
     metroAction: 'Ver las paradas',
     today: 'Hoy',
     openNow: 'Abierto ahora',
@@ -55,7 +55,7 @@ const copy = ({
     accent: 'in Alcorcón',
     emailAction: 'Send an email',
     metroLabel: 'Metro',
-    metroValue: `${TRANSIT[0].name} (${TRANSIT[0].lines.join(' · ')}) · ${TRANSIT[0].m} m away`,
+    metroValue: `${TRANSIT[0].name} (${TRANSIT[0].lines.join(' · ')}) · about ${TRANSIT[0].m} m away`,
     metroAction: 'See the stations',
     today: 'Today',
     openNow: 'Open now',
@@ -108,8 +108,6 @@ const schedule = [
   { day: 5, label: t('footer.schedule.fri'), from: 10, to: 18.5 },
 ];
 const hhmm = (h: number) => `${String(Math.floor(h)).padStart(2, '0')}:${h % 1 ? '30' : '00'}`;
-// Walking time at ~80 m/min.
-const walkMin = (m: number) => Math.round(m / 80);
 
 
 
@@ -372,7 +370,7 @@ const pageSchema = JSON.stringify({
                       {st.lines.map((l) => <span class="inline-flex h-6 min-w-[2.1rem] items-center justify-center rounded-md bg-white/10 px-1.5 text-[11px] font-bold tracking-wide text-champagne-soft ring-1 ring-white/15">{l}</span>)}
                     </span>
                     <span class="font-semibold text-white">{st.name}</span>
-                    <span class="tabular text-white/55">· {walkMin(st.m)} {copy.walk}</span>
+                    <span class="tabular text-white/55">· ≈ {walkMinutes(st.m)} {copy.walk}</span>
                   </li>
                 ))}
               </ul>

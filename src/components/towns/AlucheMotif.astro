@@ -1,0 +1,181 @@
+---
+/**
+ * Aluche — "por la A-5". One-point perspective of a dual carriageway running
+ * to the horizon, where the clinic sits in a soft glow. Kilometre posts count
+ * down (7 · 5 · 3 · 1: the drive is 7.6 km), a generic city edge stands on the
+ * horizon for Madrid, and a wave of light runs along the lane dashes towards
+ * the viewer.
+ */
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className = '' } = Astro.props;
+const uid = `tm-alu-${Math.random().toString(36).slice(2, 7)}`;
+
+const HY = 158; // horizon
+const VX = 188; // vanishing point x
+const K = 400 - HY; // ground y = HY + K / z (z = 1 at the bottom edge)
+const gy = (z: number) => +(HY + K / z).toFixed(2);
+const gx = (u: number, z: number) => +(VX + u / z).toFixed(2);
+const Z_FAR = 60;
+
+/** A ground line at lateral offset u, from the bottom of the tile to the horizon. */
+const lineU = (u: number) => `M${gx(u, 1)} ${gy(1)}L${gx(u, Z_FAR)} ${gy(Z_FAR)}`;
+
+// Our carriageway (right), median, and the opposite carriageway (faint, left).
+const EDGE_R = 164;
+const EDGE_L = -66;
+const DIVIDERS = [10, 87];
+const MEDIAN = [-84, -112];
+const OPP = [-130, -390];
+
+// Lane dashes, equal in world space, foreshortened on screen.
+const dashes: { d: string; n: number; w: number }[] = [];
+const PERIOD = 0.62;
+const LEN = 0.3;
+let n = 0;
+for (let z = 1.05; z < 22; z += PERIOD * (1 + (z - 1) * 0.12)) {
+  for (const u of DIVIDERS) {
+    const z2 = z + LEN * (1 + (z - 1) * 0.12);
+    dashes.push({ d: `M${gx(u, z)} ${gy(z)}L${gx(u, z2)} ${gy(z2)}`, n, w: +Math.max(0.6, 4.2 / z).toFixed(2) });
+  }
+  n++;
+}
+const DASH_ROWS = n;
+
+// Kilometre posts on the right shoulder: numbers count down towards the clinic.
+const posts = [
+  { z: 1.13, km: 7 },
+  { z: 1.62, km: 5 },
+  { z: 2.5, km: 3 },
+  { z: 4.3, km: 1 },
+].map((p) => {
+  const x = gx(EDGE_R + 24, p.z);
+  const y = gy(p.z);
+  const h = 74 / p.z;
+  const w = 13 / p.z;
+  return { ...p, x, y, h, w, fs: +(14 / p.z).toFixed(1) };
+});
+
+// Generic city edge on the horizon (stepped blocks, no landmarks).
+let seed = 5;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let skyline = `M10 ${HY}`;
+for (let x = 10; x < 164; ) {
+  const w = 6 + Math.round(rnd() * 12);
+  const h = 6 + Math.round(rnd() * (x > 60 && x < 150 ? 34 : 18));
+  skyline += `V${HY - h}H${Math.min(164, x + w)}`;
+  x += w;
+}
+skyline += `V${HY}`;
+const arcs = [26, 58, 98, 146, 204, 270];
+---
+
+<svg viewBox="0 0 400 400" class:list={['tm-alu', className]} role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D2125" />
+      <stop offset=".4" stop-color="#2A2F34" />
+      <stop offset=".41" stop-color="#262B30" />
+      <stop offset="1" stop-color="#1D2125" />
+    </linearGradient>
+    <linearGradient id={`${uid}-road`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#343A40" stop-opacity=".9" />
+      <stop offset="1" stop-color="#2B3035" />
+    </linearGradient>
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#D4B08F" stop-opacity=".55" />
+      <stop offset=".45" stop-color="#C9A27E" stop-opacity=".16" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id={`${uid}-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".8" fill="#E2C9AD" fill-opacity=".09" />
+    </pattern>
+    <clipPath id={`${uid}-sky`}><rect width="400" height={HY} /></clipPath>
+  </defs>
+
+  <rect width="400" height="400" fill={`url(#${uid}-bg)`} />
+  <rect y={HY} width="400" height={400 - HY} fill={`url(#${uid}-dots)`} />
+
+  <!-- Light arcs rising from the vanishing point -->
+  <g clip-path={`url(#${uid}-sky)`} fill="none" stroke="#E2C9AD">
+    {arcs.map((r, i) => <circle cx={VX} cy={HY} r={r} stroke-opacity={(0.2 - i * 0.027).toFixed(3)} stroke-dasharray={i % 2 ? '2 5' : undefined} />)}
+  </g>
+  <circle cx={VX} cy={HY - 6} r="70" fill={`url(#${uid}-glow)`} />
+
+  <!-- City edge (Madrid side) and low line on the other side -->
+  <path d={skyline} fill="#22272B" stroke="#E2C9AD" stroke-opacity=".32" stroke-width=".9" stroke-linejoin="round" />
+  <path d={`M214 ${HY}C252 ${HY - 7} 300 ${HY - 9} 340 ${HY - 4}S392 ${HY - 3} 400 ${HY - 5}`} fill="none" stroke="#E2C9AD" stroke-opacity=".22" />
+  <path d={`M0 ${HY}H400`} stroke="#E2C9AD" stroke-opacity=".4" stroke-width=".9" />
+
+  <!-- Road surfaces -->
+  <path d={`M${gx(EDGE_L, 1)} 400L${gx(EDGE_R, 1)} 400L${gx(EDGE_R, Z_FAR)} ${gy(Z_FAR)}L${gx(EDGE_L, Z_FAR)} ${gy(Z_FAR)}Z`} fill={`url(#${uid}-road)`} />
+  <path d={`M${gx(OPP[1], 1)} 400L${gx(OPP[0], 1)} 400L${gx(OPP[0], Z_FAR)} ${gy(Z_FAR)}L${gx(OPP[1], Z_FAR)} ${gy(Z_FAR)}Z`} fill="#2B3035" fill-opacity=".6" />
+
+  <!-- Perspective rays across the fields -->
+  <g stroke="#E2C9AD" stroke-opacity=".07">
+    {[-1100, -760, 520, 820, 1200].map((u) => <path d={lineU(u)} />)}
+  </g>
+
+  <!-- Edges and median draw in from the viewer to the horizon -->
+  <g class="draw" fill="none" stroke-linecap="round">
+    <path d={lineU(EDGE_R)} stroke="#E2C9AD" stroke-opacity=".85" stroke-width="2" pathLength="1" style="--dd:.1s" />
+    <path d={lineU(EDGE_L)} stroke="#E2C9AD" stroke-opacity=".75" stroke-width="1.6" pathLength="1" style="--dd:.2s" />
+    {MEDIAN.map((u, i) => <path d={lineU(u)} stroke="#B9BDC1" stroke-opacity=".45" stroke-width="1.2" pathLength="1" style={`--dd:${0.3 + i * 0.1}s`} />)}
+    {OPP.map((u, i) => <path d={lineU(u)} stroke="#E2C9AD" stroke-opacity=".28" stroke-width="1.2" pathLength="1" style={`--dd:${0.5 + i * 0.1}s`} />)}
+  </g>
+
+  <!-- Lane dashes: a wave of light runs towards the viewer -->
+  <g stroke="#F3E9DE" stroke-linecap="butt">
+    {dashes.map((d) => (
+      <path d={d.d} stroke-width={d.w} class="tm-alu-dash" style={`animation-delay:${((DASH_ROWS - d.n) * 0.09).toFixed(2)}s`} />
+    ))}
+  </g>
+
+  <!-- Kilometre posts -->
+  <g font-family="Manrope, system-ui, sans-serif" font-weight="700" text-anchor="middle">
+    {posts.map((p) => (
+      <g>
+        <rect x={(p.x - p.w / 2).toFixed(2)} y={(p.y - p.h).toFixed(2)} width={p.w.toFixed(2)} height={p.h.toFixed(2)} rx={(p.w / 2.4).toFixed(2)} fill="#E2C9AD" fill-opacity=".9" />
+        <rect x={(p.x - p.w / 2).toFixed(2)} y={(p.y - p.h).toFixed(2)} width={p.w.toFixed(2)} height={(p.h * 0.22).toFixed(2)} rx={(p.w / 2.4).toFixed(2)} fill="#88664E" />
+        <text x={p.x} y={(p.y - p.h * 0.36).toFixed(2)} font-size={p.fs} fill="#1D2125">{p.km}</text>
+      </g>
+    ))}
+  </g>
+
+  <!-- A-5 tag -->
+  <g transform="translate(330 38)" font-family="Manrope, system-ui, sans-serif">
+    <rect x="-30" y="-14" width="60" height="28" rx="6" fill="#1D2125" stroke="#E2C9AD" stroke-opacity=".8" stroke-width="1.4" />
+    <rect x="-26" y="-10" width="52" height="20" rx="3.5" fill="none" stroke="#E2C9AD" stroke-opacity=".3" />
+    <text y="4.8" text-anchor="middle" font-size="14" font-weight="800" letter-spacing="1" fill="#F3E9DE">A-5</text>
+  </g>
+
+  <!-- Clinic at the vanishing point -->
+  <g transform={`translate(${VX} ${HY - 13})`}>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#D4B08F" stroke-width="1.2" class="tm-alu-pulse" />
+    <rect x="-7" y="-7" width="14" height="14" fill="#88664E" stroke="#fff" stroke-width="1.5" />
+  </g>
+</svg>
+
+<style is:global>
+  .tm-alu .tm-alu-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .tm-alu .tm-alu-dash {
+    opacity: 0.4;
+    animation: tm-alu-wave 2.6s linear infinite;
+  }
+  @keyframes tm-alu-wave {
+    0%, 70%, 100% { opacity: 0.4; }
+    82% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-alu .tm-alu-dash { animation: none; opacity: 0.7; }
+    .tm-alu .tm-alu-pulse { animation: none; opacity: 0.4; }
+  }
+</style>

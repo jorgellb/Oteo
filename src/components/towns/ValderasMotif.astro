@@ -1,0 +1,210 @@
+---
+/**
+ * San José de Valderas — "the neighbourhood on foot". Plan view of a slightly
+ * rotated grid of residential superblocks (slab blocks, courtyards, point
+ * towers), a green strip with tree canopies and a walking route whose
+ * footprints appear one after another from home to the clinic, inside a
+ * dashed "10-minute walk" circle. Abstract: no real buildings are drawn.
+ */
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className = '' } = Astro.props;
+const uid = `tm-val-${Math.random().toString(36).slice(2, 7)}`;
+
+// Everything is laid out in a local grid, then rotated −12° around the centre.
+const ANGLE = -12;
+const A = (ANGLE * Math.PI) / 180;
+const rot = (x: number, y: number) => ({
+  x: +(200 + (x - 200) * Math.cos(A) - (y - 200) * Math.sin(A)).toFixed(1),
+  y: +(200 + (x - 200) * Math.sin(A) + (y - 200) * Math.cos(A)).toFixed(1),
+});
+
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const STEP = 92; // street spacing
+const GAP = 8; // half street width
+const streets = [-2, -1, 0, 1, 2, 3, 4].map((k) => 46 + STEP * k);
+const PARK_X = 230; // the green strip runs south of the clinic
+
+type Block = { outline: string; built: string; d: number };
+const blocks: Block[] = [];
+const trees: { x: number; y: number; r: number }[] = [];
+const rect = (x: number, y: number, w: number, h: number) => `M${x} ${y}h${w}v${h}h${-w}Z`;
+
+for (let i = 0; i < streets.length - 1; i++) {
+  for (let j = 0; j < streets.length - 1; j++) {
+    const x0 = streets[i] + GAP;
+    const y0 = streets[j] + GAP;
+    const w = STEP - GAP * 2;
+    const park = streets[i] === PARK_X && streets[j] >= 170;
+    const d = +(0.15 + Math.hypot(x0 - 190, y0 - 190) / 900).toFixed(2);
+    if (park) {
+      // tree canopies on a loose grid
+      for (let tx = 0; tx < 3; tx++) {
+        for (let ty = 0; ty < 3; ty++) {
+          if (rnd() < 0.15) continue;
+          trees.push({ x: x0 + 14 + tx * 25 + (rnd() - 0.5) * 7, y: y0 + 14 + ty * 25 + (rnd() - 0.5) * 7, r: 5 + rnd() * 4 });
+        }
+      }
+      blocks.push({ outline: rect(x0, y0, w, w), built: '', d });
+      continue;
+    }
+    const type = Math.floor(rnd() * 4);
+    let built = '';
+    if (type === 0) {
+      // two long slab blocks
+      built = rect(x0 + 10, y0 + 12, w - 20, 11) + rect(x0 + 10, y0 + w - 23, w - 20, 11);
+    } else if (type === 1) {
+      // closed block with a courtyard
+      built = rect(x0 + 9, y0 + 9, w - 18, w - 18) + rect(x0 + 23, y0 + 23, w - 46, w - 46);
+    } else if (type === 2) {
+      // four point towers
+      for (const [a, b] of [[12, 12], [46, 12], [12, 46], [46, 46]]) built += rect(x0 + a, y0 + b, 18, 18);
+    } else {
+      // vertical slabs
+      built = rect(x0 + 12, y0 + 10, 11, w - 20) + rect(x0 + w - 23, y0 + 10, 11, w - 20) + rect(x0 + 32, y0 + 30, 14, 14);
+    }
+    blocks.push({ outline: rect(x0, y0, w, w), built, d });
+  }
+}
+
+// Walking route (local coordinates): home → north → east → clinic.
+const HOME = { x: 138, y: 262 };
+const CLINIC_L = { x: 230, y: 170 };
+const route = [HOME, { x: 138, y: 170 }, CLINIC_L];
+const steps: { x: number; y: number; a: number; side: number }[] = [];
+{
+  let carry = 8;
+  let n = 0;
+  for (let k = 0; k < route.length - 1; k++) {
+    const p = route[k];
+    const q = route[k + 1];
+    const len = Math.hypot(q.x - p.x, q.y - p.y);
+    const ux = (q.x - p.x) / len;
+    const uy = (q.y - p.y) / len;
+    for (let s = carry; s < len - 4; s += 14) {
+      const side = n % 2 === 0 ? 1 : -1;
+      steps.push({ x: p.x + ux * s - uy * 3.4 * side, y: p.y + uy * s + ux * 3.4 * side, a: (Math.atan2(uy, ux) * 180) / Math.PI + 90, side });
+      n++;
+      carry = s + 14 - len;
+    }
+  }
+}
+const routeD = route.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('');
+
+const clinic = rot(CLINIC_L.x, CLINIC_L.y);
+const home = rot(HOME.x, HOME.y);
+const R = +Math.hypot(CLINIC_L.x - HOME.x, CLINIC_L.y - HOME.y).toFixed(1);
+const STEP_CYCLE = 5.6;
+// Circle as a path (so it draws in with the .draw transition), starting at the top.
+const ring = `M${clinic.x} ${(clinic.y - R).toFixed(1)}a${R} ${R} 0 1 1 0 ${2 * R}a${R} ${R} 0 1 1 0 ${-2 * R}`;
+---
+
+<svg viewBox="0 0 400 400" class:list={['tm-val', className]} role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262B30" />
+      <stop offset="1" stop-color="#1D2125" />
+    </linearGradient>
+    <pattern id={`${uid}-dots`} width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".8" fill="#E2C9AD" fill-opacity=".1" />
+    </pattern>
+    <radialGradient id={`${uid}-vig`} cx={clinic.x} cy={clinic.y} r="300" gradientUnits="userSpaceOnUse">
+      <stop offset=".35" stop-color="#1D2125" stop-opacity="0" />
+      <stop offset="1" stop-color="#121518" stop-opacity=".75" />
+    </radialGradient>
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#C9A27E" stop-opacity=".38" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill={`url(#${uid}-bg)`} />
+  <rect width="400" height="400" fill={`url(#${uid}-dots)`} />
+
+  <g transform={`rotate(${ANGLE} 200 200)`}>
+    <!-- Built footprint (static, very faint) -->
+    <g fill="#E2C9AD" fill-opacity=".07" fill-rule="evenodd">
+      {blocks.map((b) => b.built && <path d={b.built} />)}
+    </g>
+    <!-- Park canopies -->
+    <g>
+      {trees.map((t) => (
+        <g>
+          <circle cx={t.x + 1.6} cy={t.y + 1.6} r={t.r} fill="#121518" fill-opacity=".5" />
+          <circle cx={t.x} cy={t.y} r={t.r} fill="#88664E" fill-opacity=".28" stroke="#D4B08F" stroke-opacity=".55" stroke-width=".9" />
+        </g>
+      ))}
+    </g>
+    <!-- Block outlines and buildings draw in -->
+    <g class="draw" fill="none" stroke="#E2C9AD" stroke-linejoin="round">
+      {blocks.map((b) => <path d={b.outline} stroke-opacity=".22" stroke-width=".9" pathLength="1" style={`--dd:${b.d}s`} />)}
+      {blocks.map((b) => b.built && <path d={b.built} stroke-opacity=".5" stroke-width=".9" pathLength="1" style={`--dd:${b.d + 0.35}s`} />)}
+    </g>
+    <!-- The walk -->
+    <path d={routeD} fill="none" stroke="#C9A27E" stroke-opacity=".28" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    <g fill="#F3E9DE">
+      {steps.map((s, i) => (
+        <ellipse
+          cx={s.x.toFixed(1)}
+          cy={s.y.toFixed(1)}
+          rx="2"
+          ry="3.3"
+          transform={`rotate(${s.a.toFixed(0)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`}
+          class="tm-val-step"
+          style={`animation-delay:${((i * (STEP_CYCLE * 0.62)) / steps.length).toFixed(2)}s`}
+        />
+      ))}
+    </g>
+  </g>
+
+  <rect width="400" height="400" fill={`url(#${uid}-vig)`} />
+
+  <!-- 10-minute walk -->
+  <g class="draw">
+    <path d={ring} fill="none" stroke="#D4B08F" stroke-opacity=".6" stroke-width="1.2" pathLength="1" style="--dd:.6s" />
+  </g>
+  <circle cx={clinic.x} cy={clinic.y} r={R + 7} fill="none" stroke="#E2C9AD" stroke-opacity=".18" stroke-dasharray="1.5 5" />
+  <g transform={`translate(${clinic.x} ${(clinic.y - R).toFixed(1)})`} font-family="Manrope, system-ui, sans-serif">
+    <rect x="-19" y="-10" width="38" height="20" rx="10" fill="#1D2125" stroke="#D4B08F" stroke-opacity=".7" />
+    <text y="4.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E2C9AD" letter-spacing=".5">10′</text>
+  </g>
+
+  <!-- Home -->
+  <circle cx={home.x} cy={home.y} r="7.5" fill="#1D2125" stroke="#E2C9AD" stroke-width="1.6" />
+  <circle cx={home.x} cy={home.y} r="2.4" fill="#E2C9AD" />
+
+  <!-- Clinic -->
+  <circle cx={clinic.x} cy={clinic.y} r="42" fill={`url(#${uid}-glow)`} />
+  <g transform={`translate(${clinic.x} ${clinic.y})`}>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#D4B08F" stroke-width="1.2" class="tm-val-pulse" />
+    <rect x="-7" y="-7" width="14" height="14" fill="#88664E" stroke="#fff" stroke-width="1.5" />
+  </g>
+</svg>
+
+<style is:global>
+  .tm-val .tm-val-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .tm-val .tm-val-step {
+    opacity: 0;
+    animation: tm-val-step 5.6s ease-in-out infinite;
+  }
+  @keyframes tm-val-step {
+    0% { opacity: 0; }
+    4% { opacity: 0.95; }
+    55% { opacity: 0.75; }
+    72%, 100% { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-val .tm-val-step { animation: none; opacity: 0.8; }
+    .tm-val .tm-val-pulse { animation: none; opacity: 0.4; }
+  }
+</style>

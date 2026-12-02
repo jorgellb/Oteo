@@ -1,0 +1,209 @@
+---
+/**
+ * Leganés — "huertas". Aerial patchwork of market-garden parcels with
+ * furrows at different angles (a nod to the town's huertas and its
+ * "pepineros" nickname), farm tracks between them and a road crossing the
+ * patchwork to the clinic. Seedlings sprout along the furrows in a slow,
+ * staggered loop.
+ */
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className = '' } = Astro.props;
+const uid = `tm-leg-${Math.random().toString(36).slice(2, 7)}`;
+
+let seed = 23;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+type P = { x: number; y: number };
+const N = 4;
+const CELL = 110;
+const V: P[][] = [];
+for (let i = 0; i <= N; i++) {
+  V[i] = [];
+  for (let j = 0; j <= N; j++) {
+    const edgeX = i === 0 || i === N;
+    const edgeY = j === 0 || j === N;
+    V[i][j] = {
+      x: +(-20 + i * CELL + (edgeX ? 0 : (rnd() - 0.5) * 44)).toFixed(1),
+      y: +(-20 + j * CELL + (edgeY ? 0 : (rnd() - 0.5) * 44)).toFixed(1),
+    };
+  }
+}
+
+// Road from the bottom-left to the clinic, near the top-right corner.
+const CLINIC = { x: 334, y: 70 };
+const road = `M-12 396C92 318 150 262 206 196S300 92 ${CLINIC.x} ${CLINIC.y}`;
+// Sampled road for distance checks
+const roadPts: P[] = [];
+{
+  const seg = (t: number, a: P, b: P, c: P, d: P) => {
+    const m = 1 - t;
+    return { x: m * m * m * a.x + 3 * m * m * t * b.x + 3 * m * t * t * c.x + t * t * t * d.x, y: m * m * m * a.y + 3 * m * m * t * b.y + 3 * m * t * t * c.y + t * t * t * d.y };
+  };
+  const s1 = [{ x: -12, y: 396 }, { x: 92, y: 318 }, { x: 150, y: 262 }, { x: 206, y: 196 }];
+  const s2 = [{ x: 206, y: 196 }, { x: 262, y: 130 }, { x: 300, y: 92 }, CLINIC];
+  for (let t = 0; t <= 1; t += 0.04) roadPts.push(seg(t, s1[0], s1[1], s1[2], s1[3]), seg(t, s2[0], s2[1], s2[2], s2[3]));
+}
+const nearRoad = (p: P, d: number) => roadPts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < d);
+
+const inside = (p: P, poly: P[]) => {
+  let sign = 0;
+  for (let k = 0; k < poly.length; k++) {
+    const a = poly[k];
+    const b = poly[(k + 1) % poly.length];
+    const c = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
+    if (c === 0) continue;
+    if (sign === 0) sign = Math.sign(c);
+    else if (Math.sign(c) !== sign) return false;
+  }
+  return true;
+};
+const distToEdges = (p: P, poly: P[]) =>
+  Math.min(
+    ...poly.map((a, k) => {
+      const b = poly[(k + 1) % poly.length];
+      const L = Math.hypot(b.x - a.x, b.y - a.y);
+      return Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / L;
+    }),
+  );
+
+const ANGLES = [0, 62, -28, 90, 34, -58, 12, 78, -12, 48, -80, 24, 70, -40, 4, 56];
+type Parcel = { id: string; poly: P[]; d: string; furrows: string; kind: 'rows' | 'fallow' | 'tint'; sprouts: P[]; dd: number };
+const parcels: Parcel[] = [];
+let idx = 0;
+for (let i = 0; i < N; i++) {
+  for (let j = 0; j < N; j++) {
+    const poly = [V[i][j], V[i + 1][j], V[i + 1][j + 1], V[i][j + 1]];
+    const d = poly.map((p, k) => `${k ? 'L' : 'M'}${p.x} ${p.y}`).join('') + 'Z';
+    const angle = (ANGLES[idx % ANGLES.length] * Math.PI) / 180;
+    const kind: Parcel['kind'] = idx === 5 || idx === 14 ? 'fallow' : idx % 5 === 2 ? 'tint' : 'rows';
+    const sp = 6.5 + (idx % 3) * 1.4;
+    const nx = -Math.sin(angle);
+    const ny = Math.cos(angle);
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    const cx = poly.reduce((s, p) => s + p.x, 0) / 4;
+    const cy = poly.reduce((s, p) => s + p.y, 0) / 4;
+    let furrows = '';
+    for (let k = -14; k <= 14; k++) {
+      const ox = cx + nx * k * sp;
+      const oy = cy + ny * k * sp;
+      furrows += `M${(ox - dx * 120).toFixed(1)} ${(oy - dy * 120).toFixed(1)}L${(ox + dx * 120).toFixed(1)} ${(oy + dy * 120).toFixed(1)}`;
+    }
+    // Seedlings, snapped onto furrows, in a few parcels
+    const sprouts: P[] = [];
+    if ([1, 6, 9, 11].includes(idx)) {
+      for (let tries = 0; tries < 90 && sprouts.length < 9; tries++) {
+        const a = poly[0];
+        const u = rnd();
+        const v = rnd();
+        let p = {
+          x: a.x + (poly[1].x - a.x) * u + (poly[3].x - a.x) * v,
+          y: a.y + (poly[1].y - a.y) * u + (poly[3].y - a.y) * v,
+        };
+        const proj = (p.x - cx) * nx + (p.y - cy) * ny;
+        const k = Math.round(proj / sp);
+        p = { x: p.x + (k * sp - proj) * nx, y: p.y + (k * sp - proj) * ny };
+        if (!inside(p, poly) || distToEdges(p, poly) < 12 || nearRoad(p, 18)) continue;
+        if (p.x < 8 || p.x > 392 || p.y < 14 || p.y > 392) continue;
+        if (sprouts.some((q) => Math.hypot(q.x - p.x, q.y - p.y) < 22)) continue;
+        sprouts.push({ x: +p.x.toFixed(1), y: +p.y.toFixed(1) });
+      }
+    }
+    parcels.push({ id: `${uid}-p${idx}`, poly, d, furrows, kind, sprouts, dd: +(0.1 + (i + j) * 0.12).toFixed(2) });
+    idx++;
+  }
+}
+const allSprouts = parcels.flatMap((p) => p.sprouts);
+const SPROUT = 'M0 0V-7M0-3.6C-1.6-5.6-3.8-6.2-5.4-5.6-4.2-3.8-2-3.2 0-3.6M0-5.2C1.4-7.4 3.6-8.2 5.4-7.6 4.4-5.6 2.2-4.8 0-5.2';
+---
+
+<svg viewBox="0 0 400 400" class:list={['tm-leg', className]} role="img" aria-labelledby={`${uid}-t`}>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#262B30" />
+      <stop offset="1" stop-color="#1D2125" />
+    </linearGradient>
+    <pattern id={`${uid}-stip`} width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#E2C9AD" fill-opacity=".22" />
+      <circle cx="5.5" cy="5" r=".6" fill="#E2C9AD" fill-opacity=".14" />
+    </pattern>
+    {parcels.map((p) => <clipPath id={p.id}><path d={p.d} /></clipPath>)}
+    <radialGradient id={`${uid}-glow`}>
+      <stop offset="0" stop-color="#C9A27E" stop-opacity=".42" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="400" fill={`url(#${uid}-bg)`} />
+
+  <!-- Parcels -->
+  {parcels.map((p, i) => (
+    <g clip-path={`url(#${p.id})`}>
+      {p.kind === 'tint' && <path d={p.d} fill="#88664E" fill-opacity=".16" />}
+      {p.kind === 'fallow' ? (
+        <path d={p.d} fill={`url(#${uid}-stip)`} />
+      ) : (
+        <path d={p.furrows} fill="none" stroke={p.kind === 'tint' ? '#D4B08F' : '#E2C9AD'} stroke-opacity={(0.16 + (i % 4) * 0.05).toFixed(2)} stroke-width={p.kind === 'tint' ? 1.6 : 1.1} />
+      )}
+    </g>
+  ))}
+
+  <!-- Farm tracks between parcels -->
+  <g fill="none" stroke-linejoin="round">
+    {parcels.map((p) => <path d={p.d} stroke="#1D2125" stroke-width="7" />)}
+  </g>
+  <g class="draw" fill="none" stroke="#E2C9AD" stroke-linejoin="round">
+    {parcels.map((p) => <path d={p.d} stroke-opacity=".3" stroke-width=".9" pathLength="1" style={`--dd:${p.dd}s`} />)}
+  </g>
+
+  <!-- Seedlings -->
+  <g fill="#C9A27E" fill-opacity=".7" stroke="#F3E9DE" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round">
+    {allSprouts.map((s, i) => (
+      <g transform={`translate(${s.x} ${s.y}) scale(2.3)`}>
+        <path d={SPROUT} class="tm-leg-sprout" style={`animation-delay:${((i * 7) % allSprouts.length) * 0.17}s`} />
+      </g>
+    ))}
+  </g>
+
+  <!-- Road to the clinic -->
+  <path d={road} fill="none" stroke="#1D2125" stroke-width="15" stroke-linecap="round" />
+  <path d={road} fill="none" stroke="#E2C9AD" stroke-opacity=".28" stroke-width="11" stroke-linecap="round" />
+  <path d={road} fill="none" stroke="#262B30" stroke-width="8" stroke-linecap="round" />
+  <g class="draw">
+    <path d={road} fill="none" stroke="#D4B08F" stroke-width="1.6" stroke-linecap="round" pathLength="1" style="--dd:.9s" />
+  </g>
+
+  <!-- Clinic -->
+  <circle cx={CLINIC.x} cy={CLINIC.y} r="42" fill={`url(#${uid}-glow)`} />
+  <g transform={`translate(${CLINIC.x} ${CLINIC.y})`}>
+    <rect x="-12" y="-12" width="24" height="24" fill="none" stroke="#D4B08F" stroke-width="1.2" class="tm-leg-pulse" />
+    <rect x="-7" y="-7" width="14" height="14" fill="#88664E" stroke="#fff" stroke-width="1.5" />
+  </g>
+</svg>
+
+<style is:global>
+  .tm-leg .tm-leg-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  }
+  .tm-leg .tm-leg-sprout {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: tm-leg-grow 5.2s ease-in-out infinite both;
+  }
+  @keyframes tm-leg-grow {
+    0% { transform: scale(0.3); opacity: 0.35; }
+    40%, 70% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.3); opacity: 0.35; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-leg .tm-leg-sprout { animation: none; transform: none; opacity: 1; }
+    .tm-leg .tm-leg-pulse { animation: none; opacity: 0.4; }
+  }
+</style>
