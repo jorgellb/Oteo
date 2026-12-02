@@ -21,6 +21,17 @@ export const saveLead = async (env, lead) => {
   return row?.id ?? null;
 };
 
+/** Requests from this email address in the last 24 h (including the current one). */
+export const recentLeadsFrom = async (env, email) => {
+  if (!hasDb(env)) return Infinity;
+  const row = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM leads WHERE email = ?1 COLLATE NOCASE AND created_at >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 day')",
+  )
+    .bind(email)
+    .first();
+  return Number(row?.n ?? 0);
+};
+
 export const markEmailSent = async (env, id) => {
   if (!hasDb(env) || !id) return;
   await env.DB.prepare('UPDATE leads SET email_sent = 1 WHERE id = ?1').bind(id).run();

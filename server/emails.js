@@ -47,20 +47,23 @@ export const clinicEmail = (lead, { leadId } = {}) => {
   return { subject, html };
 };
 
+/**
+ * Fixed text only: nothing typed by the visitor (not even the name) goes into
+ * this email, so the form cannot be used to send arbitrary content to others.
+ */
 export const patientAcknowledgement = (lead) => {
   const en = lead.lang === 'en';
-  const first = escapeHtml(lead.name.split(/\s+/)[0] || '');
   const subject = en ? 'We have received your request · Oteo Dental' : 'Hemos recibido tu solicitud · Oteo Dental';
   const html = frame(
     en
       ? `
-    <p style="font-size:18px;margin:0 0 16px;">Hello ${first},</p>
+    <p style="font-size:18px;margin:0 0 16px;">Hello,</p>
     <p style="margin:0 0 16px;">Thank you for contacting <strong>Oteo Dental</strong>. We have received your request and will call you as soon as possible to arrange your visit.</p>
     <p style="margin:0 0 16px;">If it is urgent or you are in pain, please call us on <a href="${CLINIC.phoneHref}" style="color:#7a5b43;font-weight:700;">${CLINIC.phone}</a>.</p>
     <p style="margin:0 0 24px;color:#475569;">${CLINIC.hours.en}<br>${CLINIC.address}</p>
     <p style="margin:0;font-size:12px;color:#94a3b8;">If you did not send this request, you can ignore this email.</p>`
       : `
-    <p style="font-size:18px;margin:0 0 16px;">Hola, ${first}:</p>
+    <p style="font-size:18px;margin:0 0 16px;">Hola:</p>
     <p style="margin:0 0 16px;">Gracias por escribir a <strong>Oteo Dental</strong>. Hemos recibido tu solicitud y te llamaremos lo antes posible para darte cita.</p>
     <p style="margin:0 0 16px;">Si es urgente o tienes dolor, llámanos al <a href="${CLINIC.phoneHref}" style="color:#7a5b43;font-weight:700;">${CLINIC.phone}</a>.</p>
     <p style="margin:0 0 24px;color:#475569;">${CLINIC.hours.es}<br>${CLINIC.address}</p>

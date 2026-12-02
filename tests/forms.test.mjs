@@ -20,7 +20,7 @@ const appointment = {
 let resend;
 beforeEach(() => {
   resend = stubFetch((url) => {
-    if (url.includes('turnstile')) return new Response(JSON.stringify({ success: true }));
+    if (url.includes('turnstile')) return new Response(JSON.stringify({ success: true, hostname: 'www.oteodental.com', action: 'contactForm' }));
     return new Response('{}', { status: 200 });
   });
 });
@@ -72,8 +72,8 @@ test('no automatic reply to the patient unless Turnstile verified the request', 
   assert.equal(resendCalls().length, 1, 'only the clinic email without Turnstile');
 });
 
-test('with Turnstile: rejects missing token, then acknowledges the patient without repeating health data', async () => {
-  const env = fullEnv({ TURNSTILE_SECRET_KEY: 's' });
+test('with Turnstile and AUTO_REPLY=on: rejects missing token, then acknowledges with fixed text only', async () => {
+  const env = fullEnv({ TURNSTILE_SECRET_KEY: 's', AUTO_REPLY: 'on' });
   const blocked = await sendEmail({ request: req('/api/send-email', { body: appointment }), env });
   assert.equal(blocked.status, 403);
   const ok = await sendEmail({ request: req('/api/send-email', { body: { ...appointment, 'cf-turnstile-response': 'tok' } }), env });
@@ -81,6 +81,25 @@ test('with Turnstile: rejects missing token, then acknowledges the patient witho
   const [, ack] = resendCalls();
   assert.deepEqual(ack.to, ['ana@example.com']);
   assert.ok(!ack.html.includes('Tengo dolor') && !ack.html.includes('mucho'), 'acknowledgement does not echo reason or message');
+  assert.ok(!ack.html.includes('Ana'), 'acknowledgement does not include the name typed in the form');
+});
+
+test('acknowledgement: off by default and at most one per address per day', async () => {
+  const token = { ...appointment, 'cf-turnstile-response': 'tok' };
+  await sendEmail({ request: req('/api/send-email', { body: token }), env: fullEnv({ TURNSTILE_SECRET_KEY: 's' }) });
+  assert.equal(resendCalls().length, 1, 'no acknowledgement unless AUTO_REPLY=on');
+  const env = fullEnv({ TURNSTILE_SECRET_KEY: 's', AUTO_REPLY: 'on' });
+  for (let i = 0; i < 3; i++) await sendEmail({ request: req('/api/send-email', { body: { ...token, email: 'VICTIM@example.com' } }), env });
+  const acks = resendCalls().filter((m) => m.to[0].toLowerCase() === 'victim@example.com');
+  assert.equal(acks.length, 1, 'repeated requests to the same address get a single acknowledgement');
+});
+
+test('Turnstile tokens issued for another site or action are refused', async () => {
+  for (const outcome of [{ success: true, hostname: 'evil.example', action: 'contactForm' }, { success: true, hostname: 'www.oteodental.com', action: 'login' }]) {
+    stubFetch((url) => (url.includes('turnstile') ? new Response(JSON.stringify(outcome)) : new Response('{}')));
+    const res = await sendEmail({ request: req('/api/send-email', { body: { ...appointment, 'cf-turnstile-response': 'x' } }), env: fullEnv({ TURNSTILE_SECRET_KEY: 's' }) });
+    assert.equal(res.status, 403);
+  }
 });
 
 test('Turnstile failure from Cloudflare blocks the request', async () => {

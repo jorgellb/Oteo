@@ -6,6 +6,9 @@
  */
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
+/** Actions set by the site's forms (Layout.astro renders the widget with `action: form.id`). */
+export const TURNSTILE_ACTIONS = ['contactForm', 'simpleContactForm'];
+
 export const verifyTurnstile = async (token, request, env) => {
   if (!env.TURNSTILE_SECRET_KEY) return { enabled: false, ok: true, verified: false };
   if (typeof token !== 'string' || token.length === 0 || token.length > 2048) return { enabled: true, ok: false, verified: false };
@@ -17,7 +20,9 @@ export const verifyTurnstile = async (token, request, env) => {
   try {
     const res = await fetch(SITEVERIFY, { method: 'POST', body });
     const outcome = await res.json();
-    const ok = Boolean(outcome?.success);
+    // The token must have been issued for this site and for one of our forms.
+    const host = new URL(request.url).hostname;
+    const ok = Boolean(outcome?.success) && outcome.hostname === host && TURNSTILE_ACTIONS.includes(outcome.action);
     return { enabled: true, ok, verified: ok };
   } catch (error) {
     console.error('turnstile: siteverify failed', error);

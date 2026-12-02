@@ -5,22 +5,24 @@
  * 1. Refuses cross-site posts, honeypot hits and (when Turnstile is set up) bots.
  * 2. Stores the request in D1 (binding DB) first, so it is never lost.
  * 3. Emails it to the clinic through Resend.
- * 4. Sends the patient an acknowledgement, only when Turnstile verified the
- *    request (so the form cannot be used to send emails to third parties).
+ * 4. Optionally (AUTO_REPLY=on) sends the patient a fixed-text acknowledgement:
+ *    only when Turnstile verified the request, the request is stored in D1 and
+ *    it is the first one from that address in 24 h (so the form cannot be used
+ *    to send emails to third parties).
  *
  * Environment (Cloudflare Pages → Settings → Variables and Secrets):
  *   RESEND_API_KEY        secret · Resend API key
  *   RECIPIENT_EMAILS      inboxes for the requests, comma-separated
  *   MAIL_FROM             sender on a domain verified in Resend
  *   TURNSTILE_SECRET_KEY  secret · Turnstile secret key (site key: PUBLIC_TURNSTILE_SITE_KEY at build time)
- *   AUTO_REPLY            "off" to disable the acknowledgement email
+ *   AUTO_REPLY            "on" to enable the acknowledgement email (off by default)
  *   ALLOWED_ORIGINS       optional extra origins allowed to post
  * Binding: DB (D1 database, see migrations/).
  */
 import { json, isAllowedOrigin, EMAIL_RE } from '../../server/http.js';
 import { parseLead, isHoneypotHit } from '../../server/lead.js';
 import { verifyTurnstile } from '../../server/turnstile.js';
-import { saveLead, markEmailSent } from '../../server/db.js';
+import { saveLead, markEmailSent, recentLeadsFrom } from '../../server/db.js';
 import { clinicEmail, patientAcknowledgement, sendWithResend } from '../../server/emails.js';
 
 export async function onRequestPost({ request, env }) {
@@ -62,9 +64,11 @@ export async function onRequestPost({ request, env }) {
     } catch (error) {
       console.error('send-email: clinic email failed', error);
     }
-    if (challenge.verified && env.AUTO_REPLY !== 'off') {
+    if (challenge.verified && env.AUTO_REPLY === 'on' && leadId) {
       try {
-        await sendWithResend(env, { to: [lead.email], replyTo: recipients[0], ...patientAcknowledgement(lead) });
+        if ((await recentLeadsFrom(env, lead.email)) <= 1) {
+          await sendWithResend(env, { to: [lead.email], replyTo: recipients[0], ...patientAcknowledgement(lead) });
+        }
       } catch (error) {
         console.error('send-email: acknowledgement failed', error);
       }

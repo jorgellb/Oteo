@@ -47,7 +47,7 @@ Cada solicitud se guarda en Cloudflare D1 antes de enviar el email, así no se p
 
 ### 3. Antispam y respuesta automática
 
-Cloudflare → Turnstile → Add widget (dominio `www.oteodental.com`, modo *Managed*). La *site key* va en `PUBLIC_TURNSTILE_SITE_KEY` (variable de build) y la *secret key* en `TURNSTILE_SECRET_KEY` (secreta). Con Turnstile activo el paciente recibe un email automático de confirmación (sin repetir motivo ni mensaje); se desactiva con `AUTO_REPLY=off`. El widget solo se descarga cuando alguien empieza a rellenar un formulario.
+Cloudflare → Turnstile → Add widget (dominio `www.oteodental.com`, modo *Managed*). La *site key* va en `PUBLIC_TURNSTILE_SITE_KEY` (variable de build) y la *secret key* en `TURNSTILE_SECRET_KEY` (secreta). Con Turnstile activo puedes activar un email automático de confirmación al paciente con `AUTO_REPLY=on` (texto fijo, sin nombre, motivo ni mensaje; como máximo uno por dirección cada 24 h y solo si la solicitud se guardó en D1). El widget solo se descarga cuando alguien empieza a rellenar un formulario.
 
 ### 4. Medición
 
