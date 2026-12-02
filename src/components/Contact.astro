@@ -1,0 +1,207 @@
+---
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor } from '../i18n/routes';
+import { consentHtml } from '../i18n/consent';
+import CoralBranch from './svg/CoralBranch.astro';
+import Bubbles from './svg/Bubbles.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const sendingMsg = t('form.status.sending');
+const successMsg = t('form.status.success');
+const errorMsg = t('form.status.error');
+
+const reasons = Array.from({ length: 14 }, (_, i) => t(`form.reason.opt${i + 1}` as any));
+
+const field =
+  'w-full rounded-2xl border border-ocean-900/10 bg-sand px-5 py-3.5 text-[15px] text-ocean-900 outline-none transition-all placeholder:text-slate-400 hover:border-ocean-900/20 focus:border-accent focus:bg-white focus:ring-4 focus:ring-aqua/15';
+const label = 'mb-2 block text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-500';
+const chevron = 'select-chevron';
+---
+
+<section id="appointment" class="section-y relative overflow-hidden bg-[linear-gradient(180deg,#FBF8F4_0%,#ffffff_100%)]">
+  <div class="container-k">
+    <div class="relative isolate overflow-hidden rounded-[2.5rem] bg-ocean shadow-[var(--shadow-premium)] lg:rounded-[3rem]" data-reveal="scale">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <CoralBranch seed={12} color="duo" class="absolute -bottom-6 -left-16 h-[200px] w-auto opacity-20" />
+        <Bubbles count={10} seed={14} />
+        <div class="absolute -top-32 left-1/4 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(44,197,210,0.18)_0%,transparent_65%)]"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-12">
+        <!-- Info -->
+        <div class="p-8 text-white md:p-12 lg:col-span-5 lg:p-14">
+          <p class="eyebrow eyebrow-light">{t('nav.mega.promo.title')}</p>
+          <h2 class="mt-5 text-4xl leading-[1.05] text-white md:text-5xl">
+            {t('appointment.title.main')}
+            <span class="accent-italic block text-coral-soft">{t('appointment.accent')}</span>
+          </h2>
+          <p class="mt-6 leading-relaxed text-white/70">{t('appointment.desc.main')}</p>
+
+          <ul class="mt-10 space-y-4">
+            <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+              <span class="font-display flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-coral/20 text-lg text-coral-soft ring-1 ring-coral/30">0%</span>
+              <span>
+                <span class="block font-semibold">{t('appointment.financing.title')}</span>
+                <span class="mt-1 block text-sm leading-relaxed text-white/65">{t('appointment.financing.desc')}</span>
+              </span>
+            </li>
+            <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-aqua/15 text-aqua ring-1 ring-aqua/30">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="m9 15 2 2 4-4" /></svg>
+              </span>
+              <span>
+                <span class="block font-semibold">{t('appointment.free.title')}</span>
+                <span class="mt-1 block text-sm leading-relaxed text-white/65">{t('appointment.free.desc')}</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            <a href="tel:+34950395319" class="tabular font-semibold text-white hover:text-aqua-soft">+34 950 39 53 19</a>
+            <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="font-semibold text-white hover:text-aqua-soft">WhatsApp</a>
+            <a href={pathFor('pricing', lang)} class="link-u text-aqua-soft">{t('nav.pricing')} →</a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="p-3 md:p-5 lg:col-span-7 lg:p-6">
+          <div class="flex h-full flex-col rounded-[2rem] bg-white p-7 shadow-2xl md:p-10 lg:rounded-[2.4rem]">
+            <h3 class="text-3xl text-ocean-900">{t('appointment.request.title')}</h3>
+            <p class="mt-2 text-[15px] text-slate-500">{t('appointment.request.desc')}</p>
+
+            <form id="contactForm" class="mt-8 space-y-5" novalidate={false}>
+              <div class="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label for="apt-name" class={label}>{t('form.name')}</label>
+                  <input id="apt-name" type="text" name="name" autocomplete="name" class={field} required />
+                </div>
+                <div>
+                  <label for="apt-phone" class={label}>{t('form.phone')}</label>
+                  <input id="apt-phone" type="tel" name="phone" autocomplete="tel" class={field} required />
+                </div>
+              </div>
+              <div>
+                <label for="apt-email" class={label}>{t('form.email')}</label>
+                <input id="apt-email" type="email" name="email" autocomplete="email" class={field} required />
+              </div>
+              <div class="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label for="apt-reason" class={label}>{t('form.reason')}</label>
+                  <select id="apt-reason" name="reason" class:list={[field, chevron]} required>
+                    <option value="" disabled selected>{t('form.reason.default')}</option>
+                    {reasons.map((r) => <option value={r}>{r}</option>)}
+                    <option value={t('form.reason.other')}>{t('form.reason.other')}</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="apt-time" class={label}>{t('form.time')}</label>
+                  <select id="apt-time" name="time" class:list={[field, chevron]} required>
+                    <option value="" disabled selected>{t('form.time.default')}</option>
+                    <option value="Mañana">{t('form.time.morning')}</option>
+                    <option value="Tarde">{t('form.time.afternoon')}</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="flex cursor-pointer items-start gap-3 pt-1 text-[13px] leading-relaxed text-slate-500">
+                <input type="checkbox" name="consent" class="mt-0.5 h-5 w-5 shrink-0 rounded border-ocean-900/20 accent-[#0B7C86]" required />
+                <span set:html={consentHtml(lang)} />
+              </label>
+
+              <button type="submit" class="btn btn-coral shine-effect w-full !py-4 text-base">
+                {t('form.submit')}
+                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+
+              <div id="formStatus" class="hidden rounded-2xl p-4 text-center text-sm font-semibold" role="status" aria-live="polite"></div>
+
+              <p class="flex items-center justify-center gap-2 text-center text-[11.5px] text-slate-400">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></svg>
+                {t('legal.footer.recipients.desc')}
+              </p>
+            </form>
+
+            <ul class="mt-auto grid gap-3 border-t border-ocean-900/[0.07] pt-6 text-[13px] text-slate-600 sm:grid-cols-3">
+              <li class="flex items-center gap-2.5">
+                <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="m9 15 2 2 4-4" stroke="#F2617A" /></svg>
+                {t('trust.7')}
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" stroke="#F2617A" /></svg>
+                {t('trust.6')}
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="shrink-0 text-accent" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M2.5 10h19" /><path d="M6.5 15h4" stroke="#F2617A" /></svg>
+                {t('trust.5')}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ sendingMsg, successMsg, errorMsg }}>
+  (function () {
+    const form = document.getElementById('contactForm');
+    if (!form || form.dataset.bound) return;
+    form.dataset.bound = 'true';
+    const status = form.querySelector('#formStatus');
+    const button = form.querySelector('button[type="submit"]');
+
+    const show = (text, tone) => {
+      if (!status) return;
+      status.textContent = text;
+      status.className =
+        'rounded-2xl p-4 text-center text-sm font-semibold block ' +
+        (tone === 'ok' ? 'bg-emerald-50 text-emerald-800' : tone === 'error' ? 'bg-rose-50 text-rose-800' : 'bg-sand text-ocean-900');
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const original = button ? button.innerHTML : '';
+      show(sendingMsg + '…', 'info');
+      if (button) {
+        button.disabled = true;
+        button.textContent = sendingMsg + '…';
+      }
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch('/api/send-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || errorMsg);
+        show(successMsg, 'ok');
+        window.showToast?.(successMsg);
+        form.reset();
+      } catch (err) {
+        const msg = (err && err.message) || errorMsg;
+        show(msg, 'error');
+        window.showToast?.(msg, 'error');
+      } finally {
+        if (button) {
+          button.disabled = false;
+          button.innerHTML = original;
+        }
+      }
+    });
+  })();
+</script>
+
+<style is:global>
+  .select-chevron {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 3rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%230B7C86' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.25rem center;
+    background-size: 12px;
+  }
+</style>

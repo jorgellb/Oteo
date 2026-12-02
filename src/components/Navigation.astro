@@ -1,0 +1,469 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { pathFor, routeKeyFromPath, ROUTES, LANGS, TREATMENTS, type RouteKey } from '../i18n/routes';
+import TreatmentIcon from './svg/TreatmentIcon.astro';
+import CoralBranch from './svg/CoralBranch.astro';
+import Picture from './ui/Picture.astro';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const currentKey = routeKeyFromPath(Astro.url.pathname);
+const treatmentKeys = TREATMENTS.map((tr) => tr.key as RouteKey);
+const inTreatments = currentKey ? treatmentKeys.includes(currentKey) : false;
+
+const links: { key: RouteKey | 'treatments'; label: string; href: string }[] = [
+  { key: 'home', label: t('nav.home'), href: pathFor('home', lang) },
+  { key: 'treatments', label: t('nav.treatments'), href: `${pathFor('home', lang)}#tratamientos` },
+  { key: 'team', label: t('nav.team'), href: pathFor('team', lang) },
+  { key: 'pricing', label: t('nav.pricing'), href: pathFor('pricing', lang) },
+  { key: 'contact', label: t('nav.contact'), href: pathFor('contact', lang) },
+];
+
+const languageNames: Record<string, string> = { es: 'Español', en: 'English', de: 'Deutsch', nl: 'Nederlands', fr: 'Français' };
+// Language switcher points to the same page in the other language.
+const languageLinks = LANGS.map((code) => ({
+  code,
+  name: languageNames[code],
+  href: currentKey ? ROUTES[currentKey][code] : pathFor('home', code),
+}));
+
+const socials = [
+  { name: 'Facebook', href: 'https://www.facebook.com/koralclinicadental', d: 'M14 8h3V4h-3a5 5 0 0 0-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9a1 1 0 0 1 1-1Z' },
+  { name: 'Instagram', href: 'https://www.instagram.com/koraldental', d: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5Zm5.2-1.8a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1Z' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@koraldental', d: 'M16.6 2c.3 2.3 1.6 3.9 4 4.1v3.3a7 7 0 0 1-4-1.3v6.3a6.4 6.4 0 1 1-6.4-6.4c.3 0 .7 0 1 .1v3.4a3 3 0 1 0 2.1 2.9V2h3.3Z' },
+];
+
+const phoneIcon =
+  'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z';
+const waIcon =
+  'M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.11-1.88-.12a17 17 0 0 1-1.7-.63c-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09s.77-2.2 1.05-2.5a1.1 1.1 0 0 1 .79-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.39 1.48.3.15.47.12.64-.07.18-.2.75-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z';
+---
+
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50" data-scrolled="false" data-solid="false">
+  <div class="hdr-bg absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <!-- Utility bar (desktop) -->
+  <div class="util-bar hidden overflow-hidden lg:block">
+    <div class="container-k flex h-10 items-center justify-between border-b border-current/10 text-[12.5px]">
+      <div class="flex items-center gap-6 opacity-80">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Clinica+Dental+Koral+Vera+Almeria" target="_blank" rel="noopener" class="flex items-center gap-2 hover:opacity-100">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          Av. de Baria, 4 · 04620 Vera, Almería
+        </a>
+        <a href="tel:+34950395319" class="flex items-center gap-2 tabular hover:opacity-100">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d={phoneIcon} /></svg>
+          +34 950 39 53 19
+        </a>
+        <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="flex items-center gap-2 tabular hover:opacity-100">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={waIcon} /></svg>
+          +34 634 68 36 39
+        </a>
+      </div>
+      <div class="flex items-center gap-5">
+        <div class="flex items-center gap-3 opacity-80">
+          {socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} class="transition-opacity hover:opacity-100">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
+            </a>
+          ))}
+        </div>
+        <span class="h-4 w-px bg-current opacity-20" aria-hidden="true"></span>
+        <ul class="flex items-center gap-1" aria-label={t('nav.languages')}>
+          {languageLinks.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                hreflang={l.code}
+                lang={l.code}
+                title={l.name}
+                aria-current={l.code === lang ? 'true' : undefined}
+                class:list={[
+                  'rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider transition-all',
+                  l.code === lang ? 'lang-active' : 'opacity-60 hover:opacity-100',
+                ]}
+              >
+                {l.code}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main bar -->
+  <div class="container-k">
+    <nav class="flex h-[76px] items-center justify-between gap-6 lg:h-20" aria-label="Main">
+      <a href={pathFor('home', lang)} class="logo-link relative z-[60] shrink-0" aria-label="Clínica Dental Koral">
+        <Picture src="/Logo/logokoral.png" alt="Clínica Dental Koral" width={164} height={83} class="logo-img h-11 w-auto lg:h-12" loading="eager" />
+      </a>
+
+      <ul class="hidden items-center gap-1 lg:flex">
+        {links.map((item) =>
+          item.key === 'treatments' ? (
+            <li class="mega-item static" data-open="false">
+              <button
+                type="button"
+                class:list={['nav-link mega-trigger', { 'is-active': inTreatments }]}
+                aria-expanded="false"
+                aria-controls="mega-panel"
+              >
+                {item.label}
+                <svg width="12" height="12" viewBox="0 0 12 12" class="mega-chevron transition-transform duration-300" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+
+              <div id="mega-panel" class="mega-panel absolute inset-x-0 top-full">
+                <div class="container-k">
+                  <div class="mega-card mt-2 grid grid-cols-12 gap-3 overflow-hidden rounded-[1.75rem] border border-ocean-900/[0.06] bg-white p-3 text-ocean-900 shadow-[0_40px_90px_-30px_rgba(10,31,51,0.45)]">
+                    <div class="col-span-8 p-5">
+                      <div class="mb-5 flex items-baseline justify-between">
+                        <p class="eyebrow">{t('nav.mega.title')}</p>
+                        <p class="text-[13px] text-slate-500">{t('nav.mega.subtitle')}</p>
+                      </div>
+                      <ul class="grid grid-cols-3 gap-1.5">
+                        {TREATMENTS.map((tr) => {
+                          const href = pathFor(tr.key, lang);
+                          const active = currentKey === tr.key;
+                          return (
+                            <li>
+                              <a href={href} class:list={['mega-link group flex gap-3.5 rounded-2xl p-3.5 transition-colors hover:bg-sand', { 'bg-sand': active }]} aria-current={active ? 'page' : undefined}>
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-aqua-pale/70 text-accent transition-all duration-300 group-hover:bg-accent group-hover:text-white">
+                                  <TreatmentIcon name={tr.key} size={26} strokeWidth={1.7} />
+                                </span>
+                                <span class="min-w-0">
+                                  <span class="block text-[14.5px] font-semibold leading-tight">{t(tr.label as any)}</span>
+                                  <span class="mt-1 line-clamp-2 block text-[12.5px] leading-snug text-slate-500">{t(tr.desc as any)}</span>
+                                </span>
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                    <div class="relative col-span-4 isolate flex flex-col justify-between overflow-hidden rounded-[1.4rem] bg-ocean p-7 text-white">
+                      <CoralBranch seed={17} color="duo" class="pointer-events-none absolute -bottom-4 -right-6 -z-10 h-[230px] w-auto opacity-50" />
+                      <div>
+                        <p class="eyebrow eyebrow-light">{t('nav.mega.promo.title')}</p>
+                        <p class="font-display mt-4 text-[1.7rem] leading-tight text-white">{t('cta.title')}</p>
+                        <p class="mt-3 text-sm leading-relaxed text-white/70">{t('nav.mega.promo.desc')}</p>
+                      </div>
+                      <div class="mt-6 flex flex-col gap-2.5">
+                        <a href="#appointment" class="btn btn-coral !py-3 text-sm">{t('nav.appointment')}</a>
+                        <a href={pathFor('pricing', lang)} class="btn btn-ghost-light !py-3 text-sm">{t('nav.pricing')}</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a href={item.href} class:list={['nav-link', { 'is-active': currentKey === item.key }]} aria-current={currentKey === item.key ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+
+      <div class="flex items-center gap-2.5">
+        <a href="tel:+34950395319" class="icon-btn hidden items-center justify-center sm:inline-flex" aria-label={`${t('nav.call')}: +34 950 39 53 19`}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={phoneIcon} /></svg>
+        </a>
+        <a href="#appointment" class="btn btn-coral hidden !px-4 !py-2.5 text-[12.5px] min-[380px]:inline-flex sm:!px-6 sm:!py-3 sm:text-[13.5px]">{t('nav.appointment')}</a>
+        <button id="mobile-toggle" type="button" class="icon-btn relative z-[60] inline-flex items-center justify-center lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t('nav.menu.open')} data-label-open={t('nav.menu.open')} data-label-close={t('nav.menu.close')}>
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-[55] lg:hidden" aria-hidden="true" inert>
+  <div class="mobile-backdrop absolute inset-0 bg-ocean-950/50 backdrop-blur-sm" data-close></div>
+  <div class="mobile-panel absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col overflow-hidden bg-ocean text-white">
+    <CoralBranch seed={29} color="duo" class="pointer-events-none absolute -bottom-6 -right-10 h-[300px] w-auto opacity-25" />
+    <div class="relative flex-1 overflow-y-auto overscroll-contain px-6 pb-10 pt-28">
+      <ul class="space-y-1">
+        {links.filter((l) => l.key !== 'treatments').map((item, i) => (
+          <li class="m-item" style={`--i:${i}`}>
+            <a href={item.href} class="font-display flex items-center justify-between border-b border-white/10 py-4 text-[1.9rem] leading-none" aria-current={currentKey === item.key ? 'page' : undefined}>
+              {item.label}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-aqua/80" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="eyebrow eyebrow-light m-item mt-10" style="--i:5">{t('nav.treatments')}</p>
+      <ul class="m-item mt-4 grid grid-cols-2 gap-2" style="--i:6">
+        {TREATMENTS.map((tr) => (
+          <li>
+            <a href={pathFor(tr.key, lang)} class="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] p-3 text-[13.5px] font-medium leading-tight hyphens-auto transition-colors [overflow-wrap:anywhere] active:bg-white/10">
+              <span class="shrink-0 text-aqua"><TreatmentIcon name={tr.key} size={24} strokeWidth={1.7} /></span>
+              {t(tr.label as any)}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="m-item mt-10 flex flex-col gap-3" style="--i:7">
+        <a href="#appointment" class="btn btn-coral w-full" data-close>{t('nav.appointment')}</a>
+        <div class="grid grid-cols-2 gap-3">
+          <a href="tel:+34950395319" class="btn btn-ghost-light !px-3 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d={phoneIcon} /></svg>
+            {t('nav.call')}
+          </a>
+          <a href="https://wa.me/34634683639" target="_blank" rel="noopener" class="btn btn-ghost-light !px-3 text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={waIcon} /></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <p class="eyebrow eyebrow-light m-item mt-10" style="--i:8">{t('nav.languages')}</p>
+      <ul class="m-item mt-4 flex flex-wrap gap-2" style="--i:9">
+        {languageLinks.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              hreflang={l.code}
+              lang={l.code}
+              aria-current={l.code === lang ? 'true' : undefined}
+              class:list={[
+                'inline-flex rounded-full border px-4 py-2 text-sm font-medium',
+                l.code === lang ? 'border-aqua bg-aqua/15 text-white' : 'border-white/15 text-white/70',
+              ]}
+            >
+              {l.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="m-item mt-10 text-sm leading-relaxed text-white/55" style="--i:10">
+        Av. de Baria, 4 · 04620 Vera, Almería<br />koraldentalclinic@gmail.com
+      </p>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .site-header {
+    color: #fff;
+    transition: color 0.4s ease, transform 0.5s var(--ease-out-expo);
+  }
+  .hdr-bg {
+    opacity: 0;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    box-shadow: 0 1px 0 rgba(10, 31, 51, 0.06), 0 12px 40px -24px rgba(10, 31, 51, 0.35);
+    transition: opacity 0.4s ease;
+  }
+  .site-header[data-solid='true'] { color: var(--color-ocean-900); }
+  .site-header[data-solid='true'] .hdr-bg { opacity: 1; }
+
+  .util-bar {
+    max-height: 40px;
+    transition: max-height 0.45s var(--ease-out-expo), opacity 0.3s ease;
+  }
+  .site-header[data-scrolled='true'] .util-bar { max-height: 0; opacity: 0; }
+
+  .logo-img {
+    filter: brightness(0) invert(1);
+    transition: filter 0.4s ease, transform 0.4s var(--ease-out-expo);
+  }
+  .site-header[data-solid='true'] .logo-img { filter: none; }
+  .logo-link:hover .logo-img { transform: scale(1.03); }
+
+  .lang-active { background: var(--color-coral-deep); color: #fff; }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 14.5px;
+    font-weight: 500;
+    border-radius: 999px;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.3rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-aqua), var(--color-coral));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after,
+  .mega-item[data-open='true'] .nav-link::after { transform: scaleX(1); }
+  .mega-item[data-open='true'] .mega-chevron { transform: rotate(180deg); }
+
+  .icon-btn {
+    height: 44px;
+    width: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .icon-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+
+  .mega-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.45s var(--ease-out-expo), visibility 0s linear 0.3s, content-visibility 0s linear 0.3s allow-discrete;
+  }
+  /* Closed menus are skipped by layout/paint until opened (faster first render);
+     the fade-out still plays thanks to allow-discrete. */
+  .mega-panel { content-visibility: hidden; }
+  .mega-item[data-open='true'] .mega-panel { content-visibility: visible; }
+  .mobile-menu .mobile-panel { content-visibility: hidden; }
+  .mobile-menu[data-open='true'] .mobile-panel { content-visibility: visible; }
+  .mega-item[data-open='true'] .mega-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.3s ease, transform 0.45s var(--ease-out-expo), visibility 0s, content-visibility 0s allow-discrete;
+  }
+
+  /* Burger */
+  .burger { position: relative; display: block; width: 20px; height: 14px; }
+  .burger span {
+    position: absolute;
+    left: 0;
+    height: 1.8px;
+    width: 100%;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.45s var(--ease-out-expo), opacity 0.2s ease, top 0.3s ease;
+  }
+  .burger span:nth-child(1) { top: 0; }
+  .burger span:nth-child(2) { top: 6px; width: 70%; }
+  .burger span:nth-child(3) { top: 12px; }
+  #mobile-toggle[aria-expanded='true'] .burger span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+  #mobile-toggle[aria-expanded='true'] .burger span:nth-child(2) { opacity: 0; }
+  #mobile-toggle[aria-expanded='true'] .burger span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+  /* Mobile menu */
+  .mobile-menu { visibility: hidden; transition: visibility 0s linear 0.5s; }
+  .mobile-menu .mobile-backdrop { opacity: 0; transition: opacity 0.4s ease; }
+  .mobile-menu .mobile-panel { transform: translateX(100%); transition: transform 0.55s var(--ease-out-expo), content-visibility 0s linear 0.55s allow-discrete; }
+  .mobile-menu .m-item { opacity: 0; transform: translateX(24px); transition: opacity 0.5s ease, transform 0.6s var(--ease-out-expo); }
+  .mobile-menu[data-open='true'] { visibility: visible; transition: visibility 0s; }
+  .mobile-menu[data-open='true'] .mobile-backdrop { opacity: 1; }
+  .mobile-menu[data-open='true'] .mobile-panel { transform: none; transition: transform 0.55s var(--ease-out-expo), content-visibility 0s allow-discrete; }
+  .mobile-menu[data-open='true'] .m-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.12s + var(--i, 0) * 0.04s);
+  }
+  /* While the menu is open the header sits on the dark panel */
+  .site-header[data-menu='true'] { color: #fff !important; z-index: 70; }
+  .site-header[data-menu='true'] .hdr-bg { opacity: 0 !important; }
+  .site-header[data-menu='true'] .logo-img { filter: brightness(0) invert(1) !important; }
+</style>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const megaItem = header.querySelector<HTMLElement>('.mega-item');
+  const megaTrigger = header.querySelector<HTMLButtonElement>('.mega-trigger');
+  const menu = document.getElementById('mobile-menu')!;
+  const toggle = document.getElementById('mobile-toggle') as HTMLButtonElement;
+
+  let megaOpen = false;
+  let menuOpen = false;
+
+  const syncHeader = () => {
+    const scrolled = window.scrollY > 24;
+    header.dataset.scrolled = String(scrolled);
+    header.dataset.solid = String(scrolled || megaOpen);
+    header.dataset.menu = String(menuOpen);
+  };
+
+  // Mega menu
+  const setMega = (open: boolean) => {
+    megaOpen = open;
+    if (megaItem) megaItem.dataset.open = String(open);
+    megaTrigger?.setAttribute('aria-expanded', String(open));
+    syncHeader();
+  };
+  const fineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let closeTimer: number | undefined;
+  if (megaItem && megaTrigger) {
+    megaTrigger.addEventListener('click', () => setMega(!megaOpen));
+    if (fineHover) {
+      megaItem.addEventListener('mouseenter', () => {
+        window.clearTimeout(closeTimer);
+        setMega(true);
+      });
+      megaItem.addEventListener('mouseleave', () => {
+        closeTimer = window.setTimeout(() => setMega(false), 160);
+      });
+    }
+    megaItem.addEventListener('focusout', (e) => {
+      if (!megaItem.contains(e.relatedTarget as Node)) setMega(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (megaOpen && !megaItem.contains(e.target as Node)) setMega(false);
+    });
+    megaItem.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMega(false)));
+  }
+
+  // Mobile menu
+  const setMenu = (open: boolean) => {
+    menuOpen = open;
+    menu.dataset.open = String(open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menu.toggleAttribute('inert', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) || '');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    syncHeader();
+  };
+  toggle.addEventListener('click', () => setMenu(!menuOpen));
+  menu.querySelectorAll('a, [data-close]').forEach((el) => el.addEventListener('click', () => setMenu(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (megaOpen) {
+      setMega(false);
+      megaTrigger?.focus();
+    }
+    if (menuOpen) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+  let ticking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        syncHeader();
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+  syncHeader();
+</script>
