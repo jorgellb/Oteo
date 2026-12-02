@@ -6,7 +6,7 @@
 
 export const STATUSES = ['new', 'contacted', 'booked', 'closed'];
 export const EVENT_TYPES = ['call', 'email', 'directions', 'form_appointment', 'form_message', 'review_click'];
-export const SOURCES = ['google', 'bing', 'other_search', 'social', 'maps', 'referral', 'internal', 'direct'];
+export const SOURCES = ['google', 'bing', 'other_search', 'ai', 'social', 'maps', 'referral', 'internal', 'direct'];
 
 export const hasDb = (env) => Boolean(env.DB && typeof env.DB.prepare === 'function');
 

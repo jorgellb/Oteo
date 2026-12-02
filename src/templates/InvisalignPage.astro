@@ -1,4 +1,5 @@
 ---
+import { reviewSchema } from '../data/reviewers';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
@@ -737,9 +738,8 @@ const pageSchema = JSON.stringify({
     howPerformed: `${copy.how.steps[1].desc} ${copy.how.steps[2].desc}`,
     followup: copy.how.steps[3].desc,
   },
-  reviewedBy: { '@type': 'Person', name: 'Marta Oteo Zaccagnini', jobTitle: t('role.marta'), worksFor: { '@id': `${SITE_URL}/#dentist` } },
+  ...reviewSchema('invisalign'),
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-12-02',
 });
 ---
 

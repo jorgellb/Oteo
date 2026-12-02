@@ -138,6 +138,7 @@ test('event endpoint counts valid conversions and rejects anything else', async 
   assert.equal((await send({ type: 'hack', page: '/' })).status, 422);
   assert.equal((await send({ type: 'call', page: 'https://evil/' })).status, 422);
   assert.equal((await send({ type: 'call', page: '/' }, 'https://evil.example')).status, 403);
+  assert.equal((await send({ type: 'form_appointment', page: '/invisalign/', source: 'ai' })).status, 204);
   const rows = env.DB.raw.prepare('SELECT source, count FROM events ORDER BY source').all();
-  assert.deepEqual(rows.map((r) => [r.source, r.count]), [['direct', 1], ['google', 2]]);
+  assert.deepEqual(rows.map((r) => [r.source, r.count]), [['ai', 1], ['direct', 1], ['google', 2]]);
 });

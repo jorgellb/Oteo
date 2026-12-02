@@ -15,7 +15,7 @@ import MonogramPortrait from '../components/equipo/MonogramPortrait.astro';
 import TeamMosaic from '../components/equipo/TeamMosaic.astro';
 import FamilyTree from '../components/equipo/FamilyTree.astro';
 import CareHub from '../components/equipo/CareHub.astro';
-import { TEAM, member, type TeamMember } from '../data/team';
+import { TEAM, member, type TeamMember, personId } from '../data/team';
 import { CLINIC_INFO } from '../data/clinic';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, type TreatmentKey } from '../i18n/routes';
@@ -245,12 +245,12 @@ const pageSchema = JSON.stringify({
       inLanguage: HTML_LANG[lang],
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#dentist` },
-      mentions: doctors.map((d) => ({ '@id': `${url}#${d.anchor}` })),
+      mentions: doctors.map((d) => ({ '@id': personId(d.id) })),
       primaryImageOfPage: absoluteUrl('/img/clinica/recepcion-oteo-dental.jpg'),
     },
     ...doctors.map((d) => ({
       '@type': 'Person',
-      '@id': `${url}#${d.anchor}`,
+      '@id': personId(d.id),
       name: plainName(d),
       givenName: plainName(d).split(' ')[0],
       familyName: 'Oteo Zaccagnini',

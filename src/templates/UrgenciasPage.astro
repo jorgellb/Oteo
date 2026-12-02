@@ -1,4 +1,5 @@
 ---
+import { reviewSchema } from '../data/reviewers';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
@@ -647,12 +648,8 @@ const pageSchema = JSON.stringify({
     description: copy.schema,
   },
   mentions: copy.guide.items.map((s) => ({ '@type': 'MedicalCondition', name: s.title })),
-  reviewedBy: [
-    { '@type': 'Person', name: 'Beatriz Oteo Zaccagnini', jobTitle: t('role.beatriz'), worksFor: { '@id': `${SITE_URL}/#dentist` } },
-    { '@type': 'Person', name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro'), worksFor: { '@id': `${SITE_URL}/#dentist` } },
-  ],
+  ...reviewSchema('urgencias'),
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-12-02',
 });
 
 // Doctors who see emergencies (names in British style on the English page).

@@ -16,6 +16,7 @@ import {
 import '../styles/fonts.css';
 import '../styles/global.css';
 import CallFloat from '../components/CallFloat.astro';
+import { TEAM, personId, memberSlug } from '../data/team';
 import CookieBanner from '../components/CookieBanner.astro';
 import Toast from '../components/Toast.astro';
 
@@ -55,6 +56,8 @@ const fullOgImage = absoluteUrl(ogImage);
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '';
+
+const doctors = TEAM.filter((m) => m.doctor);
 
 const hours = (days: string[], opens: string, closes: string) =>
   days.map((dayOfWeek) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes }));
@@ -114,13 +117,25 @@ const siteSchema = {
         })),
       },
       founder: { '@type': 'Person', name: 'Dr. Jesús Oteo Calatayud' },
-      employee: [
-        { '@type': 'Person', name: 'Álvaro Oteo Zaccagnini', jobTitle: 'Odontólogo · Estética, cirugía, periodoncia e implantes' },
-        { '@type': 'Person', name: 'Marta Oteo Zaccagnini', jobTitle: 'Odontóloga · Ortodoncia e Invisalign' },
-        { '@type': 'Person', name: 'Beatriz Oteo Zaccagnini', jobTitle: 'Odontóloga · Implanto-prótesis y endodoncia' },
+      employee: doctors.map((m) => ({ '@id': personId(m.id) })),
+      isAcceptingNewPatients: true,
+      knowsAbout: [
+        'Implantes dentales', 'Ortodoncia', 'Invisalign', 'Estética dental', 'Carillas dentales', 'Blanqueamiento dental Zoom',
+        'Digital Smile Design', 'Endodoncia', 'Periodoncia', 'Odontopediatría', 'Cirugía oral', 'Muelas del juicio', 'Prótesis dental',
       ],
       knowsLanguage: ['es', 'en'],
     },
+    // The dentists, as entities with one id across the site (full profiles on the team page).
+    ...doctors.map((m) => ({
+      '@type': 'Person',
+      '@id': personId(m.id),
+      name: m.name.replace(/^Dra?\.\s*/, ''),
+      jobTitle: t(m.role),
+      image: absoluteUrl(m.image),
+      url: `${absoluteUrl(pathFor('team', 'es'))}#${memberSlug(m)}`,
+      worksFor: { '@id': `${SITE_URL}/#dentist` },
+      hasCredential: (m.credentials ?? []).map((k) => ({ '@type': 'EducationalOccupationalCredential', name: t(k) })),
+    })),
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
@@ -257,12 +272,17 @@ const siteSchema = {
       // ── Conversion counters (anonymous, no cookies, no identifiers) ──────────
       // Phone, email, directions and review clicks plus form submissions are
       // counted per page and traffic source by /api/event (see functions/).
+      const AI_HOSTS = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|meta\.ai|you\.com|poe\.com|phind\.com|deepseek\.com|mistral\.ai)$/;
       const sourceOf = () => {
+        // ChatGPT and others tag the links they cite (?utm_source=chatgpt.com).
+        const utm = new URLSearchParams(location.search).get('utm_source') || '';
+        if (AI_HOSTS.test(utm) || /chatgpt|perplexity|copilot|gemini|claude/i.test(utm)) return 'ai';
         if (!document.referrer) return 'direct';
         try {
           const ref = new URL(document.referrer);
           const h = ref.hostname;
           if (h === location.hostname) return 'internal';
+          if (AI_HOSTS.test(h)) return 'ai';
           if (/(^|\.)google\./.test(h)) return h.startsWith('maps.') || ref.pathname.startsWith('/maps') ? 'maps' : 'google';
           if (/(^|\.)bing\./.test(h)) return 'bing';
           if (/duckduckgo|yahoo|ecosia|yandex|baidu|qwant|brave/.test(h)) return 'other_search';

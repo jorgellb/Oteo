@@ -1,4 +1,5 @@
 ---
+import { reviewSchema } from '../data/reviewers';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
@@ -425,7 +426,7 @@ const pageSchema = JSON.stringify({
   },
   audience: { '@type': 'PeopleAudience', suggestedMinAge: 0, suggestedMaxAge: 14 },
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-12-02',
+  ...reviewSchema('odontopediatria'),
 });
 ---
 

@@ -1,5 +1,9 @@
 ---
 import { CLINIC_INFO } from '../../data/clinic';
+import { SPECIALISTS, CONTENT_UPDATED, MEDICAL_REVIEW } from '../../data/reviewers';
+import { SUMMARIES } from '../../data/summaries';
+import { member, displayName, memberSlug } from '../../data/team';
+import { pathFor, routeKeyFromPath } from '../../i18n/routes';
 /**
  * Dark ink hero for inner pages: breadcrumbs, badge, serif H1 with italic
  * accent, subtitle, CTAs and an illustration on the right. Ends in waves that
@@ -55,6 +59,28 @@ const {
   compact = false,
 } = Astro.props;
 
+// Editorial line for treatment pages: who is in charge (and, once it has
+// happened, who reviewed the text) plus the last update. See data/reviewers.ts.
+const routeKey = routeKeyFromPath(Astro.url.pathname);
+const specialists = (routeKey && SPECIALISTS[routeKey]) || [];
+const monthYear = (iso: string) =>
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00Z`));
+const editorial = specialists.length
+  ? {
+      label: MEDICAL_REVIEW.done
+        ? lang === 'en' ? 'Medically reviewed by' : 'Revisado por'
+        : lang === 'en' ? 'Treatment led by' : 'Tratamiento a cargo de',
+      people: specialists.map((id) => {
+        const m = member(id);
+        return { name: displayName(m, lang), href: `${pathFor('team', lang)}#${memberSlug(m)}` };
+      }),
+      updated: `${lang === 'en' ? 'Updated' : 'Actualizado'}: ${monthYear(MEDICAL_REVIEW.done ? MEDICAL_REVIEW.date : CONTENT_UPDATED)}`,
+      datetime: MEDICAL_REVIEW.done ? MEDICAL_REVIEW.date : CONTENT_UPDATED,
+    }
+  : null;
+
+const summary = routeKey ? SUMMARIES[routeKey]?.[lang] : undefined;
+
 const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
 ---
 
@@ -104,6 +130,21 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
           )
         )}
 
+        {editorial && (
+          <p class="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-white/60" data-reveal style="--d:.24s">
+            <span>
+              {editorial.label}{' '}
+              {editorial.people.map((p, i) => (
+                <>
+                  {i > 0 && (i === editorial.people.length - 1 ? (lang === 'en' ? ' and ' : ' y ') : ', ')}
+                  <a href={p.href} class="font-semibold text-white/85 underline decoration-white/25 underline-offset-4 hover:decoration-white">{p.name}</a>
+                </>
+              ))}
+            </span>
+            <span aria-hidden="true">·</span>
+            <time datetime={editorial.datetime}>{editorial.updated}</time>
+          </p>
+        )}
         {highlights.length > 0 && (
           <ul class="mt-8 flex flex-wrap gap-3" data-reveal style="--d:.28s">
             {highlights.map((h) => (
@@ -151,3 +192,24 @@ const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
 
   <SmileCurve fill={waveFill} class="absolute inset-x-0 bottom-[-1px] z-10" />
 </section>
+
+{summary && (
+  <section class="relative pb-4 pt-12 md:pt-16" style={`background:${waveFill}`} aria-labelledby="in-short">
+    <div class="container-k">
+      <div class="grid gap-8 rounded-[1.4rem] border border-ink-900/[0.07] bg-sand p-7 md:p-9 lg:grid-cols-12 lg:gap-12" data-reveal>
+        <div class="lg:col-span-7">
+          <h2 id="in-short" class="eyebrow">{lang === 'en' ? 'In short' : 'En resumen'}</h2>
+          <p class="mt-4 text-[17px] leading-relaxed text-ink-900 md:text-lg">{summary.answer}</p>
+        </div>
+        <ul class="grid content-center gap-3 lg:col-span-5">
+          {summary.facts.map((fact) => (
+            <li class="flex items-start gap-3 text-[15px] leading-snug text-ink-900">
+              <span class="mt-1.5 h-2 w-2 shrink-0 bg-bronze" aria-hidden="true"></span>
+              {fact}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+)}

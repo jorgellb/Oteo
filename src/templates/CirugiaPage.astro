@@ -1,4 +1,5 @@
 ---
+import { reviewSchema } from '../data/reviewers';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
@@ -414,9 +415,8 @@ const pageSchema = JSON.stringify({
     howPerformed: copy.day.phases[1].desc,
     followup: copy.day.phases[2].desc,
   },
-  reviewedBy: { '@type': 'Person', name: displayName(alvaro, lang).replace(/^Dr\.?\s*/, ''), jobTitle: t(alvaro.role) },
+  ...reviewSchema('cirugia'),
   provider: { '@id': `${SITE_URL}/#dentist` },
-  lastReviewed: '2026-12-02',
 });
 
 const darkLink = 'font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne';

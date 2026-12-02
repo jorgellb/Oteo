@@ -61,3 +61,12 @@ Cloudflare → Turnstile → Add widget (dominio `www.oteodental.com`, modo *Man
 - En `src/data/reviews.ts`: sustituye `WRITE_REVIEW_URL` por el enlace de Google Business Profile → «Pedir reseñas» (`https://g.page/r/…/review`) y añade en `FEATURED_REVIEWS` las reseñas reales que la clínica quiera mostrar.
 
 Recomendado: una regla de *rate limiting* de Cloudflare para `/api/*` (p. ej. 10 peticiones/minuto por IP).
+
+## Visibilidad en buscadores con IA (GEO)
+
+- `/llms.txt` (generado desde `src/pages/llms.txt.ts` con los datos de la web): resumen de la clínica, equipo, tratamientos, zonas y preguntas frecuentes para ChatGPT, Perplexity, Gemini o Claude.
+- `robots.txt` permite expresamente los rastreadores de búsqueda con IA. En Cloudflare, revisa que **AI Crawl Control / «Block AI bots»** y el *robots.txt gestionado* no los bloqueen (Cloudflare puede bloquearlos por defecto en dominios nuevos).
+- Cada página de tratamiento muestra «En resumen» (`src/data/summaries.ts`) y «Tratamiento a cargo de… · Actualizado…» (`src/data/reviewers.ts`). Cuando los doctores hayan revisado los textos, pon `MEDICAL_REVIEW = { done: true, date: 'AAAA-MM-DD' }`: la web dirá «Revisado por…» y los datos estructurados incluirán `reviewedBy`. Actualiza `CONTENT_UPDATED` cuando cambies textos.
+- Bing alimenta a ChatGPT y Copilot: da de alta la web en Bing Webmaster Tools (puedes importar desde Search Console) y, tras cada despliegue, ejecuta `npm run indexnow` para avisar a Bing de todas las URL.
+- El panel `/admin/` separa las visitas que llegan desde asistentes de IA (origen «Asistentes de IA»).
+

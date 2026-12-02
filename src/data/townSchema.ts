@@ -1,4 +1,5 @@
 import { TOWNS, CLINIC } from './towns';
+import { CONTENT_UPDATED } from './reviewers';
 import { CLINIC_INFO } from './clinic';
 import { SITE_URL, HTML_LANG, absoluteUrl, pathFor, type Lang, type TownKey } from '../i18n/routes';
 
@@ -45,7 +46,7 @@ export const townSchema = (opts: { town: TownKey; lang: Lang; title: string; des
         mainEntity: { '@id': `${url}#service` },
         spatialCoverage: { '@id': place['@id'] },
         audience: { '@type': 'PeopleAudience', geographicArea: { '@id': place['@id'] } },
-        lastReviewed: '2026-12-02',
+        dateModified: CONTENT_UPDATED,
       },
       place,
       {

@@ -1,4 +1,5 @@
 ---
+import { reviewSchema } from '../data/reviewers';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import FooterInfo from '../components/FooterInfo.astro';
@@ -484,8 +485,7 @@ const pageSchema = JSON.stringify({
       about: { '@id': `${url}#procedure` },
       mainEntity: { '@id': `${url}#procedure` },
       specialty: 'https://schema.org/Dentistry',
-      reviewedBy: { '@type': 'Person', '@id': `${teamUrl}#alvaro-oteo-zaccagnini`, name: 'Álvaro Oteo Zaccagnini', jobTitle: t('role.alvaro') },
-      lastReviewed: '2026-12-02',
+      ...reviewSchema('carillas'),
       provider: { '@id': `${SITE_URL}/#dentist` },
     },
     {

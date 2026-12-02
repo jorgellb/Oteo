@@ -54,3 +54,19 @@ export const member = (id: TeamMember['id']) => TEAM.find((m) => m.id === id)!;
 
 /** Name with the title in the page language: "Dra. Marta…" in Spanish, "Dr Marta…" in British English. */
 export const displayName = (m: TeamMember, lang: string) => (lang === 'en' ? m.name.replace(/^Dra?\. /, 'Dr ') : m.name);
+
+/** URL-safe anchor of a member on the team page ("alvaro-oteo-zaccagnini"). */
+export const memberSlug = (m: TeamMember) =>
+  m.name
+    .replace(/^Dra?\.\s*/, '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/**
+ * Canonical structured-data id of a dentist, the same in both languages, so
+ * every page refers to one entity (defined on the team page and in Layout).
+ */
+export const personId = (id: TeamMember['id']) => `https://www.oteodental.com/nuestro-equipo/#${memberSlug(member(id))}`;

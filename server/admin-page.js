@@ -17,7 +17,7 @@ const EVENT_LABEL = {
   review_click: 'Clics para dejar reseña',
 };
 const SOURCE_LABEL = {
-  google: 'Google', bing: 'Bing', other_search: 'Otros buscadores', social: 'Redes sociales', maps: 'Google Maps',
+  google: 'Google', bing: 'Bing', other_search: 'Otros buscadores', ai: 'Asistentes de IA (ChatGPT, Perplexity…)', social: 'Redes sociales', maps: 'Google Maps',
   referral: 'Otras webs', internal: 'Navegación interna', direct: 'Directo',
 };
 
