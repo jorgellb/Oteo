@@ -9,14 +9,14 @@
  * treatment, which is true.
  */
 import type { RouteKey } from '../i18n/routes';
-import { personId, type TeamMember } from './team';
+import { personId, type DoctorId } from './team';
 
 /** Last substantive content update (ISO date). Update it when you change texts. */
 export const CONTENT_UPDATED = '2026-12-02';
 
 export const MEDICAL_REVIEW: { done: boolean; date: string } = { done: false, date: '' };
 
-type Id = TeamMember['id'];
+type Id = DoctorId;
 export const SPECIALISTS: Partial<Record<RouteKey, Id[]>> = {
   implantes: ['alvaro', 'beatriz'],
   ortodoncia: ['marta'],
@@ -31,6 +31,10 @@ export const SPECIALISTS: Partial<Record<RouteKey, Id[]>> = {
   muelas: ['alvaro'],
   urgencias: ['beatriz', 'alvaro'],
   odontopediatria: ['marta', 'beatriz', 'alvaro'],
+  limpieza: ['alvaro'],
+  ortodonciaInfantil: ['marta'],
+  protesis: ['beatriz'],
+  ferula: ['beatriz'],
 };
 
 /** Structured-data fragment for a MedicalWebPage: review data only once it really happened. */

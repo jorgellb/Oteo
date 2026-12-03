@@ -1,0 +1,248 @@
+---
+/**
+ * A patient guide (/guias/<slug>/): the question as H1, the short answer first
+ * ("In short"), the article, when to see the dentist and related treatments.
+ * Drafts (data/guideStatus.ts) are built for the doctors to review, but carry
+ * noindex (Layout, via NOINDEX_ROUTES) and a visible notice, and nothing links to them.
+ */
+import { GUIDES, type GuideBlock } from '../data/guides';
+import { GUIDE_STATUS } from '../data/guideStatus';
+import { member, displayName, profileUrl, personId } from '../data/team';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import FooterInfo from '../components/FooterInfo.astro';
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
+import Picture from '../components/ui/Picture.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, FOCUS, TREATMENTS, LIVE_GUIDES, type GuideKey, type RouteKey, type TreatmentKey } from '../i18n/routes';
+
+interface Props {
+  guide: GuideKey;
+}
+
+const { guide: key } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const guide = GUIDES[key];
+const copy = guide.copy[lang];
+const status = GUIDE_STATUS[key];
+const live = status.status === 'published';
+const reviewer = member(status.reviewedBy);
+
+const ui = {
+  es: {
+    badge: 'Guía para pacientes',
+    draft: 'Borrador pendiente de revisión médica',
+    draftText: 'Esta guía aún no está publicada: no aparece en buscadores ni en la web hasta que la revise un doctor de la clínica.',
+    reviewedBy: 'Revisado por',
+    pendingBy: 'Revisión médica pendiente:',
+    written: 'Redacción: Oteo Dental',
+    updated: 'Actualizado',
+    reviewedOn: 'Revisado',
+    related: 'Tratamientos relacionados',
+    reviewerLead: 'Revisión médica',
+    book: 'Pedir cita',
+    more: 'Más guías',
+    all: 'Ver todas las guías',
+    disclaimer:
+      'Esta guía es informativa y no sustituye a una consulta: cada boca es distinta. Si tienes dudas sobre tu caso, pide cita y lo vemos contigo.',
+  },
+  en: {
+    badge: 'Patient guide',
+    draft: 'Draft awaiting medical review',
+    draftText: 'This guide is not published yet: it stays out of search engines and the website until one of the clinic’s dentists has reviewed it.',
+    reviewedBy: 'Reviewed by',
+    pendingBy: 'Medical review pending:',
+    written: 'Written by Oteo Dental',
+    updated: 'Updated',
+    reviewedOn: 'Reviewed',
+    related: 'Related treatments',
+    reviewerLead: 'Medical review',
+    book: 'Book a visit',
+    more: 'More guides',
+    all: 'See all guides',
+    disclaimer:
+      'This guide is for information and does not replace a consultation: every mouth is different. If you have questions about your case, book a visit and we will look at it with you.',
+  },
+}[lang];
+
+const monthYear = (iso: string) =>
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00Z`));
+const reviewedOn = live ? status.reviewedOn ?? guide.updated : undefined;
+
+const byline = {
+  label: live ? ui.reviewedBy : ui.pendingBy,
+  people: [{ name: displayName(reviewer, lang), href: profileUrl(status.reviewedBy, lang) }],
+  updated: reviewedOn ? `${ui.reviewedOn}: ${monthYear(reviewedOn)}` : `${ui.updated}: ${monthYear(guide.updated)}`,
+  datetime: reviewedOn ?? guide.updated,
+};
+
+/** `{{routeKey}}` in hrefs → URL of that page in this language. */
+const withLinks = (html: string) => html.replace(/\{\{(\w+)\}\}/g, (_, k: string) => pathFor(k as RouteKey, lang));
+
+const labelFor = (route: RouteKey) => {
+  const tr = TREATMENTS.find((x) => x.key === route);
+  if (tr) return t(tr.label as any);
+  const f = FOCUS.find((x) => x.key === route);
+  return f ? t(f.label as any) : route;
+};
+const relatedTreatment = (TREATMENTS.some((tr) => tr.key === guide.topic)
+  ? guide.topic
+  : FOCUS.find((f) => f.key === guide.topic)?.parent ?? 'implantes') as TreatmentKey;
+
+const illustration = ({ implantes: 'implantes', ortodoncia: 'ortodoncia', endodoncia: 'endodoncia', odontopediatria: 'odontopediatria', periodoncia: 'periodoncia', muelas: 'cirugia' } as Record<string, 'implantes' | 'ortodoncia' | 'endodoncia' | 'odontopediatria' | 'periodoncia' | 'cirugia'>)[guide.topic];
+
+const otherGuides = LIVE_GUIDES.filter((g) => g !== key);
+
+const url = absoluteUrl(pathFor(key, lang));
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  '@id': `${url}#webpage`,
+  url,
+  name: copy.meta.title,
+  headline: copy.question,
+  description: copy.meta.description,
+  abstract: copy.answer,
+  inLanguage: HTML_LANG[lang],
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  author: { '@id': `${SITE_URL}/#dentist` },
+  publisher: { '@id': `${SITE_URL}/#dentist` },
+  datePublished: guide.published,
+  dateModified: guide.updated,
+  audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+  specialty: 'https://schema.org/Dentistry',
+  relatedLink: guide.related.map((r) => absoluteUrl(pathFor(r, lang))),
+  ...(live ? { reviewedBy: { '@id': personId(status.reviewedBy) }, lastReviewed: reviewedOn } : {}),
+});
+
+const isList = (b: GuideBlock): b is { list: string[] } => typeof b !== 'string';
+---
+
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} schema={pageSchema} ogType="article">
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={ui.badge}
+      title={copy.question}
+      subtitle={copy.lead}
+      breadcrumbs={[{ label: t('nav.guides'), href: pathFor('guides', lang) }, { label: copy.title }]}
+      illustration={illustration}
+      summary={{ answer: copy.answer, facts: copy.keyPoints }}
+      byline={byline}
+      compact
+    />
+
+    {!live && (
+      <div class="bg-white">
+        <div class="container-k">
+          <p class="mx-auto mt-6 flex max-w-4xl items-start gap-3 rounded-2xl border border-bronze/30 bg-bronze-pale px-5 py-4 text-[15px] leading-relaxed text-ink-900" role="note">
+            <svg class="mt-0.5 shrink-0 text-bronze-deep" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" /><path d="M12 8v4.5M12 16h.01" /></svg>
+            <span><strong>{ui.draft}.</strong> {ui.draftText}</span>
+          </p>
+        </div>
+      </div>
+    )}
+
+    <article class="section-y relative bg-white">
+      <div class="container-k">
+        <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="min-w-0 lg:col-span-8">
+            {copy.sections.map((section, i) => (
+              <section class:list={[i > 0 && 'mt-14 md:mt-16']}>
+                <h2 class="text-[1.55rem] leading-[1.12] text-ink-900 md:text-[1.85rem]">{section.h}</h2>
+                {section.blocks.map((b) =>
+                  isList(b) ? (
+                    <ul class="mt-6 space-y-3.5">
+                      {b.list.map((li) => (
+                        <li class="guide-text flex gap-3.5 text-[17px] leading-relaxed text-slate-600">
+                          <span class="mt-[0.6em] h-2 w-2 shrink-0 bg-bronze" aria-hidden="true"></span>
+                          <span set:html={withLinks(li)} />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class="guide-text mt-5 text-[17px] leading-relaxed text-slate-600" set:html={withLinks(b)} />
+                  ),
+                )}
+              </section>
+            ))}
+
+            <aside class="relative mt-16 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white md:p-9" aria-labelledby="when-to-see">
+              <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 h-[120px] w-auto opacity-30" />
+              <h2 id="when-to-see" data-toc="off" class="relative text-[1.45rem] leading-[1.15] text-white md:text-[1.65rem]">{copy.whenToSee.title}</h2>
+              <ul class="relative mt-6 grid gap-3 sm:grid-cols-2">
+                {copy.whenToSee.items.map((item) => (
+                  <li class="flex gap-3 text-[15.5px] leading-snug text-white/85">
+                    <svg class="mt-0.5 shrink-0 text-champagne" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a href="#appointment" class="btn btn-bronze relative mt-8">{ui.book}</a>
+            </aside>
+
+            <p class="mt-10 border-t border-ink-900/[0.07] pt-6 text-[14px] leading-relaxed text-slate-500">{ui.disclaimer}</p>
+          </div>
+
+          <aside class="lg:col-span-4">
+            <div class="space-y-5 lg:sticky lg:top-28">
+              <a href={profileUrl(status.reviewedBy, lang)} class="group flex items-center gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand p-3 pr-5 transition-colors hover:border-accent/40">
+                <Picture src={reviewer.image} webp={[{ src: reviewer.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="64px" alt="" width={1000} height={1000} class="h-16 w-16 shrink-0 rounded-2xl object-cover object-[50%_20%]" />
+                <span class="min-w-0">
+                  <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{live ? ui.reviewedBy : ui.reviewerLead}</span>
+                  <span class="mt-1 block font-semibold leading-snug text-ink-900">{displayName(reviewer, lang)}</span>
+                  <span class="mt-0.5 block text-sm text-slate-600">{t(reviewer.role)}</span>
+                </span>
+              </a>
+
+              <nav class="rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-6 shadow-[var(--shadow-soft)]" aria-label={ui.related}>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{ui.related}</p>
+                <ul class="mt-3">
+                  {guide.related.map((r) => (
+                    <li><a href={pathFor(r, lang)} class="tap link-u text-[15px] font-semibold text-ink-900 hover:text-accent">{labelFor(r)} →</a></li>
+                  ))}
+                </ul>
+                <p class="mt-5 text-[13px] text-slate-500">{ui.written}</p>
+              </nav>
+
+              {otherGuides.length > 0 && (
+                <nav class="rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-6 shadow-[var(--shadow-soft)]" aria-label={ui.more}>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">{ui.more}</p>
+                  <ul class="mt-3">
+                    {otherGuides.map((g) => (
+                      <li><a href={pathFor(g, lang)} class="tap link-u text-[15px] text-ink-900 hover:text-accent">{GUIDES[g].copy[lang].title}</a></li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+              <a href={pathFor('guides', lang)} class="tap link-u inline-block text-sm font-semibold text-accent">{ui.all} →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <RelatedTreatments current={relatedTreatment} />
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>
+
+<style is:global>
+  .guide-text a {
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(136, 102, 78, 0.35);
+    text-underline-offset: 3px;
+  }
+  .guide-text a:hover { text-decoration-color: currentColor; }
+  .guide-text strong { font-weight: 600; color: var(--color-ink-900); }
+</style>

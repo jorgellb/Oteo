@@ -103,7 +103,7 @@ const copy = ({
         { key: 'crown', title: 'Coronas', desc: 'Fundas de disilicato de litio o zirconio para dientes muy dañados por caries o traumatismos.' },
         { key: 'inlay', title: 'Incrustaciones', desc: 'Reconstruyen solo la parte dañada de la muela, en porcelana o resina, sin tallarla.' },
         { key: 'bridge', title: 'Puentes fijos', desc: 'Reponen dientes ausentes apoyándose en los vecinos. Hoy, si falta una pieza, solemos preferir un implante para no limar dientes sanos.' },
-        { key: 'denture', title: 'Prótesis removibles', desc: 'Parciales o completas, de quitar y poner, sujetas con ganchos y topes. Te explicamos sus limitaciones y las alternativas fijas.' },
+        { key: 'denture', title: 'Prótesis removibles', desc: 'Parciales o completas, de quitar y poner, sujetas con ganchos y topes. Te explicamos sus limitaciones y las alternativas fijas.', link: 'Prótesis dental' },
         { key: 'implant', title: 'Prótesis sobre implantes', desc: 'Dientes fijos anclados a implantes cuando faltan una o varias piezas.', link: 'Implantes dentales' },
       ],
       estheticsLead: '¿Quieres además mejorar el color o la forma?',
@@ -249,7 +249,7 @@ const copy = ({
         { key: 'crown', title: 'Crowns', desc: 'Lithium disilicate or zirconia crowns for teeth badly damaged by decay or injury.' },
         { key: 'inlay', title: 'Inlays', desc: 'Rebuild only the damaged part of the tooth, in porcelain or resin, without cutting it down.' },
         { key: 'bridge', title: 'Fixed bridges', desc: 'Replace missing teeth by resting on the ones either side. Today, when one tooth is missing, we usually prefer an implant so healthy teeth aren’t filed down.' },
-        { key: 'denture', title: 'Removable dentures', desc: 'Partial or full, taken in and out and held with clasps and rests. We explain their limitations and the fixed alternatives.' },
+        { key: 'denture', title: 'Removable dentures', desc: 'Partial or full, taken in and out and held with clasps and rests. We explain their limitations and the fixed alternatives.', link: 'Dentures' },
         { key: 'implant', title: 'Implant-supported teeth', desc: 'Fixed teeth anchored to implants when one or several teeth are missing.', link: 'Dental implants' },
       ],
       estheticsLead: 'Would you also like to improve colour or shape?',
@@ -697,7 +697,7 @@ const caseImg = (src: string, alt: string, webp?: { src: string; w: number }[]) 
               <h3 class="font-sans text-xl font-semibold tracking-tight text-white">{item.title}</h3>
               <p class="mt-2 flex-1 text-[15px] leading-relaxed text-white/65">{item.desc}</p>
               {'link' in item && item.link && (
-                <a href={pathFor('implantes', lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
+                <a href={pathFor(item.key === 'denture' ? 'protesis' : 'implantes', lang)} class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
                   <span class="link-u">{item.link}</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </a>

@@ -2,8 +2,8 @@
 import { CLINIC_INFO } from '../../data/clinic';
 import { SPECIALISTS, CONTENT_UPDATED, MEDICAL_REVIEW } from '../../data/reviewers';
 import { SUMMARIES } from '../../data/summaries';
-import { member, displayName, memberSlug } from '../../data/team';
-import { pathFor, routeKeyFromPath } from '../../i18n/routes';
+import { member, displayName, profileUrl } from '../../data/team';
+import { routeKeyFromPath } from '../../i18n/routes';
 /**
  * Dark ink hero for inner pages: breadcrumbs, badge, H1 with a bronze
  * accent, subtitle, CTAs and an illustration on the right. Ends in waves that
@@ -38,7 +38,13 @@ interface Props {
   secondaryCta?: { label: string; href: string } | false;
   waveFill?: string;
   compact?: boolean;
+  /** Overrides the "In short" block that treatment pages take from data/summaries.ts. */
+  summary?: { answer: string; facts: string[] };
+  /** Overrides the editorial line ("Treatment led by…") of treatment pages. */
+  byline?: Editorial;
 }
+
+type Editorial = { label: string; people: { name: string; href: string }[]; updated: string; datetime: string };
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -65,21 +71,21 @@ const routeKey = routeKeyFromPath(Astro.url.pathname);
 const specialists = (routeKey && SPECIALISTS[routeKey]) || [];
 const monthYear = (iso: string) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00Z`));
-const editorial = specialists.length
+const editorial: Editorial | null = Astro.props.byline ?? (specialists.length
   ? {
       label: MEDICAL_REVIEW.done
         ? lang === 'en' ? 'Medically reviewed by' : 'Revisado por'
         : lang === 'en' ? 'Treatment led by' : 'Tratamiento a cargo de',
       people: specialists.map((id) => {
         const m = member(id);
-        return { name: displayName(m, lang), href: `${pathFor('team', lang)}#${memberSlug(m)}` };
+        return { name: displayName(m, lang), href: profileUrl(id, lang) };
       }),
       updated: `${lang === 'en' ? 'Updated' : 'Actualizado'}: ${monthYear(MEDICAL_REVIEW.done ? MEDICAL_REVIEW.date : CONTENT_UPDATED)}`,
       datetime: MEDICAL_REVIEW.done ? MEDICAL_REVIEW.date : CONTENT_UPDATED,
     }
-  : null;
+  : null);
 
-const summary = routeKey ? SUMMARIES[routeKey]?.[lang] : undefined;
+const summary = Astro.props.summary ?? (routeKey ? SUMMARIES[routeKey]?.[lang] : undefined);
 
 const hasVisual = Astro.slots.has('visual') || Boolean(illustration);
 ---

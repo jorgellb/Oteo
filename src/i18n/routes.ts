@@ -1,4 +1,5 @@
 import { defaultLang, languages } from './ui';
+import { GUIDE_STATUS } from '../data/guideStatus';
 
 export type Lang = keyof typeof languages;
 export const LANGS = Object.keys(languages) as Lang[];
@@ -33,6 +34,22 @@ export const ROUTES = {
   carillas: { es: '/carillas-dentales/', en: '/en/dental-veneers/' },
   muelas: { es: '/muelas-del-juicio/', en: '/en/wisdom-teeth/' },
   urgencias: { es: '/urgencias-dentales/', en: '/en/emergency-dentist/' },
+  limpieza: { es: '/limpieza-dental/', en: '/en/dental-cleaning/' },
+  protesis: { es: '/protesis-dental/', en: '/en/dentures/' },
+  ortodonciaInfantil: { es: '/ortodoncia-infantil/', en: '/en/childrens-orthodontics/' },
+  ferula: { es: '/ferula-de-descarga/', en: '/en/night-guard-bruxism/' },
+  // One profile page per dentist (who signs the treatment pages and reviews the guides).
+  drAlvaro: { es: '/nuestro-equipo/alvaro-oteo-zaccagnini/', en: '/en/our-team/alvaro-oteo-zaccagnini/' },
+  drMarta: { es: '/nuestro-equipo/marta-oteo-zaccagnini/', en: '/en/our-team/marta-oteo-zaccagnini/' },
+  drBeatriz: { es: '/nuestro-equipo/beatriz-oteo-zaccagnini/', en: '/en/our-team/beatriz-oteo-zaccagnini/' },
+  // Patient guides: answers to common questions, each signed off by a dentist (see data/guideStatus.ts).
+  guides: { es: '/guias/', en: '/en/guides/' },
+  gImplante: { es: '/guias/cuanto-dura-un-implante-dental/', en: '/en/guides/how-long-do-dental-implants-last/' },
+  gInvisalign: { es: '/guias/invisalign-o-brackets/', en: '/en/guides/invisalign-or-braces/' },
+  gEndodoncia: { es: '/guias/duele-una-endodoncia/', en: '/en/guides/does-a-root-canal-hurt/' },
+  gNinos: { es: '/guias/primera-visita-al-dentista-ninos/', en: '/en/guides/childs-first-dental-visit/' },
+  gEncias: { es: '/guias/por-que-sangran-las-encias/', en: '/en/guides/bleeding-gums/' },
+  gMuelas: { es: '/guias/hay-que-quitar-las-muelas-del-juicio/', en: '/en/guides/should-wisdom-teeth-be-removed/' },
   legal: { es: '/aviso-legal/', en: '/en/legal-notice/' },
   privacy: { es: '/politica-de-privacidad/', en: '/en/privacy-policy/' },
   cookies: { es: '/politica-de-cookies/', en: '/en/cookie-policy/' },
@@ -53,8 +70,25 @@ export const ROUTES = {
 
 export type RouteKey = keyof typeof ROUTES;
 
-/** Legal pages are kept out of the index and the sitemap (thin content). */
-export const NOINDEX_ROUTES: RouteKey[] = ['legal', 'privacy', 'cookies', 'review', 'reviewCard'];
+export type GuideKey = keyof typeof GUIDE_STATUS;
+export const GUIDE_KEYS = Object.keys(GUIDE_STATUS) as GuideKey[];
+/** Guides a dentist has signed off: the only ones linked, indexed and listed in the sitemap. */
+export const LIVE_GUIDES = GUIDE_KEYS.filter((k) => GUIDE_STATUS[k].status === 'published');
+
+/**
+ * Kept out of the index and the sitemap: legal pages (thin content), the review
+ * shortcuts, guide drafts awaiting a dentist's review and, while no guide is
+ * live yet, the guides index itself.
+ */
+export const NOINDEX_ROUTES: RouteKey[] = [
+  'legal',
+  'privacy',
+  'cookies',
+  'review',
+  'reviewCard',
+  ...GUIDE_KEYS.filter((k) => !LIVE_GUIDES.includes(k)),
+  ...(LIVE_GUIDES.length ? [] : (['guides'] as const)),
+];
 
 export type TreatmentKey =
   | 'ortodoncia'
@@ -93,7 +127,16 @@ export const RELATED: Record<TreatmentKey, TreatmentKey[]> = {
   cirugia: ['implantes', 'periodoncia', 'rehabilitacion'],
 };
 
-export type FocusKey = 'invisalign' | 'blanqueamiento' | 'carillas' | 'muelas' | 'urgencias';
+export type FocusKey =
+  | 'invisalign'
+  | 'blanqueamiento'
+  | 'carillas'
+  | 'muelas'
+  | 'urgencias'
+  | 'limpieza'
+  | 'protesis'
+  | 'ortodonciaInfantil'
+  | 'ferula';
 
 /**
  * Focused landing pages for the most searched treatments. Each one hangs from
@@ -105,8 +148,15 @@ export const FOCUS: { key: FocusKey; parent: TreatmentKey | null; label: string 
   { key: 'blanqueamiento', parent: 'estetica', label: 'nav.focus.blanqueamiento' },
   { key: 'carillas', parent: 'estetica', label: 'nav.focus.carillas' },
   { key: 'muelas', parent: 'cirugia', label: 'nav.focus.muelas' },
+  { key: 'limpieza', parent: 'periodoncia', label: 'nav.focus.limpieza' },
+  { key: 'ortodonciaInfantil', parent: 'ortodoncia', label: 'nav.focus.ortodonciaInfantil' },
+  { key: 'protesis', parent: 'rehabilitacion', label: 'nav.focus.protesis' },
+  { key: 'ferula', parent: 'rehabilitacion', label: 'nav.focus.ferula' },
   { key: 'urgencias', parent: null, label: 'nav.focus.urgencias' },
 ];
+
+/** Dentists with their own profile page. */
+export const DOCTOR_ROUTES = { alvaro: 'drAlvaro', marta: 'drMarta', beatriz: 'drBeatriz' } as const satisfies Record<string, RouteKey>;
 
 export type TownKey = 'valderas' | 'alcorcon' | 'aluche' | 'leganes' | 'villaviciosa' | 'mostoles' | 'boadilla' | 'fuenlabrada';
 

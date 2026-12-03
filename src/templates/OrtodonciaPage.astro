@@ -15,7 +15,7 @@ import GeoFrames from '../components/svg/GeoFrames.astro';
 import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import TreatmentIcon from '../components/svg/TreatmentIcon.astro';
-import { member, displayName } from '../data/team';
+import { member, displayName, profileUrl } from '../data/team';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL } from '../i18n/routes';
 
@@ -636,7 +636,7 @@ const pageSchema = JSON.stringify({
                     </li>
                   ))}
                 </ul>
-                <a href={pathFor('team', lang)} class="prose-link mt-3 inline-block text-sm">{t('team.cta')}</a>
+                <a href={profileUrl('marta', lang)} class="prose-link mt-3 inline-block text-sm">{t('team.profile')}</a>
               </figcaption>
             </figure>
           </div>

@@ -1,0 +1,101 @@
+---
+/**
+ * Night guard (occlusal splint) over the upper arch, seen from below: fourteen
+ * teeth along the arch and a translucent resin splint that settles onto them
+ * when the illustration scrolls into view. Decorative; the page text explains it.
+ */
+interface Props {
+  title?: string;
+  class?: string;
+}
+const { title, class: className = '' } = Astro.props;
+
+const CX = 200;
+const CY = 262;
+const RX = 138;
+const RY = 196;
+const point = (deg: number) => {
+  const r = (deg * Math.PI) / 180;
+  return { x: CX + RX * Math.cos(r), y: CY - RY * Math.sin(r) };
+};
+
+// From the left second molar (deg 8) to the right one (deg 172): incisors are
+// narrow, molars wide. Angles are spaced by tooth width so the arch reads right.
+const widths = [30, 29, 23, 20, 18, 15, 14, 14, 15, 18, 20, 23, 29, 30];
+const total = widths.reduce((a, b) => a + b, 0);
+let acc = 0;
+const teeth = widths.map((w) => {
+  const mid = acc + w / 2;
+  acc += w;
+  const deg = 172 - (mid / total) * 164;
+  const { x, y } = point(deg);
+  // Tangent of the ellipse at that angle, to rotate each tooth along the arch.
+  const r = (deg * Math.PI) / 180;
+  const angle = (Math.atan2(-RY * Math.cos(r), -RX * Math.sin(r)) * 180) / Math.PI;
+  const molar = w >= 23;
+  return { x, y, w: w * 1.32, h: molar ? 32 : w >= 18 ? 26 : 20, angle, molar };
+});
+
+/** Arc of the arch ellipse, optionally grown or shrunk by `d` (edges of the splint). */
+const arc = (from: number, to: number, d = 0) => {
+  const at = (deg: number) => {
+    const r = (deg * Math.PI) / 180;
+    return { x: CX + (RX + d) * Math.cos(r), y: CY - (RY + d) * Math.sin(r) };
+  };
+  const a = at(from);
+  const b = at(to);
+  return `M${a.x.toFixed(1)} ${a.y.toFixed(1)} A${RX + d} ${RY + d} 0 0 1 ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+};
+const splint = arc(176, 4);
+---
+
+<svg class:list={['night-guard', className]} viewBox="0 0 400 300" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <defs>
+    <linearGradient id="ng-resin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E9DE" stop-opacity=".34" />
+      <stop offset=".55" stop-color="#E2C9AD" stop-opacity=".18" />
+      <stop offset="1" stop-color="#C9A27E" stop-opacity=".3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Palate -->
+  <path d={`${arc(176, 4)} Z`} fill="#2A2F35" />
+  <path d="M200 120c-34 24-46 74-40 118M200 120c34 24 46 74 40 118" fill="none" stroke="#3A4047" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 7" />
+
+  <!-- Teeth -->
+  <g>
+    {teeth.map((tt) => (
+      <g transform={`translate(${tt.x.toFixed(1)} ${tt.y.toFixed(1)}) rotate(${tt.angle.toFixed(1)})`}>
+        <rect x={-tt.w / 2} y={-tt.h / 2} width={tt.w} height={tt.h} rx={tt.molar ? 9 : 7} fill="#FFFFFF" />
+        {tt.molar && <path d={`M${-tt.w / 4} 0h${tt.w / 2}M0 ${-tt.h / 4}v${tt.h / 2}`} stroke="#D9D4CE" stroke-width="1.4" stroke-linecap="round" />}
+      </g>
+    ))}
+  </g>
+
+  <!-- Resin splint -->
+  <g class="ng-splint">
+    <path d={splint} fill="none" stroke="url(#ng-resin)" stroke-width="52" stroke-linecap="round" />
+    <path d={arc(177, 3, 26)} fill="none" stroke="#E2C9AD" stroke-opacity=".85" stroke-width="1.6" stroke-linecap="round" />
+    <path d={arc(175, 5, -26)} fill="none" stroke="#E2C9AD" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" />
+    <path d={arc(150, 30, 14)} fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" />
+  </g>
+</svg>
+
+<style>
+  .night-guard { display: block; width: 100%; height: auto; }
+  .ng-splint {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  :global([data-reveal].visible) .ng-splint,
+  :global(.visible) .ng-splint {
+    animation: ng-settle 1.6s var(--ease-out-expo) 0.3s both;
+  }
+  @keyframes ng-settle {
+    from { opacity: 0; transform: translateY(-22px) scale(1.04); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.visible) .ng-splint { animation: none; }
+  }
+</style>

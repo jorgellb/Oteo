@@ -2,6 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { rename, rm } from 'node:fs/promises';
+import contentLastmod, { lastmodFor } from './scripts/content-lastmod.mjs';
+import { ROUTES, NOINDEX_ROUTES, LANGS, routeKeyFromPath, absoluteUrl } from './src/i18n/routes.ts';
 
 // Cloudflare Pages serves the nearest `404.html` with a 404 status, so each
 // language folder needs its own file (Astro emits them as /xx/404/index.html).
@@ -25,18 +27,29 @@ export default defineConfig({
   // Pages redirects the slashless form with a single 308.
   trailingSlash: 'always',
   integrations: [
+    // Before the sitemap: it works out each page's last real content change.
+    contentLastmod(),
     sitemap({
-      // Legal pages are noindex (see src/i18n/routes.ts), so keep them out of the sitemap.
-      filter: (page) =>
-        !/\/(aviso-legal|politica-de-privacidad|politica-de-cookies|legal-notice|privacy-policy|cookie-policy|opinion|review|opinion\/tarjeta|review\/card)\/$/.test(
-          new URL(page).pathname,
-        ),
-      i18n: {
-        defaultLocale: 'es',
-        locales: {
-          es: 'es-ES',
-          en: 'en-GB',
-        },
+      // Out of the sitemap: every page that is noindex (legal pages, review
+      // shortcuts, guide drafts…), the same list Layout uses for the robots meta.
+      // The localized 404 (/en/404/) is renamed to /en/404.html after the build.
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        const key = routeKeyFromPath(pathname);
+        return !/\/404\/$/.test(pathname) && !(key && NOINDEX_ROUTES.includes(key));
+      },
+      // hreflang for every page with both languages (same codes as the
+      // <link rel="alternate"> tags in Layout) and the real last-modified date.
+      serialize: (item) => {
+        const key = routeKeyFromPath(new URL(item.url).pathname);
+        const links = key
+          ? [
+              ...LANGS.map((lang) => ({ lang, url: absoluteUrl(ROUTES[key][lang]) })),
+              { lang: 'x-default', url: absoluteUrl(ROUTES[key].es) },
+            ]
+          : undefined;
+        const lastmod = lastmodFor(item.url);
+        return { ...item, ...(links ? { links } : {}), ...(lastmod ? { lastmod } : {}) };
       },
     }),
     localizedNotFound(),

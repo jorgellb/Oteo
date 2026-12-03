@@ -6,12 +6,13 @@
  */
 import type { APIRoute } from 'astro';
 import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
-import { TEAM } from '../data/team';
+import { TEAM, isDoctorId, profileUrl } from '../data/team';
+import { GUIDES } from '../data/guides';
 import { TOWNS, TRANSIT, walkMinutes } from '../data/towns';
 import { CONTENT_UPDATED } from '../data/reviewers';
 import { SUMMARIES } from '../data/summaries';
 import { ui } from '../i18n/ui';
-import { absoluteUrl, pathFor, TREATMENTS, FOCUS, TOWN_KEYS } from '../i18n/routes';
+import { absoluteUrl, pathFor, TREATMENTS, FOCUS, TOWN_KEYS, LIVE_GUIDES } from '../i18n/routes';
 
 const es = ui.es as Record<string, string>;
 const en = ui.en as Record<string, string>;
@@ -38,7 +39,7 @@ export const GET: APIRoute = () => {
 
 ## Equipo
 ${doctors
-  .map((m) => `- ${plain(m.name)} — ${es[m.role]}. ${(m.credentials ?? []).map((k) => es[k]).join('; ')}. Perfil: ${absoluteUrl(pathFor('team', 'es'))}`)
+  .map((m) => `- ${plain(m.name)} — ${es[m.role]}. ${(m.credentials ?? []).map((k) => es[k]).join('; ')}. Perfil: ${absoluteUrl(isDoctorId(m.id) ? profileUrl(m.id, 'es') : pathFor('team', 'es'))}`)
   .join('\n')}
 - Mónica López Jurado — ${es['role.monica']}.
 
@@ -48,7 +49,7 @@ ${[...TREATMENTS.map((tr) => ({ key: tr.key, label: es[tr.label] })), ...FOCUS.m
   .join('\n\n')}
 
 - [Todos los tratamientos](${absoluteUrl(pathFor('treatments', 'es'))})
-
+${LIVE_GUIDES.length ? `\n## Guías para pacientes (revisadas por los doctores)\n${LIVE_GUIDES.map((g) => `- [${GUIDES[g].copy.es.question}](${absoluteUrl(pathFor(g, 'es'))}): ${GUIDES[g].copy.es.answer}`).join('\n')}\n` : ''}
 ## Páginas clave
 - [Nuestra clínica](${absoluteUrl(pathFor('clinic', 'es'))}): instalaciones, tecnología y cómo llegar
 - [Nuestro equipo](${absoluteUrl(pathFor('team', 'es'))}): formación de cada odontólogo

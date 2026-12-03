@@ -1,0 +1,11 @@
+---
+import GuidePage from '../../../templates/GuidePage.astro';
+import { GUIDE_KEYS, ROUTES } from '../../../i18n/routes';
+
+export function getStaticPaths() {
+  return GUIDE_KEYS.map((guide) => ({ params: { slug: ROUTES[guide].en.split('/')[3] }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+---
+<GuidePage guide={guide} />

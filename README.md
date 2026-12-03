@@ -20,7 +20,10 @@ Web de Oteo Dental, clínica dental familiar en San José de Valderas (Alcorcón
 ## Estructura
 
 - `src/data/clinic.ts`: teléfono, email, dirección, horario y mapas. **Cambia aquí los datos de contacto**: todas las páginas los leen de este fichero.
-- `src/data/team.ts`: el equipo (fotos, cargos, formación). `src/data/towns.ts`: municipios atendidos y rutas reales en coche (OpenStreetMap/OSRM). `src/data/cases.ts`: casos de éxito antes/después.
+- `src/data/team.ts`: el equipo (fotos, cargos, formación). `src/data/doctors.ts`: perfil de cada doctor (`/nuestro-equipo/<nombre>/`): biografía, tratamientos que lleva y **número de colegiado** (`collegiateNumber`, vacío hasta que la clínica lo confirme). `src/data/towns.ts`: municipios atendidos y rutas reales en coche (OpenStreetMap/OSRM). `src/data/cases.ts`: casos de éxito antes/después.
+- `src/data/services.ts`: páginas de limpieza dental, prótesis, ortodoncia infantil y férula de descarga (una plantilla común, `ServicePage.astro`).
+- `src/data/guides.ts` + `src/data/guideStatus.ts`: guías para pacientes (`/guias/`). Ver «Guías para pacientes» más abajo.
+- `src/data/lastmod.json`: fecha del último cambio real de texto de cada página, para el sitemap. Lo actualiza `npm run build` en local cuando cambia el texto de una página; **súbelo junto con tus cambios** (en Cloudflare solo se lee).
 - `src/i18n/ui.ts`: textos compartidos en los 2 idiomas. Los textos propios de cada página están dentro de su plantilla (objeto `copy`).
 - `src/i18n/routes.ts`: URL de cada página en cada idioma. Lo usan el hreflang, el selector de idioma, las migas de pan, los menús y los enlaces internos. Si añades una página, regístrala aquí.
 - `src/templates/`: una plantilla por página (cada idioma en `src/pages/` solo la importa).
@@ -61,6 +64,13 @@ Cloudflare → Turnstile → Add widget (dominio `www.oteodental.com`, modo *Man
 - En `src/data/reviews.ts`: sustituye `WRITE_REVIEW_URL` por el enlace de Google Business Profile → «Pedir reseñas» (`https://g.page/r/…/review`) y añade en `FEATURED_REVIEWS` las reseñas reales que la clínica quiera mostrar.
 
 Recomendado: una regla de *rate limiting* de Cloudflare para `/api/*` (p. ej. 10 peticiones/minuto por IP).
+
+## Guías para pacientes
+
+Las guías (`/guias/`) responden a las preguntas más frecuentes (implantes, Invisalign o brackets, endodoncia, primera visita infantil, encías, muelas del juicio). Son consejos de salud, así que **ninguna se publica hasta que la revise un doctor**:
+
+- Mientras una guía es `draft` en `src/data/guideStatus.ts`, su página existe (para que el doctor la lea en su URL) pero lleva `noindex`, un aviso de borrador visible, no aparece en el sitemap, en `llms.txt` ni en ningún menú o enlace. El índice `/guias/` también es `noindex` mientras no haya ninguna publicada.
+- Para publicarla tras la revisión: `gImplante: { status: 'published', reviewedBy: 'alvaro', reviewedOn: 'AAAA-MM-DD' }`. La guía dirá «Revisado por…», saldrá en el índice, en el pie de página, en el perfil del doctor y en las páginas de tratamiento relacionadas. Después ejecuta `npm run indexnow`.
 
 ## Visibilidad en buscadores con IA (GEO)
 

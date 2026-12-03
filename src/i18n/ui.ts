@@ -47,6 +47,12 @@ const es = {
   'nav.focus.carillas': 'Carillas dentales',
   'nav.focus.muelas': 'Muelas del juicio',
   'nav.focus.urgencias': 'Urgencias dentales',
+  'nav.focus.limpieza': 'Limpieza dental',
+  'nav.focus.ortodonciaInfantil': 'Ortodoncia infantil',
+  'nav.focus.protesis': 'Prótesis dental',
+  'nav.focus.ferula': 'Férula de descarga',
+  'nav.guides': 'Guías para pacientes',
+  'team.profile': 'Ver su perfil completo',
   'top.hours': 'L–J 10:00–20:30 · V 10:00–18:30',
 
   // Meta
@@ -334,6 +340,12 @@ const en: Dict = {
   'nav.focus.carillas': 'Dental veneers',
   'nav.focus.muelas': 'Wisdom teeth',
   'nav.focus.urgencias': 'Dental emergencies',
+  'nav.focus.limpieza': 'Dental cleaning',
+  'nav.focus.ortodonciaInfantil': 'Children’s orthodontics',
+  'nav.focus.protesis': 'Dentures',
+  'nav.focus.ferula': 'Night guard (bruxism)',
+  'nav.guides': 'Patient guides',
+  'team.profile': 'See full profile',
   'top.hours': 'Mon–Thu 10:00–20:30 · Fri 10:00–18:30',
 
   'meta.default.description':

@@ -17,7 +17,7 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import CallFloat from '../components/CallFloat.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
-import { TEAM, personId, memberSlug } from '../data/team';
+import { TEAM, personId, profileUrl, isDoctorId } from '../data/team';
 import CookieBanner from '../components/CookieBanner.astro';
 import Toast from '../components/Toast.astro';
 import { withPageToc } from './page-toc';
@@ -30,6 +30,8 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  /** Open Graph type: `article` for the patient guides. */
+  ogType?: 'website' | 'article';
 }
 
 const urlLang = getLangFromUrl(Astro.url);
@@ -42,6 +44,7 @@ const {
   schema,
   ogImage = '/og/oteo-dental-alcorcon.jpg',
   ogImageAlt = 'Oteo Dental · Clínica dental en Alcorcón (Madrid)',
+  ogType = 'website',
 } = Astro.props;
 
 // The page is rendered first so the mobile "On this page" index can be built from its headings.
@@ -62,7 +65,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN || '';
 const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '';
 
-const doctors = TEAM.filter((m) => m.doctor);
+const doctors = TEAM.flatMap((m) => (isDoctorId(m.id) ? [{ ...m, id: m.id }] : []));
 
 const hours = (days: string[], opens: string, closes: string) =>
   days.map((dayOfWeek) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek, opens, closes }));
@@ -116,6 +119,10 @@ const siteSchema = {
           { key: 'periodoncia', name: 'Periodoncia' },
           { key: 'cirugia', name: 'Cirugía oral' },
           { key: 'rehabilitacion', name: 'Rehabilitación oral y prótesis' },
+          { key: 'limpieza', name: 'Limpieza dental' },
+          { key: 'protesis', name: 'Prótesis dental' },
+          { key: 'ortodonciaInfantil', name: 'Ortodoncia infantil' },
+          { key: 'ferula', name: 'Férula de descarga para el bruxismo' },
         ].map((s) => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: s.name, url: absoluteUrl(pathFor(s.key as RouteKey, 'es')) },
@@ -126,7 +133,7 @@ const siteSchema = {
       isAcceptingNewPatients: true,
       knowsAbout: [
         'Implantes dentales', 'Ortodoncia', 'Invisalign', 'Estética dental', 'Carillas dentales', 'Blanqueamiento dental Zoom',
-        'Digital Smile Design', 'Endodoncia', 'Periodoncia', 'Odontopediatría', 'Cirugía oral', 'Muelas del juicio', 'Prótesis dental',
+        'Digital Smile Design', 'Endodoncia', 'Periodoncia', 'Odontopediatría', 'Cirugía oral', 'Muelas del juicio', 'Prótesis dental', 'Limpieza dental', 'Ortodoncia infantil', 'Bruxismo',
       ],
       knowsLanguage: ['es', 'en'],
     },
@@ -137,7 +144,7 @@ const siteSchema = {
       name: m.name.replace(/^Dra?\.\s*/, ''),
       jobTitle: t(m.role),
       image: absoluteUrl(m.image),
-      url: `${absoluteUrl(pathFor('team', 'es'))}#${memberSlug(m)}`,
+      url: absoluteUrl(profileUrl(m.id, 'es')),
       worksFor: { '@id': `${SITE_URL}/#dentist` },
       hasCredential: (m.credentials ?? []).map((k) => ({ '@type': 'EducationalOccupationalCredential', name: t(k) })),
     })),
@@ -183,7 +190,7 @@ const siteSchema = {
     <link rel="preload" as="font" type="font/woff2" href="/fonts/oteo-display-normal-latin.woff2" crossorigin />
 
     <!-- Open Graph / social -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Oteo Dental" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

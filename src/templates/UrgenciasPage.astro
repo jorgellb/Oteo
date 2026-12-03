@@ -15,7 +15,7 @@ import SmileCurve from '../components/svg/SmileCurve.astro';
 import BeforeAfter from '../components/cases/BeforeAfter.astro';
 import Picture from '../components/ui/Picture.astro';
 import { CLINIC_INFO, OPENING_HOURS } from '../data/clinic';
-import { member, displayName } from '../data/team';
+import { member, displayName, profileUrl } from '../data/team';
 import { caseById } from '../data/cases';
 import { TOWNS, TRANSIT, walkMinutes, fill } from '../data/towns';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
@@ -994,7 +994,7 @@ const phoneIcon = '<path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4
           ))}
         </div>
         <p class="mt-8 text-center text-[15px] leading-relaxed text-white/70" data-reveal>
-          {copy.doctors.marta[0]}<a href={pathFor('team', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{enName(displayName(marta, lang))}</a>{copy.doctors.marta[1]}
+          {copy.doctors.marta[0]}<a href={profileUrl('marta', lang)} class="font-semibold text-champagne-soft underline decoration-champagne/30 underline-offset-4 hover:decoration-champagne">{enName(displayName(marta, lang))}</a>{copy.doctors.marta[1]}
         </p>
       </div>
     </section>

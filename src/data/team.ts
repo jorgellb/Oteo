@@ -1,4 +1,5 @@
 import type { TranslationKey } from '../i18n/utils';
+import { DOCTOR_ROUTES, ROUTES, SITE_URL, pathFor } from '../i18n/routes';
 
 export type TeamMember = {
   /** Stable id, used to find a member from a page (e.g. the orthodontist). */
@@ -65,8 +66,14 @@ export const memberSlug = (m: TeamMember) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+export type DoctorId = keyof typeof DOCTOR_ROUTES;
+export const isDoctorId = (id: TeamMember['id']): id is DoctorId => id in DOCTOR_ROUTES;
+
+/** Profile page of a dentist in the page language. */
+export const profileUrl = (id: DoctorId, lang: string) => pathFor(DOCTOR_ROUTES[id], lang);
+
 /**
  * Canonical structured-data id of a dentist, the same in both languages, so
- * every page refers to one entity (defined on the team page and in Layout).
+ * every page refers to one entity: the Spanish profile page.
  */
-export const personId = (id: TeamMember['id']) => `https://www.oteodental.com/nuestro-equipo/#${memberSlug(member(id))}`;
+export const personId = (id: DoctorId) => `${SITE_URL}${ROUTES[DOCTOR_ROUTES[id]].es}#person`;

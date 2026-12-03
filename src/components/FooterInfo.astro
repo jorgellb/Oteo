@@ -1,6 +1,6 @@
 ---
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
-import { pathFor, routeKeyFromPath, ROUTES, LANGS, TREATMENTS, TOWN_KEYS, FOCUS } from '../i18n/routes';
+import { pathFor, routeKeyFromPath, ROUTES, LANGS, TREATMENTS, TOWN_KEYS, FOCUS, LIVE_GUIDES } from '../i18n/routes';
 import { TOWNS } from '../data/towns';
 import GeoFrames from './svg/GeoFrames.astro';
 import SmileCurve from './svg/SmileCurve.astro';
@@ -23,6 +23,8 @@ const clinicLinks = [
   { label: t('nav.team'), href: pathFor('team', lang) },
   { label: t('nav.cases'), href: pathFor('cases', lang) },
   { label: t('nav.pricing'), href: pathFor('pricing', lang) },
+  // Only once a dentist has approved at least one guide (data/guideStatus.ts).
+  ...(LIVE_GUIDES.length ? [{ label: t('nav.guides'), href: pathFor('guides', lang) }] : []),
   { label: t('areas.nav'), href: pathFor('areas', lang) },
   { label: t('nav.contact'), href: pathFor('contact', lang) },
   { label: t('footer.review'), href: pathFor('review', lang) },

@@ -207,16 +207,17 @@ const specs: Spec[] = [
   { key: 'odontopediatria', who: copy.whoFamily, subs: [
     { label: lang === 'es' ? 'Primera visita infantil' : 'A child’s first visit', href: to('odontopediatria', 'primera-visita-infantil') },
     { label: lang === 'es' ? 'Caries infantil' : 'Tooth decay in children', href: to('odontopediatria', 'caries-infantil') },
-    { label: lang === 'es' ? 'Ortodoncia infantil' : 'Children’s orthodontics', href: to('odontopediatria', 'ortodoncia-infantil') },
+    { label: lang === 'es' ? 'Ortodoncia infantil' : 'Children’s orthodontics', href: to('ortodonciaInfantil') },
   ] },
   { key: 'periodoncia', who: name('alvaro'), subs: [
-    { label: lang === 'es' ? 'Limpieza dental' : 'Professional cleaning', href: to('periodoncia', 'limpieza-dental') },
+    { label: lang === 'es' ? 'Limpieza dental' : 'Dental cleaning', href: to('limpieza') },
     { label: lang === 'es' ? 'Periodontitis' : 'Gum disease', href: to('periodoncia', 'periodontitis') },
     { label: lang === 'es' ? 'Mantenimiento' : 'Maintenance', href: to('periodoncia', 'mantenimiento-periodontal') },
   ] },
   { key: 'rehabilitacion', who: name('beatriz'), subs: [
     { label: lang === 'es' ? 'Coronas e incrustaciones' : 'Crowns and inlays', href: to('rehabilitacion', 'incrustaciones-y-coronas') },
-    { label: lang === 'es' ? 'Prótesis dental' : 'Dentures and bridges', href: to('rehabilitacion', 'protesis-dental') },
+    { label: lang === 'es' ? 'Prótesis dental' : 'Dentures', href: to('protesis') },
+    { label: lang === 'es' ? 'Férula de descarga' : 'Night guard (bruxism)', href: to('ferula') },
   ] },
   { key: 'cirugia', who: name('alvaro'), subs: [
     { label: lang === 'es' ? 'Muelas del juicio' : 'Wisdom teeth', href: to('muelas') },

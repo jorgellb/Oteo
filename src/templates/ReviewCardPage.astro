@@ -11,6 +11,8 @@ const lang = getLangFromUrl(Astro.url);
 const copy = {
   es: {
     title: 'Tarjeta para pedir reseñas | Oteo Dental',
+    description: 'Tarjetas con código QR para que los pacientes dejen su opinión sobre Oteo Dental en Google. Listas para imprimir.',
+    h1: 'Tarjetas para pedir reseñas',
     print: 'Imprimir tarjetas',
     help: 'Imprime esta hoja (A5 o A4), recorta las tarjetas y déjalas en recepción. También puedes descargar el QR en alta resolución:',
     png: 'QR en PNG',
@@ -21,6 +23,8 @@ const copy = {
   },
   en: {
     title: 'Review request card | Oteo Dental',
+    description: 'Cards with a QR code so patients can review Oteo Dental on Google. Ready to print.',
+    h1: 'Review request cards',
     print: 'Print the cards',
     help: 'Print this page (A5 or A4), cut out the cards and leave them at reception. You can also download the QR code in high resolution:',
     png: 'QR as PNG',
@@ -32,9 +36,10 @@ const copy = {
 }[lang];
 ---
 
-<Layout title={copy.title} lang={lang} noindex>
+<Layout title={copy.title} description={copy.description} lang={lang} noindex>
   <main id="main" class="min-h-[100svh] bg-sand px-5 py-12">
     <div class="screen-only mx-auto mb-10 max-w-3xl text-center">
+      <h1 class="sr-only">{copy.h1}</h1>
       <p class="text-slate-600">{copy.help} <a class="prose-link" href="/qr/opinion-oteo-dental.png" download>{copy.png}</a> · <a class="prose-link" href="/qr/opinion-oteo-dental.svg" download>{copy.svg}</a></p>
       <button type="button" class="btn btn-dark mt-6" onclick="window.print()">{copy.print}</button>
     </div>

@@ -15,7 +15,7 @@ import MonogramPortrait from '../components/equipo/MonogramPortrait.astro';
 import TeamMosaic from '../components/equipo/TeamMosaic.astro';
 import FamilyTree from '../components/equipo/FamilyTree.astro';
 import CareHub from '../components/equipo/CareHub.astro';
-import { TEAM, member, type TeamMember, personId } from '../data/team';
+import { TEAM, member, type TeamMember, type DoctorId, personId, profileUrl } from '../data/team';
 import { CLINIC_INFO } from '../data/clinic';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
 import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, TREATMENTS, type TreatmentKey } from '../i18n/routes';
@@ -60,6 +60,7 @@ const copy = ({
     ],
     training: 'Formación',
     treats: 'Sus tratamientos',
+    profileCta: 'Ver su perfil completo',
     bios: {
       alvaro:
         'Está al frente de la clínica y se dedica a la estética dental, la cirugía oral, la periodoncia y los implantes. Además, enseña lo que hace: es profesor del Máster en Odontología Estética de la Universidad Complutense.',
@@ -149,6 +150,7 @@ const copy = ({
     ],
     training: 'Training',
     treats: 'Treatments',
+    profileCta: 'See full profile',
     bios: {
       alvaro:
         'He runs the clinic and focuses on cosmetic dentistry, oral surgery, periodontics and implants. He also teaches what he does, as a lecturer on the Master’s in Aesthetic Dentistry at Complutense University.',
@@ -205,8 +207,6 @@ const copy = ({
   },
 } as const)[lang];
 
-type DoctorId = 'alvaro' | 'marta' | 'beatriz';
-
 // What each doctor treats (internal links) and where they studied (structured data).
 const DOCTOR_INFO: Record<DoctorId, { treatments: TreatmentKey[]; alumni: string[] }> = {
   alvaro: { treatments: ['estetica', 'cirugia', 'periodoncia', 'implantes'], alumni: ['Universidad Europea de Madrid', 'Universidad Complutense de Madrid', 'Universidad de León'] },
@@ -257,7 +257,8 @@ const pageSchema = JSON.stringify({
       honorificPrefix: lang === 'en' ? 'Dr' : displayName(d).startsWith('Dra.') ? 'Dra.' : 'Dr.',
       jobTitle: t(d.role),
       image: absoluteUrl(d.image),
-      url: `${url}#${d.anchor}`,
+      url: absoluteUrl(profileUrl(d.id, lang)),
+      mainEntityOfPage: absoluteUrl(profileUrl(d.id, lang)),
       worksFor: { '@id': `${SITE_URL}/#dentist` },
       alumniOf: d.alumni.map((name) => ({ '@type': 'CollegeOrUniversity', name })),
       hasCredential: (d.credentials ?? []).map((k) => ({ '@type': 'EducationalOccupationalCredential', name: t(k) })),
@@ -341,7 +342,7 @@ const pageSchema = JSON.stringify({
 
               <div class:list={['lg:col-span-7', i % 2 === 1 && 'lg:order-1']} data-reveal style="--d:.1s">
                 <p class="text-[12px] font-semibold uppercase tracking-[0.18em] text-accent">{t(d.role)}</p>
-                <h3 class="mt-4 text-[1.85rem] leading-[1.08] text-ink-900 sm:text-[2.1rem] lg:text-[2.4rem]">{displayName(d)}</h3>
+                <h3 class="mt-4 text-[1.85rem] leading-[1.08] text-ink-900 sm:text-[2.1rem] lg:text-[2.4rem]"><a href={profileUrl(d.id, lang)} class="hover:text-accent">{displayName(d)}</a></h3>
                 <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">{copy.bios[d.id]}</p>
 
                 {d.quote && (
@@ -377,6 +378,10 @@ const pageSchema = JSON.stringify({
                     </ul>
                   </div>
                 </div>
+                <a href={profileUrl(d.id, lang)} class="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent link-u">
+                  {copy.profileCta}
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                </a>
               </div>
             </article>
           ))}

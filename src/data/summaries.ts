@@ -166,4 +166,52 @@ export const SUMMARIES: Partial<Record<RouteKey, Record<Lang, Summary>>> = {
       facts: ['First visit from babyhood (0–3)', 'Prevention and brushing technique', 'Treatment of tooth decay', 'Early detection of bite problems'],
     },
   },
+  limpieza: {
+    es: {
+      answer:
+        'Una limpieza dental profesional elimina el sarro que el cepillo ya no puede quitar y pule los dientes para que la superficie quede lisa. En Oteo Dental, en Alcorcón, se hace con ultrasonidos y una pasta suavemente abrasiva, sin anestesia y sin dolor, porque solo se limpia la parte del diente que queda por encima de la encía.',
+      facts: ['Sin anestesia y sin dolor', 'Ultrasonidos y pulido', 'Quita manchas de la superficie', 'Frecuencia según cada boca'],
+    },
+    en: {
+      answer:
+        'A professional dental cleaning removes the tartar a toothbrush can no longer shift and polishes the teeth so the surface stays smooth. At Oteo Dental in Alcorcón it is done with ultrasound and a gently abrasive paste, with no anaesthetic and no pain, because only the part of the tooth above the gum is cleaned.',
+      facts: ['No anaesthetic, no pain', 'Ultrasound and polishing', 'Removes surface stains', 'As often as your mouth needs'],
+    },
+  },
+  protesis: {
+    es: {
+      answer:
+        'Una prótesis dental sustituye los dientes que faltan: puede ser completa (dentadura) o parcial, removible o fija sobre implantes. En Oteo Dental, en Alcorcón, las planifica la Dra. Beatriz Oteo, Máster en Implanto-prótesis por la Universidad Complutense de Madrid, y se fabrican a medida en el laboratorio.',
+      facts: ['Completas o parciales', 'Removibles o fijas sobre implantes', 'Hechas a medida en laboratorio', 'Pruebas y ajustes incluidos en el proceso'],
+    },
+    en: {
+      answer:
+        'A dental prosthesis replaces missing teeth: it can be full (a denture) or partial, removable or fixed on implants. At Oteo Dental in Alcorcón they are planned by Dr Beatriz Oteo, who holds a Master’s in Implant Prosthodontics from the Complutense University of Madrid, and made to measure in the laboratory.',
+      facts: ['Full or partial', 'Removable or fixed on implants', 'Custom-made in a laboratory', 'Try-ins and adjustments along the way'],
+    },
+  },
+  ortodonciaInfantil: {
+    es: {
+      answer:
+        'La ortodoncia infantil vigila el crecimiento de los maxilares y la salida de los dientes para corregir a tiempo los problemas de mordida. En Oteo Dental, en Alcorcón, la valoración la hace la Dra. Marta Oteo, Máster en Ortodoncia por la Universidad Complutense de Madrid; se suele recomendar una primera revisión hacia los 6 o 7 años.',
+      facts: ['Primera valoración hacia los 6–7 años', 'Prevención de maloclusiones', 'Brackets, la técnica más usada en niños', 'Presupuesto detallado por escrito'],
+    },
+    en: {
+      answer:
+        'Children’s orthodontics follows how the jaws grow and the teeth come through, to correct bite problems in time. At Oteo Dental in Alcorcón the assessment is done by Dr Marta Oteo, who holds a Master’s in Orthodontics from the Complutense University of Madrid; a first check is usually recommended around the age of 6 or 7.',
+      facts: ['First assessment around age 6–7', 'Prevention of bite problems', 'Braces, the most common technique in children', 'Detailed written quote'],
+    },
+  },
+  ferula: {
+    es: {
+      answer:
+        'Una férula de descarga es una pieza de resina rígida, hecha a la medida de tu boca, que se coloca para dormir y protege los dientes del desgaste cuando los aprietas o rechinas (bruxismo). No cura el bruxismo, pero reparte la fuerza de la mordida. En Oteo Dental, en Alcorcón, la valoramos, la ajustamos y la revisamos periódicamente.',
+      facts: ['Hecha a medida en resina rígida', 'Se usa para dormir', 'Protege dientes, coronas e implantes', 'Revisiones y ajustes'],
+    },
+    en: {
+      answer:
+        'A night guard is a piece of hard resin, made to fit your mouth, that you wear while sleeping to protect your teeth from wear when you clench or grind them (bruxism). It does not cure bruxism, but it spreads the force of your bite. At Oteo Dental in Alcorcón we assess, fit and check it regularly.',
+      facts: ['Custom-made in hard resin', 'Worn while sleeping', 'Protects teeth, crowns and implants', 'Check-ups and adjustments'],
+    },
+  },
 };

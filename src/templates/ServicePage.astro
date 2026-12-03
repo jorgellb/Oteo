@@ -1,0 +1,275 @@
+---
+/**
+ * Landing page for a specific service (dental cleaning, dentures, children's
+ * orthodontics, night guard), built from data/services.ts: hero with the
+ * "in short" answer, what it is, signs, options, steps, home care, FAQ,
+ * related treatments and the appointment form. Hangs from its speciality in
+ * breadcrumbs and menus (FOCUS in i18n/routes.ts).
+ */
+import { reviewSchema } from '../data/reviewers';
+import { SERVICES, type ServiceKey } from '../data/services';
+import { GUIDES } from '../data/guides';
+import { member, displayName, profileUrl } from '../data/team';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import FooterInfo from '../components/FooterInfo.astro';
+import Contact from '../components/Contact.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import ProcessSteps from '../components/ui/ProcessSteps.astro';
+import FaqSection from '../components/ui/FaqSection.astro';
+import RelatedTreatments from '../components/ui/RelatedTreatments.astro';
+import CtaBand from '../components/ui/CtaBand.astro';
+import Picture from '../components/ui/Picture.astro';
+import GeoFrames from '../components/svg/GeoFrames.astro';
+import Particles from '../components/svg/Particles.astro';
+import SmileCurve from '../components/svg/SmileCurve.astro';
+import NightGuard from '../components/svg/NightGuard.astro';
+import { useTranslations, getLangFromUrl } from '../i18n/utils';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, FOCUS, TREATMENTS, LIVE_GUIDES, type RouteKey, type GuideKey } from '../i18n/routes';
+
+interface Props {
+  service: ServiceKey;
+}
+
+const { service: key } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const svc = SERVICES[key];
+const copy = svc.copy[lang];
+const doctor = member(svc.specialist);
+const focusLabel = t(FOCUS.find((f) => f.key === key)!.label as any);
+
+const illustration = ({ limpieza: 'periodoncia', protesis: 'rehabilitacion', ortodonciaInfantil: 'ortodoncia', ferula: 'rehabilitacion' } as const)[key];
+
+/** Label of any page we link to (speciality or focused page). */
+const labelFor = (route: RouteKey) => {
+  const tr = TREATMENTS.find((x) => x.key === route);
+  if (tr) return t(tr.label as any);
+  const f = FOCUS.find((x) => x.key === route);
+  return f ? t(f.label as any) : route;
+};
+
+const guides = svc.guides.filter((g): g is GuideKey => (LIVE_GUIDES as RouteKey[]).includes(g));
+const more = svc.more.filter((r) => r !== svc.parent);
+
+const ui = {
+  es: {
+    doctorLead: 'Te atiende',
+    profile: 'Ver su perfil',
+    readMore: 'Saber más',
+    guides: 'Guías relacionadas',
+    more: 'También te puede interesar',
+    faqEyebrow: 'Dudas frecuentes',
+  },
+  en: {
+    doctorLead: 'Your dentist',
+    profile: 'See profile',
+    readMore: 'Learn more',
+    guides: 'Related guides',
+    more: 'You may also be interested in',
+    faqEyebrow: 'Common questions',
+  },
+}[lang];
+
+const ogImage = svc.photo?.src ?? '/og/oteo-dental-alcorcon.jpg';
+const faqs = copy.faq.items.map((f) => ({ question: f.q, answer: f.a }));
+
+const url = absoluteUrl(pathFor(key, lang));
+const pageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'MedicalWebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: copy.meta.title,
+      description: copy.meta.description,
+      inLanguage: HTML_LANG[lang],
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      primaryImageOfPage: absoluteUrl(ogImage),
+      about: { '@id': `${url}#procedure` },
+      mainEntity: { '@id': `${url}#procedure` },
+      specialty: 'https://schema.org/Dentistry',
+      ...reviewSchema(key),
+      provider: { '@id': `${SITE_URL}/#dentist` },
+    },
+    {
+      '@type': 'MedicalProcedure',
+      '@id': `${url}#procedure`,
+      name: copy.schema.name,
+      alternateName: copy.schema.alt,
+      procedureType: 'https://schema.org/NoninvasiveProcedure',
+      bodyLocation: copy.schema.body,
+      howPerformed: copy.schema.how,
+      followup: copy.schema.follow,
+      image: absoluteUrl(ogImage),
+      url,
+      provider: { '@id': `${SITE_URL}/#dentist` },
+    },
+  ],
+});
+---
+
+<Layout title={copy.meta.title} description={copy.meta.description} lang={lang} schema={pageSchema} ogImage={ogImage} ogImageAlt={copy.meta.ogAlt}>
+  <Navigation />
+
+  <main id="main">
+    <PageHero
+      badge={copy.hero.badge}
+      title={copy.hero.title}
+      accent={copy.hero.accent}
+      subtitle={copy.hero.subtitle}
+      breadcrumbs={[{ label: focusLabel }]}
+      highlights={copy.hero.highlights}
+      illustration={illustration}
+    />
+
+    <!-- What it is -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6">
+            <SectionHeading eyebrow={copy.intro.eyebrow} title={copy.intro.title} accent={copy.intro.accent} />
+            <div class="mt-8 space-y-5 text-lg leading-relaxed text-slate-600 [&_strong]:font-semibold [&_strong]:text-ink-900" data-reveal style="--d:.08s">
+              {copy.intro.paragraphs.map((p) => <p set:html={p} />)}
+            </div>
+
+            <a href={profileUrl(svc.specialist, lang)} class="group mt-9 flex max-w-md items-center gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand p-3 pr-5 transition-colors hover:border-accent/40" data-reveal style="--d:.14s">
+              <Picture src={doctor.image} webp={[{ src: doctor.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="64px" alt="" width={1000} height={1000} class="h-16 w-16 shrink-0 rounded-2xl object-cover object-[50%_20%]" />
+              <span class="min-w-0">
+                <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{ui.doctorLead}</span>
+                <span class="mt-1 block font-semibold leading-snug text-ink-900">{displayName(doctor, lang)}</span>
+                <span class="mt-0.5 block text-sm text-slate-600">{t(doctor.role)}</span>
+              </span>
+              <svg class="ml-auto shrink-0 text-accent transition-transform group-hover:translate-x-1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+
+          <div class="relative lg:col-span-6" data-reveal="right">
+            {svc.photo ? (
+              <figure class="relative overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-premium)]">
+                <Picture src={svc.photo.src} webp={svc.photo.webp} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" alt={copy.intro.photoAlt} width={svc.photo.width} height={svc.photo.height} class="block aspect-[3/2] h-auto w-full object-cover" />
+                <figcaption class="absolute left-5 top-5 rounded-full border border-white/20 bg-ink-900/60 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-md">{copy.intro.photoCaption}</figcaption>
+              </figure>
+            ) : (
+              <figure class="relative overflow-hidden rounded-[2rem] bg-ink p-6 shadow-[var(--shadow-premium)] md:p-10">
+                <NightGuard title={copy.intro.photoAlt} class="mx-auto max-w-[460px]" />
+                <figcaption class="mt-4 text-center text-sm text-white/70">{copy.intro.photoCaption}</figcaption>
+              </figure>
+            )}
+            <GeoFrames seed={77} depth={4} color="bronze" class="pointer-events-none absolute -right-6 -top-8 h-[120px] w-auto opacity-40" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signs: when it is needed -->
+    <section class="section-y relative overflow-hidden bg-sand">
+      <GeoFrames seed={61} color="bronze" class="pointer-events-none absolute -right-12 top-12 h-[260px] w-auto opacity-[0.1]" />
+      <div class="container-k relative">
+        <SectionHeading eyebrow={copy.signs.eyebrow} title={copy.signs.title} accent={copy.signs.accent} description={copy.signs.desc} split />
+        <ul class:list={['mt-14 grid gap-4 sm:grid-cols-2', copy.signs.items.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
+          {copy.signs.items.map((item, i) => (
+            <li class="surface-card flex flex-col p-6 md:p-7" data-reveal style={`--d:${(i % 3) * 0.07}s`}>
+              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-champagne-pale/70 text-accent" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" /><path d="M12 8v4.5M12 16h.01" /></svg>
+              </span>
+              <h3 class="mt-5 font-sans text-lg font-semibold leading-snug tracking-tight text-ink-900">{item.title}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{item.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Options -->
+    <section class="section-y relative overflow-hidden bg-white">
+      <div class="container-k">
+        <SectionHeading eyebrow={copy.options.eyebrow} title={copy.options.title} accent={copy.options.accent} description={copy.options.desc} split />
+        <ol class:list={['mt-14 grid gap-5 md:grid-cols-2', copy.options.items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4']}>
+          {copy.options.items.map((item, i) => (
+            <li class="relative flex flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)]" data-reveal style={`--d:${i * 0.07}s`}>
+              <span class="font-display text-[1.3rem] leading-none text-bronze tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-5 font-sans text-lg font-semibold leading-snug tracking-tight text-ink-900">{item.title}</h3>
+              <p class="mt-2 flex-1 text-[15px] leading-relaxed text-slate-600">{item.desc}</p>
+              {item.href && (
+                <a href={pathFor(item.href, lang)} class="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-accent link-u">
+                  {item.linkLabel ?? labelFor(item.href)} →
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Steps (dark) -->
+    <section class="relative isolate overflow-hidden bg-ink text-white">
+      <SmileCurve fill="#ffffff" flip class="absolute inset-x-0 top-[-1px] z-10" />
+      <SmileCurve fill="#FAF8F5" class="absolute inset-x-0 bottom-[-1px] z-10" />
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <Particles count={10} seed={31} />
+        <GeoFrames seed={152} color="duo" class="absolute -right-10 top-28 h-[220px] w-auto opacity-20" />
+      </div>
+      <div class="container-k pb-36 pt-32 md:pb-40 md:pt-36">
+        <SectionHeading eyebrow={copy.steps.eyebrow} title={copy.steps.title} accent={copy.steps.accent} description={copy.steps.desc} align="center" tone="dark" />
+        <ProcessSteps steps={copy.steps.items} tone="dark" columns={4} class="mt-16" />
+      </div>
+    </section>
+
+    <!-- Home care, guides and further reading -->
+    <section class="section-y relative overflow-hidden bg-sand">
+      <div class="container-k">
+        <div class="grid gap-6 lg:grid-cols-12">
+          <div class="rounded-[2rem] bg-white p-7 shadow-[var(--shadow-card)] ring-1 ring-ink-900/5 md:p-9 lg:col-span-7" data-reveal>
+            <p class="eyebrow">{copy.tips.eyebrow}</p>
+            <h2 class="mt-4 text-[1.65rem] leading-[1.1] text-ink-900 md:text-[1.95rem]">{copy.tips.title}</h2>
+            <ul class="mt-7 space-y-4">
+              {copy.tips.items.map((tip) => (
+                <li class="flex gap-3 text-[15.5px] leading-relaxed text-slate-600">
+                  <svg class="mt-1 shrink-0 text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                  {tip}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <nav class="relative flex flex-col overflow-hidden rounded-[2rem] bg-ink p-7 text-white md:p-9 lg:col-span-5" aria-label={ui.more} data-reveal style="--d:.08s">
+            <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 h-[120px] w-auto opacity-30" />
+            {guides.length > 0 && (
+              <div class="relative mb-8">
+                <p class="eyebrow eyebrow-light">{ui.guides}</p>
+                <ul class="mt-4 space-y-1">
+                  {guides.map((g) => (
+                    <li><a href={pathFor(g, lang)} class="tap link-u text-[15.5px] font-semibold text-white">{GUIDES[g].copy[lang].title} →</a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <p class="eyebrow eyebrow-light relative">{ui.more}</p>
+            <ul class="relative mt-4 space-y-1">
+              <li><a href={pathFor(svc.parent, lang)} class="tap link-u text-[15.5px] font-semibold text-white">{labelFor(svc.parent)} →</a></li>
+              {more.map((r) => (
+                <li><a href={pathFor(r, lang)} class="tap link-u text-[15.5px] text-white/85 hover:text-white">{labelFor(r)} →</a></li>
+              ))}
+              <li><a href={pathFor('pricing', lang)} class="tap link-u text-[15.5px] text-white/85 hover:text-white">{t('nav.pricing')} →</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <FaqSection eyebrow={ui.faqEyebrow} title={copy.faq.title} accent={copy.faq.accent} faqs={faqs} />
+
+    <div class="bg-white pb-6 pt-4 md:pb-10">
+      <CtaBand />
+    </div>
+
+    <RelatedTreatments current={svc.parent} />
+
+    <Contact />
+  </main>
+
+  <FooterInfo />
+</Layout>
