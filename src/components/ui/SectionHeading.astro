@@ -1,6 +1,6 @@
 ---
 /**
- * Standard section header: eyebrow label, serif title with an optional italic
+ * Standard section header: eyebrow label, title with an optional
  * bronze accent, and an optional lead paragraph.
  * `split` puts the description to the right of the title on large screens.
  */
@@ -46,12 +46,12 @@ const center = align === 'center';
     )}
     <Tag
       class:list={[
-        'text-[2.35rem] leading-[1.06] sm:text-5xl lg:text-[3.6rem]',
+        'text-[1.75rem] leading-[1.08] sm:text-[2.1rem] lg:text-[2.5rem]',
         dark ? 'text-white' : 'text-ink-900',
       ]}
     >
       {title}
-      {accent && <span class="accent-italic block sm:inline"> {accent}</span>}
+      {accent && <span class="heading-accent block sm:inline"> {accent}</span>}
     </Tag>
   </div>
   {description && (

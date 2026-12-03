@@ -7,7 +7,7 @@
  */
 import { CLINIC, TRANSIT } from '../../data/towns';
 import { getLangFromUrl } from '../../i18n/utils';
-import { LINE_COLORS } from './metro';
+import { LINE_COLORS, LINE_TEXT } from './metro';
 
 interface Props {
   class?: string;
@@ -118,7 +118,7 @@ const km = (m: number) => (m >= 1000 ? `${(m / 1000).toLocaleString(lang === 'en
       <span class:list={['metro-label', s.x < W / 2 || s.y > H * 0.75 ? 'metro-label--right' : 'metro-label--below']} style={`left:${pct(s.x, W)};top:${pct(s.y, H)}`}>
         <strong>{s.name}</strong>
         <span class="flex items-center gap-1">
-          {s.lines.map((l) => <i class="metro-pill" style={`background:${LINE_COLORS[l] ?? '#88664E'}`}>{l}</i>)}
+          {s.lines.map((l) => <i class="metro-pill" style={`background:${LINE_COLORS[l] ?? '#88664E'};color:${LINE_TEXT[l] ?? '#FFFFFF'}`}>{l}</i>)}
           <span class="ml-1">{km(s.m)}</span>
         </span>
       </span>

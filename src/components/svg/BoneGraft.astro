@@ -128,7 +128,7 @@ const STAGE_DELAYS = ['0s', '-8s', '-4s'];
     <path class="bgr-close" d={`M164 ${TOP}C176 ${TOP - 18} 214 ${TOP - 20} 226 ${TOP - 18}M254 ${TOP - 18}C266 ${TOP - 20} 304 ${TOP - 18} 316 ${TOP}L164 ${TOP}Z`} fill="url(#bgr-gum)" />
 
     <!-- stage counter -->
-    <g font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="20" text-anchor="middle">
+    <g font-family="Oteo Display, Arial, sans-serif" font-weight="500" font-size="17" text-anchor="middle">
       {[1, 2, 3].map((n, i) => (
         <g class="bgr-dot" style={`animation-delay:${STAGE_DELAYS[i]}`}>
           <circle cx={196 + i * 44} cy="40" r="16" stroke="#E2C9AD" stroke-width="1.4" />
@@ -142,7 +142,7 @@ const STAGE_DELAYS = ['0s', '-8s', '-4s'];
     <ol class="grid gap-2.5 sm:grid-cols-3">
       {stages.map((label, i) => (
         <li class="bgr-stage flex items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 text-sm text-white/80" style={`animation-delay:${STAGE_DELAYS[i]}`}>
-          <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-base italic text-champagne-soft ring-1 ring-champagne/40">{i + 1}</span>
+          <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[0.9rem] text-champagne-soft ring-1 ring-champagne/40">{i + 1}</span>
           {label}
         </li>
       ))}

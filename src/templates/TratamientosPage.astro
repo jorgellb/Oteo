@@ -298,9 +298,9 @@ const pageSchema = JSON.stringify({
                   <span class="flex h-14 w-14 items-center justify-center rounded-xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white" style="--icon-accent:#88664E">
                     <TreatmentIcon name={sp.key} size={32} />
                   </span>
-                  <span class="font-display text-lg italic text-bronze/70">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="font-display text-base text-bronze">{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <h3 class="mt-6 text-[1.7rem] leading-tight">
+                <h3 class="mt-6 text-[1.4rem] leading-tight">
                   <a href={pathFor(sp.key, lang)} class="hover:text-accent">{t(`nav.treatments.${sp.key}`)}</a>
                 </h3>
                 <p class="mt-3 text-[14.5px] leading-relaxed text-slate-600">{desc(sp.key)}</p>
@@ -341,7 +341,7 @@ const pageSchema = JSON.stringify({
                   <TreatmentIcon name={iconFor(g.key)} size={28} strokeWidth={1.6} />
                 </span>
                 <span class="min-w-0 flex-1">
-                  <span class="font-display block text-[1.45rem] leading-tight text-white">“{g.q}”</span>
+                  <span class="font-display block text-xl leading-tight text-white">“{g.q}”</span>
                   <span class="mt-1 block text-[14px] leading-snug text-white/60">{g.a}</span>
                 </span>
                 <span class="hidden shrink-0 items-center gap-2 text-sm font-semibold text-champagne-soft sm:inline-flex">
@@ -385,7 +385,7 @@ const pageSchema = JSON.stringify({
     <section class="relative overflow-hidden bg-white pb-20" aria-labelledby="hub-local">
       <div class="container-k">
         <div class="rounded-[1.4rem] bg-sand p-7 md:p-10">
-          <h2 id="hub-local" class="text-3xl md:text-4xl">{copy.localTitle}</h2>
+          <h2 id="hub-local" class="text-2xl md:text-[1.7rem]">{copy.localTitle}</h2>
           <p class="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">{copy.localDesc}</p>
           <ul class="mt-6 flex flex-wrap gap-2">
             {TOWN_KEYS.map((k) => (

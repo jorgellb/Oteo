@@ -97,7 +97,7 @@ const specks = [
     <!-- call-outs -->
     {callouts.map((c, i) => (
       <g>
-        <text x="16" y={c.y - 9} fill="#E2C9AD" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="17">{String(i + 1).padStart(2, '0')}</text>
+        <text x="16" y={c.y - 9} fill="#E2C9AD" font-family="Oteo Display, Arial, sans-serif" font-weight="500" font-size="14.5">{String(i + 1).padStart(2, '0')}</text>
         <text x="16" y={c.y + 11} fill="#FFFFFF" fill-opacity=".9" font-family={font} font-size="14" font-weight="600">{c.label}</text>
         <path d={`M16 ${c.y + 21}H118L${c.target[0]} ${c.target[1]}`} stroke="#E2C9AD" stroke-opacity=".45" stroke-width="1" />
         <circle cx={c.target[0]} cy={c.target[1]} r="3" fill="#E2C9AD" />

@@ -31,7 +31,7 @@ const LESIONS = [
     {stages.map((stage, i) => (
       <div class="relative text-center">
         <div class="relative mx-auto flex aspect-[4/5] items-center justify-center rounded-[1.5rem] bg-white shadow-[var(--shadow-soft)] ring-1 ring-ink-900/5">
-          <span class="font-display absolute left-4 top-3 hidden text-lg italic text-accent sm:block">{String(i + 1).padStart(2, '0')}</span>
+          <span class="font-display absolute left-4 top-3 hidden text-base text-accent sm:block">{String(i + 1).padStart(2, '0')}</span>
           <svg viewBox="-8 4 136 172" class="h-[82%] w-auto" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d={MOLAR} fill="#F2EDE6" />
             <path d={ENAMEL} fill="#FFFFFF" />

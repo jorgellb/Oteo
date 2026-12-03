@@ -522,7 +522,7 @@ const pageSchema = JSON.stringify({
                 <p class="eyebrow mt-2">{copy.design.figure}</p>
                 <p class="-rotate-3 rounded-2xl bg-ink-900 px-5 py-3 text-white shadow-[var(--shadow-elevated)]">
                   <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">{copy.design.floatTop}</span>
-                  <span class="font-display block text-xl italic leading-tight text-bronze-soft">{copy.design.floatBottom}</span>
+                  <span class="font-display block text-[1.1rem] italic leading-tight text-bronze-soft">{copy.design.floatBottom}</span>
                 </p>
               </div>
 
@@ -583,7 +583,7 @@ const pageSchema = JSON.stringify({
               <ol class="space-y-4 sm:col-span-7">
                 {copy.design.steps.map((step, i) => (
                   <li class="flex gap-4">
-                    <span class="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[15px] italic text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20">{i + 1}</span>
+                    <span class="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20">{i + 1}</span>
                     <span>
                       <span class="block font-semibold text-ink-900">{step.title}</span>
                       <span class="block text-[15px] leading-snug text-slate-600">{step.desc}</span>
@@ -609,7 +609,7 @@ const pageSchema = JSON.stringify({
           <div class="relative flex flex-col justify-center px-7 py-12 md:col-span-5 md:py-16 md:pl-4 md:pr-12">
             <GeoFrames seed={64} depth={4} color="duo" class="pointer-events-none absolute -bottom-4 -right-4 -z-10 h-[140px] w-auto opacity-25" />
             <svg class="h-8 w-10 text-champagne" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-            <blockquote class="font-display mt-6 text-[1.65rem] leading-[1.25] text-white lg:text-[2.1rem]">{copy.statement.quote}</blockquote>
+            <blockquote class="font-display mt-6 text-[1.4rem] leading-[1.25] text-white lg:text-[1.65rem]">{copy.statement.quote}</blockquote>
             <figcaption class="mt-7 text-sm font-semibold tracking-wide text-champagne-soft">Oteo Dental · {t('trust.7')}</figcaption>
           </div>
         </figure>
@@ -662,7 +662,7 @@ const pageSchema = JSON.stringify({
 
             <a href={pathFor('blanqueamiento', lang)} class="group mt-6 flex items-center justify-between gap-5 rounded-[1.75rem] bg-ink px-7 py-6 text-white shadow-[var(--shadow-elevated)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-premium)]" data-reveal style="--d:.16s">
               <span>
-                <span class="font-display block text-2xl leading-tight text-white">{copy.whitening.more}</span>
+                <span class="font-display block text-[1.3rem] leading-tight text-white">{copy.whitening.more}</span>
                 <span class="mt-1.5 block text-[14px] leading-snug text-white/65">{copy.whitening.moreHint}</span>
               </span>
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 text-champagne-soft ring-1 ring-white/15 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-bronze group-hover:text-white" aria-hidden="true">
@@ -685,7 +685,7 @@ const pageSchema = JSON.stringify({
               <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 -z-10 h-[120px] w-auto opacity-30" />
               <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#E2C9AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 40 10v12c0 10-7 18-16 22-9-4-16-12-16-22V10Z" /><path d="M19 15c-2.4 0-4.2 1.8-4.2 4.4 0 2.6 1.3 4 1.8 6.8.4 2.4.8 5.4 2.6 5.4 1.6 0 1.7-2.8 2.3-4.8.3-.9.8-1.4 1.5-1.4s1.2.5 1.5 1.4c.6 2 .7 4.8 2.3 4.8 1.8 0 2.2-3 2.6-5.4.5-2.8 1.8-4.2 1.8-6.8 0-2.6-1.8-4.4-4.2-4.4-1.7 0-2.5.9-4 .9s-2.3-.9-4-.9Z" stroke="#D4B08F" /></svg>
               <div>
-                <h3 class="mt-6 text-2xl text-white">{copy.whitening.enamelTitle}</h3>
+                <h3 class="mt-6 text-[1.3rem] text-white">{copy.whitening.enamelTitle}</h3>
                 <p class="mt-2 text-[15px] leading-relaxed text-white/70">{copy.whitening.enamelDesc}</p>
               </div>
             </div>
@@ -730,11 +730,11 @@ const pageSchema = JSON.stringify({
                 <Picture src={v.photo.src} webp={v.photo.webp} sizes="(min-width: 768px) 560px, 100vw" alt={v.alt} width={1400} height={928} class="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" />
                 <div class="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/10 to-transparent" aria-hidden="true"></div>
                 <span class="absolute bottom-5 left-6 rounded-full border border-white/20 bg-ink-900/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne-soft backdrop-blur-md md:left-8">{v.badge}</span>
-                <span class="font-display absolute bottom-3 right-6 text-4xl italic text-white/85 md:right-8">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display absolute bottom-3 right-6 text-[1.7rem] text-white/85 md:right-8">{String(i + 1).padStart(2, '0')}</span>
               </div>
 
               <div class="flex flex-1 flex-col p-7 md:p-10">
-                <h3 class="text-3xl text-white">{v.title}</h3>
+                <h3 class="text-2xl text-white">{v.title}</h3>
                 <p class="mt-4 leading-relaxed text-white/70">{v.desc}</p>
                 <p class="mt-auto flex items-center gap-3 border-t border-white/10 pt-6 text-sm font-semibold text-white">
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-champagne-soft">
@@ -755,7 +755,7 @@ const pageSchema = JSON.stringify({
         <div class="mx-auto mt-10 max-w-4xl overflow-x-auto rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal>
           <table class="w-full text-left text-[13px] sm:text-[14px] md:text-[15px]">
             <caption class="border-b border-white/10 px-6 py-5 text-left md:px-8">
-              <span class="font-display text-2xl text-white">{copy.veneers.tableTitle}</span>
+              <span class="font-display text-[1.3rem] text-white">{copy.veneers.tableTitle}</span>
             </caption>
             <thead>
               <tr class="text-[11px] uppercase tracking-[0.18em] text-champagne-soft">
@@ -778,7 +778,7 @@ const pageSchema = JSON.stringify({
 
         <a href={pathFor('carillas', lang)} class="group mx-auto mt-6 flex max-w-4xl items-center justify-between gap-5 rounded-[1.75rem] border border-champagne/25 bg-white/[0.07] px-7 py-6 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-champagne/50 hover:bg-white/[0.1]" data-reveal>
           <span>
-            <span class="font-display block text-2xl leading-tight text-white">{copy.veneers.more}</span>
+            <span class="font-display block text-[1.3rem] leading-tight text-white">{copy.veneers.more}</span>
             <span class="mt-1.5 block text-[14px] leading-snug text-white/65">{copy.veneers.moreHint}</span>
           </span>
           <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-bronze text-white shadow-[var(--shadow-bronze)] transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
@@ -820,7 +820,7 @@ const pageSchema = JSON.stringify({
             <ul class="mt-10 space-y-4">
               {copy.pink.items.map((item, i) => (
                 <li class="flex gap-5 rounded-[1.5rem] border border-ink-900/[0.07] bg-white p-5 shadow-[var(--shadow-soft)]" data-reveal style={`--d:${i * 0.08}s`}>
-                  <span class="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-bronze-pale text-lg italic text-bronze-deep">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="font-display flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-bronze-pale text-base text-bronze-deep">{String(i + 1).padStart(2, '0')}</span>
                   <span>
                     <span class="block font-semibold text-ink-900">{item.title}</span>
                     <span class="mt-1 block text-[15px] leading-relaxed text-slate-600">{item.desc}</span>

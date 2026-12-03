@@ -30,7 +30,7 @@ const towns = TOWN_KEYS.map((k) => TOWNS[k]);
                 ]}
               >
                 <span class="sr-only">{fill(t('areas.dentist.in'), { town: '' }).trim()} </span>{town.name}
-                <span class:list={['text-[11px] tabular', i === 0 ? 'text-white/80' : 'text-slate-400']}>{town.routes[0].min}′</span>
+                <span class:list={['text-[11px] tabular', i === 0 ? 'text-white' : 'text-slate-500']}>{town.routes[0].min}′</span>
               </a>
             </li>
           ))}

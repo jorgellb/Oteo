@@ -45,7 +45,7 @@ const creds = (credentials ?? doc.credentials?.map((_, i) => i) ?? [])
     </div>
     <div class="pb-6">
       <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">{label}</p>
-      <h3 class="mt-2 text-2xl leading-tight text-ink-900 md:text-[1.7rem]">{displayName(doc, lang)}</h3>
+      <h3 class="mt-2 text-[1.3rem] leading-tight text-ink-900 md:text-[1.4rem]">{displayName(doc, lang)}</h3>
       <p class="mt-1 text-sm text-slate-500">{t(doc.role)}</p>
     </div>
   </div>
@@ -62,7 +62,7 @@ const creds = (credentials ?? doc.credentials?.map((_, i) => i) ?? [])
       </ul>
     )}
     {quote && doc.quote && (
-      <blockquote class="mt-auto pt-7 font-display text-xl italic leading-snug text-ink-900">
+      <blockquote class="mt-auto pt-7 font-display text-[1.1rem] italic leading-snug text-ink-900">
         <span class="text-bronze">“</span>{t(doc.quote).replace(/[.]$/, '')}<span class="text-bronze">”</span>
       </blockquote>
     )}

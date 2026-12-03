@@ -885,7 +885,7 @@ const pageSchema = JSON.stringify({
         <dl class="mt-16 grid gap-px overflow-hidden rounded-[2rem] bg-ink-900/[0.07] ring-1 ring-ink-900/[0.07] md:mt-20 md:grid-cols-3">
           {copy.intro.facts.map((f, i) => (
             <div class="flex items-center gap-5 bg-white p-6 md:flex-col md:items-start md:p-8" data-reveal style={`--d:${i * 0.08}s`}>
-              <dt class="font-display tabular shrink-0 text-5xl leading-none text-ink-900 md:text-6xl">
+              <dt class="font-display tabular shrink-0 text-[2.1rem] leading-none text-ink-900 md:text-[2.65rem]">
                 {f.value.startsWith('<') ? <><span class="text-bronze">&lt;</span>{f.value.slice(1)}</> : f.value}
               </dt>
               <dd class="text-[15px] leading-snug text-slate-600">{f.label}</dd>
@@ -917,7 +917,7 @@ const pageSchema = JSON.stringify({
                     <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} />
                   </span>
                   <div>
-                    <p class="font-display text-sm italic text-bronze-soft">{pad(i + 1)}</p>
+                    <p class="font-display text-[0.8rem] text-bronze-soft">{pad(i + 1)}</p>
                     <h3 class="font-sans text-lg font-semibold tracking-tight text-white">{s.title}</h3>
                     <p class="mt-1.5 text-[15px] leading-relaxed text-white/70">{s.desc}</p>
                   </div>
@@ -938,8 +938,8 @@ const pageSchema = JSON.stringify({
               <div class="flex flex-wrap items-end justify-between gap-4 px-2 pt-2 sm:px-0 sm:pt-0">
                 <div>
                   <p class="eyebrow eyebrow-light">{copy.sim.eyebrow}</p>
-                  <p class="font-display mt-2 text-2xl text-white md:text-3xl">
-                    {copy.sim.title} <span class="italic text-bronze-soft">{copy.sim.accent}</span>
+                  <p class="font-display mt-2 text-[1.3rem] text-white md:text-2xl">
+                    {copy.sim.title} <span class="text-bronze-soft">{copy.sim.accent}</span>
                   </p>
                 </div>
                 <p class="rounded-full bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-champagne-soft" data-stage data-labels={copy.sim.stages.join('|')} aria-live="polite">{copy.sim.stages[0]}</p>
@@ -1021,7 +1021,7 @@ const pageSchema = JSON.stringify({
                   class="aspect-[4/5] w-full object-cover object-top"
                 />
                 <div class="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 px-5 py-4 backdrop-blur-md">
-                  <p class="font-display text-xl text-ink-900">{martaName}</p>
+                  <p class="font-display text-[1.1rem] text-ink-900">{martaName}</p>
                   <p class="mt-0.5 text-sm font-semibold text-accent">{t('role.marta')}</p>
                 </div>
               </div>
@@ -1044,7 +1044,7 @@ const pageSchema = JSON.stringify({
             </ul>
             <figure class="relative mt-10 rounded-[1.75rem] bg-sand p-7 pl-16 md:p-8 md:pl-20" data-reveal style="--d:.18s">
               <svg class="absolute left-6 top-8 h-7 w-8 text-bronze md:left-8" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-              <blockquote class="font-display text-2xl italic leading-relaxed text-ink-900 md:text-[1.7rem]">{t('quote.marta')}</blockquote>
+              <blockquote class="font-display text-[1.3rem] italic leading-relaxed text-ink-900 md:text-[1.4rem]">{t('quote.marta')}</blockquote>
               <figcaption class="mt-3 text-sm text-slate-500">— {martaName}</figcaption>
             </figure>
             <a href={pathFor('team', lang)} class="prose-link mt-7 inline-block" data-reveal style="--d:.2s">{t('team.cta')}</a>
@@ -1090,7 +1090,7 @@ const pageSchema = JSON.stringify({
           {fixes.map((f, i) => (
             <li class="surface-card group flex flex-col p-6 md:p-7" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
               <div class="relative flex h-40 items-center justify-center overflow-hidden rounded-[1.25rem] bg-[linear-gradient(160deg,#F3E8DD_0%,#FAF8F5_55%,#FFFFFF_100%)] ring-1 ring-accent/10">
-                <span class="font-display absolute left-4 top-3 text-sm italic text-bronze">{pad(i + 1)}</span>
+                <span class="font-display absolute left-4 top-3 text-[0.8rem] text-bronze">{pad(i + 1)}</span>
                 <svg viewBox="0 0 120 90" class="h-32 w-auto text-accent transition-transform duration-700 group-hover:scale-105" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={f.art} />
               </div>
               <h3 class="mt-6 font-sans text-xl font-semibold tracking-tight">{f.title}</h3>
@@ -1133,7 +1133,7 @@ const pageSchema = JSON.stringify({
                           <svg width="24" height="24" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 26q20 6 40 0" /><rect x="8" y="20" width="8" height="8" rx="2" /><rect x="20" y="22" width="8" height="8" rx="2" /><rect x="32" y="20" width="8" height="8" rx="2" /></svg>
                         )}
                       </span>
-                      <span class:list={['font-display text-2xl md:text-[1.75rem]', i === 0 ? 'text-white' : 'text-ink-900']}>{h}</span>
+                      <span class:list={['font-display text-[1.3rem] md:text-[1.45rem]', i === 0 ? 'text-white' : 'text-ink-900']}>{h}</span>
                     </span>
                   </th>
                 ))}
@@ -1204,8 +1204,8 @@ const pageSchema = JSON.stringify({
                     <text x={m.lx} y={m.ly + 4} text-anchor={m.anchor} font-family="Manrope, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7A5B43">{m.label}</text>
                   </g>
                 ))}
-                <text x={DIAL} y={DIAL - 4} text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-size="27" fill="#1D2125">{copy.care.dial.center[0]}</text>
-                <text x={DIAL} y={DIAL + 20} text-anchor="middle" font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="20" fill="#88664E">{copy.care.dial.center[1]}</text>
+                <text x={DIAL} y={DIAL - 4} text-anchor="middle" font-family="Oteo Display, Arial, sans-serif" font-weight="500" font-size="23" fill="#1D2125">{copy.care.dial.center[0]}</text>
+                <text x={DIAL} y={DIAL + 20} text-anchor="middle" font-family="Oteo Display, Arial, sans-serif" font-weight="500" font-size="17" fill="#88664E">{copy.care.dial.center[1]}</text>
               </svg>
               <figcaption class="mt-6">
                 <p class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-slate-600">
@@ -1233,7 +1233,7 @@ const pageSchema = JSON.stringify({
             </ul>
             <div class="relative isolate mt-5 overflow-hidden rounded-[1.75rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)] md:p-8" data-reveal>
               <GeoFrames seed={95} color="duo" class="pointer-events-none absolute -bottom-6 -right-8 -z-10 h-[120px] w-auto opacity-20" />
-              <h3 class="text-2xl text-white md:text-3xl">{copy.care.after.title}</h3>
+              <h3 class="text-[1.3rem] text-white md:text-2xl">{copy.care.after.title}</h3>
               <p class="mt-2 max-w-xl text-[15px] leading-relaxed text-white/70">{copy.care.after.desc}</p>
             </div>
           </div>

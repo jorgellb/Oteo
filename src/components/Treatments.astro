@@ -31,12 +31,12 @@ const [featured, ...rest] = TREATMENTS;
           <div class="pointer-events-none absolute inset-x-0 top-6 -z-10 mx-auto w-[86%] max-w-[380px] transition-transform duration-[1.2s] ease-[var(--ease-out-expo)] group-hover:scale-105" aria-hidden="true">
             <TreatmentIllustration name="implantes" />
           </div>
-          <span class="font-display text-lg italic text-bronze-soft">01</span>
+          <span class="font-display text-base text-bronze-soft">01</span>
           <div class="mt-auto">
             <span class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-champagne ring-1 ring-white/15 backdrop-blur-md">
               <TreatmentIcon name={featured.key} size={32} />
             </span>
-            <h3 class="text-3xl text-white lg:text-[2.2rem]">{t(featured.label as any)}</h3>
+            <h3 class="text-2xl text-white lg:text-[1.65rem]">{t(featured.label as any)}</h3>
             <p class="mt-3 max-w-sm text-[15px] leading-relaxed text-white/70">{t(featured.desc as any)}</p>
             <span class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-champagne-soft">
               {t('treatments.more')}
@@ -56,10 +56,10 @@ const [featured, ...rest] = TREATMENTS;
               <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-all duration-500 group-hover:bg-white/10 group-hover:text-champagne">
                 <TreatmentIcon name={item.key} size={32} />
               </span>
-              <span class="font-display text-lg italic text-bronze transition-colors duration-500 group-hover:text-bronze-soft">{String(i + 2).padStart(2, '0')}</span>
+              <span class="font-display text-base text-bronze transition-colors duration-500 group-hover:text-bronze-soft">{String(i + 2).padStart(2, '0')}</span>
             </div>
 
-            <h3 class="mt-8 text-[1.65rem] text-ink-900 transition-colors duration-500 group-hover:text-white">{t(item.label as any)}</h3>
+            <h3 class="mt-8 text-[1.4rem] text-ink-900 transition-colors duration-500 group-hover:text-white">{t(item.label as any)}</h3>
             <p class="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-white/70">{t(item.desc as any)}</p>
             <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors duration-500 group-hover:text-champagne-soft">
               {t('treatments.more')}
@@ -75,7 +75,7 @@ const [featured, ...rest] = TREATMENTS;
           <GeoFrames seed={52} color="white" class="pointer-events-none absolute -bottom-6 right-6 -z-10 h-[200px] w-auto opacity-25" />
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/80">{t('nav.mega.promo.title')}</p>
-            <p class="font-display mt-3 text-3xl leading-tight lg:text-[2.1rem]">{t('cta.title')}</p>
+            <p class="font-display mt-3 text-2xl leading-tight lg:text-[1.65rem]">{t('cta.title')}</p>
             <p class="mt-2 max-w-md text-[15px] text-white/85">{t('nav.mega.promo.desc')}</p>
           </div>
           <div class="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">

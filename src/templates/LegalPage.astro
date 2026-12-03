@@ -107,7 +107,7 @@ const hasToc = toc.length >= 3;
                     {toc.map((item) => (
                       <li>
                         <a href={`#${item.id}`} class="toc-link flex gap-3 rounded-xl px-3 py-2 text-[14px] leading-snug text-slate-600 transition-colors hover:bg-white hover:text-ink-900">
-                          {item.num && <span class="font-display w-5 shrink-0 italic text-bronze-deep">{item.num}</span>}
+                          {item.num && <span class="font-display w-5 shrink-0 text-bronze-deep">{item.num}</span>}
                           <span class="min-w-0" set:html={item.label} />
                         </a>
                       </li>
@@ -117,7 +117,7 @@ const hasToc = toc.length >= 3;
 
                 <div class="relative overflow-hidden rounded-[1.75rem] bg-ink p-6 text-white">
                   <span class="absolute right-5 top-5 h-2.5 w-2.5 bg-champagne" aria-hidden="true"></span>
-                  <p class="font-display relative text-xl text-white">{t('faq.more.title')}</p>
+                  <p class="font-display relative text-[1.1rem] text-white">{t('faq.more.title')}</p>
                   <p class="relative mt-2 text-[14px] leading-relaxed text-white/65">{t('faq.more.desc')}</p>
                   <div class="relative mt-5 space-y-2 text-[14px] font-semibold">
                     <a href={CLINIC_INFO.emailHref} class="flex items-center gap-2.5 text-champagne-soft hover:text-white">
@@ -155,7 +155,7 @@ const hasToc = toc.length >= 3;
                   {toc.map((item) => (
                     <li>
                       <a href={`#${item.id}`} class="flex gap-3 rounded-xl px-3 py-2 text-[14px] leading-snug text-slate-600 hover:bg-white hover:text-ink-900">
-                        {item.num && <span class="font-display w-5 shrink-0 italic text-bronze-deep">{item.num}</span>}
+                        {item.num && <span class="font-display w-5 shrink-0 text-bronze-deep">{item.num}</span>}
                         <span class="min-w-0" set:html={item.label} />
                       </a>
                     </li>
@@ -226,15 +226,13 @@ const hasToc = toc.length >= 3;
     margin-top: 3.25rem;
     padding-top: 2.5rem;
     border-top: 1px solid rgba(29, 33, 37, 0.08);
-    font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
+    font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.6rem);
     line-height: 1.2;
     scroll-margin-top: 7rem;
   }
   .legal-prose > h2:first-child { padding-top: 0; border-top: 0; }
   .legal-prose h2 .legal-num {
     flex-shrink: 0;
-    font-style: italic;
-    font-weight: 400;
     font-size: 0.8em;
     color: var(--color-bronze);
   }
@@ -299,7 +297,7 @@ const hasToc = toc.length >= 3;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #64748b;
+    color: var(--color-slate-600);
     padding-top: 0.2em;
   }
   .legal-prose .legal-card dd { margin: 0 0 0.4rem; color: var(--color-ink-900); }
@@ -344,7 +342,7 @@ const hasToc = toc.length >= 3;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #64748b;
+    color: var(--color-slate-600);
   }
   .legal-prose tr:last-child td { border-bottom: 0; }
   .legal-prose code {

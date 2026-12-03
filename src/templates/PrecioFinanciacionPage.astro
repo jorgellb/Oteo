@@ -263,7 +263,7 @@ const pageSchema = JSON.stringify({
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5Z" /><rect x="15" y="3" width="3" height="3" fill="#88664E" stroke="none" /></svg>
           </span>
           <div class="flex-1">
-            <p class="font-display text-2xl text-ink-900">{copy.visitNoteTitle}</p>
+            <p class="font-display text-[1.3rem] text-ink-900">{copy.visitNoteTitle}</p>
             <p class="mt-1 text-[15px] leading-relaxed text-slate-600">{copy.visitNote}</p>
           </div>
           <a href={CLINIC_INFO.phoneHref} class="btn btn-dark tabular shrink-0">{CLINIC_INFO.phone}</a>
@@ -280,7 +280,7 @@ const pageSchema = JSON.stringify({
         <ol class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {copy.includes.map((item, i) => (
             <li class="surface-card group relative overflow-hidden p-7 md:p-8" data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="font-display absolute right-6 top-5 text-5xl italic leading-none text-bronze/20" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="font-display absolute right-6 top-5 text-[2.1rem] leading-none text-bronze/20" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-champagne-pale text-accent transition-colors duration-500 group-hover:bg-accent group-hover:text-white">
                 <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {includeIcons[i] === 'diagnosis' && (
@@ -378,7 +378,7 @@ const pageSchema = JSON.stringify({
                 <div class="relative bg-white p-6 text-ink-900 shadow-2xl">
                   <span class="absolute -left-1.5 -top-1.5 h-3 w-3 bg-bronze" aria-hidden="true"></span>
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7A5B43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h12v19l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4Z" /><path d="M9 8h6M9 12h6M9 16h3" /></svg>
-                  <p class="font-display mt-3 text-2xl leading-tight [overflow-wrap:anywhere]">{copy.oneQuote}</p>
+                  <p class="font-display mt-3 text-[1.3rem] leading-tight [overflow-wrap:anywhere]">{copy.oneQuote}</p>
                   <p class="mt-1.5 text-[13px] leading-snug text-slate-500">{copy.allInOne}</p>
                   <div class="mt-4 space-y-1.5" aria-hidden="true">
                     <span class="block h-1.5 w-full rounded-full bg-champagne-pale"></span>
@@ -453,9 +453,9 @@ const pageSchema = JSON.stringify({
           <div class="grid items-center gap-10 lg:grid-cols-12">
             <div class="lg:col-span-7">
               <p class="eyebrow mb-5">{copy.payEyebrow}</p>
-              <h2 class="text-[2.35rem] leading-[1.06] text-ink-900 sm:text-5xl">
+              <h2 class="text-[1.75rem] leading-[1.08] text-ink-900 sm:text-[2.1rem]">
                 {copy.payTitle}
-                <span class="accent-italic block">{copy.payAccent}</span>
+                <span class="heading-accent block">{copy.payAccent}</span>
               </h2>
               <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-700">{copy.payP1}</p>
               <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-600">{copy.payP2}</p>

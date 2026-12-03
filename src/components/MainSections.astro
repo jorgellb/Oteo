@@ -89,9 +89,9 @@ const alt = {
           {t('home.hero.badge')}
         </p>
 
-        <h1 class="text-[3.1rem] leading-[0.95] tracking-[-0.02em] text-white sm:text-7xl lg:text-[5.2rem] xl:text-[5.9rem]" data-reveal style="--d:.08s">
+        <h1 class="text-[2.2rem] leading-[0.95] tracking-[-0.02em] text-white sm:text-[3.15rem] lg:text-[3.65rem] xl:text-[4.15rem]" data-reveal style="--d:.08s">
           {t('home.hero.h1.lead')}
-          <span class="accent-italic block text-champagne">{t('home.hero.h1.accent')}</span>
+          <span class="heading-accent block text-champagne">{t('home.hero.h1.accent')}</span>
         </h1>
 
         <p class="mt-8 max-w-xl text-lg leading-relaxed text-white/75" data-reveal style="--d:.18s">{t('hero.subtitle')}</p>
@@ -111,7 +111,7 @@ const alt = {
           {stats.map((s) => (
             <div class="flex flex-col-reverse bg-ink-900/70 px-5 py-5 backdrop-blur-md">
               <dt class="mt-1.5 text-[11px] font-medium uppercase leading-snug tracking-[0.14em] text-white/55">{s.label}</dt>
-              <dd class="font-display text-[2.1rem] leading-none text-white">
+              <dd class="font-display text-[1.65rem] leading-none text-white">
                 <span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span>
               </dd>
             </div>
@@ -160,7 +160,7 @@ const alt = {
           <!-- Quote card -->
           <figure class="animate-float absolute -left-28 bottom-2 w-[290px] border border-white/15 bg-ink-900/70 p-6 shadow-2xl backdrop-blur-2xl [border-radius:1.25rem]" data-reveal="left" style="--d:.7s">
             <svg width="28" height="22" viewBox="0 0 28 22" class="text-champagne" aria-hidden="true"><path fill="currentColor" d="M0 22V12.6C0 5.4 3.9 1.2 11.2 0l1.1 3.3C8.4 4.6 6.6 7 6.4 10.4H12V22Zm16 0V12.6C16 5.4 19.9 1.2 27.2 0l1.1 3.3c-3.9 1.3-5.7 3.7-5.9 7.1H28V22Z" /></svg>
-            <blockquote class="font-display mt-3 text-[1.45rem] italic leading-snug text-white">{t('home.hero.quote')}</blockquote>
+            <blockquote class="font-display mt-3 text-xl italic leading-snug text-white">{t('home.hero.quote')}</blockquote>
             <figcaption class="mt-4 border-t border-white/10 pt-3">
               <p class="text-sm font-semibold">{displayName(alvaro, lang)}</p>
               <p class="text-[11px] uppercase tracking-[0.14em] text-white/50">{t('home.hero.quote.role')}</p>
@@ -174,7 +174,7 @@ const alt = {
             </span>
             <div>
               <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('home.hero.card.title')}</p>
-              <p class="font-display text-lg leading-tight">{t('home.hero.card.desc')}</p>
+              <p class="font-display text-base leading-tight">{t('home.hero.card.desc')}</p>
             </div>
           </div>
         </div>
@@ -198,7 +198,7 @@ const alt = {
       <ul class="marquee-track flex shrink-0 items-center gap-12 pr-12 group-hover:[animation-play-state:paused]" aria-hidden={copy === 1 ? 'true' : undefined}>
         {trust.map((item) => (
           <li class="flex items-center gap-12 whitespace-nowrap">
-            <span class="font-display text-xl text-ink-900 md:text-[1.7rem]">{item}</span>
+            <span class="font-display text-[1.1rem] text-ink-900 md:text-[1.4rem]">{item}</span>
             <svg width="22" height="14" viewBox="0 0 96 40" aria-hidden="true">
               <g fill="#88664E"><rect width="12" height="40" /><rect width="55" height="8" /><rect x="43" width="12" height="32" /><rect y="32" width="32" height="8" /></g>
               <g fill="#575E63"><rect x="32" y="8" width="11" height="32" /><rect x="32" y="32" width="64" height="8" /><rect x="84" width="12" height="40" /><rect x="55" y="8" width="29" height="7.5" /></g>
@@ -212,7 +212,7 @@ const alt = {
 
 <!-- ============ PRESENTATION ============ -->
 <section id="clinica" class="section-y relative overflow-hidden bg-white">
-  <svg class="pointer-events-none absolute -right-16 top-6 h-[22vw] w-[44vw] select-none text-ink-900/[0.03]" viewBox="0 0 440 220" aria-hidden="true" focusable="false"><text x="440" y="180" text-anchor="end" font-family="Instrument Serif, serif" font-style="italic" font-size="220" fill="currentColor">Oteo</text></svg>
+  <svg class="pointer-events-none absolute -right-16 top-6 h-[22vw] w-[44vw] select-none text-ink-900/[0.03]" viewBox="0 0 440 220" aria-hidden="true" focusable="false"><text x="440" y="180" text-anchor="end" font-family="Oteo Display, Arial, sans-serif" font-weight="500" font-size="158" fill="currentColor">Oteo</text></svg>
 
   <div class="container-k relative">
     <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-20">
@@ -240,7 +240,7 @@ const alt = {
             class="aspect-[4/5] w-full object-cover object-[38%_center]"
           />
           <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/90 via-ink-900/45 to-transparent p-8 pt-24 text-white">
-            <p class="font-display text-3xl italic">Calle Betanzos, 6</p>
+            <p class="font-display text-2xl italic">Calle Betanzos, 6</p>
             <p class="mt-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne-soft">San José de Valderas · Alcorcón</p>
           </div>
         </div>
@@ -259,7 +259,7 @@ const alt = {
         </div>
 
         <div class="absolute -right-3 top-10 bg-white p-5 shadow-[var(--shadow-elevated)] ring-1 ring-ink-900/5 [border-radius:1.1rem] md:-right-10 md:p-6" data-reveal style="--d:.3s">
-          <p class="font-display text-6xl leading-none text-accent"><span data-count="35" data-suffix="+">35+</span></p>
+          <p class="font-display text-[2.65rem] leading-none text-accent"><span data-count="35" data-suffix="+">35+</span></p>
           <p class="mt-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-900">{t('home.presentation.years.title')}</p>
           <p class="text-[12px] text-slate-500">{t('home.presentation.years.subtitle')}</p>
         </div>
@@ -268,9 +268,9 @@ const alt = {
       <!-- Copy -->
       <div class="lg:col-span-7" data-reveal style="--d:.1s">
         <p class="eyebrow mb-6">{t('home.presentation.badge')}</p>
-        <h2 class="text-[2.5rem] leading-[1.02] sm:text-5xl lg:text-[3.9rem]">
+        <h2 class="text-[1.85rem] leading-[1.08] sm:text-[2.1rem] lg:text-[2.7rem]">
           {t('home.presentation.title')}
-          <span class="accent-italic block">{t('home.presentation.accent')}</span>
+          <span class="heading-accent block">{t('home.presentation.accent')}</span>
         </h2>
 
         <p class="mt-9 border-l-[6px] border-bronze pl-6 text-xl leading-relaxed text-ink-900 md:text-[1.35rem]">{t('home.presentation.lead')}</p>

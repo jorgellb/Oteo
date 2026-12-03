@@ -223,9 +223,9 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
               </span>
               {copy.eyebrow}
             </p>
-            <h1 class="text-[2.6rem] leading-[1.02] text-white sm:text-6xl lg:text-[4.3rem] xl:text-[4.8rem]" data-reveal style="--d:.1s">
+            <h1 class="text-3xl leading-[1.08] text-white sm:text-[2.65rem] lg:text-5xl xl:text-[3.35rem]" data-reveal style="--d:.1s">
               {copy.h1}
-              <span class="accent-italic block text-bronze-soft">{copy.accent}</span>
+              <span class="heading-accent block text-bronze-soft">{copy.accent}</span>
             </h1>
             <p class="town-lead mt-7 max-w-2xl text-lg leading-relaxed text-white/75 md:text-xl" data-reveal style="--d:.2s" set:html={linkify(copy.lead, 'town-link-light')} />
             <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal style="--d:.3s">
@@ -252,9 +252,9 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
               <div class="town-ticket relative z-10 -mt-14 ml-4 w-[min(88%,300px)] sm:ml-8 lg:absolute lg:-bottom-12 lg:-left-14 lg:m-0">
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent">{copy.ticketFrom}</p>
                 <p class="mt-2 flex items-end gap-2 text-ink-900">
-                  <span class="font-display text-[4.6rem] leading-[0.85] tracking-tight tabular">{walking ? ctx.walk : r.min}</span>
+                  <span class="font-display text-[3.2rem] leading-[0.85] tracking-tight tabular">{walking ? ctx.walk : r.min}</span>
                   <span class="pb-1.5 leading-none">
-                    <span class="block font-display text-2xl italic text-bronze-deep">min</span>
+                    <span class="block font-display text-[1.3rem] text-bronze-deep">min</span>
                     <span class="mt-1 block text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{walking ? ui.onFoot : ui.byCar}</span>
                   </span>
                   <span class="ml-auto mb-1 flex h-11 w-11 items-center justify-center rounded-full bg-sand text-accent ring-1 ring-ink-900/5" aria-hidden="true">
@@ -288,7 +288,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
           <figure class="town-card overflow-hidden lg:col-span-7 lg:self-start" data-reveal>
             <div class="flex items-center justify-between gap-4 border-b border-ink-900/[0.07] px-5 py-3.5 md:px-7">
               <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{r.from} → {CLINIC_INFO.name}</p>
-              <p class="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400 sm:block tabular">{coords}</p>
+              <p class="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 sm:block tabular">{coords}</p>
             </div>
             <TownRouteMap town={key} tone="light" />
             <figcaption class="flex flex-col gap-3 border-t border-ink-900/[0.07] px-5 py-4 text-[13px] text-slate-500 sm:flex-row sm:items-center sm:justify-between md:px-7">
@@ -310,7 +310,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
               ].map(([v, l], i) => (
                 <div class:list={['px-3 py-5', i > 0 && 'border-l border-ink-900/[0.07]']}>
                   <dt class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">{l}</dt>
-                  <dd class:list={['mt-1 font-display leading-tight text-ink-900 tabular', i === 2 && v.length > 6 ? 'text-[1.25rem] sm:text-[1.45rem]' : 'text-[1.7rem]']}>{v}</dd>
+                  <dd class:list={['mt-1 font-display leading-tight text-ink-900 tabular', i === 2 && v.length > 6 ? 'text-[1.1rem] sm:text-xl' : 'text-[1.4rem]']}>{v}</dd>
                 </div>
               ))}
             </dl>
@@ -335,7 +335,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
                     <li class="flex items-center gap-2">
                       {s.lines.map((l) => <span class:list={['metro-line', l === 'L10' ? 'metro-l10' : 'metro-l12']}>{l.slice(1)}</span>)}
                       <span class="font-semibold">{s.name}</span>
-                      <span class="text-slate-400 tabular">{s.walk}′</span>
+                      <span class="text-slate-500 tabular">{s.walk}′</span>
                     </li>
                   ))}
                 </ul>
@@ -348,7 +348,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
           <div class="mt-10 grid gap-6 rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-premium)] md:p-10 lg:grid-cols-12 lg:items-center" data-reveal>
             <div class="lg:col-span-4">
               <p class="eyebrow eyebrow-light mb-4">{t('areas.metro')}</p>
-              <p class="font-display text-3xl leading-tight text-white md:text-4xl">{ui.metroTitle}</p>
+              <p class="font-display text-2xl leading-tight text-white md:text-[1.7rem]">{ui.metroTitle}</p>
               <p class="mt-3 text-[15px] leading-relaxed text-white/60">{ui.metroDesc}</p>
             </div>
             <ul class="grid gap-3 sm:grid-cols-3 lg:col-span-8">
@@ -359,7 +359,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
                   </span>
                   <p class="mt-3 font-semibold leading-snug text-white">{s.name}</p>
                   <p class="mt-3 flex items-baseline gap-1.5">
-                    <span class="font-display text-4xl leading-none text-champagne-soft tabular">{s.walk}</span>
+                    <span class="font-display text-[1.7rem] leading-none text-champagne-soft tabular">{s.walk}</span>
                     <span class="text-[13px] text-white/60">min {ui.walk}</span>
                   </p>
                   <p class="mt-1 text-[12px] text-white/45 tabular">{s.dist}</p>
@@ -386,7 +386,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
           {copy.why.items.map(([title, text], i) => (
             <li class="rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md" data-reveal style={`--d:${i * 0.08}s`}>
               <span class="mb-6 flex items-center gap-3" aria-hidden="true">
-                <span class="font-display text-4xl italic leading-none text-champagne">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display text-[1.7rem] leading-none text-champagne">{String(i + 1).padStart(2, '0')}</span>
                 <span class="h-px flex-1 bg-gradient-to-r from-champagne/40 to-transparent"></span>
                 <span class="h-2 w-2 bg-bronze"></span>
               </span>
@@ -399,7 +399,7 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
         <dl class="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/10 md:grid-cols-4" data-reveal>
           {ui.stats.map((s) => (
             <div class="bg-ink-900/80 px-6 py-7">
-              <dd class="font-display text-5xl leading-none text-champagne-soft tabular">
+              <dd class="font-display text-[2.1rem] leading-none text-champagne-soft tabular">
                 <span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span>
               </dd>
               <dt class="mt-3 text-[13px] leading-snug text-white/60">{s.label}</dt>
@@ -439,13 +439,13 @@ const schema = townSchema({ town: key, lang, title: copy.metaTitle, description:
           {copy.treatments.items.map((item, i) => (
             <li data-reveal style={`--d:${i * 0.08}s`}>
               <a href={pathFor(item.key, lang)} class="group glow-border relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/[0.07] bg-white p-7 shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-elevated)]">
-                <span class="font-display absolute right-6 top-5 text-5xl italic text-ink-900/[0.06]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display absolute right-6 top-5 text-[2.1rem] text-ink-900/[0.06]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-sand text-ink-900 ring-1 ring-ink-900/[0.05] transition-colors duration-500 group-hover:bg-ink-900 group-hover:text-white">
                   <TreatmentIcon name={item.key} size={40} />
                 </span>
-                <h3 class="mt-6 font-display text-[1.75rem] leading-tight text-ink-900">{label(item.key)}</h3>
+                <h3 class="mt-6 font-display text-[1.45rem] leading-tight text-ink-900">{label(item.key)}</h3>
                 <p class="mt-3 text-[15px] leading-relaxed text-slate-600">{item.text}</p>
-                <p class="mt-5 text-[12px] font-semibold uppercase leading-snug tracking-[0.12em] text-slate-400">{SPECIALIST[item.key]}</p>
+                <p class="mt-5 text-[12px] font-semibold uppercase leading-snug tracking-[0.12em] text-slate-500">{SPECIALIST[item.key]}</p>
                 <span class="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent">
                   {ui.treatCta}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

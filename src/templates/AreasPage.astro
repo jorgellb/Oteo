@@ -194,7 +194,7 @@ const schema = JSON.stringify({
                       <span class="text-[10px] font-semibold uppercase leading-snug tracking-[0.16em] text-accent sm:truncate sm:text-[11px] sm:tracking-[0.18em]">{motif.label}</span>
                       <span class="shrink-0 rounded-full bg-sand px-2.5 py-1 text-[11px] font-bold tabular text-ink-900 ring-1 ring-ink-900/[0.06] sm:text-[12px]">{r.min} min</span>
                     </p>
-                    <h3 class="mt-1.5 text-[1.3rem] leading-tight text-ink-900 sm:text-[1.6rem]">{tw.name}</h3>
+                    <h3 class="mt-1.5 text-lg leading-tight text-ink-900 sm:text-[1.35rem]">{tw.name}</h3>
                     <p class="mt-1.5 text-[12px] text-slate-500 tabular sm:text-[13px]">{num(r.km)} km · {r.roads.join(' · ')}</p>
                     <span class="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13px] font-semibold text-accent sm:text-sm">
                       {copy.route}
@@ -242,7 +242,7 @@ const schema = JSON.stringify({
             <div class="relative isolate overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-premium)] md:p-9">
               <GeoFrames seed={77} color="duo" class="pointer-events-none absolute -bottom-4 -right-8 -z-10 h-[170px] w-auto opacity-20" />
               <p class="eyebrow eyebrow-light mb-4">{copy.metroEyebrow}</p>
-              <p class="font-display text-4xl leading-tight text-white">{copy.metroTitle}</p>
+              <p class="font-display text-[1.7rem] leading-tight text-white">{copy.metroTitle}</p>
               <p class="mt-3 text-[15px] leading-relaxed text-white/60">{copy.metroDesc}</p>
               <ul class="mt-7 divide-y divide-white/10 border-y border-white/10">
                 {stations.map((s) => (
@@ -255,7 +255,7 @@ const schema = JSON.stringify({
                       <span class="block text-[12px] text-white/45 tabular">{s.dist}</span>
                     </span>
                     <span class="text-right">
-                      <span class="block font-display text-3xl leading-none text-champagne-soft tabular">{s.walk}</span>
+                      <span class="block font-display text-2xl leading-none text-champagne-soft tabular">{s.walk}</span>
                       <span class="block text-[11px] text-white/50">{copy.walk}</span>
                     </span>
                   </li>
@@ -282,7 +282,7 @@ const schema = JSON.stringify({
           {copy.why.map(([title, desc], i) => (
             <li class="rounded-[1.75rem] border border-white/10 bg-white/[0.05] p-7 backdrop-blur-md" data-reveal style={`--d:${i * 0.08}s`}>
               <span class="mb-6 flex items-center gap-3" aria-hidden="true">
-                <span class="font-display text-4xl italic leading-none text-champagne">{String(i + 1).padStart(2, '0')}</span>
+                <span class="font-display text-[1.7rem] leading-none text-champagne">{String(i + 1).padStart(2, '0')}</span>
                 <span class="h-px flex-1 bg-gradient-to-r from-champagne/40 to-transparent"></span>
                 <span class="h-2 w-2 bg-bronze"></span>
               </span>
@@ -296,7 +296,7 @@ const schema = JSON.stringify({
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
           </span>
           <div class="flex-1">
-            <p class="font-display text-xl text-white">{copy.hoursTitle}</p>
+            <p class="font-display text-[1.1rem] text-white">{copy.hoursTitle}</p>
             <p class="mt-1 text-white/70">{copy.hoursDesc}</p>
           </div>
           <div class="shrink-0 text-[13px] tabular text-white/80">

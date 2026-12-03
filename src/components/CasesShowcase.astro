@@ -52,7 +52,7 @@ const note = {
                 <span class="block font-sans text-[15.5px] font-semibold leading-tight text-ink-900">{c.title[lang]}</span>
                 <span class="case-tab-sum mt-1 block text-[13px] leading-snug text-slate-500">{c.summary[lang]}</span>
               </span>
-              <span class="case-tab-num font-display text-lg italic text-bronze/60">{String(i + 1).padStart(2, '0')}</span>
+              <span class="case-tab-num font-display text-base text-slate-500">{String(i + 1).padStart(2, '0')}</span>
             </button>
           ))}
         </div>
@@ -106,7 +106,7 @@ const note = {
   .case-tab[aria-selected='true'] .case-tab-num { color: var(--color-bronze); }
   .case-tab:not([aria-selected='true']) .case-tab-sum { display: none; }
   @media (min-width: 1024px) {
-    .case-tab:not([aria-selected='true']) .case-tab-sum { display: block; opacity: 0.75; }
+    .case-tab:not([aria-selected='true']) .case-tab-sum { display: block; }
   }
   /* Panels: all visible without JS; once enhanced only the selected one shows. */
   .cases-enhanced .case-panel:not(.is-active) { display: none; }

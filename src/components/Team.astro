@@ -38,7 +38,7 @@ const t = useTranslations(lang);
                 />
                 {m.quote && (
                   <div class="team-quote absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-900/95 via-ink-900/70 to-transparent p-5 pt-16 text-white">
-                    <p class="font-display text-[1.15rem] italic leading-snug sm:text-xl">“{t(m.quote)}”</p>
+                    <p class="font-display text-[1.05rem] italic leading-snug sm:text-[1.1rem]">“{t(m.quote)}”</p>
                   </div>
                 )}
               </div>
@@ -48,7 +48,7 @@ const t = useTranslations(lang);
             </div>
             <h3 class="mt-6 font-sans text-lg font-semibold leading-snug tracking-tight sm:text-xl">{displayName(m, lang)}</h3>
             <p class="mt-1.5 text-[12.5px] font-medium uppercase leading-snug tracking-[0.12em] text-accent">{t(m.role)}</p>
-            {m.quote && <p class="team-quote-inline font-display mt-3 text-[1.05rem] italic leading-snug text-slate-600">“{t(m.quote)}”</p>}
+            {m.quote && <p class="team-quote-inline font-display mt-3 text-[0.95rem] italic leading-snug text-slate-600">“{t(m.quote)}”</p>}
           </article>
         </li>
       ))}

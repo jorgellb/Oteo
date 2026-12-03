@@ -84,7 +84,7 @@ const STAGE_DELAYS = ['0s', '-8s', '-4s'];
     </g>
 
     <!-- stage counter -->
-    <g font-family="'Instrument Serif', Georgia, serif" font-style="italic" font-size="20" text-anchor="middle">
+    <g font-family="Oteo Display, Arial, sans-serif" font-weight="500" font-size="17" text-anchor="middle">
       {[1, 2, 3].map((n, i) => (
         <g class="gg-dot" style={`animation-delay:${STAGE_DELAYS[i]}`}>
           <circle cx={200 + i * 40} cy="292" r="15" fill="#FFFFFF" stroke="#88664E" stroke-width="1.4" />
@@ -98,7 +98,7 @@ const STAGE_DELAYS = ['0s', '-8s', '-4s'];
     <ol class="grid gap-2.5 sm:grid-cols-3">
       {stages.map((label, i) => (
         <li class="gg-stage flex items-center gap-3 rounded-2xl border border-ink-900/[0.08] bg-white px-4 py-3 text-sm text-slate-600" style={`animation-delay:${STAGE_DELAYS[i]}`}>
-          <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-base italic text-accent ring-1 ring-accent/30">{i + 1}</span>
+          <span class="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sand text-[0.9rem] text-accent ring-1 ring-accent/30">{i + 1}</span>
           {label}
         </li>
       ))}

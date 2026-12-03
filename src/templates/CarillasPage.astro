@@ -528,7 +528,7 @@ const pageSchema = JSON.stringify({
         <p class="absolute left-0 top-[12%] -rotate-3 rounded-2xl border border-white/10 bg-ink-900/80 px-4 py-2.5 text-[12px] font-semibold text-white shadow-[var(--shadow-elevated)] backdrop-blur-md sm:left-[-4%]">
           <span class="mr-2 inline-block h-2 w-2 rounded-full bg-champagne align-middle"></span>{copy.hero.chipTop}
         </p>
-        <p class="font-display absolute bottom-[10%] right-0 rotate-2 rounded-2xl bg-white px-5 py-2.5 text-lg italic text-accent shadow-[var(--shadow-elevated)] sm:right-[-4%]">{copy.hero.chipBottom}</p>
+        <p class="font-display absolute bottom-[10%] right-0 rotate-2 rounded-2xl bg-white px-5 py-2.5 text-base italic text-accent shadow-[var(--shadow-elevated)] sm:right-[-4%]">{copy.hero.chipBottom}</p>
       </div>
     </PageHero>
 
@@ -547,7 +547,7 @@ const pageSchema = JSON.stringify({
             <figure class="relative overflow-hidden rounded-[2rem] bg-ink-900 shadow-[var(--shadow-premium)]">
               <Picture src={introPhoto.src} webp={introPhoto.webp} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" alt={introPhoto.alt[lang]} width={introPhoto.width} height={introPhoto.height} class="block aspect-[3/2] h-auto w-full object-cover" />
               <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink-950/85 to-transparent px-6 pb-5 pt-16">
-                <span class="font-display block text-2xl leading-snug text-white md:text-[1.7rem]">{copy.intro.quote}</span>
+                <span class="font-display block text-[1.3rem] leading-snug text-white md:text-[1.4rem]">{copy.intro.quote}</span>
                 <span class="mt-2 block text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne-soft">{copy.intro.photoTag}</span>
               </figcaption>
             </figure>
@@ -593,7 +593,7 @@ const pageSchema = JSON.stringify({
                 <span class="absolute bottom-5 left-6 rounded-full border border-white/20 bg-ink-900/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-champagne-soft backdrop-blur-md md:left-8">{v.badge}</span>
               </div>
               <div class="flex flex-1 flex-col p-7 md:p-10">
-                <h3 class="text-3xl text-white">{v.title}</h3>
+                <h3 class="text-2xl text-white">{v.title}</h3>
                 <p class="mt-4 leading-relaxed text-white/70">{v.desc}</p>
                 <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
                   {v.pros.map((p) => (
@@ -634,7 +634,7 @@ const pageSchema = JSON.stringify({
         <div class="mx-auto mt-10 max-w-5xl overflow-x-auto rounded-[2rem] border border-white/10 bg-white/[0.04] backdrop-blur-xl" data-reveal>
           <table class="w-full text-left text-[13px] sm:text-[13.5px] md:text-[15px]">
             <caption class="border-b border-white/10 px-5 py-5 text-left md:px-8">
-              <span class="font-display text-2xl text-white">{copy.types.tableTitle}</span>
+              <span class="font-display text-[1.3rem] text-white">{copy.types.tableTitle}</span>
             </caption>
             <thead>
               <tr class="text-[10.5px] uppercase tracking-[0.16em] text-champagne-soft md:text-[11px]">
@@ -668,7 +668,7 @@ const pageSchema = JSON.stringify({
             </figure>
             <p class="absolute -right-2 -top-5 -rotate-3 rounded-2xl bg-ink-900 px-5 py-3 text-white shadow-[var(--shadow-elevated)] sm:-right-5">
               <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">{copy.dsd.chipTop}</span>
-              <span class="font-display block text-xl italic leading-tight text-bronze-soft">{copy.dsd.chipBottom}</span>
+              <span class="font-display block text-[1.1rem] italic leading-tight text-bronze-soft">{copy.dsd.chipBottom}</span>
             </p>
             <GeoFrames seed={64} depth={4} color="bronze" class="pointer-events-none absolute -bottom-8 -left-6 h-[110px] w-auto opacity-40" />
           </div>
@@ -681,7 +681,7 @@ const pageSchema = JSON.stringify({
             <ol class="mt-10 grid gap-4 sm:grid-cols-3">
               {copy.dsd.points.map((point, i) => (
                 <li class="rounded-[1.5rem] bg-sand p-5 ring-1 ring-ink-900/5" data-reveal style={`--d:${0.1 + i * 0.07}s`}>
-                  <span class="font-display flex h-9 w-9 items-center justify-center rounded-full bg-white text-[15px] italic text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20">{i + 1}</span>
+                  <span class="font-display flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm text-accent shadow-[var(--shadow-soft)] ring-1 ring-accent/20">{i + 1}</span>
                   <span class="mt-4 block font-semibold leading-snug text-ink-900">{point.title}</span>
                   <span class="mt-1.5 block text-[14px] leading-snug text-slate-600">{point.desc}</span>
                 </li>
@@ -702,11 +702,11 @@ const pageSchema = JSON.stringify({
         <div class="mt-16 grid gap-5 lg:grid-cols-12">
           <article class="relative overflow-hidden rounded-[2rem] bg-ink p-7 text-white shadow-[var(--shadow-elevated)] md:p-9 lg:col-span-6" data-reveal>
             <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 h-[110px] w-auto opacity-30" />
-            <h3 class="font-display text-2xl text-white md:text-[1.75rem]">{copy.process.compositeTitle}</h3>
+            <h3 class="font-display text-[1.3rem] text-white md:text-[1.45rem]">{copy.process.compositeTitle}</h3>
             <ol class="relative mt-6 space-y-4">
               {copy.process.compositeSteps.map((step, i) => (
                 <li class="flex items-center gap-4">
-                  <span class="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[15px] italic text-champagne-soft ring-1 ring-white/15">{i + 1}</span>
+                  <span class="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-sm text-champagne-soft ring-1 ring-white/15">{i + 1}</span>
                   <span class="text-[15px] text-white/85">{step}</span>
                 </li>
               ))}
@@ -744,7 +744,7 @@ const pageSchema = JSON.stringify({
           <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div class="lg:col-span-7">
               <p class="eyebrow">{copy.cases.porcelainLabel}</p>
-              <h3 class="mt-4 text-3xl text-ink-900 md:text-4xl">{porcelainCase.title[lang]}</h3>
+              <h3 class="mt-4 text-2xl text-ink-900 md:text-[1.7rem]">{porcelainCase.title[lang]}</h3>
               <p class="mt-3 max-w-2xl leading-relaxed text-slate-600">{porcelainCase.summary[lang]}</p>
             </div>
             <ul class="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end">
@@ -772,7 +772,7 @@ const pageSchema = JSON.stringify({
             </div>
             <div class="flex flex-col lg:col-span-4">
               <p class="eyebrow">{copy.cases.compositeLabel}</p>
-              <h3 class="mt-4 text-3xl text-ink-900 md:text-4xl">{compositeCase.title[lang]}</h3>
+              <h3 class="mt-4 text-2xl text-ink-900 md:text-[1.7rem]">{compositeCase.title[lang]}</h3>
               <p class="mt-3 leading-relaxed text-slate-600">{compositeCase.summary[lang]}</p>
               <ul class="mt-5 space-y-2">
                 {compositeCase.keys[lang].map((k) => (

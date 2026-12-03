@@ -41,7 +41,7 @@ const focus = FOCUS.filter((f) => f.key !== here);
           <span class="relative mb-7 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-champagne-pale to-white text-accent ring-1 ring-accent/10 transition-all duration-500 group-hover:from-accent group-hover:to-ink-700 group-hover:text-white" style="--icon-accent:#88664E">
             <TreatmentIcon name={item.key} size={36} />
           </span>
-          <h3 class="relative text-2xl text-ink-900">{t(item.label as any)}</h3>
+          <h3 class="relative text-[1.3rem] text-ink-900">{t(item.label as any)}</h3>
           <p class="relative mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">{t(item.desc as any)}</p>
           <span class="relative mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent">
             {t('treatments.more')}

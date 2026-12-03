@@ -25,7 +25,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 <div class="pano overflow-x-clip" data-pano>
   <div class="container-k mb-6 flex items-center justify-between gap-6">
-    <p class="font-display text-2xl italic text-champagne-soft tabular" aria-hidden="true">
+    <p class="font-display text-[1.3rem] text-champagne-soft tabular" aria-hidden="true">
       <span data-pano-current>01</span><span class="mx-2 text-white/30">/</span><span class="text-white/50">{pad(items.length)}</span>
     </p>
     <div class="flex items-center gap-3">
@@ -56,7 +56,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <Picture src={item.src} webp={item.webp} sizes="(min-width: 1024px) 1300px, 900px" alt={item.alt} width={item.width} height={item.height} class="h-full w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.035]" />
             <span class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-950/70 via-ink-950/0 to-transparent"></span>
             <span class="pointer-events-none absolute bottom-4 left-4 right-16 flex items-center gap-3 text-left md:bottom-6 md:left-6">
-              <span class="font-display text-xl italic text-champagne-soft md:text-2xl">{pad(i + 1)}</span>
+              <span class="font-display text-[1.1rem] text-champagne-soft md:text-[1.3rem]">{pad(i + 1)}</span>
               <span class="text-sm font-semibold text-white md:text-base">{item.caption}</span>
             </span>
             <span class="pointer-events-none absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white opacity-80 backdrop-blur transition-all duration-500 group-hover:bg-white group-hover:text-accent group-hover:opacity-100 md:bottom-6 md:right-6">

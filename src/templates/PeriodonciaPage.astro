@@ -474,7 +474,7 @@ const pageSchema = JSON.stringify({
 
               <figure class="relative mt-10 rounded-[2rem] bg-sand p-8 md:p-9" data-reveal style="--d:.1s">
                 <svg class="absolute -top-5 left-8 h-10 w-12 text-bronze" viewBox="0 0 100 80" fill="currentColor" aria-hidden="true"><path d="M0 80V48C0 20 14 4 40 0l4 10C28 16 22 26 22 40h18v40Zm56 0V48C56 20 70 4 96 0l4 10C84 16 78 26 78 40h18v40Z" /></svg>
-                <blockquote class="font-display text-xl leading-relaxed text-ink-900 md:text-[1.45rem]">{copy.stages.quote}</blockquote>
+                <blockquote class="font-display text-[1.1rem] leading-relaxed text-ink-900 md:text-xl">{copy.stages.quote}</blockquote>
                 <figcaption class="mt-6 flex items-center gap-4 text-sm">
                   <Picture src={alvaro.image} webp={[{ src: '/img/equipo/alvaro-oteo-zaccagnini-480.webp', w: 480 }]} sizes="56px" alt={copy.stages.doctorAlt} width={56} height={56} class="h-14 w-14 shrink-0 rounded-full object-cover ring-[3px] ring-white" />
                   <span>
@@ -588,16 +588,16 @@ const pageSchema = JSON.stringify({
                   </svg>
                 </span>
                 <div>
-                  <h3 class="font-display text-2xl text-white">{copy.cleaning.title2}</h3>
+                  <h3 class="font-display text-[1.3rem] text-white">{copy.cleaning.title2}</h3>
                   <p class="mt-2 leading-relaxed text-white/85">{copy.cleaning.desc2}</p>
                 </div>
               </div>
               <ol class="mt-7 grid gap-3 sm:grid-cols-2">
                 {copy.cleaning.steps.map((step, i) => (
                   <li class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-                    <span class="font-display text-lg italic text-champagne-soft">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="font-display text-base text-white">{String(i + 1).padStart(2, '0')}</span>
                     <span class="mt-1 block font-semibold">{step.title}</span>
-                    <span class="mt-1 block text-[14px] leading-snug text-white/80">{step.desc}</span>
+                    <span class="mt-1 block text-[14px] leading-snug text-white">{step.desc}</span>
                   </li>
                 ))}
               </ol>
@@ -648,7 +648,7 @@ const pageSchema = JSON.stringify({
                     {ICON.probe.map((g) => <path d={g.d} {...glyph(g, '#E5CFB8')} />)}
                   </svg>
                 </span>
-                <h3 class="text-2xl md:text-3xl">{copy.perio.chartTitle}</h3>
+                <h3 class="text-[1.3rem] md:text-2xl">{copy.perio.chartTitle}</h3>
               </div>
               <PerioChart labels={copy.perio.chart} lang={lang} />
             </div>
@@ -668,7 +668,7 @@ const pageSchema = JSON.stringify({
                       {p.icon.map((g) => <path d={g.d} {...glyph(g)} />)}
                     </svg>
                   </span>
-                  <span class="font-display text-3xl italic text-champagne/80">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="font-display text-2xl text-champagne/80">{String(i + 1).padStart(2, '0')}</span>
                 </div>
                 <h3 class="mt-6 font-sans text-lg font-semibold tracking-tight text-white">{p.title}</h3>
                 <p class="mt-2 text-[15px] leading-relaxed text-white/70">{p.desc}</p>
@@ -697,7 +697,7 @@ const pageSchema = JSON.stringify({
                   {ICON.calendar.map((g) => <path d={g.d} {...glyph(g, '#E5CFB8')} />)}
                 </svg>
               </span>
-              <h3 class="text-2xl md:text-3xl">{copy.care.cardTitle}</h3>
+              <h3 class="text-[1.3rem] md:text-2xl">{copy.care.cardTitle}</h3>
               <ul class="mt-8 grid gap-4 sm:grid-cols-2">
                 {symptoms.map((s) => (
                   <li class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[var(--shadow-soft)]">

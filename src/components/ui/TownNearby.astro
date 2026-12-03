@@ -65,7 +65,7 @@ const end = (d: string) => d.split('L').pop()!.split(' ').map(Number);
                   </span>
                   <span class="min-w-0 flex-1">
                     <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">{fill(t('areas.drive'), { min: r.min, km: num(r.km) })}</span>
-                    <span class="mt-1 block font-display text-2xl leading-tight text-ink-900">{fill(t('areas.dentist.in'), { town: n.name })}</span>
+                    <span class="mt-1 block font-display text-[1.3rem] leading-tight text-ink-900">{fill(t('areas.dentist.in'), { town: n.name })}</span>
                     <span class="mt-1.5 block truncate text-[13px] text-slate-500">{r.roads.join(' · ')}</span>
                   </span>
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink-900/10 text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white" aria-hidden="true">
@@ -84,7 +84,7 @@ const end = (d: string) => d.split('L').pop()!.split(' ').map(Number);
               <li>
                 <a href={pathFor(o.key, lang)} class="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-sm font-semibold text-ink-900 transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent">
                   {o.name}
-                  <span class="text-[11px] font-medium tabular text-slate-400">{o.routes[0].min}′</span>
+                  <span class="text-[11px] font-medium tabular text-slate-500">{o.routes[0].min}′</span>
                 </a>
               </li>
             ))}

@@ -3,7 +3,7 @@
 Web de Oteo Dental, clínica dental familiar en San José de Valderas (Alcorcón, Madrid), en español (sin prefijo) e inglés (`/en/`).
 
 - **Astro 7** genera la web como HTML estático (`dist/`).
-- **Tailwind CSS 4** para los estilos. `src/styles/global.css` contiene el sistema de diseño «Bronce & Piedra»: grafito y bronce del logotipo, Instrument Serif + Manrope.
+- **Tailwind CSS 4** para los estilos. `src/styles/global.css` contiene el sistema de diseño «Bronce & Piedra»: grafito y bronce del logotipo, Oteo Display (Mona Sans semiexpandida, en `public/fonts`) + Manrope.
 - **Cloudflare Pages** la publica. El formulario de cita envía los emails con una Pages Function: `functions/api/send-email.js` (API de Resend).
 
 ## Comandos
