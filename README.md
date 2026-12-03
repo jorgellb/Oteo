@@ -67,10 +67,11 @@ Recomendado: una regla de *rate limiting* de Cloudflare para `/api/*` (p. ej. 10
 
 ## Guías para pacientes
 
-Las guías (`/guias/`) responden a las preguntas más frecuentes (implantes, Invisalign o brackets, endodoncia, primera visita infantil, encías, muelas del juicio). Son consejos de salud, así que **ninguna se publica hasta que la revise un doctor**:
+Las guías (`/guias/`) responden a las preguntas más frecuentes (implantes, Invisalign o brackets, endodoncia, primera visita infantil, encías, muelas del juicio). Su estado está en `src/data/guideStatus.ts`:
 
-- Mientras una guía es `draft` en `src/data/guideStatus.ts`, su página existe (para que el doctor la lea en su URL) pero lleva `noindex`, un aviso de borrador visible, no aparece en el sitemap, en `llms.txt` ni en ningún menú o enlace. El índice `/guias/` también es `noindex` mientras no haya ninguna publicada.
-- Para publicarla tras la revisión: `gImplante: { status: 'published', reviewedBy: 'alvaro', reviewedOn: 'AAAA-MM-DD' }`. La guía dirá «Revisado por…», saldrá en el índice, en el pie de página, en el perfil del doctor y en las páginas de tratamiento relacionadas. Después ejecuta `npm run indexnow`.
+- `draft`: la página existe pero lleva `noindex` y un aviso de borrador, y no aparece en el sitemap, en `llms.txt` ni en ningún menú o enlace.
+- `published`: se indexa y sale en el índice `/guias/`, en el pie de página, en el perfil del doctor y en las páginas de tratamiento del mismo tema. Tras publicar una, ejecuta `npm run indexnow`.
+- Revisión médica: mientras no se indique fecha, la guía dice «Tratamiento a cargo de» y el doctor responsable del tema. Cuando ese doctor la haya revisado, añade la fecha (`reviewedOn: 'AAAA-MM-DD'`) y dirá «Revisado por…», con `reviewedBy` en los datos estructurados. Solo con una revisión real.
 
 ## Visibilidad en buscadores con IA (GEO)
 

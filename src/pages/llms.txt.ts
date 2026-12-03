@@ -49,7 +49,7 @@ ${[...TREATMENTS.map((tr) => ({ key: tr.key, label: es[tr.label] })), ...FOCUS.m
   .join('\n\n')}
 
 - [Todos los tratamientos](${absoluteUrl(pathFor('treatments', 'es'))})
-${LIVE_GUIDES.length ? `\n## Guías para pacientes (revisadas por los doctores)\n${LIVE_GUIDES.map((g) => `- [${GUIDES[g].copy.es.question}](${absoluteUrl(pathFor(g, 'es'))}): ${GUIDES[g].copy.es.answer}`).join('\n')}\n` : ''}
+${LIVE_GUIDES.length ? `\n## Guías para pacientes\n${LIVE_GUIDES.map((g) => `- [${GUIDES[g].copy.es.question}](${absoluteUrl(pathFor(g, 'es'))}): ${GUIDES[g].copy.es.answer}`).join('\n')}\n` : ''}
 ## Páginas clave
 - [Nuestra clínica](${absoluteUrl(pathFor('clinic', 'es'))}): instalaciones, tecnología y cómo llegar
 - [Nuestro equipo](${absoluteUrl(pathFor('team', 'es'))}): formación de cada odontólogo

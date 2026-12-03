@@ -6,7 +6,8 @@
  * treatment passes authority to the local landing pages.
  */
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import { RELATED, TREATMENTS, TOWN_KEYS, FOCUS, pathFor, routeKeyFromPath, type TreatmentKey } from '../../i18n/routes';
+import { RELATED, TREATMENTS, TOWN_KEYS, FOCUS, LIVE_GUIDES, pathFor, routeKeyFromPath, type TreatmentKey } from '../../i18n/routes';
+import { GUIDES } from '../../data/guides';
 import { TOWNS, fill } from '../../data/towns';
 import SectionHeading from './SectionHeading.astro';
 import TreatmentIcon from '../svg/TreatmentIcon.astro';
@@ -23,6 +24,8 @@ const related = RELATED[current].map((key) => TREATMENTS.find((tr) => tr.key ===
 const homeTreatments = pathFor('treatments', lang);
 const here = routeKeyFromPath(Astro.url.pathname);
 const focus = FOCUS.filter((f) => f.key !== here);
+// Published patient guides about this page's topic.
+const guides = LIVE_GUIDES.filter((g) => here && GUIDES[g].related.includes(here));
 ---
 
 <section class="section-y relative overflow-hidden bg-white">
@@ -57,7 +60,19 @@ const focus = FOCUS.filter((f) => f.key !== here);
       <a href={pathFor('clinic', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('related.clinic')} →</a>
       <a href={pathFor('team', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('team.cta')} →</a>
       <a href={pathFor('pricing', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('nav.pricing')} →</a>
+      {LIVE_GUIDES.length > 0 && <a href={pathFor('guides', lang)} class="tap link-u text-ink-900 hover:text-accent">{t('nav.guides')} →</a>}
     </div>
+
+    {guides.length > 0 && (
+      <nav class="mt-8 rounded-[1.25rem] border border-ink-900/[0.07] p-6 md:p-7" aria-label={t('nav.guides')} data-reveal>
+        <p class="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('nav.guides')}</p>
+        <ul class="mt-3 grid gap-x-8 md:grid-cols-2">
+          {guides.map((g) => (
+            <li><a href={pathFor(g, lang)} class="tap link-u text-[15px] font-semibold text-ink-900 hover:text-accent">{GUIDES[g].copy[lang].question} →</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
 
     <nav class="mt-8 flex flex-wrap items-center gap-2" aria-label={t('nav.focus.title')} data-reveal>
       <span class="mr-2 text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">{t('nav.focus.title')}</span>

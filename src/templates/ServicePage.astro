@@ -3,12 +3,11 @@
  * Landing page for a specific service (dental cleaning, dentures, children's
  * orthodontics, night guard), built from data/services.ts: hero with the
  * "in short" answer, what it is, signs, options, steps, home care, FAQ,
- * related treatments and the appointment form. Hangs from its speciality in
+ * related treatments and guides, and the appointment form. Hangs from its speciality in
  * breadcrumbs and menus (FOCUS in i18n/routes.ts).
  */
 import { reviewSchema } from '../data/reviewers';
 import { SERVICES, type ServiceKey } from '../data/services';
-import { GUIDES } from '../data/guides';
 import { member, displayName, profileUrl } from '../data/team';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -26,7 +25,7 @@ import Particles from '../components/svg/Particles.astro';
 import SmileCurve from '../components/svg/SmileCurve.astro';
 import NightGuard from '../components/svg/NightGuard.astro';
 import { useTranslations, getLangFromUrl } from '../i18n/utils';
-import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, FOCUS, TREATMENTS, LIVE_GUIDES, type RouteKey, type GuideKey } from '../i18n/routes';
+import { pathFor, absoluteUrl, HTML_LANG, SITE_URL, FOCUS, TREATMENTS, type RouteKey } from '../i18n/routes';
 
 interface Props {
   service: ServiceKey;
@@ -50,7 +49,6 @@ const labelFor = (route: RouteKey) => {
   return f ? t(f.label as any) : route;
 };
 
-const guides = svc.guides.filter((g): g is GuideKey => (LIVE_GUIDES as RouteKey[]).includes(g));
 const more = svc.more.filter((r) => r !== svc.parent);
 
 const ui = {
@@ -58,7 +56,6 @@ const ui = {
     doctorLead: 'Te atiende',
     profile: 'Ver su perfil',
     readMore: 'Saber más',
-    guides: 'Guías relacionadas',
     more: 'También te puede interesar',
     faqEyebrow: 'Dudas frecuentes',
   },
@@ -66,7 +63,6 @@ const ui = {
     doctorLead: 'Your dentist',
     profile: 'See profile',
     readMore: 'Learn more',
-    guides: 'Related guides',
     more: 'You may also be interested in',
     faqEyebrow: 'Common questions',
   },
@@ -218,7 +214,7 @@ const pageSchema = JSON.stringify({
       </div>
     </section>
 
-    <!-- Home care, guides and further reading -->
+    <!-- Home care and further reading -->
     <section class="section-y relative overflow-hidden bg-sand">
       <div class="container-k">
         <div class="grid gap-6 lg:grid-cols-12">
@@ -237,16 +233,6 @@ const pageSchema = JSON.stringify({
 
           <nav class="relative flex flex-col overflow-hidden rounded-[2rem] bg-ink p-7 text-white md:p-9 lg:col-span-5" aria-label={ui.more} data-reveal style="--d:.08s">
             <GeoFrames seed={88} depth={4} color="duo" class="pointer-events-none absolute -bottom-3 -right-4 h-[120px] w-auto opacity-30" />
-            {guides.length > 0 && (
-              <div class="relative mb-8">
-                <p class="eyebrow eyebrow-light">{ui.guides}</p>
-                <ul class="mt-4 space-y-1">
-                  {guides.map((g) => (
-                    <li><a href={pathFor(g, lang)} class="tap link-u text-[15.5px] font-semibold text-white">{GUIDES[g].copy[lang].title} →</a></li>
-                  ))}
-                </ul>
-              </div>
-            )}
             <p class="eyebrow eyebrow-light relative">{ui.more}</p>
             <ul class="relative mt-4 space-y-1">
               <li><a href={pathFor(svc.parent, lang)} class="tap link-u text-[15.5px] font-semibold text-white">{labelFor(svc.parent)} →</a></li>

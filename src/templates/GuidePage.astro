@@ -2,8 +2,9 @@
 /**
  * A patient guide (/guias/<slug>/): the question as H1, the short answer first
  * ("In short"), the article, when to see the dentist and related treatments.
- * Drafts (data/guideStatus.ts) are built for the doctors to review, but carry
- * noindex (Layout, via NOINDEX_ROUTES) and a visible notice, and nothing links to them.
+ * Drafts (data/guideStatus.ts) are built but carry noindex (Layout, via
+ * NOINDEX_ROUTES) and a visible notice, and nothing links to them. The byline
+ * says "Reviewed by" only once the dentist's review date is recorded.
  */
 import { GUIDES, type GuideBlock } from '../data/guides';
 import { GUIDE_STATUS } from '../data/guideStatus';
@@ -30,20 +31,22 @@ const guide = GUIDES[key];
 const copy = guide.copy[lang];
 const status = GUIDE_STATUS[key];
 const live = status.status === 'published';
-const reviewer = member(status.reviewedBy);
+const doctor = member(status.doctor);
+// Only a real review (with its date in guideStatus.ts) is shown as "Reviewed by".
+const reviewedOn = live ? status.reviewedOn : undefined;
 
 const ui = {
   es: {
     badge: 'Guía para pacientes',
-    draft: 'Borrador pendiente de revisión médica',
-    draftText: 'Esta guía aún no está publicada: no aparece en buscadores ni en la web hasta que la revise un doctor de la clínica.',
+    draft: 'Borrador',
+    draftText: 'Esta guía aún no está publicada: no aparece en buscadores ni en el resto de la web.',
     reviewedBy: 'Revisado por',
-    pendingBy: 'Revisión médica pendiente:',
+    ledBy: 'Tratamiento a cargo de',
     written: 'Redacción: Oteo Dental',
     updated: 'Actualizado',
     reviewedOn: 'Revisado',
     related: 'Tratamientos relacionados',
-    reviewerLead: 'Revisión médica',
+    specialist: 'Especialista',
     book: 'Pedir cita',
     more: 'Más guías',
     all: 'Ver todas las guías',
@@ -52,15 +55,15 @@ const ui = {
   },
   en: {
     badge: 'Patient guide',
-    draft: 'Draft awaiting medical review',
-    draftText: 'This guide is not published yet: it stays out of search engines and the website until one of the clinic’s dentists has reviewed it.',
+    draft: 'Draft',
+    draftText: 'This guide is not published yet: it stays out of search engines and the rest of the website.',
     reviewedBy: 'Reviewed by',
-    pendingBy: 'Medical review pending:',
+    ledBy: 'Treatment led by',
     written: 'Written by Oteo Dental',
     updated: 'Updated',
     reviewedOn: 'Reviewed',
     related: 'Related treatments',
-    reviewerLead: 'Medical review',
+    specialist: 'Specialist',
     book: 'Book a visit',
     more: 'More guides',
     all: 'See all guides',
@@ -71,11 +74,10 @@ const ui = {
 
 const monthYear = (iso: string) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'es-ES', { month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00Z`));
-const reviewedOn = live ? status.reviewedOn ?? guide.updated : undefined;
 
 const byline = {
-  label: live ? ui.reviewedBy : ui.pendingBy,
-  people: [{ name: displayName(reviewer, lang), href: profileUrl(status.reviewedBy, lang) }],
+  label: reviewedOn ? ui.reviewedBy : ui.ledBy,
+  people: [{ name: displayName(doctor, lang), href: profileUrl(status.doctor, lang) }],
   updated: reviewedOn ? `${ui.reviewedOn}: ${monthYear(reviewedOn)}` : `${ui.updated}: ${monthYear(guide.updated)}`,
   datetime: reviewedOn ?? guide.updated,
 };
@@ -116,7 +118,7 @@ const pageSchema = JSON.stringify({
   audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
   specialty: 'https://schema.org/Dentistry',
   relatedLink: guide.related.map((r) => absoluteUrl(pathFor(r, lang))),
-  ...(live ? { reviewedBy: { '@id': personId(status.reviewedBy) }, lastReviewed: reviewedOn } : {}),
+  ...(reviewedOn ? { reviewedBy: { '@id': personId(status.doctor) }, lastReviewed: reviewedOn } : {}),
 });
 
 const isList = (b: GuideBlock): b is { list: string[] } => typeof b !== 'string';
@@ -191,12 +193,12 @@ const isList = (b: GuideBlock): b is { list: string[] } => typeof b !== 'string'
 
           <aside class="lg:col-span-4">
             <div class="space-y-5 lg:sticky lg:top-28">
-              <a href={profileUrl(status.reviewedBy, lang)} class="group flex items-center gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand p-3 pr-5 transition-colors hover:border-accent/40">
-                <Picture src={reviewer.image} webp={[{ src: reviewer.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="64px" alt="" width={1000} height={1000} class="h-16 w-16 shrink-0 rounded-2xl object-cover object-[50%_20%]" />
+              <a href={profileUrl(status.doctor, lang)} class="group flex items-center gap-4 rounded-[1.5rem] border border-ink-900/[0.07] bg-sand p-3 pr-5 transition-colors hover:border-accent/40">
+                <Picture src={doctor.image} webp={[{ src: doctor.image.replace('.jpg', '-480.webp'), w: 480 }]} sizes="64px" alt="" width={1000} height={1000} class="h-16 w-16 shrink-0 rounded-2xl object-cover object-[50%_20%]" />
                 <span class="min-w-0">
-                  <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{live ? ui.reviewedBy : ui.reviewerLead}</span>
-                  <span class="mt-1 block font-semibold leading-snug text-ink-900">{displayName(reviewer, lang)}</span>
-                  <span class="mt-0.5 block text-sm text-slate-600">{t(reviewer.role)}</span>
+                  <span class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">{reviewedOn ? ui.reviewedBy : ui.specialist}</span>
+                  <span class="mt-1 block font-semibold leading-snug text-ink-900">{displayName(doctor, lang)}</span>
+                  <span class="mt-0.5 block text-sm text-slate-600">{t(doctor.role)}</span>
                 </span>
               </a>
 

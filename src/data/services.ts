@@ -30,8 +30,6 @@ export type Service = {
   specialist: DoctorId;
   /** Photo for the intro; without one the page shows its own illustration. */
   photo?: { src: string; webp: { src: string; w: number }[]; width: number; height: number };
-  /** Guides that answer related questions (shown only once published). */
-  guides: RouteKey[];
   /** Other pages worth reading next (besides the parent speciality). */
   more: RouteKey[];
   copy: Record<Lang, ServiceCopy>;
@@ -50,7 +48,6 @@ export const SERVICES: Record<ServiceKey, Service> = {
     parent: 'periodoncia',
     specialist: 'alvaro',
     photo: img('limpieza-dental', 1280, 853),
-    guides: ['gEncias'],
     more: ['periodoncia', 'blanqueamiento', 'odontopediatria'],
     copy: {
       es: {
@@ -298,7 +295,6 @@ export const SERVICES: Record<ServiceKey, Service> = {
     parent: 'rehabilitacion',
     specialist: 'beatriz',
     photo: img('protesis-removible', 644, 374),
-    guides: ['gImplante'],
     more: ['implantes', 'rehabilitacion', 'ferula'],
     copy: {
       es: {
@@ -542,7 +538,6 @@ export const SERVICES: Record<ServiceKey, Service> = {
     parent: 'ortodoncia',
     specialist: 'marta',
     photo: img('ortodoncia-brackets', 1029, 682),
-    guides: ['gNinos', 'gInvisalign'],
     more: ['ortodoncia', 'odontopediatria', 'invisalign'],
     copy: {
       es: {
@@ -779,7 +774,6 @@ export const SERVICES: Record<ServiceKey, Service> = {
   ferula: {
     parent: 'rehabilitacion',
     specialist: 'beatriz',
-    guides: ['gImplante'],
     more: ['rehabilitacion', 'carillas', 'implantes'],
     copy: {
       es: {
